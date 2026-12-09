@@ -149,6 +149,19 @@ const PROJECTS = [
     note: null,
   },
   {
+    slug: 'resona',
+    title: 'Resona',
+    tag: 'Audio / Generative Visuals',
+    description:
+      'Meditation frequencies you can see: Solfeggio tones, binaural beats and singing bowls, drawn live as water, sand and light.',
+    details:
+      'A meditation app that generates every sound live in the browser with Web Audio: ten Solfeggio tones, five binaural brainwave states, seven chakra singing bowls, or any pitch from 20 to 1000 Hz on a drag-to-tune dial. Each frequency shapes a live cymatics visual, from standing waves on water (a WebGL shader) and Chladni figures in sand to a particle mandala, ferrofluid and a Lissajous trace of the two ears. Higher pitches draw finer geometry. Includes timed sessions with gentle fades, saved favourites and an immersive mode.',
+    stack: ['Web Audio API', 'WebGL shader', 'Canvas 2D', 'Vanilla JS'],
+    demo: 'https://www.pranjal.ai/resona/',
+    demoLabel: 'Live demo',
+    note: null,
+  },
+  {
     slug: 'expense-tracker',
     title: 'Expense Tracker',
     tag: 'Android / On-device',
