@@ -136,6 +136,19 @@ const PROJECTS = [
     note: null,
   },
   {
+    slug: 'kiln-gym',
+    title: 'KILN Strength House',
+    tag: 'Web Design / Motion',
+    description:
+      'A cinematic landing page for a strength gym: a fire-ring video hero, scroll-driven type and stacking program cards.',
+    details:
+      'A single-file landing page for a fictional Bengaluru gym, built to show motion design without a framework. A looping solar-flare video carries the hero while the headline rises line by line; below it, giant words drift with the scroll, a manifesto lights up word by word, four program cards stack as you scroll, stats count up, and a live timetable lets you reserve a class. Respects reduced-motion and is tuned for phones.',
+    stack: ['Static HTML/CSS/JS', 'Scroll-linked motion', 'Background video'],
+    demo: 'https://www.pranjal.ai/kiln/',
+    demoLabel: 'Live demo',
+    note: null,
+  },
+  {
     slug: 'expense-tracker',
     title: 'Expense Tracker',
     tag: 'Android / On-device',
