@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" style="background:#050505">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Resona — Hear a frequency. Watch it shape matter.</title>
+  <meta name="description" content="Solfeggio tones, binaural beats and chakra singing bowls, with live cymatics that show what each frequency does to water, sand and light." />
+  <meta name="theme-color" content="#050505" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050505'/%3E%3Cpath d='M4 16c3-7 5-7 8 0s5 7 8 0 5-7 8 0' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-landing" style="background:#050505;color:#f2f1ee">
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- live cymatics canvas: the media plane of the whole site -->
+  <div class="stage" id="stage" aria-hidden="true">
+    <canvas id="gl" class="layer"></canvas>
+  </div>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <header class="header">
+    <a href="#" class="logo appear appear--scale" id="logo" aria-label="Resona home" style="--d:.08s">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2.5 14c2.6-6.2 4.4-6.2 7 0s4.4 6.2 7 0 4.4-6.2 7 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="25.5" cy="14" r="1.6" fill="currentColor"/></svg>
+      <span>Resona<sup>®</sup></span>
+    </a>
+
+    <nav class="cats" id="cats" aria-label="Sound families">
+      <button class="pill appear appear--scale" data-cat="solfeggio" style="--d:.16s">Solfeggio</button>
+      <button class="pill appear appear--soft" data-cat="binaural" style="--d:.24s">Binaural</button>
+      <button class="pill appear appear--scale" data-cat="bowls" style="--d:.32s">Singing bowls</button>
+      <button class="pill appear appear--soft" data-cat="custom" style="--d:.40s">Free tune</button>
+    </nav>
+
+    <div class="head-right">
+      <div class="land-only appear appear--scale" style="--d:.34s">
+        <button class="btn btn-ghost" data-open="how">How it works</button>
+        <button class="btn btn-solid" data-begin>Begin a session</button>
+      </div>
+      <div class="sess-only">
+        <button class="icon-btn" id="savedBtn" title="Saved and recent" aria-label="Saved and recent">
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
+        </button>
+        <button class="icon-btn" data-open="how" title="How it works" aria-label="How it works">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .8-1 1.5v.4M12 16.6v.2"/></svg>
+        </button>
+        <button class="icon-btn" id="immerseBtn" title="Immersive (F)" aria-label="Immersive mode">
+          <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Landing ===== -->
+  <main class="hero" id="hero">
+    <div class="hero-copy">
+      <span class="badge appear appear--pop" style="--d:.22s">
+        <i class="live-dot"></i> Live cymatics, drawn in your browser
+      </span>
+      <h1>
+        <span class="line"><span class="appear appear--mask" style="--d:.42s">Hear a frequency.</span></span>
+        <span class="line"><span class="appear appear--mask" style="--d:.6s">Watch it shape <em class="rotator" id="rotator"><span class="on">water.</span><span>sand.</span><span>light.</span><span>metal.</span></em></span></span>
+      </h1>
+      <p class="lede appear appear--soft" style="--d:.82s">Pure Solfeggio tones, binaural beats and singing bowls, generated live. Each one draws its own pattern, in real time, on water, sand and light.</p>
+      <div class="hero-actions">
+        <button class="btn btn-solid btn-lg appear appear--btn" data-begin style="--d:.96s">
+          Begin a session
+          <span class="btn-arrow"><svg viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></span>
+        </button>
+        <button class="btn btn-ghost btn-lg appear appear--side" data-open="how" style="--d:1.1s">How cymatics works</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="stats" id="stats">
+    <div class="stat appear appear--stat" style="--d:1.12s">
+      <svg viewBox="0 0 24 24" class="stat-ic"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5" opacity=".55"/><circle cx="12" cy="12" r="10" opacity=".25"/></svg>
+      <span><b>10</b> Solfeggio tones, 174 to 963 Hz</span>
+    </div>
+    <div class="stat appear appear--stat" style="--d:1.28s">
+      <svg viewBox="0 0 24 24" class="stat-ic"><path d="M2 12c2-5 3.5-5 5 0s3 5 5 0 3-5 5 0 3 5 5 0"/></svg>
+      <span><b>5</b> brainwave states, as binaural beats</span>
+    </div>
+    <div class="stat appear appear--stat" style="--d:1.44s">
+      <svg viewBox="0 0 40 22" class="stat-ic wide" aria-hidden="true">
+        <circle cx="7" cy="11" r="5.5" fill="#e2483d" stroke="none"/><circle cx="16" cy="11" r="5.5" fill="#f2c94c" stroke="none"/><circle cx="25" cy="11" r="5.5" fill="#4fbf7a" stroke="none"/><circle cx="34" cy="11" r="5.5" fill="#a26be0" stroke="none"/>
+      </svg>
+      <span><b>7</b> chakra singing bowls</span>
+    </div>
+  </footer>
+
+  <!-- ===== Session ===== -->
+  <section class="session" id="session" aria-label="Session controls">
+    <div class="readout" style="--d:.15s">
+      <div class="eyebrow mono" id="roEyebrow">Solfeggio · 06 / 10</div>
+      <div class="numeral"><span id="roHz">528</span><span class="unit mono" id="roUnit">Hz</span></div>
+      <h2 class="ro-name" id="roName">Love</h2>
+      <p class="ro-desc" id="roDesc"></p>
+    </div>
+
+    <aside class="rail glass" id="rail" style="--d:.25s" aria-label="Frequencies"></aside>
+
+    <div class="dock glass" style="--d:.35s">
+      <div class="tuner" id="tuner" role="slider" tabindex="0" aria-label="Frequency tuner" aria-valuemin="20" aria-valuemax="1000">
+        <div class="tuner-track" id="tunerTrack"></div>
+        <div class="needle" id="needle"><span id="needleLabel">528</span></div>
+      </div>
+      <div class="transport">
+        <button class="play" id="play" aria-label="Play">
+          <svg viewBox="0 0 64 64" class="ring" aria-hidden="true"><circle cx="32" cy="32" r="30" class="ring-bg"/><circle cx="32" cy="32" r="30" class="ring-fg" id="ringFg"/></svg>
+          <svg viewBox="0 0 24 24" class="ic-play"><path d="M8 5.5v13l11-6.5z"/></svg>
+          <svg viewBox="0 0 24 24" class="ic-pause"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
+        </button>
+        <div class="t-time">
+          <span class="mono label" id="timeLabel">Session</span>
+          <span class="time mono" id="time">10:00</span>
+        </div>
+        <div class="seg" id="timers" role="radiogroup" aria-label="Session length"></div>
+        <span class="sep"></span>
+        <div class="media" id="visuals" role="radiogroup" aria-label="Visual"></div>
+        <span class="sep"></span>
+        <label class="vol" title="Volume">
+          <svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+          <input type="range" id="volume" min="0" max="1" step="0.01" value="0.6" aria-label="Volume" />
+        </label>
+        <button class="icon-btn fav" id="fav" aria-label="Save this sound" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+  <button class="immerse-exit mono" id="immerseExit">Press F or tap to show controls</button>
+
+  <dialog class="how glass" id="how" aria-labelledby="howTitle">
+    <button class="icon-btn how-close" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <span class="eyebrow mono">The idea</span>
+    <h2 id="howTitle">Sound you can <em>see.</em></h2>
+    <p class="how-lede">Cymatics is the study of visible sound. Play a tone into a dish of water or a plate of sand and the matter settles into a pattern. Raise the pitch and the pattern becomes more intricate. Resona draws that response live, from the exact tone you are hearing.</p>
+    <ol class="steps">
+      <li><span class="mono">01</span><h3>Choose a tone</h3><p>A Solfeggio frequency, a brainwave state, a chakra bowl, or any pitch from 20 to 1000 Hz on the tuner.</p></li>
+      <li><span class="mono">02</span><h3>Pick a medium</h3><p>Water, sand, a mandala, ferrofluid or light. Each one shows the same frequency in a different way.</p></li>
+      <li><span class="mono">03</span><h3>Settle in</h3><p>Set 5 to 30 minutes. The sound fades in, and fades out gently when the session ends.</p></li>
+    </ol>
+    <p class="how-note">Use a comfortable volume. Binaural beats need headphones. Resona is for relaxation, not medical treatment; descriptions reflect traditional associations, not proven effects.</p>
+    <div class="how-keys mono"><span><kbd>Space</kbd> play / pause</span><span><kbd>F</kbd> immersive</span><span><kbd>← →</kbd> fine-tune</span></div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
