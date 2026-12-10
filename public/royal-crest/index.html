@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Royal Crest by Shobha · Bangalore Palace-themed Residences</title>
+<meta name="description" content="Royal Crest by Shobha, Bangalore Palace-themed Residences: an endless dive from a rooftop pool through the penthouse, across the hills, to the water, and back to the sky.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.higgs.ai" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="An endless photographic dive through Royal Crest residences"></canvas>
+<div class="shade shade-top"></div>
+<div class="shade shade-bottom"></div>
+
+<header class="nav rise" style="--d:.15s">
+  <nav class="links links-left">
+    <a href="#" class="ul">Find Your Sky</a>
+    <a href="#" class="ul">Get in Touch</a>
+  </nav>
+  <a href="#" class="mark" aria-label="Royal Crest by Shobha">
+    <span class="mark-word">ROYAL CREST</span>
+    <span class="mark-sub">BY SHOBHA</span>
+  </a>
+  <nav class="links links-right">
+    <a href="#" class="ul">Global Residences</a>
+    <a href="#" class="ul">View Projects</a>
+  </nav>
+</header>
+
+<section class="hero rise" style="--d:.3s">
+  <div class="tagline">Bangalore Palace-themed Residences</div>
+  <div class="label" id="label"><span class="hair"></span><span id="chapLabel">01 · The Tower</span></div>
+  <h1 class="headline" id="headline">
+    <span class="row"><span class="ln" id="ln1">Fall Into</span></span>
+    <span class="row"><span class="ln" id="ln2">the Sky</span></span>
+  </h1>
+</section>
+
+<div class="cards">
+  <button class="card card-next rise" style="--d:.45s" id="nextCard" type="button" aria-label="Dive to the next picture">
+    <img class="thumb" id="nextThumb" alt="" width="96" height="74">
+    <span class="card-body">
+      <span class="eyebrow">NEXT</span>
+      <span class="swap" id="nextSwap">
+        <span class="card-title" id="nextTitle">Infinity Pool</span>
+        <span class="card-line" id="nextLine">Heated, 25 m, level 52</span>
+      </span>
+    </span>
+    <span class="arrow" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="12" height="12"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </button>
+  <div class="card card-alt rise" style="--d:.6s">
+    <div class="alt-num"><span id="altNum">234</span><small>m</small></div>
+    <div class="alt-cap">above sea level</div>
+  </div>
+</div>
+
+<div class="ruler rise" style="--d:.6s" aria-hidden="true">
+  <div class="ruler-line"></div>
+  <div class="ruler-ticks" id="rulerTicks"></div>
+  <div class="ruler-dot" id="rulerDot"></div>
+</div>
+
+<div class="hint" id="hint" aria-hidden="true">
+  <span class="mouse"><span class="wheel"></span></span>
+  <span>SCROLL TO DIVE IN</span>
+</div>
+
+<div class="loader" id="loader">
+  <div class="loader-word">ROYAL CREST</div>
+  <div class="loader-tag">BY SHOBHA</div>
+  <div class="loader-bar"><span id="loaderFill"></span></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
