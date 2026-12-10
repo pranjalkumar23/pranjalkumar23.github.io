@@ -136,7 +136,6 @@ h2 { font-size: clamp(34px, 4.2vw, 60px); line-height: 1.04; letter-spacing: -.0
 .tile:hover .th img { transform: scale(1.06); }
 .tile .pill { position: absolute; top: 9px; right: 9px; display: flex; gap: 5px; align-items: center; padding: 4px 9px; border-radius: 999px; background: rgba(8,8,10,.72); backdrop-filter: blur(6px); font: 500 10.5px var(--mono); color: #e4e4ea; letter-spacing: .03em; }
 .tile .pill.on i { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
-.tile .pill.client { background: rgba(138,92,255,.92); color: #fff; }
 .tile .meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 11px; font-size: 14.5px; font-weight: 500; }
 .tile .meta svg { color: var(--a3); opacity: .8; }
 .tile .cat { color: var(--muted); font-size: 13.5px; margin-top: 1px; }
@@ -630,14 +629,15 @@ const SITE = {
    kind: 'client' | 'product' | 'concept'
    img: file in shots/ (missing files fall back to a typographic tile) */
 const PROJECTS = [
+  { t: 'KILN', cat: 'Strength gym', group: 'wall', kind: 'concept', img: 'kiln', url: 'https://www.pranjal.ai/kiln/' },
+  { t: 'Resona', cat: 'Sound meditation', group: 'wall', kind: 'product', img: 'resona', url: 'https://www.pranjal.ai/resona/' },
+  { t: 'SIP & PRISM', cat: 'Smoothie bar', group: 'wall', kind: 'concept', img: 'sipprism', url: 'https://www.pranjal.ai/sipprism/', hue: ['#5b1747', '#ffb36b'] },
+  { t: 'CoachPass', cat: 'Trainer sessions & payments', group: 'wall', kind: 'product', img: 'coachpass', url: 'https://coachloop-69197.web.app/', hue: ['#121410', '#d4f25c'] },
   { t: 'The Central House', cat: 'Homestay · Nainital', group: 'wall', kind: 'client', img: 'centralhouse', url: 'https://thecentralhouse.in/' },
   { t: 'iTowers Exente', cat: 'Gated community', group: 'wall', kind: 'client', img: 'itowers', url: 'https://itowersexente.com/' },
   { t: 'Royal Crest', cat: 'Shobha · Bangalore residences', group: 'wall', kind: 'concept', img: 'aeris', url: 'https://www.pranjal.ai/royal-crest/' },
-  { t: 'KILN', cat: 'Strength gym', group: 'wall', kind: 'concept', img: 'kiln', url: 'https://www.pranjal.ai/kiln/' },
-  { t: 'Resona', cat: 'Sound meditation', group: 'wall', kind: 'product', img: 'resona', url: 'https://www.pranjal.ai/resona/' },
   { t: 'Cntc The Presidential Tower', cat: 'Property investment, Bengaluru', group: 'wall', kind: 'concept', img: 'verane', hue: ['#1b2a44', '#c8a46a'] },
   { t: 'Wash & Flow', cat: 'Laundry service', group: 'wall', kind: 'concept', img: 'washflow', url: 'https://www.pranjal.ai/washflow/', hue: ['#0e3a63', '#7fd3ff'] },
-  { t: 'SIP & PRISM', cat: 'Smoothie bar', group: 'wall', kind: 'concept', img: 'sipprism', url: 'https://www.pranjal.ai/sipprism/', hue: ['#5b1747', '#ffb36b'] },
   { t: 'Stagehand', cat: 'AI room staging', group: 'wall', kind: 'product', img: 'stagehand', hue: ['#2b2420', '#e9d3b4'] },
   { t: 'VibeScape', cat: 'Mood → art card', group: 'wall', kind: 'product', img: 'vibescape', hue: ['#3a1a6b', '#ff7ac8'] },
   { t: 'Competitor Screener', cat: 'Market data', group: 'wall', kind: 'product', img: 'competitor', url: 'https://competitor.pranjal.ai/' },
@@ -653,6 +653,7 @@ const PROJECTS = [
   { t: 'Wash & Flow', cat: 'Laundry service', group: 'app', big: true, img: 'washflow', url: 'https://www.pranjal.ai/washflow/', k: 'AI assistant · bookings', d: 'Describe a stain and the fabric, and the Stain Doctor says how to treat it. Then the site books a doorstep pickup.' },
   { t: 'Stagehand', group: 'app', img: 'stagehand', url: null, d: 'Stages an empty room photo with AI' },
   { t: 'ChronoVault', group: 'app', img: 'chronovault', url: null, d: 'AI helps write a letter to your future self' },
+  { t: 'CoachPass', group: 'app', img: 'coachpass', url: 'https://coachloop-69197.web.app/', d: 'Packs, attendance and UPI receipts for trainers' },
   { t: 'Expense Tracker', group: 'app', img: null, url: null, d: 'Android, reads bank SMS on-device' },
 ];
 
@@ -716,13 +717,13 @@ const demoHref = t => `#contact" data-demo="${t}`;
 
 /* ---------- wall ---------- */
 const WALL = PROJECTS.filter(p => p.group === 'wall');
-const TABS = [['all', 'All'], ['client', 'Client'], ['concept', 'Concepts'], ['product', 'Products']];
+const TABS = [['all', 'All'], ['concept', 'Concepts'], ['product', 'Products']];
 let tab = 'all';
 function renderWall() {
   $('tabs').innerHTML = TABS.map(([k, l]) => `<button class="tab" data-k="${k}" aria-pressed="${tab === k}">${l}<b>${k === 'all' ? WALL.length : WALL.filter(p => p.kind === k).length}</b></button>`).join('');
   const list = tab === 'all' ? WALL : WALL.filter(p => p.kind === tab);
   $('wall').innerHTML = list.map((p, i) => {
-    const pill = p.kind === 'client' ? `<span class="pill client">Client</span>` : p.url ? `<span class="pill on"><i></i>Live</span>` : `<span class="pill">Demo on request</span>`;
+    const pill = p.url ? `<span class="pill on"><i></i>Live</span>` : `<span class="pill">Demo on request</span>`;
     const href = p.url ? `href="${p.url}" target="_blank" rel="noopener"` : `href="${demoHref(p.t)}"`;
     return `<a class="tile" style="--i:${i}" ${href}><div class="th">${media(p)}${pill}</div><div class="meta"><span>${p.t}</span>${p.url ? ico('i-ne') : ''}</div><div class="cat">${p.cat}</div></a>`;
   }).join('');
