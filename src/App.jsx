@@ -162,6 +162,19 @@ const PROJECTS = [
     note: null,
   },
   {
+    slug: 'royal-crest',
+    title: 'Royal Crest',
+    tag: 'Real Estate / WebGL',
+    description:
+      'A residences site that is one endless photograph: dive from a rooftop pool through the penthouse, across the hills and back to the sky.',
+    details:
+      'An infinite-zoom showcase for a residential brand, Royal Crest by Shobha. 33 golden-hour photographs nest inside each other, each one the middle of the last, and a single WebGL 2 shader draws the dive with no cuts in either direction. Scroll, drag or use the keys to move. The pictures sharpen around you as you go: decoding runs in background workers, large textures reach the GPU a strip per frame so nothing stalls, and still water in the pool and sea ripples gently. The headline changes with each chapter, a card names the next room and a ruler tracks the height above sea level.',
+    stack: ['WebGL 2 shader', 'Web Workers', 'Vanilla JS', 'CSS'],
+    demo: 'https://www.pranjal.ai/royal-crest/',
+    demoLabel: 'Live demo',
+    note: null,
+  },
+  {
     slug: 'expense-tracker',
     title: 'Expense Tracker',
     tag: 'Android / On-device',
