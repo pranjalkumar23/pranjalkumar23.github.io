@@ -41,12 +41,6 @@ img { display: block; max-width: 100%; }
 svg.i { width: 16px; height: 16px; flex: none; }
 
 /* ---------- top bar ---------- */
-.topbar { position: relative; z-index: 31; border-bottom: 1px solid var(--line); background: linear-gradient(90deg, rgba(95,208,245,.07), rgba(91,134,255,.05), rgba(138,92,255,.07)); }
-.topbar a { display: flex; justify-content: center; align-items: center; gap: 12px; height: 42px; font-size: 13.5px; color: #cfcfd8; }
-.topbar .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 4px rgba(74,222,128,.15); }
-.topbar b { color: #fff; font-weight: 500; }
-.topbar .sep { color: var(--dim); }
-.topbar a:hover b { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- nav ---------- */
 .nav { position: sticky; top: 0; z-index: 30; transition: background .35s, border-color .35s; border-bottom: 1px solid transparent; }
@@ -350,7 +344,7 @@ footer { padding: 80px 0 40px; }
 @media (max-width: 640px) {
   .wrap { padding: 0 18px; }
   .stage, .close { margin-left: 10px; margin-right: 10px; }
-  .topbar .hide-m { display: none; }
+
   .hero { padding: 64px 14px 50px; }
   .badge { font-size: 12.5px; gap: 8px; } .badge .mono, .badge .sep { display: none; }
   .ctas .btn { width: 100%; justify-content: space-between; }
@@ -400,7 +394,6 @@ footer { padding: 80px 0 40px; }
   <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></symbol>
 </svg>
 
-<div class="topbar"><a href="#contact"><i class="dot"></i><span>Now booking projects for <b>January 2027</b></span><span class="sep hide-m">—</span><span class="hide-m">Free 30-minute first call</span><svg class="i"><use href="#i-ar"/></svg></a></div>
 
 <header class="nav" id="nav">
   <div class="wrap">
