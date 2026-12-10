@@ -2,12 +2,44 @@
 
 const VOLUME_CAP = 0.5; // hard ceiling, regardless of the slider
 
+// iOS plays Web Audio through the "ambient" channel, which the ring/silent switch mutes.
+// Asking for a "playback" audio session (Safari 17+), or playing an HTML <audio> element
+// from the same tap (older iOS), moves the page onto the media channel, like a music app.
+let silentUrl = null;
+function silentTrack() {
+  if (silentUrl) return silentUrl;
+  const rate = 8000, n = rate / 2;                      // half a second of 8-bit silence
+  const b = new DataView(new ArrayBuffer(44 + n));
+  const str = (o, t) => [...t].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0)));
+  str(0, 'RIFF'); b.setUint32(4, 36 + n, true); str(8, 'WAVEfmt ');
+  b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
+  b.setUint32(24, rate, true); b.setUint32(28, rate, true); b.setUint16(32, 1, true); b.setUint16(34, 8, true);
+  str(36, 'data'); b.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) b.setUint8(44 + i, 128);
+  silentUrl = URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+  return silentUrl;
+}
+
 export class Engine {
   constructor() {
     this.ctx = null;
     this.voice = null;
     this.volume = 0.6;
     this.timeBuf = null;
+  }
+
+  // Call from inside a tap or key press, before any await.
+  unlockMedia() {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+    if (!this.keepAlive) {
+      const a = (this.keepAlive = document.createElement('audio'));
+      a.src = silentTrack();
+      a.loop = true;
+      a.setAttribute('playsinline', '');
+      a.setAttribute('x-webkit-airplay', 'deny');
+    }
+    clearTimeout(this.keepAliveStop);
+    this.keepAlive.play().catch(() => {});
   }
 
   ensure() {
@@ -28,6 +60,12 @@ export class Engine {
     this.analyser.fftSize = 1024;
     this.timeBuf = new Float32Array(this.analyser.fftSize);
     this.session.connect(this.vol).connect(limiter).connect(this.analyser).connect(ctx.destination);
+    // iOS suspends ("interrupted") the context for calls, Siri or a locked screen:
+    // pick the sound back up when the page is visible again or on the next tap
+    const revive = () => { if (this.voice && ctx.state !== 'running') ctx.resume().catch(() => {}); };
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) revive(); });
+    window.addEventListener('pointerdown', revive, true);
+    window.addEventListener('focus', revive);
   }
 
   setVolume(v) {
@@ -40,6 +78,7 @@ export class Engine {
   }
 
   async start(sel, fadeIn = 4) {
+    this.unlockMedia();
     this.ensure();
     if (this.ctx.state !== 'running') await this.ctx.resume();
     const t = this.ctx.currentTime;
@@ -75,6 +114,9 @@ export class Engine {
     const v = this.voice;
     this.voice = null;
     v.release(fadeOut, true);
+    // let go of the media channel once the fade has finished
+    clearTimeout(this.keepAliveStop);
+    this.keepAliveStop = setTimeout(() => { if (!this.voice) this.keepAlive?.pause(); }, (fadeOut + 0.5) * 1000);
   }
 
   // RMS loudness 0..~0.5 for the visuals.
