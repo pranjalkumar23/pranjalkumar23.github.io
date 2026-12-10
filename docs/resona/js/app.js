@@ -5,6 +5,7 @@ import { createSand } from './vis/sand.js';
 import { createMandala } from './vis/mandala.js';
 import { createFerro } from './vis/ferro.js';
 import { createLight } from './vis/light.js';
+import { createBrain } from './vis/brain.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -22,7 +23,7 @@ const S = {
   cat: 'solfeggio',
   carrier: store.get('carrier', 200),
   stateId: 'theta',
-  visual: store.get('visual', 'water'),
+  visual: store.get('visual', 'brain'),
   timer: store.get('timer', 10),
   volume: store.get('volume', 0.6),
   playing: false,
@@ -52,24 +53,22 @@ S.cat = S.sel.tab || 'solfeggio';
 
 /* ---------------------------------------------------------- visual host */
 const stage = $('#stage');
-const glCanvas = $('#gl');
-const makers = { sand: createSand, mandala: createMandala, ferro: createFerro, light: createLight };
-const water = createWater(glCanvas);
+const makers = { water: createWater, sand: createSand, mandala: createMandala, ferro: createFerro, light: createLight, brain: createBrain };
 let size = { w: 1, h: 1, dpr: 1 };
 let current = null;          // { id, vis, el }
 let fading = [];             // layers fading out, still rendered
 
 function showVisual(id) {
-  if (id === 'water' && !water) id = 'mandala';
   if (current && current.id === id) return;
-  let layer;
-  if (id === 'water') layer = { id, vis: water, el: glCanvas };
-  else {
-    const el = document.createElement('canvas');
-    el.className = 'layer';
-    stage.appendChild(el);
-    layer = { id, vis: makers[id](el), el };
+  const el = document.createElement('canvas');
+  el.className = 'layer';
+  stage.appendChild(el);
+  let vis = makers[id](el);
+  if (!vis) {                // no WebGL: fall back to the 2D mandala
+    id = 'mandala';
+    vis = makers.mandala(el);
   }
+  const layer = { id, vis, el };
   layer.vis.resize(size.w, size.h, size.dpr);
   layer.vis.frame(live);
   requestAnimationFrame(() => layer.el.classList.add('on'));
@@ -77,11 +76,11 @@ function showVisual(id) {
     const old = current;
     old.el.classList.remove('on');
     fading.push(old);
-    const done = () => {
+    setTimeout(() => {
       fading = fading.filter((f) => f !== old);
-      if (old.el !== glCanvas) old.el.remove();
-    };
-    setTimeout(done, 950);
+      old.vis.destroy?.();
+      old.el.remove();
+    }, 950);
   }
   current = layer;
 }
@@ -96,6 +95,7 @@ new ResizeObserver(measure).observe(stage);
 
 /* the landing page cycles through media while the headline word changes */
 const DEMO = [
+  { v: 'brain', hz: 528 },
   { v: 'water', hz: 528 },
   { v: 'sand', hz: 396 },
   { v: 'light', hz: 432 },
@@ -129,7 +129,14 @@ function startDemo() {
 function stopDemo() { clearInterval(demoTimer); demoTimer = null; }
 
 /* ------------------------------------------------------------ main loop */
-const live = { t: 0, c: complexity(528), hue: hueFor(528), energy: 0.35, beat: 0, dt: 0 };
+const live = { t: 0, c: complexity(528), hue: hueFor(528), energy: 0.35, beat: 0, dt: 0, act: 0, phase: 0, st: 0 };
+// Slow, non-strobing pulse rate for the visuals: binaural beats are folded down an
+// octave at a time into 0.3-1.2 Hz; plain tones and bowls breathe faster as pitch rises.
+function pulseRate() {
+  let r = live.beat > 0 ? live.beat : 0.4 + 0.55 * live.c;
+  while (r > 1.2) r /= 2;
+  return r;
+}
 let shownHz = S.sel.freq;
 let lastFrame = performance.now();
 const targetHz = () => (S.mode === 'landing' ? demoHz : S.sel.freq);
@@ -146,6 +153,11 @@ function loop(now) {
   live.beat = S.mode === 'session' ? S.sel.beat : 0;
   const lvl = engine.running ? 0.55 + Math.min(0.45, engine.level() * 2.5) : S.mode === 'landing' ? 0.45 : 0.3;
   live.energy += (lvl - live.energy) * (1 - Math.exp(-dt * 3));
+  // activity: 1 while a tone sounds, eased in and out; the landing demo sits halfway
+  const actT = engine.running ? 1 : S.mode === 'landing' ? 0.55 : 0;
+  live.act += (actT - live.act) * (1 - Math.exp(-dt * 1.4));
+  live.phase = (live.phase + dt * 6.2831853 * pulseRate()) % 6283.1853;
+  live.st += dt * (0.6 + 1.4 * live.act);
   document.documentElement.style.setProperty('--hue', live.hue.toFixed(1));
   current && current.vis.frame(live);
   fading.forEach((f) => f.vis.frame(live));
@@ -365,6 +377,7 @@ const VIS_ICONS = {
   sand: '<rect x="3.5" y="3.5" width="17" height="17" rx="2" opacity=".5"/><path d="M3.5 12h17M12 3.5v17M6 6l12 12M18 6 6 18" opacity=".9"/>',
   mandala: '<circle cx="12" cy="12" r="1.6"/><path d="M12 3c2 3 2 6 0 9-2-3-2-6 0-9ZM12 21c-2-3-2-6 0-9 2 3 2 6 0 9ZM3 12c3-2 6-2 9 0-3 2-6 2-9 0ZM21 12c-3 2-6 2-9 0 3-2 6-2 9 0Z"/>',
   ferro: '<path d="M12 2.5 13.6 8l4.9-3-2.6 5.2 5.6.8-5.6 1.9 3.5 4.5-5.2-2-1.2 5.6-1.2-5.6-5.2 2 3.5-4.5L4.5 11l5.6-.8L7.5 5l4.9 3Z"/>',
+  brain: '<path d="M11.5 5.2A3 3 0 0 0 6.3 6.8a3 3 0 0 0-2 4.6 3.2 3.2 0 0 0 1.6 5.3 3 3 0 0 0 5.6 1.4ZM12.5 5.2a3 3 0 0 1 5.2 1.6 3 3 0 0 1 2 4.6 3.2 3.2 0 0 1-1.6 5.3 3 3 0 0 1-5.6 1.4Z"/><path d="M8.5 10.5c1 .3 1.6 1 1.8 2M15.5 10.5c-1 .3-1.6 1-1.8 2" opacity=".7"/>',
   light: '<path d="M4 12c0-4 3-7 4.5-4.5S12 16.5 15.5 16.5 20 12 20 12s-1.5-4.5-4.5-4.5S11 16.5 8.5 16.5 4 16 4 12Z"/>',
 };
 function renderDock() {
@@ -379,6 +392,7 @@ function renderDock() {
     b.innerHTML = `<svg viewBox="0 0 24 24">${VIS_ICONS[v.id]}</svg><span class="tip">${v.name}</span>`;
     b.onclick = () => {
       S.visual = v.id;
+      gaEvent('visual_change', { visual: v.id });
       store.set('visual', v.id);
       if (S.mode === 'session') showVisual(v.id);
       renderDock();
@@ -426,9 +440,13 @@ function setCat(cat) {
   else renderRail();
 }
 
+// Google Analytics events (the tag loads only on pranjal.ai; elsewhere this is a no-op)
+const gaEvent = (name, params) => { try { window.gtag?.('event', name, params); } catch {} };
+
 function enterSession({ play: autoplay = false, cat } = {}) {
   if (S.mode !== 'session') {
     S.mode = 'session';
+    gaEvent('session_open', { visual: S.visual, family: cat || S.cat });
     stopDemo();
     body.classList.remove('is-landing');
     body.classList.add('is-session');
@@ -457,6 +475,7 @@ async function play() {
   $('#timeLabel').textContent = S.timer ? 'Remaining' : 'Elapsed';
   engine.setVolume(S.volume);
   await engine.start(S.sel);
+  gaEvent('tone_play', { family: S.sel.tab, tone: S.sel.short, hz: Math.round(S.sel.freq), visual: S.visual, timer_min: S.timer });
   S.recent = [{ ...S.sel, when: Date.now() }, ...S.recent.filter((r) => r.id !== S.sel.id)].slice(0, 8);
   store.set('recent', S.recent);
   if (S.cat === 'saved') renderRail();

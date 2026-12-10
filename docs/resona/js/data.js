@@ -38,11 +38,12 @@ export const CHAKRAS = [
 ];
 
 export const VISUALS = [
-  { id: 'water', name: 'Water', hint: 'Standing waves on a dish of water' },
-  { id: 'sand', name: 'Sand', hint: 'Grains gathering on a vibrating plate' },
+  { id: 'brain', name: 'Brainwave', hint: 'A neural web pulsing in the rhythm of the tone' },
+  { id: 'water', name: 'Water', hint: 'Open sea: the swell follows the pitch' },
   { id: 'mandala', name: 'Mandala', hint: 'A particle mandala that blooms with pitch' },
-  { id: 'ferro', name: 'Ferrofluid', hint: 'Liquid metal growing spikes' },
-  { id: 'light', name: 'Light', hint: 'An oscilloscope figure of the two ears' },
+  { id: 'sand', name: 'Sand', hint: 'Wind-rippled sand, finer as the pitch rises' },
+  { id: 'ferro', name: 'Ferrofluid', hint: 'Liquid metal rising into spikes' },
+  { id: 'light', name: 'Light', hint: 'Sunlight dancing through shallow water' },
 ];
 
 export const TIMERS = [5, 10, 20, 30, 0]; // 0 = open-ended

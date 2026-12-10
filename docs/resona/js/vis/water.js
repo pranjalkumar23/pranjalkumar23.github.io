@@ -1,129 +1,110 @@
-// Faraday standing waves on a lit dish of water (WebGL fragment shader).
-// Frequency → wave symmetry (2-fold squares → hexagons → quasi-crystals) and wavelength.
-
-const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`;
+// Open sea seen from just above the surface. Waves follow deep-water dispersion
+// (speed = sqrt(g / k)), so long swells roll slowly and short chop moves quickly.
+// Pitch sets the wavelength: low tones = long, heavy swell; high tones = tight, busy chop.
+import { shaderVisual } from './gl.js';
 
 const FRAG = `
-precision highp float;
-uniform vec2 uRes;
-uniform float uT, uN, uK, uAmp, uHue;
-const float PI = 3.14159265;
+float L0, A0, LR;
+vec2 SRC;
 
-vec3 hsv(float h, float s, float v){
-  vec3 k = clamp(abs(mod(h*6.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.);
-  return v*mix(vec3(1.),k,s);
+float waves(vec2 p, int count, float dist, out vec2 grad) {
+  float h = 0.0;
+  grad = vec2(0.0);
+  float lam = L0, amp = A0;
+  float pix = dist * 1.6 / uRes.y;           // world size of one pixel at this distance
+  for (int i = 0; i < 9; i++) {
+    if (i >= count) break;
+    float fi = float(i);
+    float ang = 0.35 + sin(fi * 2.4) * 1.05;   // mostly one wind direction, some spread
+    vec2 d = vec2(cos(ang), sin(ang));
+    float k = 6.2831853 / lam;
+    float w = sqrt(9.81 * k);
+    float ph = dot(p, d) * k - w * uS + fi * 1.7;
+    float fade = clamp(lam / (pix * 7.0) - 1.0, 0.0, 1.0);   // drop waves too small to resolve
+    float s = sin(ph);
+    float e = exp(1.6 * (s - 1.0));                         // sharp crests, wide troughs
+    h += amp * fade * (e - 0.35);
+    grad += amp * fade * 1.6 * e * cos(ph) * k * d;
+    lam *= 0.63; amp *= 0.52;
+  }
+  // sound rings: while a tone plays, ripples spread out from a point ahead of the viewer
+  vec2 dv = p - SRC;
+  float r = length(dv) + 1e-3;
+  float kr = 6.2831853 / LR;
+  float rph = r * kr - uS * sqrt(9.81 * kr) * 1.4;
+  float ra = uA * LR * 0.075 * (0.55 + 0.45 * PULSE) * exp(-r * 0.045) * smoothstep(0.0, 2.5, r);
+  float rfade = clamp(LR / (pix * 6.0) - 1.0, 0.0, 1.0);
+  h += ra * rfade * sin(rph);
+  grad += ra * rfade * cos(rph) * kr * dv / r;
+  return h;
 }
 
-// x = height, yz = gradient
-vec3 field(vec2 p, float n, float k, float t){
-  vec3 acc = vec3(0.);
-  for(int i=0;i<12;i++){
-    if(float(i) >= n) break;
-    float a = PI*float(i)/n;
-    vec2 d = vec2(cos(a), sin(a));
-    float ph = k*dot(p,d) + t*0.35*sin(float(i)*1.7+0.5);
-    acc.x += cos(ph);
-    acc.yz += -k*d*sin(ph);
-  }
-  return acc/n;
+vec3 sky(vec3 rd, vec3 sun) {
+  float y = max(rd.y, 0.0);
+  vec3 c = mix(vec3(0.63, 0.73, 0.74), vec3(0.17, 0.31, 0.36), pow(y, 0.42));
+  float sd = max(dot(rd, sun), 0.0);
+  c += vec3(1.0, 0.93, 0.8) * (pow(sd, 10.0) * 0.18 + pow(sd, 90.0) * 0.25);
+  return c;
 }
 
-void main(){
-  vec2 uv = (gl_FragCoord.xy - 0.5*uRes) / (0.5*min(uRes.x,uRes.y));
-  float R = 0.86;
-  float r = length(uv);
-  vec3 bg = hsv(uHue/360., .45, .035) + vec3(.012);
-
-  // dish rim
-  float rim = smoothstep(0.035,0.0,abs(r-R-0.012));
-  if(r > R){
-    vec3 col = bg * (1.0 - smoothstep(R, R+0.6, r)*0.6);
-    col += rim * vec3(.5,.52,.56) * (0.5 + 0.5*uv.y);
-    float shade = smoothstep(R+0.09, R+0.01, r);
-    col += shade*0.05;
-    gl_FragColor = vec4(col,1.);
-    return;
+void main() {
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  L0 = mix(18.0, 2.4, uC);
+  A0 = L0 * 0.034 * (0.7 + 0.35 * uE) * (1.0 + uA * (0.25 + 0.35 * PULSE));   // swell breathes with the tone
+  LR = mix(3.2, 0.7, uC);
+  vec3 ro = vec3(uT * 0.4, 2.1 + L0 * 0.07, uT * 1.1);
+  vec3 rd = camRay(uv, -0.12, 1.35);
+  SRC = ro.xz + vec2(0.0, 13.0 + L0 * 0.3);
+  vec3 sun = normalize(vec3(-0.25, 0.2, 1.0));
+  vec3 col;
+  if (rd.y > -0.002) {
+    col = sky(rd, sun);
+  } else {
+    float hmax = A0 * 1.5 + uA * LR * 0.075;
+    float t = max(0.1, (ro.y - hmax) / -rd.y);
+    float tEnd = min((ro.y + hmax) / -rd.y, 600.0);
+    float tp = t, tHit = -1.0;
+    vec2 g;
+    for (int i = 0; i < 96; i++) {
+      vec3 p = ro + rd * t;
+      if (p.y - waves(p.xz, 5, t, g) < 0.0) {
+        float a = tp, b = t;
+        for (int j = 0; j < 6; j++) {
+          float m = 0.5 * (a + b);
+          vec3 q = ro + rd * m;
+          if (q.y - waves(q.xz, 5, m, g) < 0.0) b = m; else a = m;
+        }
+        tHit = 0.5 * (a + b);
+        break;
+      }
+      tp = t;
+      t = t * 1.048 + 0.022;
+      if (t > tEnd) break;
+    }
+    if (tHit < 0.0) tHit = ro.y / -rd.y;
+    vec3 p = ro + rd * tHit;
+    float h = waves(p.xz, 9, tHit, g);
+    vec3 n = normalize(vec3(-g.x, 1.0, -g.y));
+    n = normalize(mix(n, vec3(0.0, 1.0, 0.0), smoothstep(30.0, 500.0, tHit) * 0.7));
+    float cosi = max(dot(n, -rd), 0.0);
+    float fres = 0.02 + 0.98 * pow(1.0 - cosi, 5.0);
+    vec3 refl = sky(reflect(rd, n), sun);
+    vec3 deep = vec3(0.035, 0.1, 0.12);
+    float crest = clamp(h / max(A0, 1e-3) + 0.3, 0.0, 2.0);
+    vec3 scatter = vec3(0.07, 0.22, 0.22) * pow(crest, 1.8) * (0.5 + 0.5 * max(dot(n, sun), 0.0));
+    col = mix(deep + scatter, refl, fres);
+    vec3 r = reflect(rd, n);
+    col += vec3(1.0, 0.95, 0.85) * pow(max(dot(r, sun), 0.0), 420.0) * (1.4 + 0.8 * uA * PULSE);
+    // a little foam where crests fold over
+    float foam = smoothstep(1.15, 1.6, crest) * smoothstep(0.35, 0.8, length(g)) * (0.6 + 0.4 * noise(p.xz * 3.0 + uT));
+    col = mix(col, vec3(0.78, 0.84, 0.84), foam * 0.35);
+    // haze toward the horizon
+    col = mix(col, sky(normalize(vec3(rd.x, 0.015, rd.z)), sun), 1.0 - exp(-tHit * 0.0055));
   }
-
-  vec2 p = uv * 1.0;
-  float n0 = floor(uN), f = smoothstep(0.,1.,fract(uN));
-  vec3 A = field(p, n0, uK, uT);
-  vec3 B = field(p, n0+1., uK, uT);
-  vec3 h = mix(A, B, f);
-
-  // ripples bouncing off the rim
-  float kr = uK*1.02;
-  float rw = 0.22;
-  h.x += rw*cos(kr*r - uT*0.6);
-  h.yz += rw*(-kr*sin(kr*r - uT*0.6))*(uv/max(r,1e-3));
-
-  float edge = smoothstep(R, R-0.12, r);
-  float breathe = 0.75 + 0.25*sin(uT*0.7);
-  float amp = uAmp * breathe * edge;
-  vec2 slope = h.yz * amp * (0.55/uK);
-  vec3 nrm = normalize(vec3(-slope, 1.));
-
-  vec3 V = vec3(0.,0.,1.);
-  vec3 Rf = reflect(-V, nrm);
-
-  // ring light reflection + soft key light, like a studio cymatics shot
-  float ring = exp(-pow((length(Rf.xy)-0.32)/0.07, 2.));
-  vec3 L = normalize(vec3(-0.45, 0.55, 1.0));
-  float spec = pow(max(dot(Rf, L), 0.), 90.);
-  float fres = pow(1.0 - nrm.z, 1.5);
-
-  vec3 tint = hsv(uHue/360., .55, 1.);
-  vec3 water = hsv(uHue/360., .6, .05);
-  vec3 col = water;
-  col += ring * mix(vec3(1.), tint, 0.35) * 0.95;
-  col += spec * vec3(1.) * 0.7;
-  col += fres * tint * 0.5;
-  col += h.x * amp * tint * 0.05;
-
-  // inner shadow at the wall
-  col *= 0.55 + 0.45*smoothstep(R, R-0.08, r);
-  col += rim * vec3(.6);
-  gl_FragColor = vec4(col, 1.);
+  col = col * 1.04 - 0.01;
+  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }`;
 
 export function createWater(canvas) {
-  const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false });
-  if (!gl) return null;
-  const prog = gl.createProgram();
-  for (const [type, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
-    gl.attachShader(prog, s);
-  }
-  gl.linkProgram(prog);
-  gl.useProgram(prog);
-  const buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(prog, 'p');
-  gl.enableVertexAttribArray(loc);
-  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const u = {};
-  for (const n of ['uRes', 'uT', 'uN', 'uK', 'uAmp', 'uHue']) u[n] = gl.getUniformLocation(prog, n);
-
-  return {
-    gl: true,
-    resize(w, h, dpr) {
-      const d = Math.min(dpr, 1.5);
-      canvas.width = Math.round(w * d);
-      canvas.height = Math.round(h * d);
-      gl.viewport(0, 0, canvas.width, canvas.height);
-    },
-    frame(st) {
-      gl.uniform2f(u.uRes, canvas.width, canvas.height);
-      gl.uniform1f(u.uT, st.t);
-      gl.uniform1f(u.uN, 2 + st.c * 8.5);
-      gl.uniform1f(u.uK, 9 + st.c * 46);
-      gl.uniform1f(u.uAmp, 0.45 + st.energy * 0.9);
-      gl.uniform1f(u.uHue, st.hue);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    },
-  };
+  return shaderVisual(canvas, FRAG, { maxScale: 0.7, minScale: 0.33 });
 }

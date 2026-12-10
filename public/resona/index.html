@@ -11,14 +11,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <!-- Google tag (gtag.js): same property as the rest of pranjal.ai. Loads only on the
+       live site so local testing doesn't count as visits. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    if (/(^|\.)pranjal\.ai$/.test(location.hostname)) {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', 'G-DQP9GMPNK0');
+    } else {
+      window.gtag = undefined;
+    }
+  </script>
 </head>
 <body class="is-landing" style="background:#050505;color:#f2f1ee">
   <div class="grain" aria-hidden="true"></div>
 
   <!-- live cymatics canvas: the media plane of the whole site -->
-  <div class="stage" id="stage" aria-hidden="true">
-    <canvas id="gl" class="layer"></canvas>
-  </div>
+  <div class="stage" id="stage" aria-hidden="true"></div>
   <div class="scrim" aria-hidden="true"></div>
 
   <header class="header">
@@ -61,7 +75,7 @@
       </span>
       <h1>
         <span class="line"><span class="appear appear--mask" style="--d:.42s">Hear a frequency.</span></span>
-        <span class="line"><span class="appear appear--mask" style="--d:.6s">Watch it shape <em class="rotator" id="rotator"><span class="on">water.</span><span>sand.</span><span>light.</span><span>metal.</span></em></span></span>
+        <span class="line"><span class="appear appear--mask" style="--d:.6s">Watch it shape <em class="rotator" id="rotator"><span class="on">a neural web.</span><span>water.</span><span>sand.</span><span>light.</span><span>metal.</span></em></span></span>
       </h1>
       <p class="lede appear appear--soft" style="--d:.82s">Pure Solfeggio tones, binaural beats and singing bowls, generated live. Each one draws its own pattern, in real time, on water, sand and light.</p>
       <div class="hero-actions">
@@ -142,7 +156,7 @@
     <p class="how-lede">Cymatics is the study of visible sound. Play a tone into a dish of water or a plate of sand and the matter settles into a pattern. Raise the pitch and the pattern becomes more intricate. Resona draws that response live, from the exact tone you are hearing.</p>
     <ol class="steps">
       <li><span class="mono">01</span><h3>Choose a tone</h3><p>A Solfeggio frequency, a brainwave state, a chakra bowl, or any pitch from 20 to 1000 Hz on the tuner.</p></li>
-      <li><span class="mono">02</span><h3>Pick a medium</h3><p>Water, sand, a mandala, ferrofluid or light. Each one shows the same frequency in a different way.</p></li>
+      <li><span class="mono">02</span><h3>Pick a medium</h3><p>Water, sand, a mandala, ferrofluid, light or a brainwave web. Each one shows the same frequency in a different way. The brainwave web illustrates the rhythm a binaural beat is named after; it does not measure your brain.</p></li>
       <li><span class="mono">03</span><h3>Settle in</h3><p>Set 5 to 30 minutes. The sound fades in, and fades out gently when the session ends.</p></li>
     </ol>
     <p class="how-note">Use a comfortable volume. Binaural beats need headphones. Resona is for relaxation, not medical treatment; descriptions reflect traditional associations, not proven effects.</p>

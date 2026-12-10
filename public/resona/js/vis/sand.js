@@ -1,116 +1,78 @@
-// Chladni plate: grains jump where the plate vibrates and settle on its still (nodal) lines.
+// Wind-rippled sand under a low sun. Ripples are asymmetric (gentle windward face,
+// steeper lee face), fork where the phase drifts, and sit on slow dune undulations.
+// Pitch sets ripple spacing: low tones = broad ridges, high tones = fine tight ripples.
+// While a tone plays the ripples creep forward and the grains shimmer.
+import { shaderVisual } from './gl.js';
 
-// (n, m) mode shapes ordered by how "high" they ring (n² + m²).
-const MODES = [];
-for (let n = 1; n <= 12; n++) for (let m = n + 1; m <= 13; m++) if ((n + m) % 2 === 1 || m - n > 1) MODES.push([n, m]);
-MODES.sort((a, b) => a[0] ** 2 + a[1] ** 2 - (b[0] ** 2 + b[1] ** 2));
-const USABLE = MODES.slice(0, 34);
+const FRAG = `
+float K;
+vec2 SRC;
+
+float ripple(vec2 p, out float r) {
+  float t = uT;
+  float dune = (fbm(p * 0.055 + vec2(0.0, t * 0.004)) - 0.5) * 1.4;
+  vec2 w = vec2(fbm(p * 0.16 + 3.1 + t * 0.006), fbm(p * 0.16 - 7.4 - t * 0.005));
+  float u = dot(p, normalize(vec2(0.42, 1.0))) + (w.x - 0.5) * 3.6 + (w.y - 0.5) * 1.4;
+  float ph = u * K + uS * (0.08 + 0.35 * uE);            // ripples migrate downwind
+  ph += (noise(p * 0.45) - 0.5) * 2.2;                 // forks and splits
+  r = sin(ph + 0.7 * sin(ph));                         // asymmetric profile
+  float amp = (0.85 / K) * (0.75 + 0.5 * noise(p * 0.21));
+  amp *= 1.0 + uA * (0.15 + 0.3 * PULSE);               // ripples swell with the tone
+  // vibration rings: the sound shakes the bed from the centre of view outward
+  float d = length(p - SRC);
+  float kr = K * 0.55;
+  float ring = sin(d * kr - uS * 5.0) * exp(-d * 0.16) * smoothstep(0.0, 0.8, d);
+  float stand = cos(d * kr * 1.7) * sin(uPh);          // standing wave: the bed breathes in place
+  float vib = uA * (0.65 / K) * (ring * 0.8 + stand * 0.35 * exp(-d * 0.22));
+  return dune + r * amp + vib;
+}
+
+void main() {
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  K = mix(3.6, 19.0, uC);
+  vec3 ro = vec3(uT * 0.05, 6.5, uT * 0.035);
+  vec3 rd = camRay(uv, -0.92, 1.5);
+  SRC = ro.xz + vec2(0.0, 5.0);
+  float t = ro.y / -rd.y;
+  vec2 p = ro.xz + rd.xz * t;
+
+  float r, r1, r2;
+  float e = 0.012 + t * 0.0012;
+  float h = ripple(p, r);
+  float hx = ripple(p + vec2(e, 0.0), r1);
+  float hz = ripple(p + vec2(0.0, e), r2);
+  vec3 n = normalize(vec3(-(hx - h) / e, 1.0, -(hz - h) / e));
+
+  // grain: fine, slightly animated speckle (grains jump a little while a tone plays)
+  vec2 gp = p * 210.0;
+  vec2 gn = vec2(noise(gp), noise(gp + 17.3)) - 0.5;
+  // grains hop while a tone plays, hardest on the pulse
+  vec2 jig = (vec2(noise(gp * 0.5 + uT * 11.0), noise(gp * 0.5 - uT * 11.0)) - 0.5) * (0.15 + uA * (0.9 + 0.9 * PULSE));
+  n = normalize(n + vec3(gn.x + jig.x, 0.0, gn.y + jig.y) * 0.22 * smoothstep(14.0, 6.0, t));
+
+  vec3 L = normalize(vec3(-0.62, 0.42, 0.66));
+  float diff = clamp((dot(n, L) + 0.12) / 1.12, 0.0, 1.0);
+  // self-shadowing: is the sand toward the sun higher than the sun ray?
+  float sd = 0.16;
+  float ra;
+  float ahead = ripple(p + normalize(L.xz) * sd, ra);
+  float rise = sd * L.y / length(L.xz);
+  float shadow = 1.0 - 0.72 * smoothstep(0.0, 0.06, ahead - h - rise);
+
+  vec3 albedo = vec3(0.93, 0.87, 0.77) * (0.93 + 0.1 * noise(p * 2.7) + 0.05 * (hash(floor(gp)) - 0.5));
+  float ao = 0.8 + 0.2 * smoothstep(-1.0, 1.0, r);
+  vec3 sunC = vec3(1.0, 0.94, 0.84);
+  vec3 skyC = vec3(0.74, 0.72, 0.72);   // sky + light bounced off nearby sand
+  vec3 col = albedo * (sunC * diff * shadow * 1.02 + skyC * 0.5 * ao);
+  // sparkle of quartz grains
+  // quartz sparkle, flickering as grains turn over
+  float tw = hash(floor(gp * 0.7) + floor(uT * (2.0 + 10.0 * uA)));
+  col += sunC * pow(tw, 60.0) * diff * shadow * (0.6 + 0.8 * uA);
+  // gentle distance haze
+  col = mix(col, vec3(0.86, 0.82, 0.76), smoothstep(8.0, 30.0, t) * 0.4);
+  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}`;
 
 export function createSand(canvas) {
-  const ctx = canvas.getContext('2d');
-  const N = matchMedia('(max-width: 820px)').matches ? 11000 : 22000;
-  const px = new Float32Array(N);
-  const py = new Float32Array(N);
-  const tone = new Uint8Array(N);
-  for (let i = 0; i < N; i++) {
-    px[i] = Math.random();
-    py[i] = Math.random();
-    tone[i] = Math.random() * 3;
-  }
-  let W = 0, H = 0, S = 0, ox = 0, oy = 0, img, buf, bg, dot = 1;
-  let mode = USABLE[0];
-
-  // Plate background computed in JS (no canvas readback, so it is cheap to redo as the hue drifts).
-  function hsl(h, sat, l) {
-    const a = sat * Math.min(l, 1 - l);
-    const f = (n) => { const k = (n + h / 30) % 12; return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
-    return [f(0) * 255, f(8) * 255, f(4) * 255];
-  }
-  function plateBg(hue) {
-    if (!bg || bg.length !== S * S) bg = new Uint32Array(S * S);
-    const c0 = hsl(hue, 0.1, 0.15), c1 = hsl(hue, 0.08, 0.09), c2 = hsl(hue, 0.1, 0.13);
-    const steps = 256, lut = new Uint32Array(steps);
-    for (let i = 0; i < steps; i++) {
-      const t = i / (steps - 1);
-      const [A, B, u] = t < 0.5 ? [c0, c1, t * 2] : [c1, c2, (t - 0.5) * 2];
-      const r = A[0] + (B[0] - A[0]) * u, g = A[1] + (B[1] - A[1]) * u, bl = A[2] + (B[2] - A[2]) * u;
-      lut[i] = (255 << 24) | (bl << 16) | (g << 8) | r;
-    }
-    const inv = (steps - 1) / (2 * (S - 1));
-    for (let y = 0; y < S; y++) {
-      const row = y * S;
-      for (let x = 0; x < S; x++) bg[row + x] = lut[((x + y) * inv) | 0];
-    }
-    // hairline frame + centre bolt, blended toward white at 12%
-    const edge = Math.max(1, Math.round(S * 0.004));
-    const lift = (o) => {
-      const v = bg[o];
-      const r = v & 255, g = (v >> 8) & 255, bl = (v >> 16) & 255;
-      bg[o] = (255 << 24) | ((bl + (255 - bl) * 0.12) << 16) | ((g + (255 - g) * 0.12) << 8) | (r + (255 - r) * 0.12);
-    };
-    for (let i = 0; i < S; i++) for (let e = 1; e <= edge; e++) { lift(e * S + i); lift((S - 1 - e) * S + i); lift(i * S + e); lift(i * S + S - 1 - e); }
-    const R = S * 0.012, cx = S / 2;
-    for (let y = Math.floor(cx - R); y <= cx + R; y++) for (let x = Math.floor(cx - R); x <= cx + R; x++) if ((x - cx) ** 2 + (y - cx) ** 2 <= R * R) lift(y * S + x);
-  }
-  let bgHue = -1;
-
-  const colors = [0xff9fd8f0, 0xff7fc0e0, 0xffb8ecff]; // ABGR: warm sand tones
-
-  return {
-    resize(w, h, dpr) {
-      const d = Math.min(dpr, 2);
-      W = canvas.width = Math.round(w * d);
-      H = canvas.height = Math.round(h * d);
-      S = Math.max(4, Math.round(Math.min(W, H) * 0.76));
-      ox = Math.round((W - S) / 2);
-      oy = Math.round((H - S) / 2);
-      img = ctx.createImageData(S, S);
-      buf = new Uint32Array(img.data.buffer);
-      dot = d >= 1.5 ? 2 : 1;
-      bgHue = -1;
-    },
-    frame(st) {
-      const hueQ = Math.round(st.hue / 10) * 10;
-      if (hueQ !== bgHue) { plateBg(hueQ); bgHue = hueQ; }
-      mode = USABLE[Math.min(USABLE.length - 1, Math.round(st.c * (USABLE.length - 1)))];
-      const [n, m] = mode;
-      const PI = Math.PI;
-      const nP = n * PI, mP = m * PI;
-      const shake = 0.034 * (0.5 + st.energy);
-      const pull = 0.008 / ((n * n + m * m) * 0.5);
-      const fizz = 0.0012 * st.energy; // grains keep shimmering on the lines
-
-      for (let i = 0; i < N; i++) {
-        let x = px[i], y = py[i];
-        const cnx = Math.cos(nP * x), cmx = Math.cos(mP * x);
-        const cny = Math.cos(nP * y), cmy = Math.cos(mP * y);
-        const v = cnx * cmy - cmx * cny;
-        const a = Math.abs(v);
-        // gradient of v² to drift toward the nodes
-        const gx = -nP * Math.sin(nP * x) * cmy + mP * Math.sin(mP * x) * cny;
-        const gy = -mP * cnx * Math.sin(mP * y) + nP * cmx * Math.sin(nP * y);
-        x += (Math.random() - 0.5) * (shake * a + fizz) - pull * v * gx;
-        y += (Math.random() - 0.5) * (shake * a + fizz) - pull * v * gy;
-        if (x < 0) x = -x; else if (x > 1) x = 2 - x;
-        if (y < 0) y = -y; else if (y > 1) y = 2 - y;
-        px[i] = x; py[i] = y;
-      }
-
-      buf.set(bg);
-      const lim = S - dot;
-      for (let i = 0; i < N; i++) {
-        const X = (px[i] * lim) | 0, Y = (py[i] * lim) | 0;
-        const c = colors[tone[i]];
-        let o = Y * S + X;
-        buf[o] = c;
-        if (dot === 2) { buf[o + 1] = c; buf[o + S] = c; buf[o + S + 1] = c; }
-      }
-      ctx.fillStyle = `hsl(${st.hue},40%,3%)`;
-      ctx.fillRect(0, 0, W, H);
-      // soft shadow under the plate
-      ctx.fillStyle = 'rgba(0,0,0,.5)';
-      ctx.fillRect(ox + S * 0.02, oy + S * 0.03, S, S);
-      ctx.putImageData(img, ox, oy);
-    },
-  };
+  return shaderVisual(canvas, FRAG, { maxScale: 0.85, minScale: 0.4 });
 }

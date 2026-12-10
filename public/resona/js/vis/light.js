@@ -1,63 +1,78 @@
-// Oscilloscope Lissajous figure. Pitch picks the frequency ratio of the two axes;
-// in binaural mode the figure slowly rolls with the left/right difference.
+// Sunlight through rippling shallow water onto a sandy floor. The bright web of light
+// (caustics) is computed from how the rippled surface focuses rays: where neighbouring
+// rays converge the floor brightens. Pitch sets the ripple size, so the light web
+// tightens as the tone rises; loudness makes the surface livelier.
+import { shaderVisual } from './gl.js';
 
-const RATIOS = [[1, 1], [1, 2], [2, 3], [3, 4], [3, 5], [4, 5], [5, 6], [5, 8], [6, 7], [7, 8], [7, 9], [8, 9], [9, 10], [11, 12], [12, 13]];
+const FRAG = `
+float LAM;
+vec2 SRC;
+
+vec2 surfGrad(vec2 p) {
+  vec2 g = vec2(0.0);
+  float lam = LAM, amp = 0.05;
+  for (int i = 0; i < 5; i++) {
+    float fi = float(i);
+    float ang = fi * 2.1 + 0.4;
+    vec2 d = vec2(cos(ang), sin(ang));
+    float k = 6.2831853 / lam;
+    float w = sqrt(9.81 * k) * 0.35;
+    float ph = dot(p, d) * k - w * uS * (0.7 + 0.4 * uE) + fi * 1.3;
+    g += amp * k * cos(ph) * d;
+    lam *= 0.72; amp *= 0.62;
+  }
+  g *= 0.82 + 0.12 * uE + uA * (0.1 + 0.18 * PULSE);   // calm when silent, lively with sound
+  // rings radiating from the centre of view, as if the tone were sounding under the water
+  vec2 dv = p - SRC;
+  float r = length(dv) + 1e-3;
+  float kr = 6.2831853 / (LAM * 0.8);
+  float ra = uA * 0.07 * (0.6 + 0.4 * PULSE) * exp(-r * 0.12) * smoothstep(0.0, 0.6, r);
+  g += ra * kr * cos(r * kr - uS * sqrt(9.81 * kr) * 0.5) * dv / r;
+  return g;
+}
+
+float caustic(vec2 p, float depth) {
+  float e = 0.02;
+  vec2 o  = p + surfGrad(p) * depth;
+  vec2 ox = p + vec2(e, 0.0) + surfGrad(p + vec2(e, 0.0)) * depth;
+  vec2 oz = p + vec2(0.0, e) + surfGrad(p + vec2(0.0, e)) * depth;
+  vec2 a = (ox - o) / e, b = (oz - o) / e;
+  float area = abs(a.x * b.y - a.y * b.x);
+  return 1.0 / max(area, 0.08);
+}
+
+void main() {
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  LAM = mix(3.2, 0.55, uC);
+  vec3 ro = vec3(uT * 0.06, 5.0, uT * 0.04);
+  vec3 rd = camRay(uv, -1.18, 1.35);
+  SRC = ro.xz + vec2(0.0, 2.1);
+  float t = ro.y / -rd.y;
+  vec2 p = ro.xz + rd.xz * t;
+
+  // light web, with a touch of colour split like real caustics
+  // longer ripples focus light further down; scale depth so the web stays crisp at low pitch
+  float depth = 0.9 * pow(max(LAM / 1.3, 1.0), 2.0);
+  float cr = caustic(p + vec2(0.004, 0.0), depth);
+  float cg = caustic(p, depth);
+  float cb = caustic(p - vec2(0.004, 0.0), depth);
+  vec3 caus = pow(vec3(cr, cg, cb), vec3(2.4)) * 0.1;   // thin bright lines
+
+  // sandy floor with soft ripples
+  float floorH = sin(dot(p, vec2(0.3, 1.0)) * 4.0 + (fbm(p * 0.4) - 0.5) * 6.0);
+  vec3 sandC = vec3(0.86, 0.82, 0.7) * (0.9 + 0.08 * floorH + 0.08 * (noise(p * 3.0) - 0.5));
+  vec3 waterTint = vec3(0.62, 0.9, 0.9);
+  vec3 col = sandC * waterTint * (0.66 + caus);
+  // depth falloff to deeper blue at the edges of view
+  col = mix(col, vec3(0.12, 0.5, 0.58), smoothstep(5.5, 16.0, t) * 0.6);
+  // glints on the surface
+  vec2 g = surfGrad(p * 1.0);
+  vec3 n = normalize(vec3(-g.x, 1.0, -g.y));
+  vec3 sun = normalize(vec3(-0.3, 0.9, 0.35));
+  col += vec3(1.0, 0.97, 0.9) * pow(max(dot(reflect(rd, n), sun), 0.0), 900.0) * 1.5;
+  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}`;
 
 export function createLight(canvas) {
-  const ctx = canvas.getContext('2d');
-  let W = 0, H = 0, d = 1, phase = 0;
-
-  return {
-    resize(w, h, dpr) {
-      d = Math.min(dpr, 2);
-      W = canvas.width = Math.round(w * d);
-      H = canvas.height = Math.round(h * d);
-      ctx.fillStyle = '#000';
-      ctx.fillRect(0, 0, W, H);
-    },
-    frame(st) {
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = `hsla(${st.hue},45%,2%,0.18)`;
-      ctx.fillRect(0, 0, W, H);
-
-      const cx = W / 2, cy = H / 2;
-      const A = Math.min(W, H) * 0.36;
-
-      // graticule
-      ctx.strokeStyle = `hsla(${st.hue},40%,60%,0.05)`;
-      ctx.lineWidth = d;
-      ctx.beginPath();
-      for (let i = -4; i <= 4; i++) {
-        ctx.moveTo(cx + (i * A) / 4, cy - A * 1.1);
-        ctx.lineTo(cx + (i * A) / 4, cy + A * 1.1);
-        ctx.moveTo(cx - A * 1.1, cy + (i * A) / 4);
-        ctx.lineTo(cx + A * 1.1, cy + (i * A) / 4);
-      }
-      ctx.stroke();
-
-      const [a, b] = RATIOS[Math.min(RATIOS.length - 1, Math.round(st.c * (RATIOS.length - 1)))];
-      // phase roll: binaural beats roll it (slowed, never strobing); otherwise a gentle drift
-      const roll = st.beat ? 0.12 + Math.min(st.beat, 40) * 0.012 : 0.1;
-      phase += roll * st.dt;
-      const amp = A * (0.85 + 0.15 * st.energy);
-
-      ctx.globalCompositeOperation = 'lighter';
-      const pass = (width, alpha, light) => {
-        ctx.strokeStyle = `hsla(${st.hue},90%,${light}%,${alpha})`;
-        ctx.lineWidth = width * d;
-        ctx.beginPath();
-        const steps = 1400;
-        for (let i = 0; i <= steps; i++) {
-          const u = (i / steps) * Math.PI * 2;
-          const x = cx + Math.sin(a * u + phase) * amp;
-          const y = cy + Math.sin(b * u) * amp;
-          i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-        }
-        ctx.stroke();
-      };
-      pass(9, 0.05, 55);
-      pass(4, 0.12, 60);
-      pass(1.4, 0.7, 80);
-    },
-  };
+  return shaderVisual(canvas, FRAG, { maxScale: 0.8, minScale: 0.4 });
 }

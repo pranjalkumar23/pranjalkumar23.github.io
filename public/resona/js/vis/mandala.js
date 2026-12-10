@@ -18,7 +18,7 @@ export function createMandala(canvas) {
       ctx.globalCompositeOperation = 'lighter';
 
       const cx = W / 2, cy = H / 2;
-      const R = Math.min(W, H) * 0.42;
+      const R = Math.max(W, H) * 0.56;   // fills the whole screen
       const petals = 3 + Math.round(st.c * 21);
       const rings = 3 + Math.round(st.c * 5);
       const breath = 0.5 + 0.5 * Math.sin(st.t * (Math.PI * 2 / 8)); // 8 s breath
@@ -28,7 +28,7 @@ export function createMandala(canvas) {
         const f = (j + 1) / rings;
         const rj = R * (0.12 + 0.88 * f) * (0.94 + 0.06 * breath);
         const p = j % 2 ? petals : petals * 2;
-        const pts = Math.min(900, p * 14);
+        const pts = Math.min(1600, p * 22);
         const dir = j % 2 ? 1 : -1;
         const rot = t * 0.05 * dir * (1 + j * 0.25);
         const depth = (0.1 + 0.08 * st.energy) * (1 - f * 0.4);
