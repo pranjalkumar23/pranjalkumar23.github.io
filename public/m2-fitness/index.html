@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M2 Fitness Gym — Choodasandra, Bengaluru</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="M2 Fitness Gym is Choodasandra's neighbourhood strength and conditioning gym, two minutes off Sarjapur Road, Bengaluru. Strength, cardio, functional training and personal coaching.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23b7ee2e'%3E%3Crect x='2' y='9' width='3' height='6' rx='1.2'/%3E%3Crect x='5.6' y='7' width='2.6' height='10' rx='1.2'/%3E%3Crect x='8.8' y='11' width='6.4' height='2' rx='1'/%3E%3Crect x='15.8' y='7' width='2.6' height='10' rx='1.2'/%3E%3Crect x='19' y='9' width='3' height='6' rx='1.2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900&family=Instrument+Serif:ital@1&family=Anton&display=swap">
+<style>
+html, body { background: #000000 !important; color: #ffffff; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+html, body { background: #000000; background: var(--bg, #000000); color: #ffffff; color: var(--text, #ffffff); }
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility; overflow-x: hidden; position: relative;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+:root {
+  --bg: #000000;
+  --text: #ffffff;
+  --muted: #9a9a9a;
+  --stat: #d8d8d8;
+  --ember: #b7ee2e;
+  --border: rgba(255,255,255,0.16);
+  --border-soft: rgba(255,255,255,0.12);
+  --logo: 15.5px; --logo-mark: 22px;
+  --nav: 14px; --nav-h: 40px;
+  --btn: 13.5px; --btn-h: 40px; --hero-btn-h: 42px;
+  --h1: 56px; --lede: 15.5px; --badge: 12.5px; --stat-size: 13.5px;
+  --header-y: 22px; --header-x: 40px;
+  --stats-x: 72px; --stats-y: 36px;
+  --hero-gap: 85px;
+  --copy-max: 860px; --lede-max: 500px;
+}
+
+/* ---------- grain ---------- */
+.grain {
+  position: fixed; inset: -50%; width: 200%; height: 200%;
+  z-index: 100; pointer-events: none; opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+/* ---------- hero video ---------- */
+.hero-wrap { position: relative; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; }
+.hero-photo {
+  position: absolute; inset: 0; overflow: hidden; z-index: 0;
+}
+.hero-photo img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  object-position: 50% 62%;
+  filter: grayscale(1) contrast(1.12) brightness(0.92);
+  animation: kenburns 26s ease-in-out infinite alternate;
+  transform-origin: 62% 42%;
+}
+@keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.14); } }
+.hero-photo::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, rgba(44,66,14,0.88), rgba(14,20,6,0.92));
+  mix-blend-mode: multiply;
+}
+.hero-photo::after {
+  content: ""; position: absolute; inset: 0; z-index: 2;
+  background:
+    radial-gradient(90% 70% at 18% 88%, rgba(183,238,46,0.12), transparent 60%),
+    linear-gradient(180deg, rgba(0,0,0,0.52) 0%, rgba(0,0,0,0.1) 34%, rgba(0,0,0,0.18) 60%, rgba(0,0,0,0.72) 100%);
+}
+.header, .hero, .stats { position: relative; z-index: 1; }
+
+/* ---------- header ---------- */
+.header {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding: var(--header-y) var(--header-x) 10px; z-index: 50;
+  position: fixed; top: 0; left: 0; right: 0;
+  transition: padding 0.4s ease, border-color 0.4s ease;
+  border-bottom: 1px solid transparent;
+}
+/* glass layer on a pseudo-element: backdrop-filter on .header itself would
+   make it the containing block for the fixed full-screen mobile menu */
+.header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: rgba(3,5,1,0.72);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  opacity: 0; transition: opacity 0.4s ease;
+}
+.header.scrolled::before { opacity: 1; }
+.header.scrolled {
+  border-bottom-color: rgba(255,255,255,0.08);
+  padding-top: 12px; padding-bottom: 10px;
+}
+body.menu-open .header::before { opacity: 0; }
+.section { scroll-margin-top: 76px; }
+.logo {
+  display: inline-flex; align-items: center; gap: 9px; justify-self: start;
+  font-size: var(--logo); font-weight: 600; letter-spacing: -0.03em; color: #fff;
+}
+.logo svg { width: var(--logo-mark); height: var(--logo-mark); }
+.logo-suffix { font-weight: 400; color: var(--muted); }
+nav.site-nav {
+  display: flex; align-items: center; gap: 4px; justify-self: center;
+  padding: 5px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(6,8,2,0.45);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.nav-pill {
+  display: inline-flex; align-items: center; height: 32px; padding: 0 16px;
+  border-radius: 999px; position: relative;
+  border: 0; background: transparent;
+  color: rgba(255,255,255,0.72); font-size: 11.5px; font-weight: 600;
+  letter-spacing: 0.13em; text-transform: uppercase; white-space: nowrap;
+  transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+.nav-pill:hover { color: #eaffc4; background: rgba(183,238,46,0.1); }
+.nav-pill.active {
+  color: #0b1002; background: var(--ember);
+  box-shadow: 0 0 16px rgba(183,238,46,0.35);
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center;
+  height: var(--btn-h); padding: 0 16px; border-radius: 6px;
+  font-size: var(--btn); font-weight: 500; letter-spacing: -0.02em; line-height: 1;
+  white-space: nowrap; cursor: pointer; border: 0;
+  transition: background 0.35s, border-color 0.35s, box-shadow 0.35s, color 0.35s, filter 0.35s;
+}
+.btn::after {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,0.45) 48%, transparent 76%);
+  transform: translateX(-130%); transition: transform 0.65s ease;
+}
+.btn:hover::after { transform: translateX(130%); }
+.btn-solid {
+  background: linear-gradient(180deg, #ffffff 0%, #e7e7e7 48%, #cfcfcf 100%);
+  color: #111; border: 1px solid #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.95);
+}
+.btn-solid:hover {
+  background: linear-gradient(180deg, #fff 0%, #f2ffd9 42%, #d9f2a9 100%);
+  border-color: #f0ffd6;
+  box-shadow: inset 0 1px 0 #fff, 0 0 22px rgba(183,238,46,0.35), 0 8px 18px rgba(255,255,255,0.12);
+}
+.btn-ghost {
+  background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(0,0,0,0.5) 46%, rgba(160,200,120,0.1));
+  color: #fff; border: 1px solid rgba(198,198,198,0.55);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+.btn-ghost:hover {
+  background: linear-gradient(135deg, rgba(220,255,170,0.18), rgba(0,0,0,0.35) 48%, rgba(180,220,140,0.16));
+  border-color: rgba(220,255,170,0.75);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 0 24px rgba(183,238,46,0.28);
+}
+.hero-actions .btn { height: var(--hero-btn-h); padding: 0 18px; }
+.header-cta { justify-self: end; }
+
+/* ---------- burger ---------- */
+.burger {
+  display: none; place-items: center; width: 42px; height: 42px;
+  border-radius: 6px; border: 1px solid var(--border);
+  background: rgba(8,8,8,0.55); cursor: pointer; z-index: 60; justify-self: end;
+  transition: border-color 0.25s, background 0.25s;
+}
+.burger:hover { border-color: rgba(255,255,255,0.32); background: rgba(255,255,255,0.05); }
+.burger .bars { display: grid; gap: 5px; }
+.burger .bars span {
+  display: block; width: 16px; height: 1.5px; border-radius: 1px; background: #fff;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+body.menu-open .burger span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+body.menu-open .burger span:nth-child(2) { opacity: 0; }
+body.menu-open .burger span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.menu-backdrop {
+  display: block; position: fixed; inset: 0; z-index: 40;
+  background: rgba(8,8,8,0.42); opacity: 0; visibility: hidden;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+body.menu-open .menu-backdrop { opacity: 1; visibility: visible; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+body.menu-open { overflow: hidden; }
+
+/* ---------- hero copy ---------- */
+.hero {
+  display: flex; align-items: flex-end; justify-content: flex-start;
+  padding: 8px var(--header-x) 46px; min-height: 0;
+}
+.hero-copy {
+  position: relative; z-index: 1; display: flex; flex-direction: column;
+  align-items: flex-start; text-align: left; max-width: 1100px; width: 100%;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px; margin-bottom: 20px;
+  color: var(--ember); font-size: 12.5px; font-weight: 600;
+  letter-spacing: 0.28em; text-transform: uppercase;
+}
+.hero-eyebrow::before {
+  content: ""; width: 34px; height: 2px; background: var(--ember); flex: none;
+}
+h1 {
+  display: flex; flex-direction: column; align-items: flex-start;
+  font-family: "Anton", "Arial Narrow", Impact, sans-serif; font-weight: 400;
+  font-size: clamp(56px, 10.5vw, 158px); letter-spacing: 0.005em; line-height: 0.96;
+  text-transform: uppercase; color: #fff;
+}
+.headline-line { display: block; overflow: hidden; padding: 0.03em 0.02em 0.07em; white-space: nowrap; }
+.headline-line.outline {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255,255,255,0.92);
+}
+.headline-line.green { color: var(--ember); text-shadow: 0 0 44px rgba(183,238,46,0.35); }
+.lede {
+  max-width: 520px; margin-top: 22px; color: #ccd3c2;
+  font-size: var(--lede); font-weight: 400; line-height: 1.55; letter-spacing: -0.015em;
+  text-shadow: 0 2px 14px rgba(0,0,0,0.6);
+}
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px; margin-top: 28px; }
+
+/* ---------- ticker ---------- */
+.marquee {
+  position: relative; z-index: 1; overflow: hidden;
+  border-top: 1px solid rgba(183,238,46,0.35);
+  background: rgba(2,4,0,0.55);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+.marquee-group { display: flex; align-items: center; flex: none; }
+.marquee-group span {
+  display: inline-flex; align-items: center; gap: 22px; padding: 15px 22px 13px 0;
+  font-family: "Anton", "Arial Narrow", Impact, sans-serif;
+  text-transform: uppercase; font-size: 14.5px; letter-spacing: 0.18em;
+  color: #dde6cf; white-space: nowrap;
+}
+.marquee-group span::after { content: "✦"; color: var(--ember); font-size: 12px; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* ---------- stats ---------- */
+.stats {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 0 var(--stats-x) var(--stats-y);
+  padding-bottom: max(var(--stats-y), env(safe-area-inset-bottom));
+  color: var(--stat);
+}
+.stat {
+  display: inline-flex; align-items: center; gap: 14px;
+  font-size: var(--stat-size); letter-spacing: -0.015em; white-space: nowrap;
+}
+.stat svg { width: 20px; height: 20px; flex: none; }
+
+/* ---------- entrance motion ---------- */
+.appear {
+  opacity: 1;
+  animation-duration: 1.05s; animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-delay: var(--d, 0.08s);
+}
+.appear--scale { animation-name: in-scale; }
+.appear--soft { animation-name: in-soft; }
+.appear--mask { animation-name: in-mask; }
+.appear--pop { animation-name: in-pop; }
+.appear--btn { animation-name: in-btn; }
+.appear--side { animation-name: in-side; }
+.appear--stat { animation-name: in-stat; }
+.appear.is-in { animation: none; opacity: 1; transform: none; clip-path: none; filter: none; }
+.hero-photo { opacity: 0; animation: in-photo 1.6s ease 0.05s both; }
+.hero-photo.is-in { animation: none; opacity: 1; }
+@keyframes in-photo { from { opacity: 0; } to { opacity: 1; } }
+@keyframes in-scale { from { opacity: 0; transform: scale(0.84); } to { opacity: 1; transform: scale(1); } }
+@keyframes in-soft { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes in-mask { from { opacity: 0; transform: translateY(40%); } to { opacity: 1; transform: translateY(0); } }
+@keyframes in-pop { 0% { opacity: 0; transform: scale(0.9); } 70% { opacity: 1; transform: scale(1.03); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes in-btn { from { opacity: 0; transform: translateY(18px) scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes in-side { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
+@keyframes in-stat { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+.badge-star { animation: in-star 0.9s cubic-bezier(0.16,1,0.3,1) 0.28s both; }
+@keyframes in-star { 0% { transform: scale(0.2) rotate(-50deg); } 65% { transform: scale(1.2) rotate(8deg); } 100% { transform: none; } }
+h1 em { animation: in-em 1.2s ease 0.72s both; }
+@keyframes in-em { from { opacity: 0.35; filter: blur(4px); } to { opacity: 1; filter: blur(0); } }
+
+/* ---------- sections below ---------- */
+.section { position: relative; z-index: 1; padding: 110px 40px; max-width: 1180px; margin: 0 auto; }
+.eyebrow {
+  font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ember);
+  font-weight: 600; margin-bottom: 18px;
+}
+.section h2 {
+  font-family: "Anton", "Arial Narrow", Impact, sans-serif;
+  font-size: clamp(34px, 4.6vw, 60px); font-weight: 400; letter-spacing: 0.01em;
+  line-height: 1.04; color: #fff; text-transform: uppercase;
+  max-width: 740px;
+}
+.section h2 em {
+  font-family: "Instrument Serif", "Times New Roman", Times, serif;
+  font-style: italic; font-weight: 400; color: var(--ember); letter-spacing: -0.01em;
+  text-transform: none; font-size: 0.98em;
+}
+.section-sub { margin-top: 16px; color: var(--muted); font-size: 15.5px; line-height: 1.6; max-width: 560px; }
+
+.programs-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 56px;
+}
+.program {
+  position: relative; overflow: hidden; border-radius: 12px;
+  border: 1px solid var(--border-soft);
+  background: linear-gradient(160deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015) 55%, rgba(183,238,46,0.05));
+  padding: 26px 22px 28px; min-height: 240px;
+  display: flex; flex-direction: column; gap: 14px;
+  transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+.program:hover {
+  border-color: rgba(203,255,106,0.45); transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.5), 0 0 24px rgba(183,238,46,0.12);
+}
+.program .num {
+  font-family: "Instrument Serif", Times, serif; font-style: italic;
+  font-size: 15px; color: var(--ember); letter-spacing: 0.02em;
+}
+.program svg { width: 30px; height: 30px; color: #efe9e4; }
+.program h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: #fff; margin-top: auto; }
+.program p { font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+
+/* rep barbell (programs) */
+#programs { position: relative; }
+.rep-barbell {
+  position: absolute; top: 116px; right: 40px;
+  width: min(300px, 26vw); color: var(--ember); overflow: visible;
+}
+.rep-barbell * { animation-play-state: paused; }
+.rep-barbell.is-in * { animation-play-state: running; }
+.rep { animation: rep-lift 3.8s cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+.bar-straight { animation: bar-straight 3.8s cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+.bar-bent { animation: bar-bend 3.8s cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+.rep-shadow { transform-box: fill-box; transform-origin: center; animation: rep-shadow 3.8s cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+@keyframes rep-lift { 0%, 16% { transform: translateY(26px); } 48%, 64% { transform: translateY(0); } 100% { transform: translateY(26px); } }
+@keyframes bar-bend { 0%, 20% { opacity: 0; } 48%, 64% { opacity: 1; } 90%, 100% { opacity: 0; } }
+@keyframes bar-straight { 0%, 20% { opacity: 1; } 48%, 64% { opacity: 0; } 90%, 100% { opacity: 1; } }
+@keyframes rep-shadow { 0%, 16% { transform: scaleX(1); opacity: 0.3; } 48%, 64% { transform: scaleX(0.72); opacity: 0.12; } 100% { transform: scaleX(1); opacity: 0.3; } }
+
+/* scroll-progress barbell */
+.scrollbar-bell {
+  position: fixed; left: 24px; bottom: 20px; z-index: 90; width: 120px;
+  color: rgba(228,238,216,0.85); pointer-events: none;
+  transition: color 0.5s ease, filter 0.5s ease, transform 0.45s cubic-bezier(0.16,1,0.3,1);
+}
+.scrollbar-bell.lift { transform: translateY(-64px); }
+.scrollbar-bell.full { color: var(--ember); filter: drop-shadow(0 0 8px rgba(183,238,46,0.55)); }
+.scrollbar-bell .sp { opacity: 0; transform: translateY(-6px); transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+.scrollbar-bell .sp.on { opacity: 1; transform: none; }
+
+/* icon + logo micro-animations */
+.logo:hover svg { animation: logo-rep 0.8s ease; }
+@keyframes logo-rep { 0%,100% { transform: translateY(0); } 30% { transform: translateY(-3px); } 55% { transform: translateY(0); } 75% { transform: translateY(-2px); } }
+.hero-actions .btn-solid::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
+  animation: cta-glow 3.8s ease-in-out 2.4s infinite;
+}
+@keyframes cta-glow { 0%, 100% { box-shadow: 0 0 0 rgba(183,238,46,0); } 50% { box-shadow: 0 0 30px rgba(183,238,46,0.5); } }
+.program svg { transform-box: fill-box; transform-origin: center; }
+.program:nth-child(1):hover svg { animation: icon-curl 1.1s ease; }
+@keyframes icon-curl { 0%,100% { transform: rotate(0); } 30% { transform: rotate(-14deg); } 60% { transform: rotate(6deg); } 82% { transform: rotate(-2deg); } }
+.program:nth-child(2):hover svg { animation: icon-pulse 0.9s ease 2; }
+@keyframes icon-pulse { 0%,100% { transform: scale(1); } 30% { transform: scale(1.14); } 45% { transform: scale(0.97); } 62% { transform: scale(1.08); } }
+.program:nth-child(3):hover svg { transform-origin: 50% 12%; animation: icon-swing 1.2s ease; }
+@keyframes icon-swing { 0%,100% { transform: rotate(0); } 25% { transform: rotate(11deg); } 55% { transform: rotate(-8deg); } 80% { transform: rotate(3deg); } }
+.program:nth-child(4) .tick { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.program:nth-child(4):hover .tick { animation: tick-draw 0.55s ease both; }
+.program:nth-child(4):hover .tick + .tick,
+.program:nth-child(4):hover .tick:last-of-type { animation-delay: 0.22s; }
+@keyframes tick-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* floor gallery */
+.floor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 56px; }
+.floor-grid figure {
+  position: relative; border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--border-soft); aspect-ratio: 3 / 4; background: #0a0a0a;
+}
+.floor-grid img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transform: scale(1.01); transition: transform 0.6s ease;
+}
+.floor-grid figure:hover img { transform: scale(1.05); }
+.floor-grid figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 16px 14px;
+  font-size: 12.5px; color: #e8ece0; letter-spacing: 0.02em;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.7));
+}
+
+/* why */
+.why { border-top: 1px solid var(--border-soft); }
+.why-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: start; }
+.manifesto {
+  font-size: clamp(22px, 2.6vw, 32px); font-weight: 450; letter-spacing: -0.03em; line-height: 1.32; color: #e9e4df;
+}
+.manifesto em {
+  font-family: "Instrument Serif", Times, serif; font-style: italic; font-weight: 400; color: var(--ember);
+}
+.why-points { display: grid; gap: 0; }
+.why-point { padding: 22px 0; border-bottom: 1px solid var(--border-soft); display: flex; gap: 16px; align-items: baseline; }
+.why-point:first-child { border-top: 1px solid var(--border-soft); }
+.why-point .k {
+  font-family: "Instrument Serif", Times, serif; font-style: italic; color: var(--ember);
+  font-size: 15px; flex: none; width: 34px;
+}
+.why-point div b { display: block; font-size: 15.5px; font-weight: 600; color: #fff; letter-spacing: -0.01em; }
+.why-point div span { display: block; margin-top: 5px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+
+/* visit */
+.visit { border-top: 1px solid var(--border-soft); }
+.visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 52px; }
+.hours { display: grid; }
+.hours-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 18px 0; border-bottom: 1px solid var(--border-soft); font-size: 15px;
+}
+.hours-row:first-child { border-top: 1px solid var(--border-soft); }
+.hours-row .d { color: #fff; font-weight: 500; }
+.hours-row .t { color: var(--stat); font-variant-numeric: tabular-nums; }
+.hours-note { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+.address-card {
+  border: 1px solid var(--border-soft); border-radius: 14px; padding: 30px;
+  background: linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.012) 60%, rgba(183,238,46,0.06));
+  display: flex; flex-direction: column; gap: 10px;
+}
+.address-card h3 { font-size: 17px; font-weight: 600; color: #fff; letter-spacing: -0.01em; }
+.address-card p { color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+.card-logo { width: 84px; height: 84px; border-radius: 50%; margin-bottom: 8px;
+  box-shadow: 0 0 0 1px rgba(183,238,46,0.35), 0 0 28px rgba(183,238,46,0.15); }
+.address-card .offer { color: #e4edd4; font-size: 14.5px; }
+.address-card .offer b { color: var(--ember); font-weight: 600; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.address-card .micro { font-size: 12.5px; color: #7a7570; margin-top: 10px; }
+.address-card .micro a { border-bottom: 1px solid rgba(255,255,255,0.25); }
+
+/* footer */
+footer.site-footer {
+  position: relative; z-index: 1; border-top: 1px solid var(--border-soft);
+  padding: 34px 40px calc(34px + env(safe-area-inset-bottom));
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  color: var(--muted); font-size: 13px;
+}
+footer .logo { font-size: 14.5px; }
+footer a { border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 1px; transition: color 0.25s, border-color 0.25s; }
+footer a:hover { color: #fff; border-color: #fff; }
+
+/* reveal on scroll */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1); transition-delay: var(--rd, 0s); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* focus */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- responsive ---------- */
+@media (min-width: 1600px) {
+  :root { --logo: 17px; --logo-mark: 24px; --nav: 15px; --nav-h: 44px; --btn: 15px; --btn-h: 44px;
+    --hero-btn-h: 48px; --h1: 68px; --lede: 18px; --badge: 13.5px; --stat-size: 15px;
+    --header-y: 28px; --header-x: 64px; --stats-x: 96px; --stats-y: 44px; --copy-max: 980px; --lede-max: 560px; }
+  .nav-pill { padding: 0 20px; height: 36px; font-size: 12.5px; }
+  .badge { margin-bottom: 26px; }
+  .lede { margin-top: 22px; }
+  .hero-actions { margin-top: 30px; gap: 12px; }
+  .stat svg { width: 22px; height: 22px; }
+}
+@media (min-width: 1920px) {
+  :root { --h1: 80px; --lede: 20px; --header-x: 80px; --stats-x: 120px; --copy-max: 1120px; --lede-max: 620px; }
+}
+@media (min-width: 1280px) and (max-width: 1599px) {
+  :root { --h1: 58px; --lede: 16px; --header-x: 48px; --stats-x: 80px; --copy-max: 900px; }
+}
+@media (min-width: 901px) and (max-width: 1279px) {
+  :root { --logo: 15px; --nav: 13px; --nav-h: 36px; --btn: 13px; --btn-h: 38px; --hero-btn-h: 40px;
+    --h1: 44px; --lede: 15px; --badge: 12px; --stat-size: 12.5px;
+    --header-y: 16px; --header-x: 28px; --stats-x: 36px; --stats-y: 28px; --hero-gap: 64px;
+    --copy-max: 760px; --lede-max: 440px; }
+  .nav-pill { padding: 0 14px; }
+  .badge { margin-bottom: 16px; }
+  .lede { margin-top: 14px; }
+  .hero-actions { margin-top: 20px; }
+}
+@media (max-width: 1024px) {
+  .programs-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-grid, .visit-grid { grid-template-columns: 1fr; gap: 44px; }
+}
+@media (max-width: 900px) {
+  .burger { display: grid; }
+  .header { grid-template-columns: 1fr auto auto; gap: 8px;
+    padding-left: max(18px, env(safe-area-inset-left)); padding-right: max(18px, env(safe-area-inset-right)); }
+  .logo, .header-cta, .burger { z-index: 80; position: relative; }
+  nav.site-nav {
+    position: fixed; inset: 0; z-index: 45; display: flex; flex-direction: column;
+    justify-content: center; align-items: stretch; gap: 12px;
+    padding: max(96px, calc(env(safe-area-inset-top) + 88px)) 22px 32px;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
+  }
+  body.menu-open nav.site-nav { opacity: 1; visibility: visible; pointer-events: auto; }
+  nav.site-nav { border: 0; border-radius: 0; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .nav-pill {
+    width: 100%; height: auto; padding: 18px 2px; border-radius: 0;
+    justify-content: flex-start; background: transparent;
+    font-family: "Anton", "Arial Narrow", Impact, sans-serif;
+    font-size: 32px; font-weight: 400; letter-spacing: 0.04em; color: #f2f5ea;
+    border-bottom: 1px solid rgba(255,255,255,0.14);
+  }
+  .nav-pill:hover { background: transparent; color: var(--ember); }
+  .nav-pill.active { background: transparent; box-shadow: none; color: var(--ember); }
+  :root { --logo: 16px; --btn: 15px; --btn-h: 46px; --hero-btn-h: 48px; --h1: 38px; --lede: 16.5px;
+    --badge: 12px; --stat-size: 15px; --header-y: 16px; --header-x: 18px;
+    --stats-x: 20px; --stats-y: 28px; --hero-gap: 36px; }
+  .hero { padding: 20px 18px 36px; }
+  .marquee-group span { font-size: 12.5px; padding: 12px 16px 10px 0; gap: 16px; }
+  .floor-grid { grid-template-columns: 1fr; }
+  .floor-grid figure { aspect-ratio: 4 / 5; }
+  .scrollbar-bell { display: none; }
+  .rep-barbell { position: static; display: block; width: min(260px, 70vw); margin: 36px auto -8px; }
+  .hero-copy, .lede { max-width: 100%; }
+  .section { padding: 72px 22px; }
+  footer.site-footer { flex-direction: column; align-items: flex-start; padding: 28px 22px calc(28px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 560px) {
+  :root { --h1: 31px; --lede: 16px; --header-x: 16px; }
+  .hero-actions { flex-direction: column; width: 100%; }
+  .hero-actions .btn { width: 100%; }
+  .programs-grid { grid-template-columns: 1fr; }
+  .headline-line { white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .appear, .hero-photo, h1 em, .badge-star { opacity: 1 !important; transform: none !important; clip-path: none !important; filter: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body style="background:#000;color:#fff">
+
+<div class="grain" aria-hidden="true"></div>
+<div class="menu-backdrop" aria-hidden="true"></div>
+
+<div class="scrollbar-bell" aria-hidden="true">
+  <svg viewBox="0 0 140 44" fill="currentColor">
+    <rect x="6" y="20.5" width="128" height="3" rx="1.5"/>
+    <rect x="26" y="16" width="4" height="12" rx="1.5"/>
+    <rect x="110" y="16" width="4" height="12" rx="1.5"/>
+    <rect class="sp" x="32" y="8" width="5" height="28" rx="2"/>
+    <rect class="sp" x="103" y="8" width="5" height="28" rx="2"/>
+    <rect class="sp" x="39" y="11" width="4.5" height="22" rx="2"/>
+    <rect class="sp" x="96.5" y="11" width="4.5" height="22" rx="2"/>
+    <rect class="sp" x="45.5" y="14" width="4" height="16" rx="2"/>
+    <rect class="sp" x="90.5" y="14" width="4" height="16" rx="2"/>
+  </svg>
+</div>
+
+<div class="hero-wrap">
+  <div class="hero-photo" aria-hidden="true">
+    <img src="assets/floor-2.webp" alt="" fetchpriority="high">
+  </div>
+
+  <header class="header">
+    <a class="logo appear appear--scale" style="--d:0.08s" href="#top" aria-label="M2 Fitness Gym">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="2" y="9" width="3" height="6" rx="1.2"/>
+        <rect x="5.6" y="7" width="2.6" height="10" rx="1.2"/>
+        <rect x="8.8" y="11" width="6.4" height="2" rx="1"/>
+        <rect x="15.8" y="7" width="2.6" height="10" rx="1.2"/>
+        <rect x="19" y="9" width="3" height="6" rx="1.2"/>
+      </svg>
+      M2<span class="logo-suffix">&nbsp;Fitness</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a class="nav-pill appear appear--scale" style="--d:0.16s" href="#programs">Programs</a>
+      <a class="nav-pill appear appear--soft" style="--d:0.28s" href="#floor">Inside M2</a>
+      <a class="nav-pill appear appear--scale" style="--d:0.40s" href="#why">Why M2</a>
+      <a class="nav-pill appear appear--soft" style="--d:0.52s" href="#visit">Timings &amp; Contact</a>
+    </nav>
+    <a class="btn btn-solid header-cta appear appear--scale" style="--d:0.34s" href="#visit">Start Training</a>
+    <button class="burger" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <span class="bars"><span></span><span></span><span></span></span>
+    </button>
+  </header>
+
+  <main class="hero" id="top">
+    <div class="hero-copy">
+      <p class="hero-eyebrow appear appear--soft" style="--d:0.24s">Choodasandra · Off Sarjapur Road, Bengaluru</p>
+      <h1>
+        <span class="headline-line appear appear--mask" style="--d:0.42s">Train Hard.</span>
+        <span class="headline-line outline appear appear--mask" style="--d:0.56s">Transform.</span>
+        <span class="headline-line green appear appear--mask" style="--d:0.70s">Live Better.</span>
+      </h1>
+      <p class="lede appear appear--soft" style="--d:0.88s; animation-duration:1.25s">
+        M2 Fitness is Choodasandra's newest gym — a big, airy floor of brand-new
+        strength and cardio machines, with coaching that knows your name.
+        Two minutes off Sarjapur Road.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-solid appear appear--btn" style="--d:1.00s" href="#visit">Start Training</a>
+        <a class="btn btn-ghost appear appear--side" style="--d:1.12s" href="#programs">See the Programs</a>
+      </div>
+    </div>
+  </main>
+
+  <div class="marquee appear appear--soft" style="--d:1.2s" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>Train Hard</span><span>Transform</span><span>Live Better</span>
+        <span>No Pain · No Gain</span><span>Strength</span><span>Cardio</span>
+        <span>Functional Training</span><span>Personal Training</span>
+        <span>Opened 2026 · Brand-New Machines</span><span>Choodasandra · Bengaluru</span>
+      </div>
+      <div class="marquee-group">
+        <span>Train Hard</span><span>Transform</span><span>Live Better</span>
+        <span>No Pain · No Gain</span><span>Strength</span><span>Cardio</span>
+        <span>Functional Training</span><span>Personal Training</span>
+        <span>Opened 2026 · Brand-New Machines</span><span>Choodasandra · Bengaluru</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PROGRAMS ============ -->
+<section class="section" id="programs">
+  <p class="eyebrow reveal">Train at M2</p>
+  <h2 class="reveal" style="--rd:0.08s">Four ways to put in <em>the work</em>.</h2>
+  <p class="section-sub reveal" style="--rd:0.16s">Whether it's your first week or your fifth year of lifting, the floor is set up so you always know what to do next.</p>
+  <svg class="rep-barbell reveal" style="--rd:0.2s" viewBox="0 0 320 140" fill="none" aria-hidden="true">
+    <ellipse class="rep-shadow" cx="160" cy="126" rx="110" ry="4" fill="currentColor" opacity="0.3"/>
+    <g class="rep">
+      <path class="bar-straight" d="M20 70 H300" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <path class="bar-bent" d="M20 70 Q160 82 300 70" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity="0"/>
+      <rect x="58" y="28" width="14" height="84" rx="5" stroke="currentColor" stroke-width="2.5" fill="rgba(183,238,46,0.08)"/>
+      <rect x="76" y="38" width="11" height="64" rx="5" stroke="currentColor" stroke-width="2.5" fill="rgba(183,238,46,0.08)"/>
+      <rect x="91" y="47" width="9" height="46" rx="4" stroke="currentColor" stroke-width="2.5" fill="rgba(183,238,46,0.08)"/>
+      <rect x="104" y="62" width="8" height="16" rx="3" fill="currentColor"/>
+      <rect x="248" y="28" width="14" height="84" rx="5" stroke="currentColor" stroke-width="2.5" fill="rgba(183,238,46,0.08)"/>
+      <rect x="233" y="38" width="11" height="64" rx="5" stroke="currentColor" stroke-width="2.5" fill="rgba(183,238,46,0.08)"/>
+      <rect x="220" y="47" width="9" height="46" rx="4" stroke="currentColor" stroke-width="2.5" fill="rgba(183,238,46,0.08)"/>
+      <rect x="208" y="62" width="8" height="16" rx="3" fill="currentColor"/>
+    </g>
+    <line x1="10" y1="126" x2="310" y2="126" stroke="currentColor" stroke-width="1" opacity="0.22"/>
+  </svg>
+  <div class="programs-grid">
+    <article class="program reveal" style="--rd:0s">
+      <span class="num">01</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <rect x="1.5" y="9" width="3" height="6" rx="1.2" fill="currentColor" stroke="none"/>
+        <rect x="5.6" y="7" width="2.6" height="10" rx="1.2" fill="currentColor" stroke="none"/>
+        <path d="M9 12h6"/>
+        <rect x="15.8" y="7" width="2.6" height="10" rx="1.2" fill="currentColor" stroke="none"/>
+        <rect x="19.5" y="9" width="3" height="6" rx="1.2" fill="currentColor" stroke="none"/>
+      </svg>
+      <h3>Strength Training</h3>
+      <p>Free weights, racks and machines for progressive overload — build muscle and get genuinely strong.</p>
+    </article>
+    <article class="program reveal" style="--rd:0.08s">
+      <span class="num">02</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.8 8.6a4.9 4.9 0 0 0-8.3-3.5L12 5.6l-.5-.5a4.9 4.9 0 0 0-7 7L12 19.6l7.4-7.5a4.9 4.9 0 0 0 1.4-3.5Z"/>
+        <path d="M4 11h4l2-3 3 6 2-3h5"/>
+      </svg>
+      <h3>Cardio &amp; Conditioning</h3>
+      <p>Treadmills, cycles and interval work to build the engine behind everything else you do.</p>
+    </article>
+    <article class="program reveal" style="--rd:0.16s">
+      <span class="num">03</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 7.5a5.5 5.5 0 0 0-3.5 9.8h13A5.5 5.5 0 0 0 15 7.5"/>
+        <path d="M9 7.5V6a3 3 0 0 1 6 0v1.5"/>
+        <path d="M5.5 17.3h13"/>
+      </svg>
+      <h3>Functional Fitness</h3>
+      <p>Kettlebells, bodyweight circuits, core and mobility — strength that carries into everyday life.</p>
+    </article>
+    <article class="program reveal" style="--rd:0.24s">
+      <span class="num">04</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="7" r="3.2"/>
+        <path d="M3.5 20a5.5 5.5 0 0 1 11 0"/>
+        <path class="tick" pathLength="1" d="M17 8.5l1.2 1.2L21 6.9"/>
+        <path class="tick" pathLength="1" d="M17 13.5l1.2 1.2 2.8-2.8"/>
+      </svg>
+      <h3>Personal Training</h3>
+      <p>One-on-one coaching with a plan built around your goal — fat loss, strength or getting back in shape.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ FLOOR ============ -->
+<section class="section floor" id="floor">
+  <p class="eyebrow reveal">Inside M2</p>
+  <h2 class="reveal" style="--rd:0.08s">A fresh floor with <em>room to move</em>.</h2>
+  <p class="section-sub reveal" style="--rd:0.16s">High ceilings, new rubber flooring and machines that still smell of the showroom — this is what you train on.</p>
+  <div class="floor-grid">
+    <figure class="reveal" style="--rd:0s">
+      <img src="assets/storefront.webp" alt="M2 Fitness Gym storefront in Choodasandra with its green M2 Fitness sign in English and Kannada" loading="lazy">
+      <figcaption>The gym on the main road — look for the green board</figcaption>
+    </figure>
+    <figure class="reveal" style="--rd:0.08s">
+      <img src="assets/floor-1.webp" alt="Inside M2 Fitness: high trussed ceiling with fans over rows of new strength machines on chequered rubber flooring" loading="lazy">
+      <figcaption>High ceilings, big fans, space between machines</figcaption>
+    </figure>
+    <figure class="reveal" style="--rd:0.16s">
+      <img src="assets/floor-2.webp" alt="Strength training area at M2 Fitness with cable stations, benches, kettlebells and plate-loaded machines" loading="lazy">
+      <figcaption>Cables, racks, benches and kettlebells — all new</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="section why" id="why">
+  <p class="eyebrow reveal">Why M2</p>
+  <div class="why-grid">
+    <p class="manifesto reveal" style="--rd:0.08s">
+      A gym should be simple: good equipment, honest coaching, and a floor where
+      regulars <em>push each other</em>. That's M2 — built for Choodasandra,
+      Kasavanahalli and Haralur, not for franchise brochures.
+    </p>
+    <div class="why-points">
+      <div class="why-point reveal" style="--rd:0.1s">
+        <span class="k">01</span>
+        <div><b>Trainers on the floor</b><span>Not behind a desk. Form checks, spot requests and programming help are part of the room.</span></div>
+      </div>
+      <div class="why-point reveal" style="--rd:0.18s">
+        <span class="k">02</span>
+        <div><b>A gym you can walk to</b><span>Skip the Sarjapur Road traffic. If you live around Choodasandra or Kasavanahalli, you're minutes away.</span></div>
+      </div>
+      <div class="why-point reveal" style="--rd:0.26s">
+        <span class="k">03</span>
+        <div><b>Every level welcome</b><span>First-timers get a proper induction; experienced lifters get the space and plates to keep progressing.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section class="section visit" id="visit">
+  <p class="eyebrow reveal">Visit us</p>
+  <h2 class="reveal" style="--rd:0.08s">Walk in for a tour — <em>any day</em>.</h2>
+  <div class="visit-grid">
+    <div>
+      <div class="hours">
+        <div class="hours-row reveal" style="--rd:0.08s"><span class="d">Monday – Friday</span><span class="t">5:30 AM – 10:00 PM</span></div>
+        <div class="hours-row reveal" style="--rd:0.14s"><span class="d">Saturday</span><span class="t">6:00 AM – 9:00 PM</span></div>
+        <div class="hours-row reveal" style="--rd:0.20s"><span class="d">Sunday</span><span class="t">6:00 AM – 12:00 PM</span></div>
+      </div>
+      <p class="hours-note reveal" style="--rd:0.26s">Timings can shift on public holidays — check with the front desk.</p>
+    </div>
+    <div class="address-card reveal" style="--rd:0.16s">
+      <img class="card-logo" src="assets/logo.png" alt="M2 Fitness Gym logo" width="84" height="84">
+      <h3>M2 Fitness Gym</h3>
+      <p>Choodasandra, near Kasavanahalli<br>Off Sarjapur Road, Bengaluru, Karnataka</p>
+      <p class="offer">Opening offer: annual membership <b>₹6,000</b> — call to confirm current rates.</p>
+      <div class="card-actions">
+        <a class="btn btn-solid" href="tel:+918618337572">Call 86183 37572</a>
+        <a class="btn btn-ghost" href="https://maps.google.com/?q=12.849479,77.67112" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+      <p class="micro">Also on <a href="tel:+919611956519">96119 56519</a> · directions open in Google Maps, pinned to the gym.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <a class="logo" href="#top" aria-label="M2 Fitness Gym — back to top">
+    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+      <rect x="2" y="9" width="3" height="6" rx="1.2"/>
+      <rect x="5.6" y="7" width="2.6" height="10" rx="1.2"/>
+      <rect x="8.8" y="11" width="6.4" height="2" rx="1"/>
+      <rect x="15.8" y="7" width="2.6" height="10" rx="1.2"/>
+      <rect x="19" y="9" width="3" height="6" rx="1.2"/>
+    </svg>
+    M2<span class="logo-suffix">&nbsp;Fitness</span>
+  </a>
+  <span lang="kn">ಎಂ2 ಫಿಟ್‌ನೆಸ್ · Choodasandra, Bengaluru · Train Hard | Transform | Live Better</span>
+  <a href="tel:+918618337572">86183 37572</a>
+  <a href="https://maps.google.com/?q=12.849479,77.67112" target="_blank" rel="noopener">Google Maps</a>
+</footer>
+
+<script>
+(function () {
+  // entrance: mark done on animationend, with fallback
+  document.querySelectorAll(".appear").forEach(function (el) {
+    el.addEventListener("animationend", function () { el.classList.add("is-in"); }, { once: true });
+  });
+  var photo = document.querySelector(".hero-photo");
+  if (photo) photo.addEventListener("animationend", function () { photo.classList.add("is-in"); }, { once: true });
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      var any = false;
+      document.querySelectorAll(".appear").forEach(function (el) {
+        (el.getAnimations ? el.getAnimations() : []).forEach(function (a) {
+          if (a.playState === "running" || a.playState === "finished") any = true;
+        });
+      });
+      if (!any) {
+        document.querySelectorAll(".appear").forEach(function (el) { el.classList.add("is-in"); });
+        if (photo) photo.classList.add("is-in");
+      }
+    });
+  });
+
+  // scroll reveals
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-in"); });
+  }
+
+  // scroll-progress barbell: plates load on as you scroll
+  var sb = document.querySelector(".scrollbar-bell");
+  if (sb) {
+    var plates = sb.querySelectorAll(".sp");
+    var thresholds = [0.12, 0.26, 0.42, 0.56, 0.7, 0.84];
+    var queued = false;
+    var updateBell = function () {
+      queued = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 1;
+      plates.forEach(function (pl, i) { pl.classList.toggle("on", p >= thresholds[i]); });
+      sb.classList.toggle("full", p > 0.97);
+    };
+    window.addEventListener("scroll", function () {
+      if (!queued) { queued = true; requestAnimationFrame(updateBell); }
+    }, { passive: true });
+    window.addEventListener("resize", updateBell);
+    updateBell();
+    var siteFooter = document.querySelector(".site-footer");
+    if (siteFooter && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        sb.classList.toggle("lift", entries[0].isIntersecting);
+      }).observe(siteFooter);
+    }
+  }
+
+  // sticky header background
+  var header = document.querySelector(".header");
+  var hdrQueued = false;
+  var updateHeader = function () {
+    hdrQueued = false;
+    header.classList.toggle("scrolled", window.scrollY > 40);
+  };
+  window.addEventListener("scroll", function () {
+    if (!hdrQueued) { hdrQueued = true; requestAnimationFrame(updateHeader); }
+  }, { passive: true });
+  updateHeader();
+
+  // scrollspy: highlight the nav link for the section in view
+  var navLinks = [].slice.call(document.querySelectorAll(".site-nav a"));
+  if ("IntersectionObserver" in window && navLinks.length) {
+    var setActive = function (id) {
+      navLinks.forEach(function (l) { l.classList.toggle("active", l.getAttribute("href") === "#" + id); });
+    };
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    ["programs", "floor", "why", "visit"].forEach(function (id) {
+      var s = document.getElementById(id); if (s) spy.observe(s);
+    });
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) setActive("");
+    }, { threshold: 0.45 }).observe(document.querySelector(".hero"));
+  }
+
+  // burger menu
+  var burger = document.querySelector(".burger");
+  function closeMenu() {
+    document.body.classList.remove("menu-open");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", "Open menu");
+  }
+  burger.addEventListener("click", function () {
+    var open = document.body.classList.toggle("menu-open");
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  document.querySelectorAll(".site-nav a").forEach(function (a) {
+    a.addEventListener("click", closeMenu);
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
+  var mq = window.matchMedia("(min-width: 901px)");
+  (mq.addEventListener ? mq.addEventListener("change", onMq) : mq.addListener(onMq));
+  function onMq(e) { if (e.matches) closeMenu(); }
+})();
+</script>
+</body>
+</html>
