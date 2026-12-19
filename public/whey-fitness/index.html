@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whey Fitness Gym — Electronic City, Bengaluru | Conquer Your Limits</title>
+<meta name="description" content="Whey Fitness Gym, Silicon Town, Electronic City — strength, cardio, functional turf and group classes. Membership ₹6,999 for 12 months with a free branded T-shirt. Free trial available. Call 70220 38322.">
+<link rel="icon" href="assets/logo.png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,600;1,700;1,800&family=Inter:ital,opsz,wght@0,14..32,100..900&display=swap">
+<style>
+html, body { background: #0a0a09 !important; color: #f5f2ea; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility; overflow-x: hidden; position: relative;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+:root {
+  --bg: #0a0a09;
+  --ink: #f5f2ea;
+  --muted: #a3a097;
+  --yellow: #ffd200;
+  --yellow-deep: #e0a800;
+  --line: rgba(255,210,0,0.25);
+  --line-soft: rgba(255,255,255,0.1);
+  --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --header-x: 40px;
+}
+
+.grain {
+  position: fixed; inset: -50%; width: 200%; height: 200%;
+  z-index: 100; pointer-events: none; opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+/* chrome + yellow display helpers */
+.disp { font-family: var(--display); font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: 0.015em; }
+.chrome {
+  background: linear-gradient(180deg, #ffffff 0%, #e8e8e8 38%, #9a9a9a 52%, #f2f2f2 60%, #cfcfcf 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.yel {
+  background: linear-gradient(180deg, #ffe566 0%, var(--yellow) 45%, var(--yellow-deep) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ---------- hero ---------- */
+.hero-wrap { position: relative; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; overflow: hidden; }
+.hero-photo { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+.hero-photo img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%;
+  filter: saturate(1.04) contrast(1.08) brightness(0.88);
+  animation: kenburns 28s ease-in-out infinite alternate;
+  transform-origin: 55% 35%;
+}
+@keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.12); } }
+.hero-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(85% 70% at 20% 88%, rgba(255,210,0,0.14), transparent 60%),
+    linear-gradient(90deg, rgba(5,5,3,0.82) 0%, rgba(5,5,3,0.42) 52%, rgba(5,5,3,0.18) 100%),
+    linear-gradient(180deg, rgba(5,5,3,0.6) 0%, rgba(5,5,3,0.1) 34%, rgba(5,5,3,0.28) 66%, rgba(5,5,3,0.85) 100%);
+}
+/* diagonal yellow slashes, straight off the posters */
+.slash { position: absolute; z-index: 1; pointer-events: none; background: linear-gradient(180deg, #ffe566, var(--yellow) 55%, var(--yellow-deep)); transform: rotate(-24deg); }
+.slash-a { width: 42vw; height: 14px; right: -6vw; top: 16vh; box-shadow: 0 0 34px rgba(255,210,0,0.35); }
+.slash-b { width: 26vw; height: 7px; right: -4vw; top: calc(16vh + 34px); opacity: 0.75; }
+.slash-c { width: 18vw; height: 5px; left: -5vw; bottom: 26vh; opacity: 0.5; }
+
+/* header */
+.header {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding: 14px var(--header-x) 10px; z-index: 50;
+  position: fixed; top: 0; left: 0; right: 0;
+  transition: padding 0.4s ease, border-color 0.4s ease;
+  border-bottom: 1px solid transparent;
+}
+.header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: rgba(8,8,5,0.82);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  opacity: 0; transition: opacity 0.4s ease;
+}
+.header.scrolled::before { opacity: 1; }
+.header.scrolled { border-bottom-color: rgba(255,210,0,0.22); padding-top: 8px; padding-bottom: 8px; }
+body.menu-open .header::before { opacity: 0; }
+
+.logo { display: inline-flex; align-items: center; gap: 11px; justify-self: start; }
+.logo img { width: 52px; height: auto; filter: drop-shadow(0 2px 10px rgba(0,0,0,0.6)); transition: width 0.4s ease; }
+.header.scrolled .logo img { width: 44px; }
+.logo b { font-family: var(--display); font-weight: 800; font-style: italic; font-size: 22px; letter-spacing: 0.04em; line-height: 1; color: var(--ink); text-transform: uppercase; }
+.logo b em { font-style: italic; color: var(--yellow); }
+.logo i { display: block; font-style: normal; font-size: 8.5px; letter-spacing: 0.3em; color: var(--muted); text-transform: uppercase; margin-top: 3px; font-family: "Inter", sans-serif; font-weight: 600; }
+
+nav.site-nav {
+  display: flex; align-items: center; gap: 2px; justify-self: center;
+  padding: 5px; border-radius: 10px;
+  border: 1px solid rgba(255,210,0,0.28);
+  background: rgba(10,10,6,0.55);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  transform: skewX(-8deg);
+}
+nav.site-nav > * { transform: skewX(8deg); }
+.nav-pill {
+  display: inline-flex; align-items: center; height: 32px; padding: 0 16px;
+  border-radius: 7px; color: rgba(245,242,234,0.76);
+  font-family: var(--display); font-weight: 700; font-style: italic;
+  font-size: 15px; letter-spacing: 0.09em; text-transform: uppercase; white-space: nowrap;
+  transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+.nav-pill:hover { color: var(--yellow); background: rgba(255,210,0,0.1); }
+.nav-pill.active { color: #171301; background: linear-gradient(180deg, #ffe566, var(--yellow) 55%, var(--yellow-deep)); box-shadow: 0 0 18px rgba(255,210,0,0.4); }
+
+.btn {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  height: 46px; padding: 0 22px; border: 0;
+  font-family: var(--display); font-weight: 800; font-style: italic;
+  font-size: 19px; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1;
+  white-space: nowrap; cursor: pointer;
+  transform: skewX(-8deg);
+  transition: box-shadow 0.35s, filter 0.35s, border-color 0.35s, color 0.35s;
+}
+.btn > span { display: inline-flex; align-items: center; gap: 9px; transform: skewX(8deg); }
+.btn::after {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,0.55) 48%, transparent 76%);
+  transform: translateX(-130%); transition: transform 0.65s ease;
+}
+.btn:hover::after { transform: translateX(130%); }
+.btn-yellow {
+  background: linear-gradient(180deg, #ffe566 0%, var(--yellow) 48%, var(--yellow-deep) 100%);
+  color: #171301; border: 1px solid #fff0a8;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 6px 20px rgba(0,0,0,0.45);
+}
+.btn-yellow:hover { box-shadow: inset 0 1px 0 #fff, 0 0 30px rgba(255,210,0,0.5), 0 8px 18px rgba(0,0,0,0.4); }
+.btn-ghost {
+  background: linear-gradient(135deg, rgba(255,210,0,0.12), rgba(0,0,0,0.55) 46%, rgba(255,210,0,0.06));
+  color: var(--ink); border: 1px solid rgba(255,210,0,0.55);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+}
+.btn-ghost:hover { border-color: var(--yellow); box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 0 26px rgba(255,210,0,0.3); }
+.header-cta { height: 38px; font-size: 16px; justify-self: end; }
+
+.burger {
+  display: none; place-items: center; width: 42px; height: 42px;
+  border: 1px solid rgba(255,210,0,0.4);
+  background: rgba(10,10,6,0.6); cursor: pointer; z-index: 60; justify-self: end;
+  transform: skewX(-8deg);
+}
+.burger .bars { display: grid; gap: 5px; transform: skewX(8deg); }
+.burger .bars span { display: block; width: 16px; height: 2px; background: var(--yellow); transition: transform 0.25s ease, opacity 0.2s ease; }
+body.menu-open .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+body.menu-open .burger span:nth-child(2) { opacity: 0; }
+body.menu-open .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.menu-backdrop {
+  position: fixed; inset: 0; z-index: 40; background: rgba(8,8,5,0.55);
+  opacity: 0; visibility: hidden; transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+body.menu-open .menu-backdrop { opacity: 1; visibility: visible; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+body.menu-open { overflow: hidden; }
+
+/* hero copy */
+.hero { display: flex; align-items: flex-end; justify-content: flex-start; padding: 8px var(--header-x) 42px; min-height: 0; position: relative; z-index: 2; }
+.hero-copy { display: flex; flex-direction: column; align-items: flex-start; max-width: 1100px; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 12px; margin-bottom: 16px;
+  color: var(--yellow); font-size: 12.5px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase;
+}
+.hero-eyebrow::before { content: ""; width: 38px; height: 3px; background: linear-gradient(90deg, #ffe566, var(--yellow-deep)); transform: skewX(-24deg); }
+h1 {
+  font-family: var(--display); font-weight: 800; font-style: italic;
+  font-size: clamp(72px, 12.5vw, 196px); line-height: 0.88; letter-spacing: 0.01em;
+  text-transform: uppercase; display: flex; flex-direction: column; align-items: flex-start;
+}
+.hline { display: block; overflow: hidden; padding: 0.045em 0.06em 0.065em 0.02em; white-space: nowrap; }
+.hline .chrome { filter: drop-shadow(0 3px 10px rgba(0,0,0,0.65)); }
+.hline .yel { filter: drop-shadow(0 0 32px rgba(255,210,0,0.35)) drop-shadow(0 3px 8px rgba(0,0,0,0.6)); }
+.ribbon {
+  display: inline-block; margin-top: 22px;
+  background: linear-gradient(180deg, #ffe566, var(--yellow) 55%, var(--yellow-deep));
+  color: #171301; padding: 9px 22px 8px;
+  font-family: var(--display); font-weight: 800; font-style: italic;
+  font-size: clamp(19px, 2.4vw, 26px); letter-spacing: 0.08em; text-transform: uppercase;
+  clip-path: polygon(2% 8%, 99% 0%, 100% 86%, 97% 100%, 1% 94%, 0% 18%);
+  box-shadow: 0 6px 22px rgba(0,0,0,0.5);
+  transform: rotate(-1.2deg);
+}
+.lede {
+  max-width: 560px; margin-top: 20px; color: #ddd8cc;
+  font-size: 16px; line-height: 1.55; letter-spacing: -0.01em;
+  text-shadow: 0 2px 14px rgba(0,0,0,0.7);
+}
+.lede b { color: var(--yellow); font-weight: 650; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; padding-left: 6px; }
+.hero-actions .btn-yellow::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  animation: cta-glow 3.8s ease-in-out 2.4s infinite;
+}
+@keyframes cta-glow { 0%,100% { box-shadow: 0 0 0 rgba(255,210,0,0); } 50% { box-shadow: 0 0 32px rgba(255,210,0,0.6); } }
+
+/* ticker */
+.marquee {
+  position: relative; z-index: 2; overflow: hidden;
+  border-top: 2px solid var(--yellow); background: rgba(8,8,4,0.72);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-group { display: flex; align-items: center; flex: none; }
+.marquee-group span {
+  display: inline-flex; align-items: center; gap: 20px; padding: 13px 20px 11px 0;
+  font-family: var(--display); font-weight: 700; font-style: italic;
+  font-size: 18px; letter-spacing: 0.16em; text-transform: uppercase; color: #efe9d8; white-space: nowrap;
+}
+.marquee-group span::after { content: "»"; color: var(--yellow); font-size: 17px; font-style: normal; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- sections ---------- */
+.section { position: relative; z-index: 1; padding: 108px 40px; max-width: 1180px; margin: 0 auto; scroll-margin-top: 72px; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--yellow); font-weight: 700; margin-bottom: 16px;
+}
+.eyebrow::before { content: ""; width: 26px; height: 3px; background: var(--yellow); transform: skewX(-24deg); }
+.section h2 {
+  font-family: var(--display); font-weight: 800; font-style: italic; text-transform: uppercase;
+  font-size: clamp(46px, 6vw, 84px); line-height: 0.92; letter-spacing: 0.01em; color: var(--ink); max-width: 860px;
+}
+.section h2 em { font-style: italic; }
+.section-sub { margin-top: 16px; color: var(--muted); font-size: 15.5px; line-height: 1.6; max-width: 600px; }
+
+/* programs */
+.programs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 52px; }
+.program {
+  position: relative; border: 1px solid var(--line-soft);
+  padding: 26px 24px 28px; overflow: hidden;
+  background: linear-gradient(165deg, rgba(255,210,0,0.07), rgba(255,255,255,0.015) 45%, rgba(0,0,0,0.25));
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+.program:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,0.55), 0 0 26px rgba(255,210,0,0.14); }
+.program .ico {
+  display: grid; place-items: center; width: 54px; height: 54px;
+  background: linear-gradient(180deg, #ffe566, var(--yellow) 55%, var(--yellow-deep));
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  transition: transform 0.35s ease;
+}
+.program:hover .ico { transform: rotate(-6deg) scale(1.07); }
+.program .ico svg { width: 28px; height: 28px; stroke: #171301; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.program h3 { font-family: var(--display); font-weight: 800; font-style: italic; font-size: 29px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); margin-top: 18px; }
+.program p { margin-top: 8px; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+
+/* floor */
+.floor { border-top: 1px solid var(--line-soft); }
+.floor-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 14px; margin-top: 52px; }
+.floor-grid figure {
+  position: relative; overflow: hidden;
+  border: 1px solid var(--line-soft); aspect-ratio: 4 / 5; background: #0d0d0a;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+.floor-grid figure:first-child { aspect-ratio: auto; }
+.floor-grid img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.01); transition: transform 0.6s ease; }
+.floor-grid figure:hover img { transform: scale(1.05); }
+.floor-grid figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 16px 14px;
+  font-size: 12.5px; letter-spacing: 0.04em; color: #f0ead8;
+  background: linear-gradient(180deg, transparent, rgba(5,5,2,0.8));
+}
+.amenities { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.amenities span {
+  display: inline-flex; align-items: center; padding: 9px 16px;
+  border: 1px solid var(--line);
+  font-family: var(--display); font-weight: 700; font-style: italic;
+  font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: #ece5d0;
+  transform: skewX(-8deg);
+}
+.amenities span i { transform: skewX(8deg); font-style: normal; display: inline-flex; align-items: center; gap: 8px; }
+.amenities span i::before { content: "»"; color: var(--yellow); }
+
+/* offer */
+.offer-band { border-top: 1px solid var(--line-soft); }
+.offer-card {
+  margin-top: 52px; position: relative; overflow: hidden;
+  border: 1px solid rgba(255,210,0,0.35);
+  background:
+    radial-gradient(90% 120% at 85% 10%, rgba(255,210,0,0.14), transparent 55%),
+    linear-gradient(160deg, #131208, #0b0b07 60%);
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; padding: 48px;
+}
+.offer-card .slash-deco { position: absolute; width: 400px; height: 10px; background: linear-gradient(90deg, #ffe566, var(--yellow-deep)); transform: rotate(-24deg); right: -80px; top: 46px; opacity: 0.6; }
+.offer-kicker { display: inline-block; background: linear-gradient(180deg, #ffe566, var(--yellow) 55%, var(--yellow-deep)); color: #171301; padding: 7px 16px 6px; font-family: var(--display); font-weight: 800; font-style: italic; font-size: 18px; letter-spacing: 0.1em; text-transform: uppercase; transform: skewX(-8deg); }
+.offer-price { margin-top: 18px; font-family: var(--display); font-weight: 800; font-style: italic; text-transform: uppercase; line-height: 0.9; }
+.offer-price .amount { display: block; font-size: clamp(74px, 9vw, 128px); }
+.offer-price .per { display: block; font-size: clamp(24px, 3vw, 34px); letter-spacing: 0.1em; margin-top: 8px; }
+.offer-perks { display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.perk { display: flex; gap: 13px; align-items: flex-start; border: 1px solid var(--line-soft); padding: 16px 18px; background: rgba(255,255,255,0.02); clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+.perk b { font-family: var(--display); font-weight: 800; font-style: italic; font-size: 21px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--yellow); display: block; }
+.perk span { font-size: 13.5px; color: var(--muted); line-height: 1.55; display: block; margin-top: 3px; }
+.perk svg { flex: none; width: 26px; height: 26px; stroke: var(--yellow); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-top: 3px; }
+.offer-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; padding-left: 6px; }
+.offer-note { grid-column: 1 / -1; font-size: 12.5px; color: #8b8678; }
+
+/* visit */
+.visit { border-top: 1px solid var(--line-soft); }
+.visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 48px; }
+.hours-row { display: flex; justify-content: space-between; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line-soft); font-size: 15px; }
+.hours-row:first-child { border-top: 1px solid var(--line-soft); }
+.hours-row .d { color: var(--ink); font-weight: 500; }
+.hours-row .t { color: #e4ddc8; font-variant-numeric: tabular-nums; }
+.hours-note { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+.phones { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; padding-left: 5px; }
+.address-card {
+  border: 1px solid var(--line); padding: 34px;
+  background: linear-gradient(160deg, rgba(255,210,0,0.08), rgba(255,255,255,0.012) 55%, rgba(0,0,0,0.3));
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  display: flex; flex-direction: column; gap: 10px;
+}
+.address-card img.badge { width: 110px; height: auto; margin-bottom: 6px; }
+.address-card h3 { font-family: var(--display); font-weight: 800; font-style: italic; font-size: 30px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--yellow); }
+.address-card p { color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; padding-left: 5px; }
+.address-card .micro { font-size: 12.5px; color: #8b8678; margin-top: 8px; }
+
+footer.site-footer {
+  position: relative; z-index: 1; border-top: 1px solid var(--line-soft);
+  padding: 34px 40px calc(34px + env(safe-area-inset-bottom));
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  color: var(--muted); font-size: 13px;
+}
+footer .logo img { width: 44px; }
+footer a.ln { border-bottom: 1px solid rgba(255,210,0,0.4); padding-bottom: 1px; transition: color 0.25s, border-color 0.25s; }
+footer a.ln:hover { color: var(--yellow); border-color: var(--yellow); }
+
+/* motion */
+.appear { opacity: 1; animation-duration: 1.05s; animation-fill-mode: both; animation-timing-function: cubic-bezier(0.16,1,0.3,1); animation-delay: var(--d, 0.08s); }
+.appear--soft { animation-name: in-soft; }
+.appear--mask { animation-name: in-mask; }
+.appear--btn { animation-name: in-btn; }
+.appear--side { animation-name: in-side; }
+.appear--scale { animation-name: in-scale; }
+.appear.is-in { animation: none; opacity: 1; }
+.hero-photo { opacity: 0; animation: in-photo 1.6s ease 0.05s both; }
+.hero-photo.is-in { animation: none; opacity: 1; }
+@keyframes in-photo { from { opacity: 0; } to { opacity: 1; } }
+@keyframes in-soft { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes in-mask { from { opacity: 0; transform: translateY(45%); } to { opacity: 1; transform: none; } }
+@keyframes in-btn { from { opacity: 0; transform: translateY(18px) skewX(-8deg) scale(0.94); } to { opacity: 1; transform: skewX(-8deg); } }
+@keyframes in-side { from { opacity: 0; transform: translateX(22px) skewX(-8deg); } to { opacity: 1; transform: skewX(-8deg); } }
+@keyframes in-scale { from { opacity: 0; transform: scale(0.84); } to { opacity: 1; transform: none; } }
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1); transition-delay: var(--rd, 0s); }
+.reveal.is-in { opacity: 1; transform: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+
+/* responsive */
+@media (max-width: 1024px) {
+  .programs { grid-template-columns: 1fr 1fr; }
+  .floor-grid { grid-template-columns: 1fr 1fr; }
+  .floor-grid figure:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+  .visit-grid { grid-template-columns: 1fr; gap: 44px; }
+  .offer-card { grid-template-columns: 1fr; padding: 36px 30px; }
+}
+@media (max-width: 900px) {
+  :root { --header-x: 18px; }
+  .burger { display: grid; }
+  .header { grid-template-columns: 1fr auto auto; gap: 8px; }
+  .logo, .header-cta, .burger { z-index: 80; position: relative; }
+  .header-cta { display: none; }
+  nav.site-nav {
+    position: fixed; inset: 0; z-index: 45; display: flex; flex-direction: column;
+    justify-content: center; align-items: stretch; gap: 10px;
+    padding: max(96px, calc(env(safe-area-inset-top) + 88px)) 22px 32px;
+    border: 0; border-radius: 0; background: transparent;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+    transform: none;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
+  }
+  nav.site-nav > * { transform: none; }
+  body.menu-open nav.site-nav { opacity: 1; visibility: visible; pointer-events: auto; }
+  .nav-pill {
+    width: 100%; height: auto; padding: 18px 2px; border-radius: 0;
+    justify-content: flex-start; background: transparent;
+    font-size: 36px; letter-spacing: 0.05em; color: var(--ink);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-pill:hover, .nav-pill.active { background: transparent; box-shadow: none; color: var(--yellow); }
+  .hero { padding: 20px 18px 36px; }
+  .slash-a { width: 70vw; top: 13vh; }
+  .slash-b { width: 44vw; top: calc(13vh + 30px); }
+  .marquee-group span { font-size: 15px; padding: 11px 16px 9px 0; gap: 15px; }
+  .section { padding: 72px 22px; }
+  .programs { grid-template-columns: 1fr; }
+  .floor-grid { grid-template-columns: 1fr; }
+  .floor-grid figure:first-child { aspect-ratio: 16 / 11; }
+  footer.site-footer { flex-direction: column; align-items: flex-start; padding: 28px 22px calc(28px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 560px) {
+  .logo i { display: none; }
+  .hero-actions, .offer-actions, .card-actions { flex-direction: column; width: 100%; align-items: stretch; }
+  .hero-actions .btn, .offer-actions .btn, .card-actions .btn, .phones .btn { width: 100%; }
+  .phones { flex-direction: column; align-items: stretch; }
+  .hline { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .appear, .hero-photo { opacity: 1 !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body style="background:#0a0a09;color:#f5f2ea">
+
+<div class="grain" aria-hidden="true"></div>
+<div class="menu-backdrop" aria-hidden="true"></div>
+
+<div class="hero-wrap">
+  <div class="hero-photo" aria-hidden="true">
+    <img src="assets/hero.webp" alt="" fetchpriority="high">
+  </div>
+  <div class="slash slash-a" aria-hidden="true"></div>
+  <div class="slash slash-b" aria-hidden="true"></div>
+  <div class="slash slash-c" aria-hidden="true"></div>
+
+  <header class="header">
+    <a class="logo appear appear--scale" style="--d:0.08s" href="#top" aria-label="Whey Fitness Gym">
+      <img src="assets/logo.png" alt="Whey Fitness Gym logo">
+      <b>Whey <em>Fitness</em><i>Get Fit · Stay Strong · Level Up</i></b>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a class="nav-pill appear appear--scale" style="--d:0.16s" href="#programs">Programs</a>
+      <a class="nav-pill appear appear--soft" style="--d:0.26s" href="#floor">The Floor</a>
+      <a class="nav-pill appear appear--soft" style="--d:0.36s" href="#offer">Offer</a>
+      <a class="nav-pill appear appear--scale" style="--d:0.46s" href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn-yellow header-cta appear appear--side" style="--d:0.4s" href="tel:+917022038322"><span>Free Trial</span></a>
+    <button class="burger" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <span class="bars"><span></span><span></span><span></span></span>
+    </button>
+  </header>
+
+  <main class="hero" id="top">
+    <div class="hero-copy">
+      <p class="hero-eyebrow appear appear--soft" style="--d:0.24s">Silicon Town · Electronic City, Bengaluru</p>
+      <h1>
+        <span class="hline appear appear--mask" style="--d:0.42s"><span class="chrome">Conquer</span></span>
+        <span class="hline appear appear--mask" style="--d:0.58s"><span class="yel">Your Limits.</span></span>
+      </h1>
+      <span class="ribbon appear appear--soft" style="--d:0.74s">Train. Progress. Repeat.</span>
+      <p class="lede appear appear--soft" style="--d:0.86s; animation-duration:1.25s">
+        <b>Stronger with every rep. Better with every workout.</b>
+        A big two-level floor in Electronic City — strength, cardio,
+        functional turf and a dedicated class studio under the ring lights.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-yellow appear appear--btn" style="--d:1s" href="tel:+917022038322"><span>Start Your Free Trial</span></a>
+        <a class="btn btn-ghost appear appear--side" style="--d:1.12s" href="#offer"><span>₹6,999 / 12 Months</span></a>
+      </div>
+    </div>
+  </main>
+
+  <div class="marquee appear appear--soft" style="--d:1.18s" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>Get Fit</span><span>Stay Strong</span><span>Level Up</span>
+        <span>Strength</span><span>Fitness</span><span>Transformation</span>
+        <span>Free Trial Available</span><span>Open 5:30 AM – 10 PM</span><span>Electronic City</span>
+      </div>
+      <div class="marquee-group">
+        <span>Get Fit</span><span>Stay Strong</span><span>Level Up</span>
+        <span>Strength</span><span>Fitness</span><span>Transformation</span>
+        <span>Free Trial Available</span><span>Open 5:30 AM – 10 PM</span><span>Electronic City</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PROGRAMS ============ -->
+<section class="section" id="programs">
+  <p class="eyebrow reveal">Strength · Fitness · Transformation</p>
+  <h2 class="reveal" style="--rd:0.08s"><em class="chrome">Everything you need</em> <em class="yel">to level up.</em></h2>
+  <div class="programs">
+    <article class="program reveal" style="--rd:0s">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M2.5 12h2m15 0h2M7 7.5v9M17 7.5v9M7 12h10M4.5 9.5v5M19.5 9.5v5"/></svg></span>
+      <h3>Strength &amp; Core</h3>
+      <p>A full machine and free-weights floor for progressive strength work, squat to deadlift, with core strengthening built into every plan.</p>
+    </article>
+    <article class="program reveal" style="--rd:0.07s">
+      <span class="ico"><svg viewBox="0 0 24 24"><circle cx="16.5" cy="4.5" r="2"/><path d="M14 8.5l-4.5 2 3 3.5L10 19.5M14 8.5l3.5 2 3-1.5M14 8.5L11.5 7 8 8M5 14l3 .5"/></svg></span>
+      <h3>Sports Agility</h3>
+      <p>Speed, footwork and conditioning drills on the functional turf — rig, sled lane, boxing bags and rebounder.</p>
+    </article>
+    <article class="program reveal" style="--rd:0.14s">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a3.5 3.5 0 110 7 3.5 3.5 0 010-7zM5.5 21c0-3.3 2.8-5.5 6.5-5.5s6.5 2.2 6.5 5.5"/><path d="M18.5 3.5l2.5 2.5M21 3.5L18.5 6"/></svg></span>
+      <h3>Body Transformation</h3>
+      <p>Structured bulk, cut and recomposition programs with measurable targets — stronger every day, visibly.</p>
+    </article>
+    <article class="program reveal" style="--rd:0.21s">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21C7.2 17.2 4 13.6 4 10a8 8 0 0116 0c0 3.6-3.2 7.2-8 11z"/><path d="M8.5 10.5h2l1-2 1.5 4 1-2h2"/></svg></span>
+      <h3>Nutrition &amp; Lifestyle</h3>
+      <p>Meal guidance and lifestyle coaching that fit your day — because the hour in the gym is only part of the result.</p>
+    </article>
+    <article class="program reveal" style="--rd:0.28s">
+      <span class="ico"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3"/><path d="M4.5 21c0-3 2.4-5 5.5-5s5.5 2 5.5 5"/><path d="M17 4l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L14.1 6.1l2-.3z"/></svg></span>
+      <h3>Certified Trainers</h3>
+      <p>Expert, certified coaches on the floor at all hours — form checks, programming and personal training.</p>
+    </article>
+    <article class="program reveal" style="--rd:0.35s">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 13c1.8 0 2.2-1.8 4-1.8S9.2 13 11 13s2.2-1.8 4-1.8S17.2 13 19 13s1.4-1.8 2.5-1.8" transform="translate(0 -4)"/><path d="M12 10.5v3M10.5 12h3"/><path d="M5 21c0-2.6 3-4.5 7-4.5s7 1.9 7 4.5"/></svg></span>
+      <h3>Rehab &amp; Recovery</h3>
+      <p>Personalized rehab and recovery support — train around a niggle instead of being stopped by it.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ FLOOR ============ -->
+<section class="section floor" id="floor">
+  <p class="eyebrow reveal">The Floor</p>
+  <h2 class="reveal" style="--rd:0.08s"><em class="chrome">Two levels.</em> <em class="yel">Zero excuses.</em></h2>
+  <p class="section-sub reveal" style="--rd:0.16s">Under the signature ring lights: the full strength and cardio floor below, the mirrored class studio above.</p>
+  <div class="floor-grid">
+    <figure class="reveal" style="--rd:0s">
+      <img src="assets/hero.webp" alt="The main floor of Whey Fitness Gym under circular ring lights — rows of strength machines and the free-weights zone" loading="lazy">
+      <figcaption>The main floor — strength machines, free weights and the ring lights</figcaption>
+    </figure>
+    <figure class="reveal" style="--rd:0.08s">
+      <img src="assets/turf.webp" alt="Functional training turf at Whey Fitness with pull-up rig, punching bags, medicine balls and a rebounder" loading="lazy">
+      <figcaption>Functional turf — rig, bags, balls and sled lane</figcaption>
+    </figure>
+    <figure class="reveal" style="--rd:0.16s">
+      <img src="assets/studio.webp" alt="The mirrored wooden-floor group class studio upstairs at Whey Fitness" loading="lazy">
+      <figcaption>The studio upstairs — group classes on a sprung wooden floor</figcaption>
+    </figure>
+  </div>
+  <div class="amenities">
+    <span class="reveal" style="--rd:0.05s"><i>Strength floor</i></span>
+    <span class="reveal" style="--rd:0.1s"><i>Cardio deck</i></span>
+    <span class="reveal" style="--rd:0.15s"><i>Functional turf &amp; rig</i></span>
+    <span class="reveal" style="--rd:0.2s"><i>Boxing bags</i></span>
+    <span class="reveal" style="--rd:0.25s"><i>Class studio</i></span>
+    <span class="reveal" style="--rd:0.3s"><i>Personal training</i></span>
+    <span class="reveal" style="--rd:0.35s"><i>Biometric access</i></span>
+  </div>
+</section>
+
+<!-- ============ OFFER ============ -->
+<section class="section offer-band" id="offer">
+  <p class="eyebrow reveal">Membership Offer</p>
+  <h2 class="reveal" style="--rd:0.08s"><em class="chrome">Stronger every day</em> <em class="yel">with Whey.</em></h2>
+  <div class="offer-card reveal" style="--rd:0.16s">
+    <div class="slash-deco" aria-hidden="true"></div>
+    <div>
+      <span class="offer-kicker">Membership Offer</span>
+      <p class="offer-price">
+        <span class="amount yel">₹6,999</span>
+        <span class="per chrome">For 12 Months</span>
+      </p>
+    </div>
+    <div class="offer-perks">
+      <div class="perk">
+        <svg viewBox="0 0 24 24"><path d="M16 4h3l2 3-9 13L3 7l2-3h3m8 0l-4 3-4-3m8 0H8"/></svg>
+        <div><b>Free Branded T-Shirt</b><span>For all joiners — the black Whey Fitness tee, on the house.</span></div>
+      </div>
+      <div class="perk">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <div><b>Free Trial Available</b><span>Walk in or call — try the floor before you commit to anything.</span></div>
+      </div>
+    </div>
+    <div class="offer-actions">
+      <a class="btn btn-yellow" href="tel:+917022038322"><span>Call 70220 38322</span></a>
+      <a class="btn btn-ghost" href="tel:+918197868156"><span>Call 81978 68156</span></a>
+    </div>
+    <p class="offer-note">Offer as announced by the gym; confirm current pricing at the front desk.</p>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section class="section visit" id="visit">
+  <p class="eyebrow reveal">Timings &amp; Visit</p>
+  <h2 class="reveal" style="--rd:0.08s"><em class="chrome">Doors open</em> <em class="yel">before sunrise.</em></h2>
+  <div class="visit-grid">
+    <div>
+      <div class="hours-row reveal" style="--rd:0.08s"><span class="d">Monday – Saturday</span><span class="t">5:30 AM – 10:00 PM</span></div>
+      <div class="hours-row reveal" style="--rd:0.14s"><span class="d">Sunday</span><span class="t">5:30 AM – 10:00 PM</span></div>
+      <p class="hours-note reveal" style="--rd:0.22s">Hours can shift on public holidays — check at the front desk.</p>
+      <div class="phones reveal" style="--rd:0.3s">
+        <a class="btn btn-yellow" href="tel:+917022038322"><span>70220 38322</span></a>
+        <a class="btn btn-ghost" href="tel:+918197868156"><span>81978 68156</span></a>
+      </div>
+    </div>
+    <div class="address-card reveal" style="--rd:0.16s">
+      <img class="badge" src="assets/logo.png" alt="">
+      <h3>Whey Fitness Gym</h3>
+      <p>Ebenezer Church Road, Silicon Town<br>Doddanagamangala Village, Electronic City<br>Bengaluru, Karnataka 560100</p>
+      <div class="card-actions">
+        <a class="btn btn-yellow" href="https://maps.app.goo.gl/ykqkv6R22LHkrtc8A" target="_blank" rel="noopener"><span>Get Directions</span></a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/wheyfitness.fit/" target="_blank" rel="noopener"><span>Instagram</span></a>
+      </div>
+      <p class="micro">Directions open the gym's own Google Maps pin. Walk in any time in opening hours for a tour.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <a class="logo" href="#top" aria-label="Whey Fitness Gym — back to top">
+    <img src="assets/logo.png" alt="">
+    <b style="font-family:var(--display);font-weight:800;font-style:italic;font-size:18px;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink)">Whey <span style="color:var(--yellow)">Fitness</span></b>
+  </a>
+  <span>Get Fit · Stay Strong · Level Up</span>
+  <span>
+    <a class="ln" href="https://www.instagram.com/wheyfitness.fit/" target="_blank" rel="noopener">@wheyfitness.fit</a>
+    &nbsp;·&nbsp;
+    <a class="ln" href="https://maps.app.goo.gl/ykqkv6R22LHkrtc8A" target="_blank" rel="noopener">Google Maps</a>
+  </span>
+</footer>
+
+<script>
+(function () {
+  document.querySelectorAll(".appear").forEach(function (el) {
+    el.addEventListener("animationend", function () { el.classList.add("is-in"); }, { once: true });
+  });
+  var photo = document.querySelector(".hero-photo");
+  if (photo) photo.addEventListener("animationend", function () { photo.classList.add("is-in"); }, { once: true });
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      var any = false;
+      document.querySelectorAll(".appear").forEach(function (el) {
+        (el.getAnimations ? el.getAnimations() : []).forEach(function (a) {
+          if (a.playState === "running" || a.playState === "finished") any = true;
+        });
+      });
+      if (!any) {
+        document.querySelectorAll(".appear").forEach(function (el) { el.classList.add("is-in"); });
+        if (photo) photo.classList.add("is-in");
+      }
+    });
+  });
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-in"); });
+  }
+
+  var header = document.querySelector(".header");
+  var hdrQueued = false;
+  var updateHeader = function () {
+    hdrQueued = false;
+    header.classList.toggle("scrolled", window.scrollY > 40);
+  };
+  window.addEventListener("scroll", function () {
+    if (!hdrQueued) { hdrQueued = true; requestAnimationFrame(updateHeader); }
+  }, { passive: true });
+  updateHeader();
+
+  var navLinks = [].slice.call(document.querySelectorAll(".site-nav a"));
+  if ("IntersectionObserver" in window && navLinks.length) {
+    var setActive = function (id) {
+      navLinks.forEach(function (l) { l.classList.toggle("active", l.getAttribute("href") === "#" + id); });
+    };
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    ["programs", "floor", "offer", "visit"].forEach(function (id) {
+      var s = document.getElementById(id); if (s) spy.observe(s);
+    });
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) setActive("");
+    }, { threshold: 0.45 }).observe(document.querySelector(".hero"));
+  }
+
+  var burger = document.querySelector(".burger");
+  function closeMenu() {
+    document.body.classList.remove("menu-open");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", "Open menu");
+  }
+  burger.addEventListener("click", function () {
+    var open = document.body.classList.toggle("menu-open");
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  document.querySelectorAll(".site-nav a").forEach(function (a) { a.addEventListener("click", closeMenu); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
+  var mq = window.matchMedia("(min-width: 901px)");
+  (mq.addEventListener ? mq.addEventListener("change", onMq) : mq.addListener(onMq));
+  function onMq(e) { if (e.matches) closeMenu(); }
+})();
+</script>
+</body>
+</html>
