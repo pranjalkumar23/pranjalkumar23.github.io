@@ -121,6 +121,12 @@ h2 { font-size: clamp(34px, 4.2vw, 60px); line-height: 1.04; letter-spacing: -.0
 
 /* ---------- WALL ---------- */
 .tabs { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: rgba(0,0,0,.25); }
+.pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 24px; }
+.pager:empty { display: none; }
+.pager .pg { min-width: 34px; height: 34px; padding: 0 9px; border-radius: 999px; border: 1px solid var(--line2); background: rgba(0,0,0,.25); color: #cfcfd6; font: 500 12.5px var(--mono); cursor: pointer; transition: border-color .25s, background .25s, color .25s; }
+.pager .pg:hover:not(:disabled) { border-color: rgba(255,255,255,.4); color: #fff; }
+.pager .pg[aria-pressed="true"] { background: #fff; color: #0a0a0c; border-color: #fff; }
+.pager .pg:disabled { opacity: .35; cursor: default; }
 .tab { border: 0; background: none; padding: 8px 16px; border-radius: 999px; cursor: pointer; font-size: 14px; color: #c4c4ce; transition: background .25s, color .25s; }
 .tab b { font-weight: 400; color: var(--dim); margin-left: 5px; font-size: 12.5px; }
 .tab[aria-pressed="true"] { background: #fff; color: #0a0a0d; }
@@ -446,6 +452,7 @@ footer { padding: 80px 0 40px; }
           <div class="tabs rv" id="tabs" role="group" aria-label="Filter work by type"></div>
         </div>
         <div class="wall" id="wall"></div>
+        <div class="pager" id="pager" role="navigation" aria-label="More work"></div>
         <div class="wall-foot"><a class="btn sm" href="#contact"><span>Start from one of these</span><span class="tip"><svg class="i"><use href="#i-ar"/></svg></span></a></div>
       </div>
     </div>
@@ -721,16 +728,32 @@ const WALL = PROJECTS.filter(p => p.group === 'wall');
 const TABS = [['all', 'All'], ['realestate', 'Real estate'], ['fitness', 'Fitness & wellness'], ['local', 'Stays, food & services'], ['apps', 'Apps & AI']];
 const inTab = (p, k) => k === 'all' || (p.types || []).includes(k);
 let tab = 'all';
+const WALL_PER = 15;
+let wallPage = 0;
 function renderWall() {
   $('tabs').innerHTML = TABS.map(([k, l]) => `<button class="tab" data-k="${k}" aria-pressed="${tab === k}">${l}<b>${WALL.filter(p => inTab(p, k)).length}</b></button>`).join('');
   const list = WALL.filter(p => inTab(p, tab));
-  $('wall').innerHTML = list.map((p, i) => {
+  const pages = Math.max(1, Math.ceil(list.length / WALL_PER));
+  wallPage = Math.max(0, Math.min(wallPage, pages - 1));
+  const pageList = list.slice(wallPage * WALL_PER, (wallPage + 1) * WALL_PER);
+  $('pager').innerHTML = pages > 1 ? [
+    `<button class="pg" data-pg="prev" ${wallPage === 0 ? 'disabled' : ''} aria-label="Previous page">\u2039</button>`,
+    ...Array.from({ length: pages }, (_, n) => `<button class="pg" data-pg="${n}" aria-pressed="${n === wallPage}" aria-label="Page ${n + 1}">${n + 1}</button>`),
+    `<button class="pg" data-pg="next" ${wallPage === pages - 1 ? 'disabled' : ''} aria-label="Next page">\u203a</button>`
+  ].join('') : '';
+  $('wall').innerHTML = pageList.map((p, i) => {
     const pill = p.url ? `<span class="pill on"><i></i>Live</span>` : `<span class="pill">Demo on request</span>`;
     const href = p.url ? `href="${p.url}" target="_blank" rel="noopener"` : `href="${demoHref(p.t)}"`;
     return `<a class="tile" style="--i:${i}" ${href}><div class="th">${media(p)}${pill}</div><div class="meta"><span>${p.t}</span>${p.url ? ico('i-ne') : ''}</div><div class="cat">${p.cat}</div></a>`;
   }).join('');
 }
-$('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; tab = b.dataset.k; renderWall(); });
+$('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; tab = b.dataset.k; wallPage = 0; renderWall(); });
+$('pager').addEventListener('click', e => {
+  const b = e.target.closest('.pg'); if (!b || b.disabled) return;
+  wallPage = b.dataset.pg === 'prev' ? wallPage - 1 : b.dataset.pg === 'next' ? wallPage + 1 : +b.dataset.pg;
+  renderWall();
+  $('work').scrollIntoView({ behavior: 'smooth' });
+});
 renderWall();
 
 /* ---------- 3D accordion ---------- */
