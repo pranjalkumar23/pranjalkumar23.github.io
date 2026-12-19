@@ -7,7 +7,7 @@
 <meta name="description" content="Ivory Lane Dental Studio: unhurried, gentle dentistry in Indiranagar, Bengaluru. Check-ups, aligners, whitening, implants and children's dentistry. A concept build by Pranjal AI Studio.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ivory Lane Dental Studio — Indiranagar, Bengaluru">
-<meta property="og:description" content="Unhurried, gentle dentistry with a view. A concept website by Pranjal AI Studio.">
+<meta property="og:description" content="Unhurried, gentle dentistry in a calm, bright studio. A concept website by Pranjal AI Studio.">
 <meta property="og:url" content="https://www.pranjal.ai/ivory-lane-dental/">
 <meta property="og:image" content="https://www.pranjal.ai/ivory-lane-dental/assets/share-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -196,7 +196,7 @@ footer a{color:var(--ink);font-weight:600}
 <div class="hero">
  <svg class="flow" id="flow" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 760C260 700 420 880 720 700S1160 420 1500 300" stroke-width="2.4" opacity=".8"/><path d="M-40 640C240 560 460 760 760 560S1180 300 1500 150" stroke-width="1.4" opacity=".7"/><path d="M-40 840C300 800 520 900 820 780S1200 560 1500 460" stroke-width="3.6" opacity=".6"/><path d="M-40 500C200 440 480 620 800 420S1220 180 1500 40" stroke-width="1.2" opacity=".75"/><path d="M-40 380C260 300 520 480 860 280S1260 60 1500 -40" stroke-width="2" opacity=".6"/><path d="M200 940C420 800 640 880 900 700S1300 640 1500 560" stroke-width="1.6" opacity=".7"/></svg>
  <div class="stage">
-  <h1 class="word" id="word" aria-label="Ivory Lane Dental Studio"><span class="w" id="w1" aria-hidden="true">Ivory</span><span class="pill" id="pill"><img src="assets/hero.jpg" alt="Bright treatment room at Ivory Lane Dental Studio with a dental chair beside a wide window" fetchpriority="high"><span class="hair" id="hair"></span></span><span class="w" id="w2" aria-hidden="true">Lane</span></h1>
+  <h1 class="word" id="word" aria-label="Ivory Lane Dental Studio"><span class="w" id="w1" aria-hidden="true">Ivory</span><span class="pill" id="pill"><img src="assets/hero.jpg" alt="Bright treatment room at Ivory Lane Dental Studio with a coral dental chair and warm oak floor" fetchpriority="high"><span class="hair" id="hair"></span></span><span class="w" id="w2" aria-hidden="true">Lane</span></h1>
  </div>
  <div class="hfoot" id="hfoot">
   <p>Dentistry that takes its time. Forty-five-minute appointments in a quiet, bright room in Indiranagar, Bengaluru. First visit: check-up and clean from ₹1,500.</p>
@@ -323,6 +323,7 @@ footer a{color:var(--ink);font-weight:600}
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){flow.style.opacity=1;hair.style.display='none';return}
   var mob=matchMedia('(max-width:900px)').matches,prop=mob?'height':'width',cs=getComputedStyle(pill);
   var fin=parseFloat(cs[prop]),fs=parseFloat(getComputedStyle(document.getElementById('word')).fontSize);
+  if(!fin||!isFinite(fin)||!fs){flow.style.opacity=1;hair.style.display='none';return}
   var D=2100,o={duration:D,fill:'both'};
   var E1='cubic-bezier(.5,0,.3,1)',E2='cubic-bezier(.45,0,.3,1)',E3='cubic-bezier(.4,0,.2,1)';
   var circ=mob?fin*.55:1.05*fs;
@@ -336,6 +337,7 @@ footer a{color:var(--ink);font-weight:600}
   hdr.animate([{transform:'translateY(-140%)'},{transform:'translateY(-140%)',offset:.5},{transform:'none',offset:.86},{transform:'none'}],{duration:D,fill:'both',easing:'cubic-bezier(.2,.8,.2,1)'});
   ft.animate([{transform:'translateY(160%)',opacity:0},{transform:'translateY(160%)',opacity:0,offset:.52},{transform:'none',opacity:1,offset:.9},{transform:'none',opacity:1}],{duration:D,fill:'both',easing:'cubic-bezier(.2,.8,.2,1)'});
   rule.animate([{transform:'scaleX(0)'},{transform:'scaleX(0)',offset:.4},{transform:'scaleX(1)',offset:.95},{transform:'scaleX(1)'}],{duration:D,fill:'both'});
+  setTimeout(function(){pill.getAnimations().forEach(function(a){a.cancel()});hair.style.display='none'},D+150);
  })();
  // shade guide
  var D=[
