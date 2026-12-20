@@ -140,6 +140,9 @@ h2 { font-size: clamp(34px, 4.2vw, 60px); line-height: 1.04; letter-spacing: -.0
 .tile:hover .th img { transform: scale(1.06); }
 .tile .pill { position: absolute; top: 9px; right: 9px; display: flex; gap: 5px; align-items: center; padding: 4px 9px; border-radius: 999px; background: rgba(8,8,10,.72); backdrop-filter: blur(6px); font: 500 10.5px var(--mono); color: #e4e4ea; letter-spacing: .03em; }
 .tile .pill.on i { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
+.tile .pill.new { right: auto; left: 9px; background: var(--grad); color: #07070b; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; animation: newPulse 2.4s ease-in-out infinite; }
+@keyframes newPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(95,208,245,.45); } 50% { box-shadow: 0 0 0 6px rgba(95,208,245,0); } }
+@media (prefers-reduced-motion: reduce) { .tile .pill.new { animation: none; } }
 .tile .meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 11px; font-size: 14.5px; font-weight: 500; }
 .tile .meta svg { color: var(--a3); opacity: .8; }
 .tile .cat { color: var(--muted); font-size: 13.5px; margin-top: 1px; }
@@ -634,7 +637,9 @@ const SITE = {
 /* ================= PROJECTS =================
    group: 'wall' (design wall) | '3d' (accordion) | 'app' (AI/web apps)
    kind: 'client' | 'product' | 'concept'
-   img: file in shots/ (missing files fall back to a typographic tile) */
+   img: file in shots/ (missing files fall back to a typographic tile)
+   launched: 'YYYY-MM-DD' go-live date — wall sorts newest first; tiles launched
+   today (visitor's local date) get a "New launch" tag automatically */
 const PROJECTS = [
   { t: 'KILN', cat: 'Strength gym', group: 'wall', types: ['fitness'], kind: 'concept', img: 'kiln', url: 'https://www.pranjal.ai/kiln/' },
   { t: 'VOLT Fitness', cat: 'Neighbourhood gym', group: 'wall', types: ['fitness'], kind: 'concept', img: 'volt', url: 'https://www.pranjal.ai/volt-fitness/' },
@@ -649,9 +654,9 @@ const PROJECTS = [
   { t: 'Stagehand', cat: 'AI room staging', group: 'wall', types: ['apps'], kind: 'product', img: 'stagehand', hue: ['#2b2420', '#e9d3b4'] },
   { t: 'VibeScape', cat: 'Mood → art card', group: 'wall', types: ['apps'], kind: 'product', img: 'vibescape', hue: ['#3a1a6b', '#ff7ac8'] },
   { t: 'Competitor Screener', cat: 'Market data', group: 'wall', types: ['apps'], kind: 'product', img: 'competitor', url: 'https://competitor.pranjal.ai/' },
-  { t: 'Ivory Lane Dental', cat: 'Dental clinic', group: 'wall', types: ['health'], kind: 'concept', img: 'ivory-lane-dental', url: 'https://www.pranjal.ai/ivory-lane-dental/' },
-  { t: 'The Marigold Hour', cat: 'Wedding planner', group: 'wall', types: ['events'], kind: 'concept', img: 'marigold-hour', url: 'https://www.pranjal.ai/marigold-hour/' },
-  { t: 'Thirteen Keys', cat: 'Boutique hotel', group: 'wall', types: ['local'], kind: 'concept', img: 'thirteen-keys', url: 'https://www.pranjal.ai/thirteen-keys/' },
+  { t: 'Ivory Lane Dental', cat: 'Dental clinic', group: 'wall', types: ['health'], kind: 'concept', img: 'ivory-lane-dental', url: 'https://www.pranjal.ai/ivory-lane-dental/', launched: '2026-12-19' },
+  { t: 'The Marigold Hour', cat: 'Wedding planner', group: 'wall', types: ['events'], kind: 'concept', img: 'marigold-hour', url: 'https://www.pranjal.ai/marigold-hour/', launched: '2026-12-20' },
+  { t: 'Thirteen Keys', cat: 'Boutique hotel', group: 'wall', types: ['local'], kind: 'concept', img: 'thirteen-keys', url: 'https://www.pranjal.ai/thirteen-keys/', launched: '2026-12-20' },
 
   { t: 'Chess Realms', cat: '3D game', group: '3d', kind: 'concept', img: null, hue: ['#2a1606', '#f0c060'], d: 'A playable 3D chess game in Three.js where every piece is a character and every capture is a signature power.' },
   { t: 'Fiber → Iris', cat: 'Scroll morph', group: '3d', kind: 'concept', img: 'iris', d: 'Thousands of fiber-optic strands that fold into a living iris as you scroll. Pure WebGL, no video.' },
@@ -727,7 +732,8 @@ const media = (p, cls = '') => p.svg ? ART[p.svg] : p.img ? `<img src="shots/${p
 const demoHref = t => `#contact" data-demo="${t}`;
 
 /* ---------- wall ---------- */
-const WALL = PROJECTS.filter(p => p.group === 'wall');
+const WALL = PROJECTS.filter(p => p.group === 'wall').sort((a, b) => (b.launched || '').localeCompare(a.launched || ''));
+const TODAY_ISO = new Date().toLocaleDateString('en-CA');
 const TABS = [['all', 'All'], ['realestate', 'Real estate'], ['fitness', 'Fitness & wellness'], ['health', 'Healthcare'], ['beauty', 'Beauty & style'], ['events', 'Weddings & events'], ['education', 'Education & kids'], ['pets', 'Pets'], ['retail', 'Retail & craft'], ['local', 'Stays, food & services'], ['apps', 'Apps & AI']];
 const inTab = (p, k) => k === 'all' || (p.types || []).includes(k);
 let tab = 'all';
@@ -746,8 +752,9 @@ function renderWall() {
   ].join('') : '';
   $('wall').innerHTML = pageList.map((p, i) => {
     const pill = p.url ? `<span class="pill on"><i></i>Live</span>` : `<span class="pill">Demo on request</span>`;
+    const newTag = p.launched === TODAY_ISO ? `<span class="pill new">New launch</span>` : '';
     const href = p.url ? `href="${p.url}" target="_blank" rel="noopener"` : `href="${demoHref(p.t)}"`;
-    return `<a class="tile" style="--i:${i}" ${href}><div class="th">${media(p)}${pill}</div><div class="meta"><span>${p.t}</span>${p.url ? ico('i-ne') : ''}</div><div class="cat">${p.cat}</div></a>`;
+    return `<a class="tile" style="--i:${i}" ${href}><div class="th">${media(p)}${pill}${newTag}</div><div class="meta"><span>${p.t}</span>${p.url ? ico('i-ne') : ''}</div><div class="cat">${p.cat}</div></a>`;
   }).join('');
 }
 $('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; tab = b.dataset.k; wallPage = 0; renderWall(); });
