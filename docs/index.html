@@ -649,8 +649,8 @@ const PROJECTS = [
   { t: 'Stagehand', cat: 'AI room staging', group: 'wall', types: ['apps'], kind: 'product', img: 'stagehand', hue: ['#2b2420', '#e9d3b4'] },
   { t: 'VibeScape', cat: 'Mood → art card', group: 'wall', types: ['apps'], kind: 'product', img: 'vibescape', hue: ['#3a1a6b', '#ff7ac8'] },
   { t: 'Competitor Screener', cat: 'Market data', group: 'wall', types: ['apps'], kind: 'product', img: 'competitor', url: 'https://competitor.pranjal.ai/' },
-  { t: 'Ivory Lane Dental', cat: 'Dental clinic', group: 'wall', types: ['local'], kind: 'concept', img: 'ivory-lane-dental', url: 'https://www.pranjal.ai/ivory-lane-dental/' },
-  { t: 'The Marigold Hour', cat: 'Wedding planner', group: 'wall', types: ['local'], kind: 'concept', img: 'marigold-hour', url: 'https://www.pranjal.ai/marigold-hour/' },
+  { t: 'Ivory Lane Dental', cat: 'Dental clinic', group: 'wall', types: ['health'], kind: 'concept', img: 'ivory-lane-dental', url: 'https://www.pranjal.ai/ivory-lane-dental/' },
+  { t: 'The Marigold Hour', cat: 'Wedding planner', group: 'wall', types: ['events'], kind: 'concept', img: 'marigold-hour', url: 'https://www.pranjal.ai/marigold-hour/' },
 
   { t: 'Chess Realms', cat: '3D game', group: '3d', kind: 'concept', img: null, hue: ['#2a1606', '#f0c060'], d: 'A playable 3D chess game in Three.js where every piece is a character and every capture is a signature power.' },
   { t: 'Fiber → Iris', cat: 'Scroll morph', group: '3d', kind: 'concept', img: 'iris', d: 'Thousands of fiber-optic strands that fold into a living iris as you scroll. Pure WebGL, no video.' },
@@ -727,13 +727,13 @@ const demoHref = t => `#contact" data-demo="${t}`;
 
 /* ---------- wall ---------- */
 const WALL = PROJECTS.filter(p => p.group === 'wall');
-const TABS = [['all', 'All'], ['realestate', 'Real estate'], ['fitness', 'Fitness & wellness'], ['local', 'Stays, food & services'], ['apps', 'Apps & AI']];
+const TABS = [['all', 'All'], ['realestate', 'Real estate'], ['fitness', 'Fitness & wellness'], ['health', 'Healthcare'], ['beauty', 'Beauty & style'], ['events', 'Weddings & events'], ['education', 'Education & kids'], ['pets', 'Pets'], ['retail', 'Retail & craft'], ['local', 'Stays, food & services'], ['apps', 'Apps & AI']];
 const inTab = (p, k) => k === 'all' || (p.types || []).includes(k);
 let tab = 'all';
 const WALL_PER = 15;
 let wallPage = 0;
 function renderWall() {
-  $('tabs').innerHTML = TABS.map(([k, l]) => `<button class="tab" data-k="${k}" aria-pressed="${tab === k}">${l}<b>${WALL.filter(p => inTab(p, k)).length}</b></button>`).join('');
+  $('tabs').innerHTML = TABS.filter(([k]) => k === 'all' || WALL.some(p => inTab(p, k))).map(([k, l]) => `<button class="tab" data-k="${k}" aria-pressed="${tab === k}">${l}<b>${WALL.filter(p => inTab(p, k)).length}</b></button>`).join('');
   const list = WALL.filter(p => inTab(p, tab));
   const pages = Math.max(1, Math.ceil(list.length / WALL_PER));
   wallPage = Math.max(0, Math.min(wallPage, pages - 1));
