@@ -168,7 +168,7 @@ footer a{color:var(--ink);font-weight:600}
  .burger{display:block}
  .shade-grid,.people,.step-grid,.visit-grid{grid-template-columns:1fr}
  .fgs{grid-template-columns:1fr 1fr}.nav{max-height:calc(100svh - 68px);overflow-y:auto;transition:transform .4s,visibility 0s .4s}.nav.open{transition:transform .4s,visibility 0s}.nav .btn{border-bottom:0}
- .dock{display:flex;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));gap:10px;z-index:40}.dock .btn{flex:1;justify-content:center;min-height:52px;box-shadow:0 10px 30px -10px rgba(16,48,46,.5)}.dock .btn.ghost{background:var(--paper);flex:.6}.dock .btn.ghost:hover{color:var(--paper)}
+ .dock{display:flex;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));gap:10px;z-index:40;transform:translateY(calc(100% + 24px));transition:transform .45s cubic-bezier(.2,.8,.2,1)}.dock.show{transform:none}.dock .btn{flex:1;justify-content:center;min-height:52px;box-shadow:0 10px 30px -10px rgba(16,48,46,.5)}.dock .btn.ghost{background:var(--paper);flex:.6}.dock .btn.ghost:hover{color:var(--paper)}
  footer{padding-bottom:96px}.card{min-height:0;padding:24px}.head{margin-bottom:34px}.eyebrow{font-size:.78rem}.sw span{font-size:.85rem}.from,.facts span{font-size:.9rem}
  .word{--fs:min(30vw,14vh);flex-direction:column;gap:.03em}
  .word .w{text-align:center}
@@ -327,6 +327,9 @@ footer a{color:var(--ink);font-weight:600}
  // reveal
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
  document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+ // bottom dock appears only once the hero CTA has scrolled away
+ var dock=document.querySelector('.dock'),hf=document.getElementById('hfoot');
+ if(dock&&hf){var dio=new IntersectionObserver(function(es){dock.classList.toggle('show',!es[0].isIntersecting)},{rootMargin:'-60px 0px 0px 0px'});dio.observe(hf)}
 
  // hero pill reveal
  (function(){
