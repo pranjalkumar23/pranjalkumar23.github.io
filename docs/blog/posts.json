@@ -1,0 +1,72 @@
+{
+  "posts": [
+    {
+      "slug": "asi-is-a-gradient",
+      "title": "ASI Isn't an Event. It's a Gradient.",
+      "date": "2026-12-20",
+      "tags": [
+        "AI",
+        "ASI",
+        "Singularity"
+      ],
+      "category": "AI · ASI",
+      "minutes": 6,
+      "image": "img/asi-gradient.webp",
+      "image_source": "pixabay.com/photos/8229552",
+      "excerpt": "Superintelligence won't arrive with a press release. It arrives one delegated decision at a time.",
+      "cat": "ai",
+      "image_alt": "A human face rendered as woven threads of light"
+    },
+    {
+      "slug": "when-agents-write-the-code",
+      "title": "When Agents Write the Code, What's Left for the Team?",
+      "date": "2026-12-20",
+      "tags": [
+        "Software",
+        "AI agents",
+        "Engineering"
+      ],
+      "category": "Software",
+      "minutes": 6,
+      "image": "img/agentic-teams.webp",
+      "image_source": "pixabay.com/photos/933392",
+      "excerpt": "Software teams aren't disappearing — they're inverting. Review becomes the craft.",
+      "cat": "software",
+      "image_alt": "A dark code editor with amber syntax highlighting"
+    },
+    {
+      "slug": "saas-pricing-after-seats",
+      "title": "The Seat Is Dying: How AI Agents Break SaaS Pricing",
+      "date": "2026-12-20",
+      "tags": [
+        "SaaS",
+        "Pricing",
+        "AI agents"
+      ],
+      "category": "SaaS",
+      "minutes": 5,
+      "image": "img/saas-pricing.webp",
+      "image_source": "pixabay.com/photos/8598424",
+      "excerpt": "Per-seat pricing assumed the user is a human. Agents void that bet.",
+      "cat": "saas",
+      "image_alt": "A glowing cloud suspended inside a glass case"
+    },
+    {
+      "slug": "the-one-person-startup",
+      "title": "The One-Person Startup Is Finally Real (With One Catch)",
+      "date": "2026-12-20",
+      "tags": [
+        "Startups",
+        "Solo founders",
+        "AI"
+      ],
+      "category": "Startups",
+      "minutes": 5,
+      "image": "img/one-person-startup.webp",
+      "image_source": "pixabay.com/photos/593353",
+      "excerpt": "Agents removed the need for hands, not the need for error correction on the founder.",
+      "cat": "startups",
+      "image_alt": "A founder working alone on a laptop before a whiteboard"
+    }
+  ]
+}

@@ -364,8 +364,11 @@ footer { padding: 80px 0 40px; }
   .app { grid-template-columns: minmax(0, 1fr); }
   .small-apps { grid-template-columns: repeat(2, 1fr); }
   .hc { grid-template-columns: 1fr; }
-  .links a { padding: 8px 11px; font-size: 14px; }
+  .links a { padding: 8px 10px; font-size: 13.5px; }
   .nav-r { gap: 8px; }
+}
+@media (max-width: 1120px) {
+  .nav-r .btn[data-wa] { display: none; }
 }
 @media (max-width: 960px) {
   .links, .nav-r .btn { display: none; }
@@ -450,7 +453,7 @@ footer { padding: 80px 0 40px; }
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Pranjal AI Studio home"><img class="logo-mark" src="brand/logo-256.png" width="34" height="34" alt="">Pranjal<span>&nbsp;AI&nbsp;</span>Studio</a>
     <nav class="links" id="links" aria-label="Main">
-      <a href="#work">Work</a><a href="#motion">3D</a><a href="#apps">AI apps</a><a href="#clients">Clients</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      <a href="#work">Work</a><a href="#motion">3D</a><a href="#apps">AI apps</a><a href="#clients">Clients</a><a href="#process">Process</a><a href="blog/">Blog</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
     </nav>
     <div class="nav-r">
       <a class="btn sm" data-wa href="#"><span>WhatsApp</span><span class="tip"><svg class="i"><use href="#i-wa"/></svg></span></a>
@@ -653,7 +656,7 @@ footer { padding: 80px 0 40px; }
       <div><a class="logo" href="#top" style="display:flex"><img class="logo-mark" src="brand/logo-256.png" width="34" height="34" alt="">Pranjal<span>&nbsp;AI&nbsp;</span>Studio</a><p>Websites, web apps and AI features for businesses and startups. Based in Bengaluru, working with clients anywhere.</p></div>
       <div><h4>Work</h4><a href="#work">Websites</a><a href="#motion">3D and motion</a><a href="#apps">AI apps</a><a href="#clients">Client work</a></div>
       <div><h4>For your business</h4><a href="/websites-for-gyms/">Websites for gyms</a><a href="/websites-for-clinics/">Websites for clinics</a><a href="/websites-for-hotels-restaurants/">Websites for hotels &amp; restaurants</a></div>
-      <div><h4>Studio</h4><a href="#process">Process</a><a href="#hood">How we build</a><a href="#faq">FAQ</a></div>
+      <div><h4>Studio</h4><a href="#process">Process</a><a href="#hood">How we build</a><a href="blog/">Blog</a><a href="#faq">FAQ</a></div>
       <div><h4>Contact</h4><a href="#contact">Start a project</a><a data-wa href="#">WhatsApp</a><a data-mail href="#"><span data-mail-text>Email</span></a></div>
     </div>
     <div class="fsites">

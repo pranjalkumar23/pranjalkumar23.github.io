@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog — Pranjal AI Studio | Daily notes on AI, SaaS and startups</title>
+<meta name="description" content="Daily writing from Pranjal AI Studio on artificial intelligence, ASI and the singularity, software engineering with agents, SaaS and startups. Four new posts every day.">
+<link rel="canonical" href="https://www.pranjal.ai/blog/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pranjal AI Studio Blog — Daily notes on AI, SaaS and startups">
+<meta property="og:description" content="Daily writing on AI, ASI, software, SaaS and startups from a studio that builds with agents every day.">
+<meta property="og:url" content="https://www.pranjal.ai/blog/">
+<meta property="og:image" content="https://www.pranjal.ai/blog/img/asi-gradient.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050507">
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<style>
+/* index-only: filter bar + load more */
+.fbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 26px; }
+.fbar button { border: 1px solid var(--line); background: rgba(255,255,255,.02); color: #c9c9d2; border-radius: 999px; padding: 9px 18px; font-size: 14px; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+.fbar button:hover { background: rgba(255,255,255,.06); color: #fff; }
+.fbar button.on { background: #fff; color: #0a0a0c; border-color: #fff; }
+.fbar .n { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-left: 6px; }
+.loadwrap { display: flex; justify-content: center; padding: 8px 0 90px; }
+.loadwrap[hidden], .empty[hidden] { display: none; }
+.loadwrap button { border: 1px solid var(--line2); background: rgba(255,255,255,.02); color: #e8e8ee; border-radius: 999px; padding: 13px 28px; font-size: 14.5px; cursor: pointer; transition: border-color .25s, background .25s; }
+.loadwrap button:hover { border-color: rgba(255,255,255,.3); background: rgba(255,255,255,.05); }
+.empty { color: var(--dim); padding: 30px 0 90px; font-size: 15px; }
+.grid { padding-bottom: 30px; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Blog","name":"Pranjal AI Studio Blog","url":"https://www.pranjal.ai/blog/","description":"Daily notes on AI, ASI, software, SaaS and startups.","publisher":{"@type":"Organization","name":"Pranjal AI Studio","logo":{"@type":"ImageObject","url":"https://www.pranjal.ai/brand/logo-256.png"}}}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Pranjal AI Studio home"><img class="logo-mark" src="/brand/logo-256.png" width="34" height="34" alt="">Pranjal<span>&nbsp;AI&nbsp;</span>Studio</a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="/#work">Work</a><a href="/#motion">3D</a><a href="/#apps">AI apps</a><a class="on" href="/blog/">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn sm w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="bhead wrap">
+    <span class="kick"><i></i>The studio blog</span>
+    <h1>Daily notes on <span class="g">AI, software and startups</span></h1>
+    <p>What we're learning while building with AI agents every day — superintelligence, SaaS, engineering, and the companies being built on top of it all. Four new posts daily.</p>
+  </section>
+
+  <section class="wrap">
+    <div class="fbar" id="fbar" role="tablist" aria-label="Filter posts by topic"></div>
+    <div id="list" aria-live="polite"></div>
+    <div class="loadwrap" id="loadwrap" hidden><button id="loadBtn">Load more posts</button></div>
+    <p class="empty" id="empty" hidden>No posts in this topic yet — check back tomorrow.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap fbot">
+    <span>© 2026 Pranjal AI Studio · Bengaluru, India</span>
+    <span><a href="/#work">Work</a> · <a href="/#contact">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>8),{passive:true});nav.classList.toggle('solid',scrollY>8);
+const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+
+/* ---------- data-driven post list ----------
+   Posts live in /blog/posts.json (newest first). The daily pipeline only
+   prepends entries there; this page renders, filters and paginates them. */
+const CATS = { all: 'All posts', ai: 'AI & ASI', software: 'Software', saas: 'SaaS', startups: 'Startups' };
+const PER_PAGE = 12;
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let POSTS = [], filter = 'all', shown = 0;
+
+const fmt = d => { const [y,m,dd] = d.split('-'); return `${+dd} ${MONTHS[+m-1]} ${y}`; };
+const fmtLong = d => { const [y,m,dd] = d.split('-'); return `${+dd} ${new Date(+y,+m-1,1).toLocaleString('en',{month:'long'})} ${y}`; };
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+function cardHTML(p, feat) {
+  return `<a class="card${feat ? ' feat' : ''}" href="/blog/${p.slug}/">
+    <div class="im"><img src="/blog/${p.image}" alt="${esc(p.image_alt || p.title)}" loading="${feat ? 'eager' : 'lazy'}"></div>
+    <div class="bd">
+      <div class="meta"><b>${esc(p.category)}</b><span>·</span><span>${fmt(p.date)}</span><span>·</span><span>${p.minutes} min</span></div>
+      <h2>${esc(p.title)}</h2>
+      <p>${esc(p.excerpt)}</p>
+      <span class="more">Read the post →</span>
+    </div>
+  </a>`;
+}
+
+function render(reset) {
+  const list = document.getElementById('list');
+  if (reset) { list.innerHTML = ''; shown = 0; }
+  const pool = filter === 'all' ? POSTS : POSTS.filter(p => p.cat === filter);
+  const batch = pool.slice(shown, shown + PER_PAGE);
+  let lastDay = shown > 0 ? pool[shown - 1].date : null;
+  let grid = (list.lastElementChild && list.lastElementChild.classList.contains('grid')) ? list.lastElementChild : null;
+  batch.forEach((p, i) => {
+    if (p.date !== lastDay) {
+      const bar = document.createElement('div'); bar.className = 'daybar'; bar.textContent = fmtLong(p.date); list.appendChild(bar);
+      grid = document.createElement('div'); grid.className = 'grid'; list.appendChild(grid);
+      lastDay = p.date;
+    }
+    grid.insertAdjacentHTML('beforeend', cardHTML(p, filter === 'all' && shown === 0 && i === 0));
+  });
+  shown += batch.length;
+  document.getElementById('loadwrap').hidden = shown >= pool.length;
+  document.getElementById('empty').hidden = pool.length > 0;
+}
+
+function setFilter(key, push) {
+  filter = key;
+  document.querySelectorAll('#fbar button').forEach(b => b.classList.toggle('on', b.dataset.k === key));
+  if (push) history.replaceState(null, '', key === 'all' ? '/blog/' : '#' + key);
+  render(true);
+}
+
+function buildBar() {
+  const bar = document.getElementById('fbar');
+  bar.innerHTML = Object.entries(CATS).map(([k, label]) => {
+    const n = k === 'all' ? POSTS.length : POSTS.filter(p => p.cat === k).length;
+    return `<button role="tab" data-k="${k}">${label}<span class="n">${n}</span></button>`;
+  }).join('');
+  bar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.k, true); });
+}
+
+fetch('/blog/posts.json').then(r => r.json()).then(data => {
+  POSTS = data.posts; // newest first
+  buildBar();
+  const h = location.hash.replace('#', '');
+  setFilter(CATS[h] && h !== 'all' ? h : 'all', false);
+});
+document.getElementById('loadBtn').addEventListener('click', () => render(false));
+</script>
+</body>
+</html>

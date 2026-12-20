@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Agents Write the Code, What's Left for the Team? — Pranjal AI Studio Blog</title>
+<meta name="description" content="AI agents now carry tickets from description to pull request. Software teams aren't disappearing — they're inverting. What engineering looks like when review, not typing, is the job.">
+<link rel="canonical" href="https://www.pranjal.ai/blog/when-agents-write-the-code/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="When Agents Write the Code, What's Left for the Team?">
+<meta property="og:description" content="Software teams aren't disappearing — they're inverting. What engineering looks like when review, not typing, is the job.">
+<meta property="og:url" content="https://www.pranjal.ai/blog/when-agents-write-the-code/">
+<meta property="og:image" content="https://www.pranjal.ai/blog/img/agentic-teams.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050507">
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"When Agents Write the Code, What's Left for the Team?","description":"Software teams aren't disappearing — they're inverting. What engineering looks like when review, not typing, is the job.","image":"https://www.pranjal.ai/blog/img/agentic-teams.webp","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Person","name":"Pranjal Kumar","url":"https://www.pranjal.ai/"},"publisher":{"@type":"Organization","name":"Pranjal AI Studio","logo":{"@type":"ImageObject","url":"https://www.pranjal.ai/brand/logo-256.png"}},"mainEntityOfPage":"https://www.pranjal.ai/blog/when-agents-write-the-code/"}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Pranjal AI Studio home"><img class="logo-mark" src="/brand/logo-256.png" width="34" height="34" alt="">Pranjal<span>&nbsp;AI&nbsp;</span>Studio</a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="/#work">Work</a><a href="/#motion">3D</a><a href="/#apps">AI apps</a><a class="on" href="/blog/">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn sm w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="art wrap">
+    <div class="crumbs"><a href="/blog/">Blog</a><span>/</span><span>Software</span></div>
+    <div class="tags"><span>Software</span><span>AI agents</span><span>Engineering</span></div>
+    <h1>When Agents Write the Code, What's Left for the Team?</h1>
+    <div class="byline">
+      <span>Pranjal Kumar</span><span class="dot"></span>
+      <time datetime="2026-12-20">20 December 2026</time><span class="dot"></span>
+      <span>6 min read</span>
+    </div>
+    <figure class="hero-im">
+      <img src="/blog/img/agentic-teams.webp" width="1280" height="853" alt="A dark code editor with amber syntax highlighting, photographed at an angle">
+      <figcaption>Photo via Pixabay — free licence, no attribution required</figcaption>
+    </figure>
+
+    <div class="body">
+      <p>There's a moment every engineering team hits with coding agents, usually a few weeks in. Someone files a ticket, assigns it to an agent out of curiosity, and gets back a pull request that is… fine. Tests pass. Style matches. The edge case in the description is handled. And a slightly uncomfortable silence settles over the standup, because nobody is sure what the ticket pipeline is <em>for</em> anymore.</p>
+      <p>I build software for clients with these tools daily — most of our studio's output is agent-written and human-directed — so I want to describe what actually changes, as opposed to what the panic takes and the hype takes say changes.</p>
+
+      <h2>The team inverts</h2>
+      <p>A traditional team is shaped like a funnel: a few people decide what to build, and most people build it. Typing was the bottleneck, so headcount sat at the bottom of the funnel.</p>
+      <p>Agents remove the typing bottleneck, and the funnel flips. <strong>Deciding what to build, and verifying it was built correctly, become the whole job.</strong> The expensive skills move to the edges: upstream into problem definition — writing the brief an agent can't misread — and downstream into review, where someone with taste and context looks at working code and asks the only question that matters: is this the <em>right</em> working code?</p>
+      <blockquote>The agent is a brilliant contractor with no memory of your company and no stake in your future. Everything it lacks is the job description now.</blockquote>
+      <p>Notice what didn't disappear: responsibility. A human still owns every line that ships. What disappeared is the comfortable overlap between effort and ownership — you can no longer measure contribution by who typed the most.</p>
+
+      <h2>Three roles that get sharper, not softer</h2>
+      <p><strong>The architect gets sharper.</strong> Agents are spectacular at local correctness and mediocre at global coherence. They'll solve the ticket in front of them in a way that quietly fights the design decision made three months ago. Someone has to hold the whole system in their head — its invariants, its direction, the reasons behind its weirdness. That person's leverage has never been higher, because their decisions now propagate through an unlimited workforce.</p>
+      <p><strong>The reviewer becomes a discipline of its own.</strong> Reviewing human code, you lean on trust: you know the author, you know what they're careful about. Reviewing agent code, the volume is higher and the trust prior is flat — confident style tells you nothing. Good teams are responding the way good teams always respond to a new risk surface: with structure. Review checklists. Risk-tiered scrutiny (auth code gets adversarial review; copy changes get a skim). Agents reviewing agents, with humans auditing the disagreements.</p>
+      <p><strong>The junior role changes most, and it isn't eliminated — it's redefined.</strong> The old deal was: juniors do the simple tickets, and simple tickets teach them the system. Agents took the simple tickets. The new deal has to be explicit apprenticeship — juniors directing agents from day one, learning to read code deeply precisely because they'll rarely be the ones writing it from scratch. Teams that instead stop hiring juniors are eating their seed corn, and in five years they'll have nobody who can supervise anything.</p>
+
+      <h2>What we've learned shipping this way</h2>
+      <p>Some ground truth from a studio where this isn't theoretical:</p>
+      <ul>
+        <li><strong>The brief is the codebase now.</strong> Ambiguity you'd have resolved in a hallway chat becomes an agent's confident wrong guess. Writing precise, testable descriptions of intent is the highest-ROI skill on the team.</li>
+        <li><strong>Tests moved from virtue to infrastructure.</strong> A strong test suite is what lets you accept agent work at speed. Teams with weak tests don't get slower with agents — they get faster at producing things they can't trust, which is worse.</li>
+        <li><strong>Small batches beat big ones even harder.</strong> A 200-line agent PR gets genuinely reviewed. A 3,000-line one gets skimmed and rubber-stamped. The discipline is choosing to stay reviewable when generation is free.</li>
+        <li><strong>Someone must own "no."</strong> Agents never push back on a bad idea; they build it beautifully. The scarcest contribution in an agentic team is the person who reads the ticket and says: we shouldn't do this at all.</li>
+      </ul>
+
+      <h2>The honest outlook</h2>
+      <p>Will teams get smaller? Many already have — not through drama, but through attrition that never gets backfilled. A team of four with good agents now outruns last year's team of ten. But the demand side moved too: software that was never economical to build — for the dentist, the wedding planner, the three-person logistics firm — is suddenly viable at a price they can pay. The backlog of the world is much deeper than the backlog of your company.</p>
+      <p>The craft isn't dying. The part of the craft that was transcription is dying. What's left — judgment, architecture, taste, responsibility — was always the hard part. Now it's the only part.</p>
+    </div>
+
+    <div class="pfoot">
+      <div class="cta">
+        <div>
+          <h3>Want software built this way?</h3>
+          <p>Agent-fast, human-reviewed. Websites, web apps and AI features — free first call, one written quote.</p>
+        </div>
+        <a class="btn w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      </div>
+      <div class="nextprev">
+        <a href="/blog/asi-is-a-gradient/">← ASI Isn't an Event</a>
+        <a href="/blog/saas-pricing-after-seats/">Next: The Seat Is Dying →</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap fbot">
+    <span>© 2026 Pranjal AI Studio · Bengaluru, India</span>
+    <span><a href="/blog/">Blog</a> · <a href="/#work">Work</a> · <a href="/#contact">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>8),{passive:true});nav.classList.toggle('solid',scrollY>8);
+const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+</script>
+</body>
+</html>
