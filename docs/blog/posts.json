@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "legible-codebases-for-agents",
+      "title": "Make the Codebase Legible: The Cleverest Code Is Now a Liability",
+      "date": "2026-12-22",
+      "tags": [
+        "Software",
+        "Agents",
+        "Engineering"
+      ],
+      "category": "Software · Agents",
+      "minutes": 6,
+      "image": "img/legible-codebases-for-agents.webp",
+      "image_source": "pixabay.com/photos/4688477",
+      "excerpt": "Agents read your repo before they edit it. Clever code is now a liability; legibility is the virtue.",
+      "cat": "software",
+      "image_alt": "A dim futuristic corridor lined with labelled equipment panels, warning signs and glowing indicator lights"
+    },
+    {
       "slug": "agents-need-receipts",
       "title": "Agents Need Receipts: The Audit Trail Is the Product",
       "date": "2026-12-21",
