@@ -201,10 +201,43 @@ section{padding:72px 0;position:relative}
 .hours{list-style:none;margin:14px 0}
 .hours li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--sage3);font-weight:500}
 .hours li span:last-child{font-weight:600}
-.slots{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.slots button{min-height:46px;padding:0 16px;border-radius:99px;border:2px solid var(--ink);background:transparent;font:600 15px var(--body)}
-.slots button[aria-pressed=true]{background:var(--ink);color:var(--sage)}
+/* service: segmented control, one sliding thumb */
+.seg{position:relative;display:flex;gap:4px;margin:14px 0;padding:4px;background:var(--sage2);border:2px solid var(--ink);border-radius:999px;isolation:isolate;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 0 auto;position:relative;z-index:1;min-height:44px;padding:0 13px;border:0;border-radius:999px;background:transparent;font:600 13.5px var(--body);color:var(--ink);white-space:nowrap;transition:color .18s ease .14s}
+.seg button[aria-pressed=true]{color:var(--sage);font-weight:700}
+.seg-thumb{position:absolute;left:4px;top:4px;width:0;height:0;z-index:0;background:var(--ink);border-radius:999px;box-shadow:0 2px 0 rgba(14,42,34,.35);transition:left .35s cubic-bezier(.16,1,.3,1),top .35s cubic-bezier(.16,1,.3,1),width .35s cubic-bezier(.16,1,.3,1),height .35s cubic-bezier(.16,1,.3,1)}
+/* time slots: filled option cards */
+.timecards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 16px}
+.timecards button{position:relative;overflow:hidden;isolation:isolate;display:grid;gap:1px;justify-items:start;text-align:left;min-height:78px;padding:10px 12px 11px;border:2px solid transparent;border-radius:16px;background:var(--sage2);color:var(--ink);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,opacity .3s,border-color .25s}
+.timecards button::before{content:"";position:absolute;inset:-2px;z-index:-1;background:var(--pink);clip-path:circle(0% at 50% 115%);transition:clip-path .45s cubic-bezier(.16,1,.3,1)}
+.timecards b{font:800 19px/1.1 var(--disp)}
+.timecards span{font:600 13.5px var(--body)}
+.timecards small{font:500 11.5px var(--body);color:var(--ink2);transition:color .2s}
+.timecards button:hover{transform:translateY(-2px)}
+.timecards button:active{transform:scale(.97)}
+.timecards button[aria-pressed=true]{border-color:var(--ink);transform:translateY(-3px) scale(1.03);box-shadow:0 4px 0 var(--ink)}
+.timecards button[aria-pressed=true]::before{clip-path:circle(150% at 50% 115%)}
+.timecards button[aria-pressed=true] small{color:var(--ink)}
+.timecards.haspick button[aria-pressed=false]{opacity:.6}
+.timecards.haspick button[aria-pressed=false]:hover,.timecards.haspick button[aria-pressed=false]:focus-visible{opacity:1}
+/* morphing hold CTA */
+#hold{position:relative;overflow:hidden;max-width:100%;justify-content:center;transition:width .35s cubic-bezier(.16,1,.3,1),transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+#hold .lbl{display:block;overflow:hidden}
+#hold .li{display:block;white-space:nowrap}
+#hold::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.55) 50%,transparent 68%);transform:translateX(-100%)}
+#hold.is-holding{pointer-events:none}
+#hold.is-holding::after{animation:shimmer .7s ease forwards}
+@keyframes shimmer{to{transform:translateX(100%)}}
 .held{min-height:26px;margin-top:12px;font-weight:600;color:var(--ink)}
+.held .chg{background:none;border:0;min-height:44px;padding:10px 6px;margin:-10px 0;font:600 14px var(--body);color:var(--ink2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.held .chg:hover{color:var(--ink)}
+@media(max-width:560px){
+ .seg{flex-wrap:wrap;border-radius:22px;overflow:visible}
+ .seg button{flex:1 1 calc(50% - 4px);min-height:48px;border-radius:16px;white-space:normal}
+ .seg-thumb{border-radius:16px}
+ .timecards{grid-template-columns:1fr 1fr}
+}
 .tapes{border-radius:var(--r);overflow:hidden;border:2px solid var(--ink);margin-bottom:16px}
 .tapes img{width:100%;aspect-ratio:3/2;object-fit:cover}
 .price{display:flex;gap:18px;margin-top:6px;font:800 30px var(--disp)}
@@ -469,11 +502,17 @@ footer nav a:hover{color:var(--pink)}
   <div class="vgrid">
    <div class="vcard">
     <h3>Hold a slot</h3>
-    <div class="slots" id="svc" role="group" aria-label="Service"><button aria-pressed="true">Knee / ACL</button><button aria-pressed="false">Sports injury</button><button aria-pressed="false">Running gait lab</button><button aria-pressed="false">Return-to-sport test</button></div>
-    <div class="slots" id="slots" role="group" aria-label="Appointment times">
-     <button aria-pressed="false">Tue 7:10 am</button><button aria-pressed="false">Wed 12:30 pm</button><button aria-pressed="false">Thu 5:40 pm</button><button aria-pressed="false">Sat 9:00 am</button>
+    <div class="seg" id="svc" role="group" aria-label="Service">
+     <span class="seg-thumb" aria-hidden="true"></span>
+     <button type="button" aria-pressed="true">Knee / ACL</button><button type="button" aria-pressed="false">Sports injury</button><button type="button" aria-pressed="false">Running gait lab</button><button type="button" aria-pressed="false">Return-to-sport test</button>
     </div>
-    <button class="btn" id="hold">Hold this slot</button>
+    <div class="timecards" id="slots" role="group" aria-label="Appointment times">
+     <button type="button" aria-pressed="false" data-slot="Tue 7:10 am"><b>Tue</b><span>7:10 am</span><small>with Mira</small></button>
+     <button type="button" aria-pressed="false" data-slot="Wed 12:30 pm"><b>Wed</b><span>12:30 pm</span><small>with Joel</small></button>
+     <button type="button" aria-pressed="false" data-slot="Thu 5:40 pm"><b>Thu</b><span>5:40 pm</span><small>with Anh</small></button>
+     <button type="button" aria-pressed="false" data-slot="Sat 9:00 am"><b>Sat</b><span>9:00 am</span><small>last one Saturday</small></button>
+    </div>
+    <button class="btn" id="hold"><span class="lbl"><span class="li" id="holdLbl">Hold this slot</span></span></button>
     <p class="held" id="held" aria-live="polite"></p>
     <div class="price"><div>A$165<small>first assessment · 60 min</small></div><div>A$115<small>follow-up · 30 min</small></div></div>
    </div>
@@ -576,7 +615,10 @@ function endDrag(){if(!S.drag)return;S.drag=false;S.target=Math.min(S.target,S.l
 handle.addEventListener('pointerup',endDrag);handle.addEventListener('pointercancel',endDrag);
 handle.addEventListener('keydown',function(e){var d=0;if(e.key==='ArrowRight'||e.key==='ArrowUp')d=5;if(e.key==='ArrowLeft'||e.key==='ArrowDown')d=-5;if(e.key==='PageUp')d=15;if(e.key==='PageDown')d=-15;if(e.key==='Home')d=-999;if(e.key==='End')d=999;if(!d)return;e.preventDefault();S.demo=false;touch();applyRaw(Math.max(0,Math.min(MAXA,S.target+d)));setTimeout(endDrag,0);S.drag=true;});
 handle.addEventListener('lostpointercapture',endDrag);
-function touch(){if(!S.touched){S.touched=true;stage.classList.add('touched');}}
+function touch(){if(!S.touched){S.touched=true;stage.classList.add('touched');fireUse('Knee demo');}}
+// GA: one usp_tool_use per page load, on the first completed interaction
+var uspFired=false;
+function fireUse(name){if(uspFired)return;uspFired=true;if(typeof gtag==='function')gtag('event','usp_tool_use',{tool:name});}
 
 function verdictFor(a,short){
  a=Math.round(a);
@@ -696,14 +738,74 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  });
 }
 
-// slots
+// booking widget: segmented service control + time option cards + morphing hold CTA
 var chosen='',service='Knee / ACL';
 var SV={'Sports injuries':1,'ACL & post-op rehab':0,'Running gait lab':2,'Tape & hands-on':1,'Return-to-sport testing':3};
-var svb=document.querySelectorAll('#svc button');
-svb.forEach(function(b){b.addEventListener('click',function(){svb.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');service=b.textContent;});});
+var seg=$('#svc'),thumb=seg.querySelector('.seg-thumb'),svb=seg.querySelectorAll('button');
+function moveThumb(b,now){
+ if(now){thumb.style.transition='none';}
+ thumb.style.left=b.offsetLeft+'px';thumb.style.top=b.offsetTop+'px';
+ thumb.style.width=b.offsetWidth+'px';thumb.style.height=b.offsetHeight+'px';
+ if(now){thumb.offsetWidth;requestAnimationFrame(function(){thumb.style.transition=''});}
+}
+function segSync(now){var b=seg.querySelector('button[aria-pressed=true]');if(b)moveThumb(b,now);}
+svb.forEach(function(b){b.addEventListener('click',function(){
+ svb.forEach(function(x){x.setAttribute('aria-pressed','false')});
+ b.setAttribute('aria-pressed','true');service=b.textContent.trim();moveThumb(b);softReset();
+});});
+addEventListener('resize',function(){segSync(true)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){segSync(true)});
+segSync(true);
 document.querySelectorAll('.row').forEach(function(r){r.addEventListener('click',function(){var i=SV[r.querySelector('h3').textContent];if(i!==undefined)svb[i].click();});});
-document.querySelectorAll('#slots button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#slots button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');chosen=b.textContent;$('#held').textContent='';});});
-$('#hold').addEventListener('click',function(){$('#held').textContent=chosen?'Held: '+chosen+' · '+service+'. (Concept site: nothing is actually booked.)':'Pick a time first.';});
+var slotsEl=$('#slots'),slb=slotsEl.querySelectorAll('button');
+slb.forEach(function(b){b.addEventListener('click',function(){
+ slb.forEach(function(x){x.setAttribute('aria-pressed','false')});
+ b.setAttribute('aria-pressed','true');chosen=b.dataset.slot;
+ slotsEl.classList.add('haspick');$('#held').textContent='';softReset();
+});});
+var hold=$('#hold'),holdLbl=$('#holdLbl'),holdState='idle';
+function fitHold(){
+ var w0=hold.getBoundingClientRect().width;
+ hold.style.width='auto';var w1=hold.getBoundingClientRect().width;
+ if(RM||Math.abs(w1-w0)<1){hold.style.width=w1+'px';return;}
+ hold.style.width=w0+'px';hold.offsetWidth;hold.style.width=w1+'px';
+}
+function swapLbl(txt){
+ if(RM){holdLbl.textContent=txt;fitHold();return;}
+ holdLbl.style.transition='transform .16s cubic-bezier(.7,0,.84,0),opacity .16s';
+ holdLbl.style.transform='translateY(-110%)';holdLbl.style.opacity='0';
+ setTimeout(function(){
+  holdLbl.textContent=txt;fitHold();
+  holdLbl.style.transition='none';holdLbl.style.transform='translateY(110%)';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+   holdLbl.style.transition='transform .3s cubic-bezier(.16,1,.3,1),opacity .2s';
+   holdLbl.style.transform='translateY(0)';holdLbl.style.opacity='1';
+  });});
+ },170);
+}
+function resetHold(){
+ holdState='idle';hold.classList.remove('is-held','is-holding');
+ swapLbl('Hold this slot');$('#held').textContent='';
+}
+function softReset(){if(holdState!=='idle')resetHold();}
+hold.addEventListener('click',function(){
+ if(holdState!=='idle')return;
+ if(!chosen){
+  $('#held').textContent='Pick a time first.';
+  if(!RM&&slotsEl.animate)slotsEl.animate([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(0)'}],{duration:200});
+  return;
+ }
+ fireUse('Hold a slot');
+ holdState='holding';hold.classList.add('is-holding');swapLbl('Holding\u2026');
+ setTimeout(function(){
+  holdState='held';hold.classList.remove('is-holding');hold.classList.add('is-held');
+  swapLbl('Held \u00b7 '+chosen+' \u2713');
+  var p=$('#held');p.textContent='';
+  p.appendChild(document.createTextNode(service+' \u00b7 '+chosen+'. Concept site \u2014 nothing is actually booked. '));
+  var c=document.createElement('button');c.type='button';c.className='chg';c.textContent='change';
+  c.addEventListener('click',resetHold);p.appendChild(c);
+ },RM?60:780);
+});
 
 // card
 var cv=$('#cv'),cx=cv.getContext('2d'),ct;
