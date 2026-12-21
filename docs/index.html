@@ -655,8 +655,8 @@ footer { padding: 80px 0 40px; }
     <div class="fgrid">
       <div><a class="logo" href="#top" style="display:flex"><img class="logo-mark" src="brand/logo-256.png" width="34" height="34" alt="">Pranjal<span>&nbsp;AI&nbsp;</span>Studio</a><p>Websites, web apps and AI features for businesses and startups. Based in Bengaluru, working with clients anywhere.</p></div>
       <div><h4>Work</h4><a href="#work">Websites</a><a href="#motion">3D and motion</a><a href="#apps">AI apps</a><a href="#clients">Client work</a></div>
-      <div><h4>For your business</h4><a href="/websites-for-gyms/">Websites for gyms</a><a href="/websites-for-clinics/">Websites for clinics</a><a href="/websites-for-hotels-restaurants/">Websites for hotels &amp; restaurants</a><a href="/websites-for-salons-spas/">Websites for salons &amp; spas</a></div>
-      <div><h4>Studio</h4><a href="#process">Process</a><a href="#hood">How we build</a><a href="blog/">Blog</a><a href="#faq">FAQ</a></div>
+      <div><h4>For your business</h4><a href="/websites-for-gyms/">Websites for gyms</a><a href="/websites-for-clinics/">Websites for clinics</a><a href="/websites-for-hotels-restaurants/">Websites for hotels &amp; restaurants</a><a href="/websites-for-salons-spas/">Websites for salons &amp; spas</a><a href="/website-designer-bengaluru/">Website designer, Bengaluru</a><a href="/tools/website-cost-estimator/">Cost estimator</a></div>
+      <div><h4>Studio</h4><a href="/pricing/">Pricing</a><a href="#process">Process</a><a href="#hood">How we build</a><a href="blog/">Blog</a><a href="#faq">FAQ</a></div>
       <div><h4>Contact</h4><a href="#contact">Start a project</a><a data-wa href="#">WhatsApp</a><a data-mail href="#"><span data-mail-text>Email</span></a></div>
     </div>
     <div class="fsites">
@@ -947,6 +947,13 @@ $('form').addEventListener('submit', e => {
   const url = via === 'wa' && SITE.whatsapp ? `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}` : `mailto:${SITE.email}?subject=${encodeURIComponent('Project enquiry from ' + name)}&body=${encodeURIComponent(text)}`;
   if (url.startsWith('https')) window.open(url, '_blank', 'noopener'); else location.href = url;
 });
+</script>
+<!-- lead-events -->
+<script>
+(function(){function ev(n,p){if(typeof gtag==='function')gtag('event',n,p)}
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';if(h.indexOf('wa.me')>-1){ev('whatsapp_click',{link_url:h,page_path:location.pathname})}else if(h.indexOf('#contact')>-1){ev('contact_cta_click',{page_path:location.pathname})}});
+var f=document.querySelector('form');if(f){f.addEventListener('submit',function(){ev('lead_form_submit',{page_path:location.pathname})})}
+})();
 </script>
 </body>
 </html>

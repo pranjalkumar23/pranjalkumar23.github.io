@@ -273,5 +273,12 @@ nav .btn{height:40px;padding:0 16px;font-size:13.5px}}
     </div>
   </div>
 </div></footer>
+<!-- lead-events -->
+<script>
+(function(){function ev(n,p){if(typeof gtag==='function')gtag('event',n,p)}
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';if(h.indexOf('wa.me')>-1){ev('whatsapp_click',{link_url:h,page_path:location.pathname})}else if(h.indexOf('#contact')>-1){ev('contact_cta_click',{page_path:location.pathname})}});
+var f=document.querySelector('form');if(f){f.addEventListener('submit',function(){ev('lead_form_submit',{page_path:location.pathname})})}
+})();
+</script>
 </body>
 </html>
