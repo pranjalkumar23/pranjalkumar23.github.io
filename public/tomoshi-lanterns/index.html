@@ -4,33 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tomoshi — Handmade Washi Paper Lanterns, Kyoto</title>
-<meta name="description" content="Tomoshi folds washi paper lanterns by hand in Higashiyama, Kyoto. Flip the Dusk Switch and see every lantern lit — the whole shop turns to night.">
+<meta name="description" content="Tomoshi pastes washi paper lanterns by hand in Higashiyama, Kyoto. By day the catalogue is a printed page — at dusk every lantern in it is lit.">
 <link rel="canonical" href="https://www.pranjal.ai/tomoshi-lanterns/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tomoshi — Handmade Washi Paper Lanterns, Kyoto">
-<meta property="og:description" content="Flip the Dusk Switch and the whole shop turns to night — every lantern lit. Hand-folded washi over bamboo, from Higashiyama, Kyoto.">
+<meta property="og:description" content="By day the catalogue is a printed page. At dusk, every lantern in it is lit. Hand-pasted washi over split bamboo, from Higashiyama, Kyoto.">
 <meta property="og:url" content="https://www.pranjal.ai/tomoshi-lanterns/">
 <meta property="og:image" content="https://www.pranjal.ai/shots/tomoshi-lanterns.jpg">
 <meta property="og:image:width" content="800">
 <meta property="og:image:height" content="500">
-<meta property="og:image:alt" content="Handmade lanterns glowing at night in the Tomoshi atelier, Kyoto">
+<meta property="og:image:alt" content="Handmade washi lanterns glowing at night in the Tomoshi atelier, Kyoto">
 <meta property="og:site_name" content="Tomoshi">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tomoshi — Handmade Washi Paper Lanterns, Kyoto">
-<meta name="twitter:description" content="Flip the Dusk Switch and the whole shop turns to night — every lantern lit.">
+<meta name="twitter:description" content="By day the catalogue is a printed page. At dusk, every lantern in it is lit.">
 <meta name="twitter:image" content="https://www.pranjal.ai/shots/tomoshi-lanterns.jpg">
-<meta name="twitter:image:alt" content="Handmade lanterns glowing at night in the Tomoshi atelier, Kyoto">
+<meta name="twitter:image:alt" content="Handmade washi lanterns glowing at night in the Tomoshi atelier, Kyoto">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2v2" stroke="%23D9402A" stroke-width="1.6" stroke-linecap="round"/><rect x="6.5" y="4.5" width="11" height="15" rx="5.5" fill="%23FFB45C" stroke="%23201B14" stroke-width="1.4"/><path d="M7 9.5h10M7 14.5h10" stroke="%23201B14" stroke-width="1.1"/><path d="M10 20h4" stroke="%23201B14" stroke-width="1.4" stroke-linecap="round"/></svg>'>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "HomeGoodsStore",
   "name": "Tomoshi",
-  "description": "Handmade washi paper lantern atelier in Higashiyama, Kyoto. Pendants, floor and table lanterns folded by hand over bamboo bones.",
+  "description": "Handmade washi paper lantern atelier in Higashiyama, Kyoto. Pendants, floor and table lanterns — Kurotani kōzo washi pasted by hand over split bamboo.",
   "disambiguatingDescription": "Fictional concept store — a web design showcase, not a real business.",
   "url": "https://www.pranjal.ai/tomoshi-lanterns/",
   "image": "https://www.pranjal.ai/shots/tomoshi-lanterns.jpg",
   "priceRange": "¥¥¥",
+  "founder": { "@type": "Person", "name": "Noriko Hasegawa" },
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "3-27 Yasaka-dori",
@@ -51,7 +52,7 @@ gtag('config', 'G-DQP9GMPNK0');
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<noscript><style>.rise>*{transform:none !important}</style></noscript>
+<noscript><style>.rise>*{transform:none !important}.card,.step{opacity:1 !important;transform:none !important}</style></noscript>
 <style>
 /* ————— tokens: the shop has two skies ————— */
 :root{
@@ -65,20 +66,25 @@ body[data-mode="day"]{
   --bg:#F6F1E7; --bg2:#EFE7D7; --panel:#EFE7D7; --panel2:#E9DFC9;
   --ink:#201B14; --ink2:#5B5243; --hair:rgba(32,27,20,.16);
   --card:#F2EBDC; --card-ink:#201B14; --card-sub:#655C4C;
-  --glow:transparent; --accent:#C23420;
-  --ph-filter: grayscale(.5) sepia(.32) brightness(1.42) contrast(.74) saturate(.58);
-  --ph-op:.9; --grain-op:.55; --paper-veil:.3; --halo:0 0 0 rgba(0,0,0,0);
+  --accent:#C23420;
+  --plate-line:#2A2118; --plate-rib:#2A2118; --plate-paper:#F8F2E2;
+  --plate-off:.45; --plate-dim:.85; --plate-glow:0; --plate-grain:.5;
+  --ph-filter: grayscale(1) brightness(1.55) contrast(.8);
+  --ph-op:.92; --grain-op:.55; --paper-veil:.42; --dots-op:.34; --halo:0 0 0 rgba(0,0,0,0);
   --btn-ink:#F6F1E7;
 }
 body[data-mode="night"]{
   --bg:#10131F; --bg2:#0C0F19; --panel:#151A2B; --panel2:#11162500;
-  --ink:#F2E9D8; --ink2:#A89E8A; --hair:rgba(242,233,216,.15);
-  --card:#171C2E; --card-ink:#F2E9D8; --card-sub:#A89E8A;
-  --glow:rgba(255,180,92,.35); --accent:var(--amber);
-  --ph-filter:none; --ph-op:1; --grain-op:0; --paper-veil:0;
+  --ink:#F2E9D8; --ink2:#B3A892; --hair:rgba(242,233,216,.15);
+  --card:#171C2E; --card-ink:#F2E9D8; --card-sub:#B3A892;
+  --accent:var(--amber);
+  --plate-line:#CBBFA4; --plate-rib:#4A3014; --plate-paper:#1E2336;
+  --plate-off:0; --plate-dim:.28; --plate-glow:1; --plate-grain:0;
+  --ph-filter:none; --ph-op:1; --grain-op:0; --paper-veil:0; --dots-op:0;
   --halo:0 16px 48px -16px rgba(255,170,80,.28);
   --btn-ink:#10131F;
 }
+html:has(body[data-mode="night"]){background:#10131F}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 html,body{background:#F6F1E7}
@@ -92,14 +98,17 @@ h1,h2,h3,.serif{font-family:'Shippori Mincho',serif; font-weight:700; line-heigh
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+section[id]{scroll-margin-top:84px}
 
-/* ————— the dusk sweep overlay ————— */
-#sweep{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0}
-#sweep.go{opacity:1;animation:sweepFade 950ms var(--ease-move) forwards}
-#sweep .disc{position:absolute;inset:-60vmax;border-radius:50%;transform:scale(0);transform-origin:center}
-#sweep.go .disc{animation:sweepGrow 700ms var(--ease-move) forwards}
-@keyframes sweepGrow{to{transform:scale(1.1)}}
-@keyframes sweepFade{0%{opacity:1}55%{opacity:.9}100%{opacity:0}}
+/* ————— the dusk wavefront: a ring of light that passes over the page ————— */
+#ring{position:fixed;z-index:90;pointer-events:none;border-radius:50%;opacity:0;
+  border:2px solid rgba(255,196,110,.95);
+  box-shadow:0 0 36px 14px rgba(255,180,92,.5), inset 0 0 30px 8px rgba(255,180,92,.28);
+  transform:translate(-50%,-50%) scale(0)}
+#ring.day{border-color:rgba(255,240,214,.95);
+  box-shadow:0 0 36px 14px rgba(246,241,231,.55), inset 0 0 30px 8px rgba(246,241,231,.3)}
+#ring.go{animation:ringGrow 700ms var(--ease-move) forwards}
+@keyframes ringGrow{0%{opacity:.95;transform:translate(-50%,-50%) scale(0)}70%{opacity:.75}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
 
 /* ————— header ————— */
 header{
@@ -113,10 +122,9 @@ header{
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand .wm{font-family:'Shippori Mincho',serif;font-weight:800;font-size:22px;letter-spacing:.04em}
 .brand .wm small{display:block;font-size:10px;letter-spacing:.34em;font-weight:500;color:var(--ink2);text-transform:uppercase;margin-top:-2px}
-nav{display:flex;gap:22px;margin-left:auto}
+nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
 nav a{text-decoration:none;font-size:14px;font-weight:500;color:var(--ink2);transition:color .25s}
 nav a:hover,nav a:focus-visible{color:var(--ink)}
-/* logomark */
 .mark{width:30px;height:34px;flex:none}
 .mark .shade{fill:none;stroke:var(--ink);stroke-width:1.6;transition:fill var(--dur) var(--ease-move),stroke var(--dur)}
 body[data-mode="night"] .mark .shade{fill:var(--amber);stroke:#201B14}
@@ -153,9 +161,9 @@ body[data-mode="night"] .dusk .knob .ks{stroke:#201B14;fill:#FFD9A5}
 .dusk:focus-visible .track{outline:2px solid var(--accent);outline-offset:3px}
 
 /* mobile floating switch */
-#fab{display:none;position:fixed;right:16px;bottom:16px;z-index:60;height:52px;padding:0 18px 0 14px;border-radius:999px;
-  border:1.5px solid var(--hair);background:var(--panel);cursor:pointer;align-items:center;gap:8px;
-  font:inherit;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);
+#fab{display:none;position:fixed;right:16px;bottom:16px;z-index:60;height:54px;padding:0 20px 0 15px;border-radius:999px;
+  border:1.5px solid var(--hair);background:var(--panel);cursor:pointer;align-items:center;gap:9px;
+  font:inherit;font-size:13.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);
   box-shadow:0 10px 30px rgba(0,0,0,.18);transition:background var(--dur),box-shadow var(--dur),color var(--dur)}
 body[data-mode="night"] #fab{box-shadow:0 0 24px rgba(255,180,92,.4)}
 #fab svg{width:18px;height:22px}
@@ -163,17 +171,18 @@ body[data-mode="night"] #fab{box-shadow:0 0 24px rgba(255,180,92,.4)}
 body[data-mode="night"] #fab .ks{stroke:#201B14;fill:var(--amber)}
 
 /* ————— hero ————— */
-.hero{padding:clamp(48px,8vh,86px) 0 0;text-align:center;position:relative}
-.kyoto-line{
-  display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);
-  letter-spacing:.06em;margin-bottom:22px;transition:color var(--dur)
+.hero{padding:clamp(54px,9vh,96px) 0 0;text-align:center;position:relative}
+.kyoto-chip{
+  display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:var(--ink2);
+  letter-spacing:.05em;margin-bottom:24px;transition:color var(--dur),border-color var(--dur),background var(--dur);
+  border:1px solid var(--hair);border-radius:999px;padding:8px 16px;background:var(--panel);
 }
-.kyoto-line .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);transition:background var(--dur)}
-body[data-mode="night"] .kyoto-line .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}
-.hero h1{font-size:clamp(40px,7.2vw,86px);font-weight:800;max-width:14ch;margin:0 auto}
+.kyoto-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;transition:background var(--dur)}
+body[data-mode="night"] .kyoto-chip .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.hero h1{font-size:clamp(38px,7vw,86px);font-weight:800;max-width:14ch;margin:0 auto}
 .hero h1 .ev{font-style:italic;font-weight:600;color:var(--accent);transition:color var(--dur)}
 body[data-mode="night"] .hero h1 .ev{color:var(--amber);text-shadow:0 0 26px rgba(255,180,92,.4)}
-.hero .sub{max-width:52ch;margin:20px auto 30px;color:var(--ink2);font-size:17px;transition:color var(--dur)}
+.hero .sub{max-width:54ch;margin:20px auto 30px;color:var(--ink2);font-size:17px;transition:color var(--dur)}
 .cta{
   display:inline-flex;align-items:center;gap:10px;
   background:var(--ink);color:var(--btn-ink);text-decoration:none;border:none;cursor:pointer;
@@ -183,100 +192,185 @@ body[data-mode="night"] .hero h1 .ev{color:var(--amber);text-shadow:0 0 26px rgb
 }
 body[data-mode="night"] .cta{background:var(--amber);color:#201B14;box-shadow:0 8px 34px rgba(255,180,92,.35)}
 .cta:hover{transform:translateY(-2px)}
-.cta .txt{transition:opacity .22s,transform .3s var(--ease-out)}
-.cta.morph .txt{opacity:0;transform:translateY(-10px)}
+/* vertical kanji rail */
+.vrail{position:absolute;right:clamp(10px,3vw,40px);top:110px;writing-mode:vertical-rl;
+  font-family:'Shippori Mincho',serif;font-size:19px;letter-spacing:.42em;color:var(--ink2);opacity:.75;
+  transition:color var(--dur)}
+body[data-mode="night"] .vrail{color:var(--amber);opacity:.65}
 /* arch window */
 .arch{
-  width:min(760px,86%);margin:54px auto -2px;border-radius:999px 999px 0 0;overflow:hidden;
+  width:min(760px,86%);margin:50px auto -2px;border-radius:999px 999px 0 0;overflow:hidden;
   border:1px solid var(--hair);border-bottom:none;position:relative;
   box-shadow:var(--halo);transition:box-shadow var(--dur) var(--ease-move);
 }
 .arch img{width:100%;height:clamp(300px,44vw,480px);object-fit:cover}
+.arch.bloom img{animation:bloom 900ms var(--ease-out) var(--ig,0ms)}
+@keyframes bloom{0%{filter:brightness(1)}30%{filter:brightness(1.3) saturate(1.15)}100%{filter:brightness(1)}}
 .hero-tail{border-bottom:1px solid var(--hair);transition:border-color var(--dur)}
+/* the pull chain */
+.chain{position:absolute;z-index:3;top:0;right:16%;background:none;border:none;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;padding:0 10px 6px;font:inherit}
+.chain .cord{width:2px;height:74px;background:#2A2118;transition:transform .25s var(--ease-out),background var(--dur)}
+.chain .ringpull{width:22px;height:22px;border-radius:50%;border:3px solid #2A2118;transition:transform .25s var(--ease-out),border-color var(--dur),box-shadow var(--dur)}
+body[data-mode="night"] .chain .cord{background:#F2E9D8;box-shadow:0 0 6px rgba(0,0,0,.35)}
+body[data-mode="night"] .chain .ringpull{border-color:var(--amber);box-shadow:0 0 14px rgba(255,180,92,.7)}
+.chain .klab{margin-top:10px;writing-mode:vertical-rl;font-family:'Shippori Mincho',serif;font-size:15px;letter-spacing:.3em;
+  color:#2A2118;transition:color var(--dur),text-shadow var(--dur)}
+body[data-mode="night"] .chain .klab{color:#F6F1E7;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.chain:hover .ringpull,.chain:focus-visible .ringpull{transform:translateY(5px)}
+.chain:hover .cord{transform:scaleY(1.06);transform-origin:top}
+.chain.tug .cord{animation:tugCord .5s var(--ease-out)}
+.chain.tug .ringpull{animation:tugRing .5s var(--ease-out)}
+@keyframes tugCord{40%{transform:scaleY(1.16)}100%{transform:scaleY(1)}}
+@keyframes tugRing{40%{transform:translateY(13px)}100%{transform:translateY(0)}}
+.chain:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
 
-/* photo treatment: day = printed on washi, night = alive */
+/* photo treatment: day = a printed page, night = alive */
 .ph{position:relative;overflow:hidden;background:var(--panel2);transition:background var(--dur)}
 .ph img{filter:var(--ph-filter);opacity:var(--ph-op);transition:filter var(--dur) var(--ease-move),opacity var(--dur)}
 .ph::before{
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:#F6F1E7;mix-blend-mode:screen;opacity:var(--paper-veil,0);
+  background:#F3E9D2;mix-blend-mode:screen;opacity:var(--paper-veil,0);
   transition:opacity var(--dur) var(--ease-move);
 }
 .ph::after{
-  content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:var(--grain-op);
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:multiply;opacity:var(--grain-op);
   transition:opacity var(--dur);
-  background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect width="140" height="140" filter="url(%23n)" opacity="0.5"/></svg>');
-  background-size:140px;
+  background-image:
+    radial-gradient(circle at center, rgba(42,33,24,.55) .7px, transparent .8px),
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect width="140" height="140" filter="url(%23n)" opacity="0.5"/></svg>');
+  background-size:4px 4px,140px 140px;
 }
+/* off-register vermilion underprint on photos, day only */
+.ph .offreg{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:multiply;
+  background:linear-gradient(118deg, rgba(194,52,32,.14), rgba(194,52,32,0) 55%);
+  opacity:var(--dots-op);transition:opacity var(--dur)}
 
 /* ————— catalog ————— */
 .shop{padding:clamp(56px,9vh,96px) 0 30px}
 .shead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
 .shead h2{font-size:clamp(30px,4vw,44px);font-weight:800}
-.shead sup{font-size:12px;color:var(--ink2);font-family:'Zen Kaku Gothic New';letter-spacing:.1em}
+.shead sup{font-size:12.5px;color:var(--ink2);font-family:'Zen Kaku Gothic New';letter-spacing:.1em}
+.shead .kanji{margin-left:auto;font-family:'Shippori Mincho',serif;font-size:26px;color:var(--accent);transition:color var(--dur)}
 .toolbar{
   display:flex;align-items:center;gap:22px;flex-wrap:wrap;
   padding:14px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
   margin:18px 0 30px;transition:border-color var(--dur);
 }
-/* segmented filter: one sliding thumb */
 .seg{position:relative;display:inline-flex;border:1px solid var(--hair);border-radius:999px;padding:3px;background:var(--panel);transition:background var(--dur),border-color var(--dur)}
 .seg .thumb{position:absolute;top:3px;bottom:3px;border-radius:999px;background:var(--ink);transition:left 380ms var(--ease-out),width 380ms var(--ease-out),background var(--dur)}
 body[data-mode="night"] .seg .thumb{background:var(--amber)}
 .seg button{position:relative;z-index:1;border:none;background:none;cursor:pointer;font:inherit;font-size:13px;font-weight:700;color:var(--ink2);padding:7px 16px;border-radius:999px;transition:color .3s}
 .seg button[aria-pressed="true"]{color:var(--btn-ink)}
 body[data-mode="night"] .seg button[aria-pressed="true"]{color:#201B14}
-/* view density */
-.views{display:inline-flex;gap:14px;margin-left:auto;align-items:center}
-.views .vlab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);font-weight:700;transition:color var(--dur)}
-.lights-mirror{font-family:'Shippori Mincho',serif;font-style:italic;font-size:14.5px;color:var(--ink2);transition:color var(--dur)}
+.lights-mirror{font-family:'Shippori Mincho',serif;font-style:italic;font-size:15px;color:var(--ink2);margin-left:auto;transition:color var(--dur)}
 .lights-mirror b{font-weight:600}
-.views button{border:none;background:none;cursor:pointer;font:inherit;font-size:14px;font-weight:700;color:var(--ink2);padding:2px 1px;position:relative;transition:color .3s}
-.views button::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:2px;background:var(--accent);transition:right 320ms var(--ease-out),background var(--dur)}
-.views button[aria-pressed="true"]{color:var(--ink)}
-.views button[aria-pressed="true"]::after{right:0}
 
-.grid{display:grid;gap:26px;grid-template-columns:repeat(var(--cols,3),1fr);transition:gap .4s}
+.grid{display:grid;gap:26px;grid-template-columns:repeat(3,1fr)}
 .card{
-  border:1px solid var(--hair);border-radius:22px;overflow:hidden;background:var(--card);
-  transition:background var(--dur) var(--ease-move),border-color var(--dur),box-shadow var(--dur) var(--ease-move),transform .35s var(--ease-out),opacity .4s;
-  transition-delay:var(--d,0ms),var(--d,0ms),var(--d,0ms),0ms,0ms;
-  position:relative;
+  border:1px solid var(--hair);border-radius:22px;overflow:hidden;background:var(--card);cursor:pointer;
+  transition:background var(--dur) var(--ease-move),border-color var(--dur),box-shadow var(--dur) var(--ease-move),transform .35s var(--ease-out),opacity .5s var(--ease-out);
+  transition-delay:var(--ig,0ms),var(--ig,0ms),var(--ig,0ms),0ms,var(--ed,0ms);
+  position:relative;text-align:left;
 }
-.card .ph img{transition-delay:var(--d,0ms)}
-.card .ph::after{transition-delay:var(--d,0ms)}
+.grid:not(.inview) .card{opacity:0;transform:translateY(22px)}
 body[data-mode="night"] .card{box-shadow:var(--halo)}
 body[data-mode="night"] .card:hover{box-shadow:0 22px 70px -14px rgba(255,170,80,.5)}
-.card:hover{transform:translateY(-5px)}
-.card .ph{aspect-ratio:4/3}
-.card .ph img{width:100%;height:100%;object-fit:cover}
+.card:hover,.card:focus-visible{transform:translateY(-5px)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.card.pop .pwrap{animation:ignite .7s var(--ease-out)}
+@keyframes ignite{0%{transform:scale(1)}35%{transform:scale(1.035)}70%{transform:scale(.995)}100%{transform:scale(1)}}
+.pwrap{aspect-ratio:4/3;padding:4% 6%;position:relative;transition:background var(--dur) var(--ease-move);transition-delay:var(--ig,0ms)}
+.pwrap::after{
+  content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:var(--plate-grain);
+  transition:opacity var(--dur);transition-delay:var(--ig,0ms);
+  background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect width="140" height="140" filter="url(%23n)" opacity="0.35"/></svg>');
+  background-size:140px;
+}
 .badge{
   position:absolute;top:14px;left:14px;z-index:2;
   background:#C23420;color:#F6F1E7;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
   padding:6px 10px;border-radius:4px;transform:rotate(-4deg);
 }
-.cbody{padding:18px 20px 20px}
-.cbody h3{font-size:21px;font-weight:700}
-.cbody .meta{font-size:13.5px;color:var(--card-sub);margin:4px 0 10px;transition:color var(--dur)}
+.cbody{padding:16px 20px 20px;border-top:1px solid var(--hair);transition:border-color var(--dur)}
+.cbody h3{font-size:21px;font-weight:700;display:flex;align-items:baseline;gap:9px}
+.cbody h3 .kj{font-size:14px;color:var(--accent);font-weight:600;transition:color var(--dur)}
+.cbody .meta{font-size:13.5px;color:var(--card-sub);margin:4px 0 10px;transition:color var(--dur);min-height:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbody .prow{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .cbody .price{font-weight:700;font-size:15px}
-.cbody .fit{
-  display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--accent);text-decoration:none;
-  opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s var(--ease-out),color var(--dur);
-}
-body[data-mode="night"] .cbody .fit{color:var(--amber)}
-.card:hover .fit,.card:focus-within .fit{opacity:1;transform:none}
-@media (hover:none){.cbody .fit{opacity:1;transform:none}}
+.cbody .details{font-size:13.5px;font-weight:700;color:var(--accent);transition:color var(--dur)}
+body[data-mode="night"] .cbody .details{color:var(--amber)}
 .card.hide{opacity:0;transform:scale(.96);pointer-events:none;position:absolute;visibility:hidden}
-.shop-tail{max-width:46ch;color:var(--ink2);font-size:15px;margin:34px auto 0;text-align:center;transition:color var(--dur)}
+.shop-tail{max-width:48ch;color:var(--ink2);font-size:15px;margin:34px auto 0;text-align:center;transition:color var(--dur)}
 .shop-tail a{color:var(--accent);font-weight:700;transition:color var(--dur)}
 body[data-mode="night"] .shop-tail a{color:var(--amber)}
+
+/* ————— the engraved plates ————— */
+.plate{width:100%;height:100%;display:block}
+.plate text{font-family:'Zen Kaku Gothic New',sans-serif}
+.plate .p-line{stroke:var(--plate-line);transition:stroke var(--dur);transition-delay:var(--ig,0ms);fill:none;stroke-linecap:round}
+.plate .p-base{fill:var(--plate-paper);stroke:var(--plate-line);stroke-width:1.7;
+  transition:fill var(--dur),stroke var(--dur);transition-delay:var(--ig,0ms)}
+.plate .p-off{fill:none;stroke:var(--vermilion);stroke-width:1.7;opacity:var(--plate-off);
+  transition:opacity var(--dur);transition-delay:var(--ig,0ms)}
+.plate .p-glowfill{opacity:var(--plate-glow);transition:opacity .7s var(--ease-move);transition-delay:var(--ig,0ms)}
+.plate .p-ribs{stroke:var(--plate-rib);stroke-width:1.15;fill:none;transition:stroke var(--dur);transition-delay:var(--ig,0ms)}
+.plate .p-halo,.plate .p-pool{opacity:0;transition:opacity .9s var(--ease-move);transition-delay:var(--ig,0ms)}
+body[data-mode="night"] .plate .p-halo{opacity:.85}
+body[data-mode="night"] .plate .p-pool{opacity:.6}
+.plate .p-dim{opacity:var(--plate-dim);transition:opacity var(--dur);transition-delay:var(--ig,0ms)}
+.plate .p-dim line,.plate .p-dim path{stroke:var(--plate-line);stroke-width:1;fill:none;transition:stroke var(--dur)}
+.plate .p-dim text{fill:var(--plate-line);font-size:12px;letter-spacing:.08em;transition:fill var(--dur)}
+.plate .p-no{fill:var(--ink2);font-size:11.5px;letter-spacing:.24em;transition:fill var(--dur)}
+.plate .p-seal rect{fill:var(--vermilion)}
+.plate .p-seal text{fill:#F6F1E7;font-family:'Shippori Mincho',serif;font-size:15px;font-weight:700}
+/* a lit plate wherever it appears (fitter result, quick view at night) */
+.force-lit .plate .p-glowfill{opacity:1}
+.force-lit .plate .p-halo{opacity:.85}
+.force-lit .plate .p-pool{opacity:.6}
+.force-lit .plate .p-off{opacity:0}
+.force-lit .plate .p-dim{opacity:.3}
+.force-lit .plate .p-base{fill:#1E2336;stroke:#CBBFA4}
+.force-lit .plate .p-ribs{stroke:#4A3014}
+.force-lit .plate .p-line{stroke:#CBBFA4}
+
+/* ————— quick view ————— */
+dialog#qv{border:none;border-radius:26px;padding:0;max-width:min(880px,92vw);width:100%;
+  background:var(--card);color:var(--ink);box-shadow:0 40px 120px rgba(0,0,0,.45)}
+dialog#qv::backdrop{background:rgba(8,10,18,.6);backdrop-filter:blur(4px)}
+.qv-in{display:grid;grid-template-columns:1fr 1fr}
+.qv-plate{padding:6%;background:var(--panel);display:flex;align-items:center;transition:background var(--dur)}
+.qv-body{padding:clamp(22px,3.4vw,36px);position:relative}
+.qv-body h3{font-size:27px;display:flex;align-items:baseline;gap:10px}
+.qv-body h3 .kj{font-size:16px;color:var(--accent)}
+.qv-body .qv-meta{color:var(--ink2);font-size:14px;margin:6px 0 16px}
+.qv-tbl{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:16px}
+.qv-tbl th{text-align:left;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);padding:0 0 7px;font-weight:700}
+.qv-tbl td{padding:8px 0;border-top:1px solid var(--hair)}
+.qv-tbl td:last-child{text-align:right;font-weight:700}
+.qv-specs{font-size:13.5px;color:var(--ink2);line-height:1.8;margin-bottom:18px}
+.qv-specs b{color:var(--ink);font-weight:700}
+.qv-acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.qv-acts .cta{padding:12px 22px;font-size:14px}
+.qv-acts .ghost{background:none;border:none;cursor:pointer;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink2);text-decoration:underline}
+#qvClose{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--hair);
+  background:var(--panel);color:var(--ink);font-size:17px;cursor:pointer;line-height:1}
+.qv-note{font-size:12.5px;color:var(--ink2);margin-top:14px}
 
 /* ————— craft ————— */
 .craft{padding:clamp(60px,10vh,110px) 0;border-top:1px solid var(--hair);transition:border-color var(--dur)}
 .craft h2{font-size:clamp(30px,4.4vw,50px);font-weight:800;text-align:center}
-.craft .lede{text-align:center;color:var(--ink2);max-width:54ch;margin:14px auto 46px;transition:color var(--dur)}
+.craft .lede{text-align:center;color:var(--ink2);max-width:60ch;margin:14px auto 26px;transition:color var(--dur)}
+.craft .lede b{color:var(--ink);font-weight:700}
+.numbers{display:flex;gap:clamp(18px,4vw,56px);justify-content:center;flex-wrap:wrap;margin:0 0 44px}
+.numbers div{text-align:center}
+.numbers b{display:block;font-family:'Shippori Mincho',serif;font-size:clamp(26px,3.4vw,38px);font-weight:800;color:var(--accent);transition:color var(--dur)}
+.numbers span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);transition:color var(--dur)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.step{border-radius:20px;overflow:hidden;border:1px solid var(--hair);background:var(--card);transition:background var(--dur),border-color var(--dur)}
+.step{border-radius:20px;overflow:hidden;border:1px solid var(--hair);background:var(--card);
+  transition:background var(--dur),border-color var(--dur),opacity .6s var(--ease-out),transform .6s var(--ease-out);
+  transition-delay:var(--ig,0ms),var(--ig,0ms),var(--ed,0ms),var(--ed,0ms)}
+.steps:not(.inview) .step{opacity:0;transform:translateY(22px)}
 .step .ph{aspect-ratio:4/3}
 .step .ph img{width:100%;height:100%;object-fit:cover}
 .step .sb{padding:16px 18px 20px}
@@ -284,10 +378,13 @@ body[data-mode="night"] .shop-tail a{color:var(--amber)}
 body[data-mode="night"] .step .no{color:var(--amber)}
 .step h3{font-size:20px;margin:4px 0 6px}
 .step p{font-size:14px;color:var(--ink2);transition:color var(--dur)}
+.craft-tail{text-align:center;margin-top:36px;font-size:15px;color:var(--ink2);transition:color var(--dur)}
+.craft-tail a{color:var(--accent);font-weight:700}
+body[data-mode="night"] .craft-tail a{color:var(--amber)}
 /* mask-line reveal */
 .rise{overflow:hidden}
-.rise>*{transform:translateY(110%);transition:transform .9s var(--ease-out)}
-.inview .rise>*{transform:none}
+.rise>*{display:inline-block;transform:translateY(110%);transition:transform .9s var(--ease-out)}
+.inview .rise>*,.inview.rise>*{transform:none}
 
 /* ————— fitter ————— */
 .fitter{padding:clamp(60px,10vh,110px) 0;border-top:1px solid var(--hair);transition:border-color var(--dur)}
@@ -298,9 +395,14 @@ body[data-mode="night"] .step .no{color:var(--amber)}
   background:var(--card);transition:background var(--dur),border-color var(--dur);
 }
 /* mini room scene */
-.scene{position:relative;background:linear-gradient(var(--panel2) 72%,var(--panel) 72%);min-height:340px;transition:background var(--dur)}
-.scene .sun{position:absolute;top:18px;right:22px;font-size:12px;color:var(--ink2);letter-spacing:.08em;transition:color var(--dur)}
-.lan{position:absolute;left:50%;transition:all .6s var(--ease-out)}
+.scene{position:relative;background:linear-gradient(var(--panel2) 72%,var(--panel) 72%);min-height:360px;transition:background var(--dur)}
+.scene .sun{position:absolute;top:16px;right:20px;font-size:12px;color:var(--ink2);letter-spacing:.08em;transition:color var(--dur);z-index:3}
+.scene .win{position:absolute;left:9%;top:14%;width:72px;height:92px;border:1.5px solid var(--hair);border-radius:3px;transition:border-color var(--dur),background var(--dur)}
+.scene .win::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(var(--hair) 1.5px,transparent 1.5px) 0 0/100% 33.4%,
+  linear-gradient(90deg,var(--hair) 1.5px,transparent 1.5px) 0 0/50.5% 100%}
+body[data-mode="night"] .scene .win{background:rgba(255,180,92,.06)}
+.lan{position:absolute;left:50%;transition:all .6s var(--ease-out);z-index:2}
 .lan .cord{width:2px;background:var(--ink2);margin:0 auto;transition:height .6s var(--ease-out),background var(--dur)}
 .lan .body{
   background:var(--bg);border:2px solid var(--ink);transition:all .6s var(--ease-out);
@@ -311,12 +413,15 @@ body[data-mode="night"] .step .no{color:var(--amber)}
 body[data-mode="night"] .lan .body{background:var(--amber);border-color:#201B14;box-shadow:0 0 42px 10px rgba(255,180,92,.5)}
 body[data-mode="night"] .lan .body::before,body[data-mode="night"] .lan .body::after{background:#201B14}
 .scene .floorline{position:absolute;left:0;right:0;top:72%;height:1px;background:var(--hair)}
-.scene .caption{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:13px;color:var(--ink2);transition:color var(--dur)}
-.scene .photo{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s var(--ease-out)}
-.scene .photo img{width:100%;height:100%;object-fit:cover}
-.scene.show-photo .photo{opacity:1}
-.scene.show-photo .lan,.scene.show-photo .floorline{opacity:0}
-.scene .lan,.scene .floorline{transition:opacity .4s}
+.scene .caption{position:absolute;bottom:12px;left:14px;right:14px;text-align:center;font-size:13px;color:var(--ink2);transition:color var(--dur);z-index:3}
+/* result: the lit plate in a dark room */
+.scene .rplate{position:absolute;inset:0;padding:8% 10% 12%;opacity:0;pointer-events:none;transition:opacity .6s var(--ease-out);z-index:2}
+.scene.result-on{background:linear-gradient(#141827 72%,#0E1120 72%)}
+.scene.result-on .rplate{opacity:1}
+.scene.result-on .lan,.scene.result-on .win{opacity:0}
+.scene.result-on .floorline{background:rgba(255,180,92,.25)}
+.scene.result-on .caption{color:#B3A892}
+.scene .lan,.scene .win{transition:opacity .4s}
 /* questions */
 .qside{padding:clamp(22px,3.4vw,38px)}
 .trail{display:flex;gap:8px;flex-wrap:wrap;min-height:30px;margin-bottom:14px}
@@ -326,6 +431,7 @@ body[data-mode="night"] .lan .body::before,body[data-mode="night"] .lan .body::a
   min-height:40px;transition:background var(--dur),border-color .3s;
 }
 .trail button:hover{border-color:var(--accent)}
+.trail button i{font-style:normal;color:var(--ink2);font-weight:500}
 .qtitle{font-size:22px;font-weight:700;font-family:'Shippori Mincho',serif;margin-bottom:16px;min-height:58px}
 .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .ocard{
@@ -338,11 +444,12 @@ body[data-mode="night"] .lan .body::before,body[data-mode="night"] .lan .body::a
 .oi svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .ocard b{font-size:14.5px}
 .ocard span{font-size:13px;color:var(--ink2);transition:color var(--dur)}
-/* result */
+/* result panel */
 .result{display:none}
 .result.on{display:block;animation:popIn .55s var(--ease-out)}
 @keyframes popIn{0%{transform:scale(.92);opacity:0}60%{transform:scale(1.02)}100%{transform:scale(1);opacity:1}}
 .result .rname{font-family:'Shippori Mincho',serif;font-size:26px;font-weight:800}
+.result .rname .kj{font-size:16px;color:var(--accent);margin-left:8px}
 .result .rwhy{color:var(--ink2);font-size:14px;margin:8px 0 14px;transition:color var(--dur)}
 .result .rrow{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}
 .result .rrow b{display:block;font-size:16px}
@@ -352,7 +459,7 @@ body[data-mode="night"] .lan .body::before,body[data-mode="night"] .lan .body::a
 .ract{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .ract .cta{padding:11px 20px;font-size:14px}
 .ract .again{background:none;border:none;cursor:pointer;font:inherit;font-size:13px;font-weight:700;color:var(--ink2);text-decoration:underline;transition:color var(--dur)}
-.rnote{font-size:13px;color:var(--ink2);margin-top:14px;max-width:40ch;transition:color var(--dur)}
+.rnote{font-size:13px;color:var(--ink2);margin-top:14px;max-width:44ch;transition:color var(--dur)}
 
 /* ————— atelier / visit ————— */
 .visit{padding:clamp(60px,10vh,110px) 0;border-top:1px solid var(--hair);transition:border-color var(--dur)}
@@ -362,7 +469,10 @@ body[data-mode="night"] .lan .body::before,body[data-mode="night"] .lan .body::a
 .visit h2{font-size:clamp(30px,4.4vw,50px);font-weight:800}
 .visit .addr{margin:18px 0 6px;font-size:16px;line-height:1.75}
 .visit .addr b{font-family:'Shippori Mincho',serif;font-size:18px}
-.visit .hrs{color:var(--ink2);font-size:14.5px;margin-bottom:26px;transition:color var(--dur)}
+.visit .hrs{color:var(--ink2);font-size:14.5px;margin-bottom:18px;transition:color var(--dur)}
+#visitNote{margin:0 0 18px;padding:13px 16px;border:1px solid var(--accent);border-radius:12px;font-size:14.5px;
+  background:var(--panel);transition:background var(--dur),border-color var(--dur)}
+#visitNote b{color:var(--accent);transition:color var(--dur)}
 .faq{border-top:1px solid var(--hair);transition:border-color var(--dur)}
 .faq details{border-bottom:1px solid var(--hair);transition:border-color var(--dur)}
 .faq summary{cursor:pointer;padding:15px 2px;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center}
@@ -376,40 +486,49 @@ body[data-mode="night"] .lan .body::before,body[data-mode="night"] .lan .body::a
 .fcta .ph img{width:100%;height:100%;object-fit:cover}
 .fcta .veil{position:absolute;inset:0;background:linear-gradient(rgba(12,14,24,.26),rgba(12,14,24,.62));transition:background var(--dur)}
 body[data-mode="day"] .fcta .veil{background:linear-gradient(rgba(246,241,231,.18),rgba(20,18,14,.52))}
-.fcta .inner{position:relative;z-index:1;text-align:center;padding:clamp(90px,16vh,160px) 20px;color:#F6F1E7}
+.fcta .inner{position:relative;z-index:3;text-align:center;padding:clamp(90px,16vh,160px) 20px;color:#F6F1E7}
 .fcta h2{font-size:clamp(36px,6vw,66px);font-weight:800;text-shadow:0 2px 26px rgba(0,0,0,.4)}
-.fcta p{margin:12px 0 26px;opacity:.9}
+.fcta p{margin:12px 0 26px;opacity:.92}
 footer{padding:34px 0;font-size:13px;color:var(--ink2);transition:color var(--dur)}
 footer .frow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
 footer a{color:inherit}
+footer .hanko{width:30px;height:30px;flex:none}
 
 /* night motes */
 #motes{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:0;transition:opacity 1.2s}
 body[data-mode="night"] #motes{opacity:1}
-#motes i{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(255,195,120,.7);animation:mote 9s linear infinite}
-@keyframes mote{0%{transform:translateY(12vh) scale(.6);opacity:0}12%{opacity:.8}88%{opacity:.5}100%{transform:translateY(-14vh) scale(1);opacity:0}}
+#motes i{position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(255,195,120,.8);box-shadow:0 0 6px rgba(255,180,92,.8);animation:mote 9s linear infinite}
+@keyframes mote{0%{transform:translateY(12vh) scale(.6);opacity:0}12%{opacity:.85}88%{opacity:.5}100%{transform:translateY(-14vh) scale(1);opacity:0}}
 
 /* ————— responsive ————— */
+@media (max-width:1060px){.vrail{display:none}}
 @media (max-width:980px){
-  .grid{--cols:2 !important}
+  .grid{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:1fr}
   .fbox{grid-template-columns:1fr}
-  .scene{min-height:230px}
+  .scene{min-height:280px}
   .vgrid{grid-template-columns:1fr}
+  .qv-in{grid-template-columns:1fr}
+  .qv-plate{padding:4% 10%}
 }
 @media (max-width:720px){
-  .hbar{flex-wrap:wrap;gap:8px 16px;padding:12px 0}
-  nav{gap:16px;margin-left:auto}
-  nav a{font-size:13.5px;padding:4px 0}
+  .hbar{flex-wrap:wrap;gap:6px 16px;padding:11px 0}
+  nav{gap:0;margin-left:0;width:100%;order:3;justify-content:space-between}
+  nav a{font-size:13.5px;padding:4px 2px}
   .brand .wm{font-size:19px}
   .brand .wm small{font-size:9.5px;letter-spacing:.22em}
   header .dusk{display:none}
   #fab{display:inline-flex}
-  .grid{--cols:1 !important;gap:20px}
-  .views{display:none}
-  .toolbar{gap:14px}
+  main{padding-bottom:72px}
+  section[id]{scroll-margin-top:110px}
+  .grid{grid-template-columns:1fr;gap:20px}
+  .toolbar{gap:12px}
+  .lights-mirror{margin-left:0;width:100%}
   .opts{grid-template-columns:1fr 1fr}
-  .scene{min-height:200px}
+  .scene{min-height:240px}
+  .chain{right:8%}
+  .chain .cord{height:52px}
+  .numbers{gap:20px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-delay:0ms !important;transition-delay:0ms !important}
@@ -420,7 +539,7 @@ body[data-mode="night"] #motes{opacity:1}
 </head>
 <body data-mode="day">
 
-<div id="sweep" aria-hidden="true"><div class="disc"></div></div>
+<div id="ring" aria-hidden="true"></div>
 <div id="motes" aria-hidden="true"></div>
 
 <header>
@@ -452,15 +571,21 @@ body[data-mode="night"] #motes{opacity:1}
 <main id="top">
   <!-- HERO -->
   <section class="hero">
+    <span class="vrail" aria-hidden="true">灯を待つ夕暮れ</span>
     <div class="wrap">
-      <p class="kyoto-line"><span class="dot"></span><span id="kyotoLine">It's evening in Kyoto — the lamps are lit.</span></p>
+      <p class="kyoto-chip"><span class="dot"></span><span id="kyotoLine">It's evening in Kyoto — the lamps are lit.</span></p>
       <h1>Lanterns that keep <span class="ev">the evening</span>.</h1>
-      <p class="sub">Hand-folded washi over bamboo bones, from a small atelier in Higashiyama.
-      By day our catalogue is printed paper. At dusk, it comes alive.</p>
-      <button class="cta" id="heroCta"><span class="txt">See them lit&nbsp;→</span></button>
+      <p class="sub">Kurotani washi, pasted by hand over split bamboo in a Higashiyama workshop.
+      By day this catalogue is a printed page. At dusk, every lantern in it is lit.</p>
+      <button class="cta" id="heroCta"><span class="txt">Light the lamps&nbsp;→</span></button>
     </div>
-    <div class="arch ph">
-      <img src="assets/hero.webp" alt="A cluster of handmade silk and washi lanterns glowing teal, plum and amber against a dark atelier ceiling" width="1280" height="853" fetchpriority="high">
+    <div class="arch ph" id="arch">
+      <img src="assets/hero.webp" alt="A row of hand-painted washi chochin lanterns glowing amber in the dark" width="1280" height="853" fetchpriority="high">
+      <span class="offreg" aria-hidden="true"></span>
+      <button class="chain" id="chain" aria-label="Pull the chain — light every lantern">
+        <span class="cord"></span><span class="ringpull"></span>
+        <span class="klab" id="chainLab">点灯</span>
+      </button>
     </div>
     <div class="hero-tail"></div>
   </section>
@@ -468,7 +593,7 @@ body[data-mode="night"] #motes{opacity:1}
   <!-- CATALOG -->
   <section class="shop" id="shop">
     <div class="wrap">
-      <div class="shead"><h2>All lanterns</h2><sup>six forms · folded to order</sup></div>
+      <div class="shead"><h2>The catalogue</h2><sup>six plates · folded to order</sup><span class="kanji" aria-hidden="true">灯</span></div>
       <div class="toolbar">
         <div class="seg" id="filterSeg" role="group" aria-label="Filter by type">
           <span class="thumb" aria-hidden="true"></span>
@@ -478,65 +603,41 @@ body[data-mode="night"] #motes{opacity:1}
           <button data-f="table" aria-pressed="false">Table</button>
         </div>
         <span class="lights-mirror"><b id="lightsMirror">the lamps are off</b></span>
-        <div class="views" role="group" aria-label="Grid density">
-          <span class="vlab">View</span>
-          <button data-v="2" aria-pressed="false">S</button>
-          <button data-v="3" aria-pressed="true">M</button>
-          <button data-v="4" aria-pressed="false">L</button>
-        </div>
       </div>
-      <div class="grid" id="grid" style="--cols:3">
-        <article class="card" data-type="pendant" data-id="ozora" style="--d:0ms">
-          <div class="ph"><img src="assets/p-ozora.webp" alt="Ozora Orb — a round white washi pendant lantern, glowing softly" width="1280" height="853" loading="lazy"></div>
-          <div class="cbody"><h3>Ozora Orb</h3><p class="meta">Pendant · ø45 cm · unbleached kōzo washi</p><p class="price">From ¥38,000</p><a class="fit" href="#fitter">Will it fit your room? Try the Fitter →</a></div>
-        </article>
-        <article class="card" data-type="pendant" data-id="masu" style="--d:40ms">
-          <span class="badge">Small batch</span>
-          <div class="ph"><img src="assets/p-masu.webp" alt="Masu Lantern — a square cedar-framed pendant with warm washi panels" width="1280" height="853" loading="lazy"></div>
-          <div class="cbody"><h3>Masu Lantern</h3><p class="meta">Pendant · 32 cm cube · cedar + persimmon-dyed washi</p><p class="price">From ¥64,000</p><a class="fit" href="#fitter">Will it fit your room? Try the Fitter →</a></div>
-        </article>
-        <article class="card" data-type="floor" data-id="hane" style="--d:80ms">
-          <div class="ph"><img src="assets/p-hane.webp" alt="Hane Floor — a woven bamboo floor lantern resting on tatami" width="1280" height="853" loading="lazy"></div>
-          <div class="cbody"><h3>Hane Floor</h3><p class="meta">Floor · 58 cm · open bamboo weave, no paper</p><p class="price">From ¥92,000</p><a class="fit" href="#fitter">Will it fit your room? Try the Fitter →</a></div>
-        </article>
-        <article class="card" data-type="pendant" data-id="kiku" style="--d:120ms">
-          <span class="badge">Small batch</span>
-          <div class="ph"><img src="assets/p-kiku.webp" alt="Kiku Dome — a wide dome pendant with a chrysanthemum crest frame" width="1280" height="853" loading="lazy"></div>
-          <div class="cbody"><h3>Kiku Dome</h3><p class="meta">Pendant · ø70 cm · crest-ribbed, double washi</p><p class="price">From ¥120,000</p><a class="fit" href="#fitter">Will it fit your room? Try the Fitter →</a></div>
-        </article>
-        <article class="card" data-type="pendant" data-id="kasa" style="--d:160ms">
-          <div class="ph"><img src="assets/p-kasa.webp" alt="Kasa Silk — a coral silk parasol-form lantern with a hanging tassel" width="1280" height="853" loading="lazy"></div>
-          <div class="cbody"><h3>Kasa Silk</h3><p class="meta">Pendant · ø60 cm · silk over split bamboo</p><p class="price">From ¥150,000</p><a class="fit" href="#fitter">Will it fit your room? Try the Fitter →</a></div>
-        </article>
-        <article class="card" data-type="table" data-id="kawa" style="--d:200ms">
-          <div class="ph"><img src="assets/p-kawa.webp" alt="Kawa Column — a tall column table lantern washing a slatted wall with warm light" width="1280" height="857" loading="lazy"></div>
-          <div class="cbody"><h3>Kawa Column</h3><p class="meta">Table · 48 cm · rolled washi column</p><p class="price">From ¥45,000</p><a class="fit" href="#fitter">Will it fit your room? Try the Fitter →</a></div>
-        </article>
-      </div>
-      <p class="shop-tail">Every form is folded to order in about three weeks.
-      Not sure which suits your room? <a href="#fitter">The Fitter will tell you</a> — or read how each one is made.</p>
+      <div class="grid" id="grid"></div>
+      <p class="shop-tail">Every plate opens — sizes, prices and wiring are a click away.
+      Not sure which suits your room? <a href="#fitter">The Fitter will tell you</a>, or read <a href="#craft">how each one is made ↓</a></p>
     </div>
   </section>
 
   <!-- CRAFT -->
   <section class="craft" id="craft">
     <div class="wrap">
-      <h2 class="rise"><span>Folded, not printed.</span></h2>
-      <p class="lede">Three hands touch every lantern before it ships: the papermaker's, the weaver's, and the one that lights it first.</p>
-      <div class="steps">
-        <div class="step reveal">
-          <div class="ph"><img src="assets/c-paper.webp" alt="Handmade washi paper, flecked with bark inclusions" width="1280" height="847" loading="lazy"></div>
-          <div class="sb"><p class="no">01 — THE PAPER</p><h3>Kōzo washi, flecked and alive</h3><p>Mulberry bark beaten and lifted sheet by sheet. The flecks you see stay in — they throw the shadows.</p></div>
+      <h2 class="rise"><span>Paper, bamboo, patience.</span></h2>
+      <p class="lede">The bench belongs to <b>Noriko Hasegawa</b> — third generation. The paper is lifted at the
+      Kurotani cooperative north of Kyoto; the bamboo is split from single Nagano canes so every rib agrees with the grain.</p>
+      <div class="numbers" aria-label="How a lantern is made, in numbers">
+        <div><b>40</b><span>hours each</span></div>
+        <div><b>21</b><span>days to order</span></div>
+        <div><b>2</b><span>hands</span></div>
+        <div><b>1</b><span>bench</span></div>
+      </div>
+      <div class="steps" id="steps">
+        <div class="step">
+          <div class="ph"><img src="assets/c-paper.webp" alt="Handmade kōzo washi paper, flecked with bark inclusions" width="1000" height="662" loading="lazy"><span class="offreg" aria-hidden="true"></span></div>
+          <div class="sb"><p class="no">01 — THE PAPER</p><h3>Kōzo washi, flecked and alive</h3><p>Mulberry bark beaten and lifted sheet by sheet at Kurotani. The flecks stay in — they throw the shadows.</p></div>
         </div>
-        <div class="step reveal">
-          <div class="ph"><img src="assets/c-bones.webp" alt="Hands weaving a small bamboo lantern frame" width="1280" height="853" loading="lazy"></div>
-          <div class="sb"><p class="no">02 — THE BONES</p><h3>Bamboo, split and sprung</h3><p>Each rib is split from one cane so the grain agrees with itself. The frame flexes; it never cracks.</p></div>
+        <div class="step">
+          <div class="ph"><img src="assets/c-bones.webp" alt="Unlit washi chochin lanterns painted with black and vermilion calligraphy" width="1000" height="667" loading="lazy"><span class="offreg" aria-hidden="true"></span></div>
+          <div class="sb"><p class="no">02 — THE BRUSH</p><h3>Named in soot ink, by hand</h3><p>Crests and names go on last — soot ink and one steady stroke order. Unlit, the paper is the picture.</p></div>
         </div>
-        <div class="step reveal">
-          <div class="ph"><img src="assets/c-light.webp" alt="A finished white paper lantern, lit for the first time on the inspection bench" width="1280" height="960" loading="lazy"></div>
-          <div class="sb"><p class="no">03 — THE FIRST LIGHTING</p><h3>Lit once before it leaves</h3><p>Every lantern burns an evening on our bench. If the glow isn't even, it's unfolded and begun again.</p></div>
+        <div class="step">
+          <div class="ph"><img src="assets/c-light.webp" alt="Finished paper lanterns lit together under the workshop ceiling" width="1000" height="670" loading="lazy"><span class="offreg" aria-hidden="true"></span></div>
+          <div class="sb"><p class="no">03 — THE FIRST LIGHTING</p><h3>Lit once before it leaves</h3><p>Every lantern burns an evening on the bench. If the glow isn't even, it is unfolded and begun again.</p></div>
         </div>
       </div>
+      <p class="craft-tail">Forty hours is a lot to spend on the wrong lantern.
+      <a href="#fitter">Three questions will find the right one →</a></p>
     </div>
   </section>
 
@@ -544,16 +645,17 @@ body[data-mode="night"] #motes{opacity:1}
   <section class="fitter" id="fitter">
     <div class="wrap">
       <h2 class="rise"><span>The Lantern Fitter</span></h2>
-      <p class="lede">Three questions, and we'll name the lantern your room is asking for — with a ballpark delivered price.</p>
+      <p class="lede">Three questions, and we'll name the lantern your room is asking for — lit, with a delivered price.</p>
       <div class="fbox">
         <div class="scene" id="scene" aria-hidden="true">
           <span class="sun" id="sceneSun"></span>
+          <span class="win"></span>
           <div class="lan" id="sceneLan">
             <div class="cord" id="lanCord"></div>
             <div class="body" id="lanBody"></div>
           </div>
           <div class="floorline"></div>
-          <div class="photo ph"><img id="scenePhoto" src="assets/p-ozora.webp" alt="" width="1280" height="853" loading="lazy"></div>
+          <div class="rplate force-lit" id="rplate"></div>
           <p class="caption" id="sceneCap">Your room, waiting.</p>
         </div>
         <div class="qside" aria-live="polite">
@@ -563,7 +665,7 @@ body[data-mode="night"] #motes{opacity:1}
             <div class="opts" id="opts"></div>
           </div>
           <div class="result" id="result" tabindex="-1">
-            <p class="rname" id="rname"></p>
+            <p class="rname"><span id="rname"></span><span class="kj" id="rkanji"></span></p>
             <p class="rwhy" id="rwhy"></p>
             <div class="rrow">
               <div><span>Size</span><b id="rsize"></b></div>
@@ -581,11 +683,11 @@ body[data-mode="night"] #motes{opacity:1}
             </div>
             <div class="rrow"><div><span>Ballpark, delivered</span><b id="rprice"></b></div></div>
             <div class="ract">
-              <a class="cta" id="rlink" href="#shop"><span class="txt">See it in the shop ↑</span></a>
-              <a class="again" href="#visit" style="text-decoration:underline">Plan a visit ↓</a>
+              <button class="cta" id="rdetails"><span class="txt">Open its plate →</span></button>
+              <button class="again" id="rreserve">Reserve a viewing ↓</button>
               <button class="again" id="again">Start over</button>
             </div>
-            <p class="rnote">Tomoshi takes orders at the atelier counter and by letter — slowly, like everything else here.</p>
+            <p class="rnote">Sizes, wiring and the price ladder are on the plate. Viewings happen at the atelier counter, over tea.</p>
           </div>
         </div>
       </div>
@@ -595,13 +697,14 @@ body[data-mode="night"] #motes{opacity:1}
   <!-- VISIT -->
   <section class="visit" id="visit">
     <div class="wrap vgrid">
-      <div class="vph ph"><img src="assets/atelier.webp" alt="Warm light through the shoji screens of the Tomoshi atelier" width="1280" height="853" loading="lazy"></div>
+      <div class="vph ph"><img src="assets/atelier.webp" alt="Warm light through the shoji screens of the Tomoshi atelier" width="1280" height="853" loading="lazy"><span class="offreg" aria-hidden="true"></span></div>
       <div>
         <h2 class="rise"><span>Visit the atelier</span></h2>
         <p class="addr"><b>Tomoshi 灯</b><br>3-27 Yasaka-dori, Higashiyama-ku<br>Kyoto 605-0827 — two lanes south of Yasaka Pagoda</p>
         <p class="hrs">Open Tuesday–Sunday, 11:00–19:00. The lamps go on at dusk — that's the hour worth coming for.</p>
+        <p id="visitNote" hidden>You're coming to see the <b id="visitNoteName"></b> — we'll have it lit on the counter.</p>
         <div class="faq" id="faq">
-          <details><summary>Before you visit — do I need an appointment?</summary><p>No. Walk in, warm your hands, watch the bench. Commissions are discussed over tea, after closing if you like.</p></details>
+          <details><summary>Do I need an appointment?</summary><p>No. Walk in, warm your hands, watch the bench. Commissions are discussed over tea, after closing if you like.</p></details>
           <details><summary>Can lanterns be wired for my country?</summary><p>Every lantern ships with an E26 pendant cord rated for 100–240V and a plug for your region. The Fitter's ballpark includes it.</p></details>
           <details><summary>Will washi survive a bright room? A humid one?</summary><p>Washi mellows rather than fades. Keep it off direct spray and open flame and it will outlast the bulb by decades — ours at home are nineteen years lit.</p></details>
         </div>
@@ -611,11 +714,11 @@ body[data-mode="night"] #motes{opacity:1}
 
   <!-- FOOTER CTA -->
   <section class="fcta">
-    <div class="ph"><img src="assets/dusk.webp" alt="A Higashiyama lane at dusk, shopfront lanterns just lit" width="1280" height="853" loading="lazy"></div>
+    <div class="ph"><img src="assets/dusk.webp" alt="A Higashiyama lane at dusk, shopfront lanterns just lit" width="1280" height="853" loading="lazy"><span class="offreg" aria-hidden="true"></span></div>
     <div class="veil"></div>
     <div class="inner">
       <h2>Come at dusk.</h2>
-      <p>The street finds its colour at 17:00. So do we.</p>
+      <p>The street finds its colour at nightfall. So does the shop.</p>
       <button class="cta" data-flip><span class="txt">Light the lamps →</span></button>
     </div>
   </section>
@@ -623,15 +726,37 @@ body[data-mode="night"] #motes{opacity:1}
 
 <footer>
   <div class="wrap frow">
-    <span>© 2026 Tomoshi, Higashiyama-ku, Kyoto</span>
+    <span style="display:flex;align-items:center;gap:10px">
+      <svg class="hanko" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="3" fill="#C23420" transform="rotate(-3 15 15)"/><text x="15" y="21" text-anchor="middle" fill="#F6F1E7" font-size="16" font-family="'Shippori Mincho',serif" font-weight="700">灯</text></svg>
+      © 2026 Tomoshi, Higashiyama-ku, Kyoto
+    </span>
     <span>Tomoshi is a fictional concept store — a design showcase by <a href="https://www.pranjal.ai/">Pranjal AI Studio</a></span>
   </div>
 </footer>
 
 <button id="fab" aria-pressed="false" aria-label="Dusk switch — light every lantern">
   <svg viewBox="0 0 12 14" aria-hidden="true"><rect class="ks" x="1.5" y="1.5" width="9" height="11" rx="4.5"/><path class="ks" d="M2 5.2h8M2 9h8" stroke-width="1"/></svg>
-  <span id="fabLab">Lights</span>
+  <span id="fabLab">Lights on</span>
 </button>
+
+<!-- QUICK VIEW -->
+<dialog id="qv" aria-labelledby="qvName">
+  <div class="qv-in">
+    <div class="qv-plate" id="qvPlate"></div>
+    <div class="qv-body">
+      <button id="qvClose" aria-label="Close">✕</button>
+      <h3 id="qvName"></h3>
+      <p class="qv-meta" id="qvMeta"></p>
+      <table class="qv-tbl" id="qvLadder"><thead><tr><th>Size</th><th></th><th>Price</th></tr></thead><tbody></tbody></table>
+      <p class="qv-specs" id="qvSpecs"></p>
+      <div class="qv-acts">
+        <button class="cta" id="qvReserve"><span class="txt">Reserve a viewing →</span></button>
+        <button class="ghost" id="qvFitter">Ask the Fitter instead</button>
+      </div>
+      <p class="qv-note">Folded to order in about three weeks. Ships worldwide — the Fitter quotes delivery.</p>
+    </div>
+  </div>
+</dialog>
 
 <script>
 (function(){
@@ -647,8 +772,157 @@ body[data-mode="night"] #motes{opacity:1}
     if (typeof gtag === 'function') gtag('event','usp_tool_use',{tool:name});
   }
 
+  /* ---------- products ---------- */
+  var PRODUCTS = {
+    ozora:{name:'Ozora Orb', kanji:'空', type:'pendant', no:'01', size:'ø45 cm', drop:'60–90 cm drop', price:38000,
+      meta:'Pendant · ø45 cm · unbleached kōzo washi', badge:false,
+      ladder:[['Small','ø36 cm',38000],['Classic','ø45 cm',46000],['Grand','ø60 cm',58000]],
+      why:'An even, unbleached glow that makes a %ROOM% feel washed rather than lit.'},
+    masu:{name:'Masu Lantern', kanji:'枡', type:'pendant', no:'02', size:'32 cm cube', drop:'40–70 cm drop', price:64000,
+      meta:'Pendant · 32 cm cube · cedar + persimmon-dyed washi', badge:true,
+      ladder:[['Small','26 cm',64000],['Classic','32 cm',72000],['Grand','40 cm',86000]],
+      why:'Cedar frame, persimmon-dyed panels — the crafted line a %ROOM% asks for.'},
+    hane:{name:'Hane Floor', kanji:'羽', type:'floor', no:'03', size:'58 cm tall', drop:'stands on the floor', price:92000,
+      meta:'Floor · 58 cm · open bamboo weave over washi', badge:false,
+      ladder:[['Classic','58 cm',92000],['Tall','74 cm',118000]],
+      why:'Open bamboo weave over a washi liner throws moving shadows — a quiet companion for a %ROOM%.'},
+    kiku:{name:'Kiku Dome', kanji:'菊', type:'pendant', no:'04', size:'ø70 cm', drop:'70–110 cm drop', price:120000,
+      meta:'Pendant · ø70 cm · crest-ribbed, double washi', badge:true,
+      ladder:[['Classic','ø70 cm',120000],['Grand','ø90 cm',152000]],
+      why:'The statement crest dome — one lantern that carries the whole %ROOM%.'},
+    kasa:{name:'Kasa Umbrella', kanji:'傘', type:'pendant', no:'05', size:'ø60 cm', drop:'50–80 cm drop', price:150000,
+      meta:'Pendant · ø60 cm · kakishibu-dyed washi, umbrella-ribbed', badge:false,
+      ladder:[['Classic','ø60 cm',150000],['Grand','ø75 cm',180000]],
+      why:'Persimmon-dyed washi on umbrella ribs — colour even unlit, theatre when lit, made for a %ROOM%.'},
+    kawa:{name:'Kawa Column', kanji:'川', type:'table', no:'06', size:'48 cm tall', drop:'sits on a table', price:45000,
+      meta:'Table · 48 cm · rolled washi column', badge:false,
+      ladder:[['Small','36 cm',45000],['Classic','48 cm',56000],['Tall','60 cm',69000]],
+      why:'A rolled washi column that washes the nearest wall — perfect at %ROOM% height.'}
+  };
+  var SPECS = 'Paper — <b>Kurotani kōzo, two layers</b> · Frame — <b>split madake bamboo</b> · Bulb — <b>E26, 100–240V, plug for your region</b> · Care — <b>a dry brush, no open flame</b>';
+
+  /* ---------- the engraved plates ---------- */
+  function dimH(x1,x2,y,label){
+    return '<g class="p-dim"><line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'"/>'+
+      '<line x1="'+x1+'" y1="'+(y-5)+'" x2="'+x1+'" y2="'+(y+5)+'"/><line x1="'+x2+'" y1="'+(y-5)+'" x2="'+x2+'" y2="'+(y+5)+'"/>'+
+      '<text x="'+((x1+x2)/2)+'" y="'+(y-7)+'" text-anchor="middle">'+label+'</text></g>';
+  }
+  function dimV(x,y1,y2,label){
+    return '<g class="p-dim"><line x1="'+x+'" y1="'+y1+'" x2="'+x+'" y2="'+y2+'"/>'+
+      '<line x1="'+(x-5)+'" y1="'+y1+'" x2="'+(x+5)+'" y2="'+y1+'"/><line x1="'+(x-5)+'" y1="'+y2+'" x2="'+(x+5)+'" y2="'+y2+'"/>'+
+      '<text x="'+(x+9)+'" y="'+((y1+y2)/2+4)+'">'+label+'</text></g>';
+  }
+  function seal(k){
+    return '<g class="p-seal" transform="translate(386 282) rotate(-4)"><rect x="0" y="0" width="26" height="26" rx="2"/>'+
+      '<text x="13" y="19" text-anchor="middle">'+k+'</text></g>';
+  }
+  function halo(cx,cy,r,u){
+    return '<circle class="p-halo" cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="url(#halo-'+u+')"/>';
+  }
+  function pool(rx,u){
+    return '<ellipse class="p-pool" cx="220" cy="276" rx="'+rx+'" ry="9" fill="url(#pool-'+u+')"/>';
+  }
+  function defs(u){
+    return '<defs>'+
+      '<radialGradient id="warm-'+u+'" cx="50%" cy="46%" r="64%">'+
+        '<stop offset="0%" stop-color="#FFE7B8"/><stop offset="55%" stop-color="#FFB45C"/><stop offset="100%" stop-color="#E8893B"/></radialGradient>'+
+      '<radialGradient id="halo-'+u+'"><stop offset="0%" stop-color="rgba(255,185,96,.5)"/><stop offset="70%" stop-color="rgba(255,185,96,.12)"/><stop offset="100%" stop-color="rgba(255,185,96,0)"/></radialGradient>'+
+      '<radialGradient id="pool-'+u+'"><stop offset="0%" stop-color="rgba(255,185,96,.5)"/><stop offset="100%" stop-color="rgba(255,185,96,0)"/></radialGradient>'+
+      '</defs>';
+  }
+  // Each geometry returns {body, ribs, extra, halo:[cx,cy,r], pool, dims}
+  var GEO = {
+    ozora: function(){
+      var b='M135 150a85 80 0 1 0 170 0a85 80 0 1 0 -170 0';
+      var ribs='';
+      [108,129,150,171,192].forEach(function(y){ var k=1-Math.abs(y-150)/80; ribs+='<ellipse cx="220" cy="'+y+'" rx="'+(85*Math.sqrt(Math.max(k*(2-k),0.06))).toFixed(1)+'" ry="9"/>'; });
+      ribs+='<ellipse cx="220" cy="150" rx="30" ry="79"/><ellipse cx="220" cy="150" rx="60" ry="79"/>';
+      var extra='<path class="p-line" stroke-width="1.7" d="M220 20v44"/><rect class="p-base" x="206" y="64" width="28" height="9" rx="2"/><ellipse class="p-line" cx="220" cy="229" rx="16" ry="5"/>';
+      return {body:b, ribs:ribs, extra:extra, halo:[220,150,128], pool:70, dims:dimH(135,305,306,'ø 45 cm')};
+    },
+    masu: function(){
+      var b='M160 95h120v120h-120z';
+      var ribs='<path d="M200 95v120M240 95v120M160 135h120M160 175h120"/><rect x="167" y="102" width="106" height="106" fill="none"/>';
+      var extra='<path class="p-line" stroke-width="1.7" d="M220 20v75"/>';
+      return {body:b, ribs:ribs, extra:extra, halo:[220,155,120], pool:66, dims:dimH(160,280,306,'32 cm')};
+    },
+    hane: function(){
+      var b='M220 62a56 94 0 1 0 0.01 0z';
+      var ribs='';
+      for (var x=-120;x<=120;x+=20){ ribs+='<path d="M'+(220+x)+' 50l110 212"/><path d="M'+(220+x)+' 50l-110 212"/>'; }
+      var extra='<path class="p-line" stroke-width="1.7" d="M196 245l-6 28M244 245l6 28M220 250v23"/>';
+      return {body:b, ribs:ribs, extra:extra, halo:[220,156,130], pool:60, dims:dimV(330,62,273,'58 cm'), clipRibs:true};
+    },
+    kiku: function(){
+      var b='M110 185a110 85 0 0 1 220 0a110 12 0 0 1 -220 0';
+      var ribs='<path d="M220 100Q160 120 122 178M220 100Q190 125 158 190M220 100Q214 140 198 196M220 100Q226 140 242 196M220 100Q250 125 282 190M220 100Q280 120 318 178"/>'+
+        '<ellipse cx="220" cy="132" rx="58" ry="9"/><ellipse cx="220" cy="162" rx="92" ry="11"/>';
+      var extra='<path class="p-line" stroke-width="1.7" d="M220 20v72"/><rect class="p-base" x="206" y="90" width="28" height="9" rx="2"/>';
+      return {body:b, ribs:ribs, extra:extra, halo:[220,160,140], pool:88, dims:dimH(110,330,306,'ø 70 cm')};
+    },
+    kasa: function(){
+      var b='M100 168a120 62 0 0 1 240 0a120 13 0 0 1 -240 0';
+      var ribs='<path d="M220 106Q150 122 108 164M220 106Q184 130 152 176M220 106Q212 140 200 180M220 106Q228 140 240 180M220 106Q256 130 288 176M220 106Q290 122 332 164"/>';
+      var extra='<path class="p-line" stroke-width="1.7" d="M220 20v86M220 181v30"/><path class="p-line" d="M220 211l7 11l-7 11l-7-11z"/>';
+      return {body:b, ribs:ribs, extra:extra, halo:[220,150,138], pool:84, dims:dimH(100,340,306,'ø 60 cm')};
+    },
+    kawa: function(){
+      var b='M182 85h76a0 0 0 0 1 0 0v152h-76z';
+      b='M182 110a38 26 0 0 1 76 0v104a38 26 0 0 1 -76 0z';
+      var ribs='';
+      for (var y=112;y<=222;y+=16){ ribs+='<ellipse cx="220" cy="'+y+'" rx="38" ry="7"/>'; }
+      var extra='<rect class="p-base" x="168" y="243" width="104" height="9" rx="3"/><path class="p-line" d="M150 252h140"/>';
+      return {body:b, ribs:ribs, extra:extra, halo:[220,165,112], pool:62, dims:dimV(300,84,240,'48 cm')};
+    }
+  };
+  var plateCount = 0;
+  function plateSVG(id){
+    plateCount++;
+    var u = id + '-' + plateCount;
+    var p = PRODUCTS[id], g = GEO[id]();
+    var clip = '<clipPath id="clip-'+u+'"><path d="'+g.body+'"/></clipPath>';
+    return '<svg class="plate" viewBox="0 0 440 330" role="img" aria-label="Engraved plate of the '+p.name+'">'+
+      defs(u)+'<defs>'+clip+'</defs>'+
+      '<text class="p-no" x="18" y="30">PLATE '+p.no+' — '+p.name.toUpperCase()+'</text>'+
+      halo(g.halo[0],g.halo[1],g.halo[2],u)+
+      pool(g.pool,u)+
+      '<path class="p-line" d="M60 272h320" stroke-width="1"/>'+
+      '<g class="p-swing">'+
+        (g.extra||'')+
+        '<path class="p-off" transform="translate(2.4 1.8)" d="'+g.body+'"/>'+
+        '<path class="p-base" d="'+g.body+'"/>'+
+        '<path class="p-glowfill" d="'+g.body+'" fill="url(#warm-'+u+')" stroke="none"/>'+
+        '<g class="p-ribs" clip-path="url(#clip-'+u+')">'+g.ribs+'</g>'+
+        '<path d="'+g.body+'" fill="none" class="p-line" stroke-width="1.7"/>'+
+      '</g>'+
+      g.dims + seal(p.kanji) +
+      '</svg>';
+  }
+
+  /* ---------- build the catalog ---------- */
+  var grid = document.getElementById('grid');
+  var order = ['ozora','masu','hane','kiku','kasa','kawa'];
+  order.forEach(function(id, i){
+    var p = PRODUCTS[id];
+    var card = document.createElement('article');
+    card.className = 'card';
+    card.dataset.type = p.type; card.dataset.id = id;
+    card.style.setProperty('--ed', (i*70)+'ms');
+    card.setAttribute('tabindex','0');
+    card.setAttribute('role','button');
+    card.setAttribute('aria-haspopup','dialog');
+    card.setAttribute('aria-label', p.name+' — open details');
+    card.innerHTML = (p.badge ? '<span class="badge">Small batch</span>' : '')+
+      '<div class="pwrap">'+plateSVG(id)+'</div>'+
+      '<div class="cbody"><h3>'+p.name+'<span class="kj">'+p.kanji+'</span></h3>'+
+      '<p class="meta">'+p.meta+'</p>'+
+      '<div class="prow"><span class="price">From ¥'+p.price.toLocaleString('en-US')+'</span><span class="details">Open the plate →</span></div></div>';
+    card.addEventListener('click', function(){ openQV(id); });
+    card.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openQV(id); } });
+    grid.appendChild(card);
+  });
+
   /* ---------- Kyoto sky ---------- */
-  // Approximate Kyoto sunrise/sunset (local JST, decimal hours) by month.
   var RISE = [7.1,6.9,6.3,5.6,4.9,4.7,4.8,5.2,5.6,6.0,6.5,7.0];
   var SET  = [17.0,17.5,18.0,18.4,18.8,19.2,19.2,18.8,18.1,17.4,16.9,16.8];
   function kyotoNow(){
@@ -656,63 +930,87 @@ body[data-mode="night"] #motes{opacity:1}
     var o = {}; p.forEach(function(x){o[x.type]=x.value});
     return {h:(+o.hour)%24, m:+o.minute, mon:+o.month};
   }
-  function fmt(dec){ var h=Math.floor(dec), m=Math.round((dec-h)*60); return h+':'+String(m).padStart(2,'0'); }
   function kyotoIsNight(){
     var k = kyotoNow(), t = k.h + k.m/60;
     return t < RISE[k.mon-1] || t >= SET[k.mon-1];
   }
+  function spanTxt(mins){
+    var h = Math.floor(mins/60), m = Math.round(mins%60);
+    return (h? h+'h ' : '') + m + 'm';
+  }
   function kyotoLineText(mode){
-    var k = kyotoNow();
+    var k = kyotoNow(), t = k.h + k.m/60;
     var hm = String(k.h).padStart(2,'0')+':'+String(k.m).padStart(2,'0');
-    return mode==='night'
-      ? "It's "+hm+" in Kyoto — the lamps are lit."
-      : "It's "+hm+" in Kyoto — sunset at "+fmt(SET[k.mon-1])+".";
+    var set = SET[k.mon-1], rise = RISE[k.mon-1];
+    if (kyotoIsNight()){
+      var toRise = t < rise ? (rise-t)*60 : (24-t+rise)*60;
+      return 'Kyoto '+hm+' — after dusk. Lamps lit for '+spanTxt(toRise)+' more.';
+    }
+    return 'Kyoto '+hm+' — dusk in '+spanTxt((set-t)*60)+'.';
   }
 
-  /* ---------- Dusk Switch ---------- */
-  var sweep = document.getElementById('sweep');
-  var disc = sweep.querySelector('.disc');
+  /* ---------- the Dusk Switch: a wavefront of light ---------- */
+  var ring = document.getElementById('ring');
   var mirror = document.getElementById('lightsMirror');
   var kyotoLine = document.getElementById('kyotoLine');
   var heroCta = document.getElementById('heroCta');
+  var chainLab = document.getElementById('chainLab');
+  var fabLab = document.getElementById('fabLab');
+  var arch = document.getElementById('arch');
   var switches = [document.getElementById('duskSwitch'), document.getElementById('fab')];
+  var userChose = false;
 
   function paint(mode){
     body.setAttribute('data-mode', mode);
+    document.documentElement.style.background = mode==='night' ? '#10131F' : '#F6F1E7';
     mirror.textContent = mode==='night' ? 'the lamps are lit' : 'the lamps are off';
     kyotoLine.textContent = kyotoLineText(mode);
-    switches.forEach(function(b){
-      b.setAttribute('aria-pressed', mode==='night' ? 'true':'false');
-    });
+    chainLab.textContent = mode==='night' ? '消灯' : '点灯';
+    fabLab.textContent = mode==='night' ? 'Lights off' : 'Lights on';
+    switches.forEach(function(b){ b.setAttribute('aria-pressed', mode==='night' ? 'true':'false'); });
     var t = heroCta.querySelector('.txt');
-    t.innerHTML = mode==='night' ? 'Browse at dusk&nbsp;↓' : 'See them lit&nbsp;→';
+    t.innerHTML = mode==='night' ? 'Browse at dusk&nbsp;↓' : 'Light the lamps&nbsp;→';
     heroCta.onclick = mode==='night'
       ? function(){ document.getElementById('shop').scrollIntoView({behavior: reduced?'auto':'smooth'}); }
       : function(e){ setMode('night', e); };
     sceneSync();
   }
+  function stagger(x, y, toNight){
+    // every plate card, craft step and the hero arch ignites as the wavefront passes it
+    var els = [].slice.call(document.querySelectorAll('.card,.step')); els.push(arch);
+    var diag = Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y));
+    els.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > innerHeight+80){ el.style.setProperty('--ig','0ms'); return; }
+      var d = Math.hypot(r.left+r.width/2-x, r.top+r.height/2-y);
+      var ms = Math.round(Math.min(d/diag,1)*480);
+      el.style.setProperty('--ig', ms+'ms');
+      if (toNight && !reduced && el.classList.contains('card')){
+        setTimeout(function(){ el.classList.add('pop'); setTimeout(function(){ el.classList.remove('pop'); }, 750); }, ms+120);
+      }
+    });
+    if (toNight && !reduced){
+      arch.classList.remove('bloom'); void arch.offsetWidth; arch.classList.add('bloom');
+      setTimeout(function(){ arch.classList.remove('bloom'); }, 1800);
+    }
+  }
   var flipping = false;
   function setMode(mode, ev, silent){
     if (flipping || body.getAttribute('data-mode')===mode) return;
     try{ sessionStorage.setItem('tomoshi-mode', mode); }catch(e){}
-    if (!silent) toolEvent('Dusk Switch');
+    if (!silent){ toolEvent('Dusk Switch'); userChose = true; }
     if (reduced){ paint(mode); return; }
     flipping = true;
-    var x = innerWidth-60, y = 40;
+    var x = innerWidth/2, y = 120;
     if (ev){ var r=(ev.currentTarget||ev.target).getBoundingClientRect(); x=r.left+r.width/2; y=r.top+r.height/2; }
-    // the disc is a 2W x 2H box whose CENTER sits exactly on the click point
-    disc.style.background = mode==='night'
-      ? 'radial-gradient(circle at center, rgba(20,24,40,.95), rgba(14,17,28,.88) 45%, rgba(14,17,28,.8))'
-      : 'radial-gradient(circle at center, rgba(255,222,170,.95), rgba(246,241,231,.9) 45%, rgba(246,241,231,.82))';
-    disc.style.inset = 'auto';
-    disc.style.left = (x - innerWidth)+'px';
-    disc.style.top = (y - innerHeight)+'px';
-    disc.style.width = innerWidth*2+'px';
-    disc.style.height = innerHeight*2+'px';
-    sweep.classList.remove('go'); void sweep.offsetWidth;
-    sweep.classList.add('go');
-    setTimeout(function(){ paint(mode); }, 230);
-    setTimeout(function(){ sweep.classList.remove('go'); flipping = false; }, 1000);
+    var diag = Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y));
+    ring.style.left = x+'px'; ring.style.top = y+'px';
+    ring.style.width = (diag*2.1)+'px'; ring.style.height = (diag*2.1)+'px';
+    ring.classList.toggle('day', mode==='day');
+    ring.classList.remove('go'); void ring.offsetWidth; ring.classList.add('go');
+    stagger(x, y, mode==='night');
+    paint(mode);
+    setTimeout(function(){ ring.classList.remove('go'); flipping = false; }, 760);
   }
   switches.forEach(function(b){
     b.addEventListener('click', function(e){
@@ -722,11 +1020,16 @@ body[data-mode="night"] #motes{opacity:1}
   document.querySelectorAll('[data-flip]').forEach(function(b){
     b.addEventListener('click', function(e){ setMode(body.getAttribute('data-mode')==='night'?'day':'night', e); });
   });
+  var chain = document.getElementById('chain');
+  chain.addEventListener('click', function(e){
+    chain.classList.remove('tug'); void chain.offsetWidth; chain.classList.add('tug');
+    setMode(body.getAttribute('data-mode')==='night'?'day':'night', e);
+  });
 
   /* ---------- motes ---------- */
   var motes = document.getElementById('motes');
   if (!reduced){
-    for (var i=0;i<14;i++){
+    for (var i=0;i<16;i++){
       var m = document.createElement('i');
       m.style.left = (4+Math.random()*92)+'%';
       m.style.top = (20+Math.random()*75)+'%';
@@ -736,10 +1039,9 @@ body[data-mode="night"] #motes{opacity:1}
     }
   }
 
-  /* ---------- filter segmented control ---------- */
+  /* ---------- filter ---------- */
   var seg = document.getElementById('filterSeg');
   var thumb = seg.querySelector('.thumb');
-  var grid = document.getElementById('grid');
   function moveThumb(btn){
     thumb.style.left = btn.offsetLeft+'px';
     thumb.style.width = btn.offsetWidth+'px';
@@ -759,31 +1061,46 @@ body[data-mode="night"] #motes{opacity:1}
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(initThumb);
   initThumb(); addEventListener('resize', initThumb);
 
-  /* ---------- view density ---------- */
-  document.querySelectorAll('.views button').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      document.querySelectorAll('.views button').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
-      btn.setAttribute('aria-pressed','true');
-      grid.style.setProperty('--cols', btn.dataset.v);
-    });
-  });
-
   /* ---------- scroll reveals ---------- */
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('inview'); io.unobserve(e.target);} });
-  }, {threshold:.25});
-  document.querySelectorAll('.craft,.fitter,.visit').forEach(function(s){ io.observe(s); });
+  }, {threshold:0, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.craft,.fitter,.visit,#grid,#steps').forEach(function(s){ io.observe(s); });
+  document.querySelectorAll('#steps .step').forEach(function(s,i){ s.style.setProperty('--ed',(i*120)+'ms'); });
+
+  /* ---------- quick view ---------- */
+  var qv = document.getElementById('qv');
+  var visitNote = document.getElementById('visitNote');
+  function money(n){ return '¥'+n.toLocaleString('en-US'); }
+  function openQV(id){
+    var p = PRODUCTS[id];
+    toolEvent('Plate Quick View');
+    document.getElementById('qvPlate').innerHTML = plateSVG(id);
+    document.getElementById('qvName').innerHTML = p.name+'<span class="kj">'+p.kanji+'</span>';
+    document.getElementById('qvMeta').textContent = p.meta+' · '+p.drop;
+    var tb = qv.querySelector('#qvLadder tbody');
+    tb.innerHTML = p.ladder.map(function(row){
+      return '<tr><td>'+row[0]+'</td><td>'+row[1]+'</td><td>'+money(row[2])+'</td></tr>';
+    }).join('');
+    document.getElementById('qvSpecs').innerHTML = SPECS;
+    document.getElementById('qvReserve').onclick = function(){ reserve(id); };
+    document.getElementById('qvFitter').onclick = function(){
+      qv.close();
+      document.getElementById('fitter').scrollIntoView({behavior: reduced?'auto':'smooth'});
+    };
+    qv.showModal();
+  }
+  function reserve(id){
+    var p = PRODUCTS[id];
+    document.getElementById('visitNoteName').textContent = p.name+' '+p.kanji;
+    visitNote.hidden = false;
+    if (qv.open) qv.close();
+    document.getElementById('visit').scrollIntoView({behavior: reduced?'auto':'smooth'});
+  }
+  document.getElementById('qvClose').addEventListener('click', function(){ qv.close(); });
+  qv.addEventListener('click', function(e){ if (e.target===qv) qv.close(); });
 
   /* ---------- the Lantern Fitter ---------- */
-  var PRODUCTS = {
-    ozora:{name:'Ozora Orb', size:'ø45 cm', drop:'60–90 cm drop', price:38000, img:'assets/p-ozora.webp', why:'An even, unbleached glow that makes a %ROOM% feel washed rather than lit.'},
-    masu:{name:'Masu Lantern', size:'32 cm cube', drop:'40–70 cm drop', price:64000, img:'assets/p-masu.webp', why:'Cedar frame, persimmon-dyed panels — the crafted line a %ROOM% asks for.'},
-    hane:{name:'Hane Floor', size:'58 cm tall', drop:'stands on the floor', price:92000, img:'assets/p-hane.webp', why:'Open bamboo weave throws moving shadows — a quiet companion for a %ROOM%.'},
-    kiku:{name:'Kiku Dome', size:'ø70 cm', drop:'70–110 cm drop', price:120000, img:'assets/p-kiku.webp', why:'The statement crest dome — one lantern that carries the whole %ROOM%.'},
-    kasa:{name:'Kasa Silk', size:'ø60 cm', drop:'50–80 cm drop', price:150000, img:'assets/p-kasa.webp', why:'Coral silk over split bamboo — colour even unlit, theatre when lit, made for a %ROOM%.'},
-    kawa:{name:'Kawa Column', size:'48 cm tall', drop:'sits on a table', price:45000, img:'assets/p-kawa.webp', why:'A rolled washi column that washes the nearest wall — perfect at %ROOM% height.'}
-  };
-  // hairline inline icons (no emoji) — stroke inherits the accent colour
   function icon(d){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'; }
   var I = {
     tea: icon('<path d="M5 11h14a7 7 0 0 1-14 0z"/><path d="M9.5 7.5c0-1.2 1-1.5 1-2.8M13.5 7.5c0-1.2 1-1.5 1-2.8"/>'),
@@ -798,32 +1115,32 @@ body[data-mode="night"] #motes{opacity:1}
     table: icon('<circle cx="12" cy="8" r="3.5"/><path d="M12 11.5V14M4.5 14.5h15M7.5 14.5V19M16.5 14.5V19"/>')
   };
   var QUESTIONS = [
-    {key:'room', title:'Which room is it for?', opts:[
+    {key:'room', label:'Room', title:'Which room is it for?', opts:[
       {v:'tea', i:I.tea, b:'Tea room', s:'low seat, low light'},
       {v:'living', i:I.sofa, b:'Living room', s:'the family orbit'},
       {v:'bed', i:I.moon, b:'Bedroom', s:'last light of the day'},
       {v:'entry', i:I.torii, b:'Entry / stair', s:'first impression'}
     ]},
-    {key:'mood', title:'What should the light do?', opts:[
+    {key:'mood', label:'Light', title:'What should the light do?', opts:[
       {v:'quiet', i:I.glow, b:'Quiet glow', s:'soft, even, warm'},
       {v:'craft', i:I.frame, b:'Show the craft', s:'frame, weave, shadow'},
       {v:'statement', i:I.spark, b:'Make a statement', s:'one big gesture'}
     ]},
-    {key:'place', title:'Where will it live?', opts:[
+    {key:'place', label:'Where', title:'Where will it live?', opts:[
       {v:'ceiling', i:I.ceil, b:'From the ceiling', s:'pendant, centred'},
       {v:'floor', i:I.floor, b:'On the floor', s:'corner, beside a chair'},
       {v:'table', i:I.table, b:'On a table', s:'desk, shelf, counter'}
     ]}
   ];
   var ROOMLABEL = {tea:'tea room', living:'living room', bed:'bedroom', entry:'entry'};
-  var answers = {}, qi = 0;
+  var answers = {}, qi = 0, currentPick = null;
   var qtitle=document.getElementById('qtitle'), opts=document.getElementById('opts'),
       trail=document.getElementById('trail'), qwrap=document.getElementById('qwrap'),
       result=document.getElementById('result'), ship=document.getElementById('ship');
   var lan=document.getElementById('sceneLan'), lanCord=document.getElementById('lanCord'),
       lanBody=document.getElementById('lanBody'), cap=document.getElementById('sceneCap'),
       sun=document.getElementById('sceneSun'), scene=document.getElementById('scene'),
-      scenePhoto=document.getElementById('scenePhoto');
+      rplate=document.getElementById('rplate');
 
   function pick(){
     if (answers.place==='floor') return 'hane';
@@ -834,14 +1151,14 @@ body[data-mode="night"] #motes{opacity:1}
   }
   function sceneSync(){
     sun.textContent = body.getAttribute('data-mode')==='night' ? 'Kyoto, after dusk' : 'Kyoto, afternoon';
-    if (scene.classList.contains('show-photo')) return; // result photo owns the scene
+    if (scene.classList.contains('result-on')) return;
     var place = answers.place || 'ceiling';
     var mood = answers.mood || 'quiet';
     var w = mood==='statement' ? 92 : mood==='craft' ? 62 : 74;
     var h = w, r = '50%';
     if (answers.place==='floor'){ w=58; h=84; r='46% 46% 40% 40%'; }
     if (answers.place==='table'){ w=44; h=78; r='22px'; }
-    var sceneH = lan.parentElement.clientHeight || 340;
+    var sceneH = lan.parentElement.clientHeight || 360;
     var floorY = sceneH*0.72;
     if (place==='ceiling'){
       lan.style.top='0'; lan.style.bottom='auto';
@@ -860,7 +1177,7 @@ body[data-mode="night"] #motes{opacity:1}
   }
   function renderQ(focusTitle){
     qwrap.style.display='block'; result.classList.remove('on');
-    scene.classList.remove('show-photo');
+    scene.classList.remove('result-on');
     var q = QUESTIONS[qi];
     qtitle.textContent = q.title;
     opts.innerHTML='';
@@ -886,53 +1203,68 @@ body[data-mode="night"] #motes{opacity:1}
       if (answers[q.key]===undefined) return;
       var o = q.opts.find(function(x){return x.v===answers[q.key];});
       var b=document.createElement('button');
-      b.textContent=o.b+' ✎';
+      b.innerHTML='<i>'+q.label+' —</i> '+o.b+' ✎';
       b.addEventListener('click', function(){ qi=idx; renderQ(true); });
       trail.appendChild(b);
     });
   }
-  function money(n){ return '¥'+n.toLocaleString('en-US'); }
   function renderResult(){
     var id = pick(), p = PRODUCTS[id];
+    currentPick = id;
     qwrap.style.display='none';
-    scenePhoto.src = p.img;
-    scenePhoto.alt = p.name + ' — the lantern we recommend';
-    scene.classList.add('show-photo');
-    cap.textContent = p.name + ' — in your ' + (ROOMLABEL[answers.room]||'room');
+    rplate.innerHTML = plateSVG(id);
+    scene.classList.add('result-on');
+    cap.textContent = p.name+' — lit, as it would hang in your '+(ROOMLABEL[answers.room]||'room');
     document.getElementById('rname').textContent = p.name;
+    document.getElementById('rkanji').textContent = p.kanji;
     document.getElementById('rwhy').textContent = p.why.replace('%ROOM%', ROOMLABEL[answers.room]||'room');
     document.getElementById('rsize').textContent = p.size;
     document.getElementById('rdrop').textContent = p.drop;
     var upd = function(){
-      document.getElementById('rprice').textContent =
-        money(p.price + (+ship.value)) + (+ship.value ? '' : ' ');
+      document.getElementById('rprice').textContent = money(p.price + (+ship.value));
     };
     ship.onchange = upd; upd();
-    var link = document.getElementById('rlink');
-    link.onclick = function(){
-      var card = document.querySelector('.card[data-id="'+id+'"]');
-      if (card){
-        document.getElementById('filterSeg').querySelector('[data-f="all"]').click();
-        card.scrollIntoView({behavior: reduced?'auto':'smooth', block:'center'});
-        card.style.outline='2px solid var(--accent)';
-        setTimeout(function(){ card.style.outline='none'; }, 2200);
-      }
-      return false;
-    };
+    document.getElementById('rdetails').onclick = function(){ openQV(id); };
+    document.getElementById('rreserve').onclick = function(){ reserve(id); };
     result.classList.add('on');
     result.focus({preventScroll:true});
   }
   document.getElementById('again').addEventListener('click', function(){
-    answers={}; qi=0; renderTrail(); renderQ(true);
+    answers={}; qi=0; currentPick=null; renderTrail(); renderQ(true);
   });
   renderQ();
 
-  /* ---------- initial paint: session override, else Kyoto's sky (silent) ---------- */
+  /* ---------- initial paint + the staged first lighting ---------- */
   var saved = null;
   try{ saved = sessionStorage.getItem('tomoshi-mode'); }catch(e){}
   if (saved!=='night' && saved!=='day') saved = null;
-  paint(saved || (kyotoIsNight() ? 'night' : 'day'));
-  setInterval(function(){ kyotoLine.textContent = kyotoLineText(body.getAttribute('data-mode')); }, 60000);
+  if (saved){
+    userChose = true;
+    paint(saved);
+  } else {
+    // Always land on the printed page, then light the shop — the first lighting is the point.
+    paint('day');
+    if (!reduced){
+      setTimeout(function(){
+        if (userChose || body.getAttribute('data-mode')==='night') return;
+        chain.classList.add('tug');
+        setTimeout(function(){ chain.classList.remove('tug'); }, 600);
+        var r = chain.getBoundingClientRect();
+        setMode('night', {currentTarget: chain}, true);
+        try{ sessionStorage.removeItem('tomoshi-mode'); }catch(e){}
+      }, 1500);
+    } else if (kyotoIsNight()){
+      paint('night');
+    }
+  }
+  setInterval(function(){
+    kyotoLine.textContent = kyotoLineText(body.getAttribute('data-mode'));
+    // when real Kyoto dusk falls while the page is open, the shop lights itself
+    if (!userChose && kyotoIsNight() && body.getAttribute('data-mode')==='day' && !flipping){
+      setMode('night', null, true);
+      try{ sessionStorage.removeItem('tomoshi-mode'); }catch(e){}
+    }
+  }, 60000);
   addEventListener('resize', sceneSync);
 })();
 </script>
