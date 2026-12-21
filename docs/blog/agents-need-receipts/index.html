@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents Need Receipts: The Audit Trail Is the Product — Pranjal AI Studio Blog</title>
+<meta name="description" content="When agents act in the world, a transcript is not enough. Every consequential action needs a durable receipt: intent, inputs, action, authority and outcome.">
+<link rel="canonical" href="https://www.pranjal.ai/blog/agents-need-receipts/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Agents Need Receipts: The Audit Trail Is the Product">
+<meta property="og:description" content="When agents act for you, logs aren't enough. Every consequential action needs a receipt a stranger can audit.">
+<meta property="og:url" content="https://www.pranjal.ai/blog/agents-need-receipts/">
+<meta property="og:image" content="https://www.pranjal.ai/blog/img/agents-need-receipts.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050507">
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Agents Need Receipts: The Audit Trail Is the Product","description":"When agents act for you, logs aren't enough. Every consequential action needs a receipt a stranger can audit.","image":"https://www.pranjal.ai/blog/img/agents-need-receipts.webp","datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@type":"Person","name":"Pranjal Kumar","url":"https://www.pranjal.ai/"},"publisher":{"@type":"Organization","name":"Pranjal AI Studio","logo":{"@type":"ImageObject","url":"https://www.pranjal.ai/brand/logo-256.png"}},"mainEntityOfPage":"https://www.pranjal.ai/blog/agents-need-receipts/"}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Pranjal AI Studio home"><img class="logo-mark" src="/brand/logo-256.png" width="34" height="34" alt="">Pranjal<span>&nbsp;AI&nbsp;</span>Studio</a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="/#work">Work</a><a href="/#motion">3D</a><a href="/#apps">AI apps</a><a class="on" href="/blog/">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn sm w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="art wrap">
+    <div class="crumbs"><a href="/blog/">Blog</a><span>/</span><span>AI &amp; ASI</span></div>
+    <div class="tags"><span>AI</span><span>Agents</span><span>Governance</span></div>
+    <h1>Agents Need Receipts: The Audit Trail Is the Product</h1>
+    <div class="byline">
+      <span>Pranjal Kumar</span><span class="dot"></span>
+      <time datetime="2026-12-21">21 December 2026</time><span class="dot"></span>
+      <span>6 min read</span>
+    </div>
+    <figure class="hero-im">
+      <img src="/blog/img/agents-need-receipts.webp" width="1280" height="735" alt="A row of old leather-bound ledger books on a wooden shelf">
+      <figcaption>Photo via Pixabay — free licence, no attribution required</figcaption>
+    </figure>
+
+    <div class="body">
+<p>Ask a human colleague what they did yesterday and you get a story, a calendar, a trail of emails and a few Slack threads. Ask an autonomous agent the same question and, in far too many products, you get a shrug and a summary the agent wrote about itself. That gap is about to become the most expensive missing feature in applied AI. As agents move from drafting text to sending money, editing records and talking to customers, the question stops being "is it smart enough?" and becomes "can you show me what it did, and why?"</p>
+<p>My argument is simple: every consequential agent action should leave a receipt. Not a vibe, not a chat transcript buried in a vendor dashboard, but a structured, durable record that a stranger can read six months later and reconstruct what happened. The books on the shelf above are the right mental image. Civilisations run on ledgers, and the boring discipline of writing things down is what lets strangers trust each other.</p>
+
+<h2>Why logs are not receipts</h2>
+<p>Most teams think they already have this because they log everything. They do not. A log is written for the engineer debugging at midnight. A receipt is written for the person who was not there: the auditor, the customer whose order was cancelled, the manager asked to explain a decision, or the future version of you who needs to know whether last quarter's behaviour was a bug or a policy.</p>
+<p>The difference shows up in what is recorded. Logs capture events. Receipts capture <em>accountability</em>: who or what asked for this, which instructions and data the agent actually saw, what it decided, which tool it called with which arguments, what came back, and who or what approved it. Miss any of those links and the chain breaks exactly where someone needs it.</p>
+
+<h2>The five fields every receipt needs</h2>
+<p><strong>Intent.</strong> The goal as the agent understood it, in plain language, alongside the original request. When these two drift apart you have found your bug before the customer did.</p>
+<p><strong>Inputs.</strong> A pointer, ideally a content hash, to the exact documents, records and retrieved snippets that shaped the decision. "It looked at the customer file" is useless; "it looked at version 14 of the customer file" is evidence.</p>
+<p><strong>Action.</strong> The tool call as executed, with parameters, not as intended. Models narrate confidently and sometimes inaccurately, so the record should come from the execution layer, never from the model's own account.</p>
+<p><strong>Authority.</strong> Under whose permission this ran: which user, which policy, which spending limit, which human approval. Agents inherit power by delegation, and delegation without a written trail is how small mistakes become incidents.</p>
+<p><strong>Outcome.</strong> What changed in the world, and how to undo it. A receipt without a reversal path is half a receipt.</p>
+<blockquote>If an agent can do something you cannot later explain, you did not automate the work. You outsourced the liability.</blockquote>
+
+<h2>Receipts make autonomy cheaper, not slower</h2>
+<p>The objection is always speed: this sounds like bureaucracy. In practice it is the opposite. The reason teams keep agents on a short leash, with a human clicking approve on every step, is that nobody can verify afterwards. Where verification is cheap, supervision can move from "approve everything before" to "sample and audit after". You give the agent a wider lane because you can see exactly where it drove.</p>
+<p>We see this in the small agent-driven tools our studio builds for clients. The first version always asks permission for everything and gets switched off by week three because it is exhausting. The version that survives lets routine actions go through, records each one cleanly, and escalates only the unusual ones. The receipts are what made that trust rational, and the review screen that shows them is, to our surprise, often the feature clients value most.</p>
+
+<h2>The Indian context: records are the product</h2>
+<p>This matters sharply in India's digital economy. Payments rails, GST filings, KYC and lending all run on the assumption that every step leaves a verifiable trace. Regulators in finance and healthcare already expect explainable records for automated decisions, and the data protection regime adds expectations around consent and purpose. A startup selling an agent into a bank, an insurer or a hospital chain will not win on a demo of cleverness. It will win by handing the compliance team a receipt format they can audit without calling an engineer.</p>
+<p>There is a quieter advantage as well. Many Indian businesses work across languages and informal channels. A receipt that preserves the original instruction, say a voice note in Hinglish, next to the structured action it triggered, settles disputes that would otherwise turn into one person's word against a machine's.</p>
+
+<h2>Practical design rules</h2>
+<ul>
+<li><strong>Write receipts from the execution layer.</strong> The component that actually calls the tool produces the record, so the model cannot embellish it.</li>
+<li><strong>Make them append-only.</strong> Corrections are new entries that reference old ones. History that can be quietly edited is not history.</li>
+<li><strong>Keep them human-readable first.</strong> A one-line plain-language summary on top, structured detail underneath. If only engineers can read it, only engineers will ever check it.</li>
+<li><strong>Link receipts to evals.</strong> Every disputed receipt is a candidate test case. Your audit trail and your quality process should feed each other.</li>
+<li><strong>Design the undo.</strong> For each action type, decide in advance what reversal looks like, and store enough to perform it.</li>
+<li><strong>Set retention deliberately.</strong> Decide how long records live, who can see them, and what gets redacted, before the first incident forces the conversation.</li>
+</ul>
+
+<h2>Trust is a paper trail</h2>
+<p>As systems get more capable, the temptation will be to trust them the way we trust a brilliant colleague: by feel. That works for people because we share a world of reputation, law and consequence. Agents do not share that world yet, so we have to build its equivalent into the plumbing. The companies that treat the receipt as a first-class product surface, designed, tested and shown proudly to customers, will be the ones allowed to hand agents real responsibility. The rest will keep their agents in the demo room, forever one bad incident away from being switched off. Write things down. It is the oldest technology we have for trusting what we cannot watch.</p>
+    </div>
+
+    <div class="pfoot">
+      <div class="cta">
+        <div>
+          <h3>Building something with AI?</h3>
+          <p>Pranjal AI Studio designs and ships websites, web apps and AI features. Free first call, one written quote.</p>
+        </div>
+        <a class="btn w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      </div>
+      <div class="nextprev">
+        <a href="/blog/first-ten-hires-without-juniors/">← Previous: Your First Ten Hires When the Junior Work Is Automated</a>
+        <a href="/blog/">More posts →</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap fbot">
+    <span>© 2026 Pranjal AI Studio · Bengaluru, India</span>
+    <span><a href="/blog/">Blog</a> · <a href="/#work">Work</a> · <a href="/#contact">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>8),{passive:true});nav.classList.toggle('solid',scrollY>8);
+const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+</script>
+</body>
+</html>

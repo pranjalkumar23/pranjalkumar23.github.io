@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "agents-need-receipts",
+      "title": "Agents Need Receipts: The Audit Trail Is the Product",
+      "date": "2026-12-21",
+      "tags": [
+        "AI",
+        "Agents",
+        "Governance"
+      ],
+      "category": "AI · ASI",
+      "minutes": 6,
+      "image": "img/agents-need-receipts.webp",
+      "image_source": "pixabay.com/photos/1659717",
+      "excerpt": "When agents act for you, logs aren't enough. Every consequential action needs a receipt a stranger can audit.",
+      "cat": "ai",
+      "image_alt": "A row of old leather-bound ledger books on a wooden shelf"
+    },
+    {
       "slug": "evals-are-the-moat",
       "title": "Your Model Isn't the Moat. Your Evals Are.",
       "date": "2026-12-21",
