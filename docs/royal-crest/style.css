@@ -176,3 +176,132 @@ body.ready .hint.gone { opacity: 0; transition-delay: 0s; }
 .tagline { font-size: 13px; font-weight: 500; letter-spacing: .04em; opacity: .9; margin-bottom: 12px; text-shadow: 0 1px 14px rgba(0,0,0,.3); }
 .loader-tag { margin-top: -10px; font-size: 10px; font-weight: 600; letter-spacing: .42em; margin-right: -.42em; opacity: .7; }
 @media (max-width: 759px) { .mark-word { font-size: 26px; } .tagline { font-size: 12px; } }
+
+/* ---------- Find Your Sky (residence matcher overlay) ---------- */
+.fys {
+  position: fixed; inset: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: center;
+  touch-action: pan-y;
+}
+.fys[hidden] { display: none; }
+.fys-scrim {
+  position: absolute; inset: 0;
+  background: rgba(7, 12, 23, .66);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1); backdrop-filter: blur(18px) saturate(1.1);
+  opacity: 0; transition: opacity .45s ease;
+}
+.fys.open .fys-scrim { opacity: 1; }
+.fys-panel {
+  position: relative; width: min(680px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px);
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: clamp(28px, 5vh, 52px) clamp(22px, 5vw, 56px) clamp(26px, 4vh, 44px);
+  background: linear-gradient(to bottom, rgba(16, 24, 40, .72), rgba(10, 16, 28, .82));
+  border: 1px solid rgba(255, 255, 255, .14); border-radius: 22px;
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .7);
+  opacity: 0; transform: translateY(18px);
+  transition: opacity .55s cubic-bezier(.16,1,.3,1), transform .55s cubic-bezier(.16,1,.3,1);
+}
+.fys.open .fys-panel { opacity: 1; transform: none; }
+.fys-close {
+  position: absolute; top: 18px; right: 18px; z-index: 2;
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.28); color: #fff;
+  display: grid; place-items: center; cursor: pointer;
+  transition: background .3s ease, transform .3s ease;
+}
+.fys-close:hover { background: rgba(255,255,255,.12); transform: rotate(90deg); }
+
+.fys-rise { opacity: 0; transform: translateY(14px); }
+.fys.open .fys-rise {
+  opacity: 1; transform: none;
+  transition: opacity .9s cubic-bezier(.16,1,.3,1) var(--fd, 0s), transform .9s cubic-bezier(.16,1,.3,1) var(--fd, 0s);
+}
+
+.fys-eyebrow {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 10px; font-weight: 600; letter-spacing: .3em; opacity: .75;
+}
+.fys-heading {
+  margin-top: 14px;
+  font-family: 'Marcellus', serif; font-weight: 400;
+  font-size: clamp(30px, 4.6vw, 44px); letter-spacing: .08em; line-height: 1.05;
+}
+.fys-sub { margin-top: 10px; font-size: 13px; color: rgba(255,255,255,.62); max-width: 42ch; }
+
+.fys-q { border: 0; margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.14); }
+.fys-q-label {
+  display: flex; align-items: baseline; gap: 12px; padding: 0;
+  font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .22em;
+}
+.fys-q-num { font-family: 'Marcellus', serif; font-size: 13px; letter-spacing: .1em; opacity: .55; }
+.fys-opts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.fys-opt {
+  flex: 1 1 auto; min-height: 52px; padding: 10px 18px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border: 1px solid rgba(255,255,255,.26); border-radius: 14px;
+  font-size: 13px; font-weight: 500; letter-spacing: .02em; cursor: pointer;
+  transition: background .3s ease, border-color .3s ease, color .3s ease, transform .3s ease;
+}
+.fys-opt small { font-size: 10px; font-weight: 500; letter-spacing: .08em; opacity: .55; }
+.fys-opt:hover { border-color: rgba(255,255,255,.7); transform: translateY(-1px); }
+.fys-opt.on { background: #fff; border-color: #fff; color: #121418; }
+.fys-opt.on small { opacity: .6; }
+
+.fys-result { margin-top: 32px; }
+.fys-result.show .fys-card { animation: fysCard .8s cubic-bezier(.16,1,.3,1) both; }
+@keyframes fysCard { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.fys-card {
+  padding: 26px clamp(20px, 3.5vw, 32px) 28px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.18); border-radius: 18px;
+}
+.fys-card-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: .3em; opacity: .7; }
+.fys-card-name {
+  margin-top: 10px; font-family: 'Marcellus', serif;
+  font-size: clamp(22px, 3.4vw, 30px); letter-spacing: .05em; line-height: 1.15;
+}
+.fys-card-stats {
+  display: flex; flex-wrap: wrap; gap: 18px 34px;
+  margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.14);
+}
+.fys-stat { display: flex; flex-direction: column; gap: 5px; }
+.fys-stat-num { font-size: 24px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.fys-stat-num small { font-size: 12px; font-weight: 600; margin-left: 2px; }
+.fys-stat-price { font-size: 19px; padding-top: 3px; }
+.fys-stat-cap { font-size: 11px; color: rgba(255,255,255,.55); }
+.fys-card-view {
+  margin-top: 18px; font-family: 'Marcellus', serif;
+  font-size: 16px; line-height: 1.55; color: rgba(255,255,255,.88); max-width: 46ch;
+}
+.fys-dive {
+  margin-top: 22px; display: inline-flex; align-items: center; gap: 9px;
+  padding: 13px 26px; border-radius: 999px;
+  background: #fff; color: #121418; font-size: 12px; font-weight: 600; letter-spacing: .18em;
+  text-transform: uppercase; cursor: pointer;
+  transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s ease;
+}
+.fys-dive:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgba(0,0,0,.6); }
+.fys-dive svg { transition: transform .35s cubic-bezier(.16,1,.3,1); }
+.fys-dive:hover svg { transform: translateY(2px); }
+
+@media (max-width: 759px) {
+  /* surface only the Find Your Sky link on small screens */
+  .links-left { display: flex; position: absolute; left: 20px; top: 34px; }
+  .links-left a:not(#fysLink) { display: none; }
+  .fys { align-items: flex-end; }
+  .fys-panel {
+    width: 100vw; max-height: calc(100dvh - 24px);
+    border-radius: 22px 22px 0 0; border-left: 0; border-right: 0; border-bottom: 0;
+    padding: 30px 22px calc(26px + env(safe-area-inset-bottom, 0px));
+  }
+  .fys-close { top: 14px; right: 14px; width: 40px; height: 40px; }
+  .fys-opts { flex-direction: column; }
+  .fys-opt { width: 100%; min-height: 54px; }
+  .fys-card-stats { gap: 16px 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fys-scrim, .fys-panel, .fys-rise, .fys-opt, .fys-close, .fys-dive, .fys-dive svg { transition: none !important; }
+  .fys-result.show .fys-card { animation: none; }
+  .fys-rise, .fys-panel { opacity: 1; transform: none; }
+}

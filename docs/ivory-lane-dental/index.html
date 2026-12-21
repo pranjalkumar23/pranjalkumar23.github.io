@@ -143,6 +143,25 @@ ol.steps-list li:last-child{border-bottom:1px solid var(--line)}
 ol.steps-list li::before{content:"0" counter(s);position:absolute;left:0;top:20px;font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--coral-ink)}
 ol.steps-list b{display:block;font-family:var(--serif);font-weight:500;font-size:1.35rem}
 ol.steps-list span{color:var(--ink2);font-size:.95rem}
+/* smile check */
+.sc-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+.sc-q{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:14px}
+.sc-q+.sc-q,.sc-chips+.sc-q{margin-top:30px}
+.sc-chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;border:1.5px solid var(--line);background:var(--paper2);color:var(--ink);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;transition:transform .25s,background .25s,border-color .25s,color .25s}
+.chip:hover{transform:translateY(-2px);border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.sc-out{border-radius:24px;background:var(--mist);padding:38px;min-height:340px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.sc-hint{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--ink2);max-width:18em}
+.sc-kicker{font-family:var(--serif);font-style:italic;color:var(--coral-ink);font-size:1.05rem}
+.sc-treat{font-family:var(--serif);font-weight:500;font-size:1.9rem;line-height:1.1}
+.sc-why{color:var(--ink2);font-size:.95rem;max-width:30em}
+.sc-urg{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;border-radius:99px;padding:9px 18px;font-size:.82rem;font-weight:700;letter-spacing:.04em}
+.sc-urg::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.sc-urg.soon{background:var(--coral);color:var(--ink)}
+.sc-urg.fine{background:var(--paper);border:1px solid var(--line);color:var(--ink2)}
+.sc-out .btn{align-self:flex-start;margin-top:4px}
+.sc-note{font-size:.82rem;color:var(--ink2)}
 /* visit */
 .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .panel{border-radius:24px;padding:38px;background:var(--mist)}
@@ -177,6 +196,9 @@ footer a{color:var(--ink);font-weight:600}
  .cards{grid-template-columns:1fr}
  section{padding:76px 0}
  .shade-grid,.people,.step-grid{gap:36px}
+ .sc-grid{grid-template-columns:1fr;gap:34px}
+ .sc-out{padding:28px;min-height:0;justify-content:flex-start}
+ .chip{padding:0 18px}
  .panel{padding:28px}
 }
 @media(max-width:520px){.fgs{grid-template-columns:1fr}}
@@ -196,7 +218,7 @@ footer a{color:var(--ink);font-weight:600}
   </a>
   <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
   <nav class="nav" id="nav" aria-label="Main">
-   <a href="#care">Treatments</a><a href="#shade">Whitening</a><a href="#people">The clinic</a><a href="#first">First visit</a><a href="#visit">Hours &amp; location</a>
+   <a href="#care">Treatments</a><a href="#shade">Whitening</a><a href="#people">The clinic</a><a href="#first">First visit</a><a href="#smile-check">Smile Check</a><a href="#visit">Hours &amp; location</a>
    <a class="btn" href="#book">Book a check-up</a>
   </nav>
  </div>
@@ -278,6 +300,35 @@ footer a{color:var(--ink);font-weight:600}
     <li><b>We explain</b><span>Your options on screen, with a written estimate.</span></li>
     <li><b>You decide</b><span>Treat today, think it over, or take the plan elsewhere. All fine.</span></li>
    </ol>
+  </div>
+ </div>
+</section>
+
+<section id="smile-check">
+ <div class="wrap">
+  <div class="head rv"><div><div class="eyebrow">Smile Check</div><h2>Tell us what you feel,<br><em>we'll point the way.</em></h2></div><p>Two taps, no forms, no jargon. Pick what your mouth has been up to and we'll say what it usually means — and how soon to come in.</p></div>
+  <div class="sc-grid">
+   <div class="rv">
+    <p class="sc-q">What are you feeling?</p>
+    <div class="sc-chips" role="group" aria-label="Choose what you are feeling">
+     <button class="chip" type="button" aria-pressed="false" data-s="sens">Sensitivity to hot / cold</button>
+     <button class="chip" type="button" aria-pressed="false" data-s="ache">Toothache</button>
+     <button class="chip" type="button" aria-pressed="false" data-s="gums">Bleeding gums</button>
+     <button class="chip" type="button" aria-pressed="false" data-s="chip">Chipped or broken tooth</button>
+     <button class="chip" type="button" aria-pressed="false" data-s="stain">Stained or dull teeth</button>
+     <button class="chip" type="button" aria-pressed="false" data-s="check">Just a check-up</button>
+    </div>
+    <p class="sc-q">How long has it been going on?</p>
+    <div class="sc-chips" role="group" aria-label="How long it has been going on">
+     <button class="chip" type="button" aria-pressed="false" data-d="0">Just started</button>
+     <button class="chip" type="button" aria-pressed="false" data-d="1">A few weeks</button>
+     <button class="chip" type="button" aria-pressed="false" data-d="2">Months</button>
+    </div>
+   </div>
+   <div class="sc-out rv" id="scOut" aria-live="polite">
+    <p class="sc-hint">Your reading appears here — pick a feeling and a timeline, and we'll do the rest.</p>
+    <p class="sc-note">This is guidance, not a diagnosis — a dentist confirms in person.</p>
+   </div>
   </div>
  </div>
 </section>
@@ -367,6 +418,31 @@ footer a{color:var(--ink);font-weight:600}
   document.getElementById('shName').textContent=d[0];document.getElementById('shTxt').textContent=d[1];
   document.getElementById('tint').style.background=d[2];document.getElementById('shadeImg').style.filter=d[3];
  })});
+ // Smile Check — symptom → guidance picker (guidance only, not a diagnosis)
+ var SC={
+  sens:{t:'Check-up & clean',w:['Brand-new sensitivity is usually a small thing — worn enamel or a shy gum line. A check-up pinpoints the tooth and calms it down.','Sensitivity that has settled in deserves a look. Usually it is enamel or gums, and the fix is simpler than you fear.','Months of wincing at ice cream is long enough. A check-up finds the spot — it is almost never dramatic.'],u:[0,1,1]},
+  ache:{t:['Check-up & clean','Root canal','Root canal'],w:['A fresh ache is often something small. A quick, unhurried look settles it before it grows into anything.','An ache that will not leave usually means the nerve is asking for help. Caught now, it is a calm, one-sitting fix under the microscope.','A long-running ache has more than earned a proper look. Our root canals are microscope-assisted, comfort-first, and gentler than their reputation.'],u:[1,1,1]},
+  gums:{t:'Check-up & clean',w:['Gums that have just started bleeding are asking for a professional clean, not a harder brush. Ultrasonic scaling usually settles them in days.','A few weeks of pink in the sink means plaque has settled below the gum line. A thorough clean is the fix — gentle, and done in one visit.','Long-standing bleeding is worth a proper look at the gums themselves. A deep clean is the starting point, and it works more often than not.'],u:[0,1,1]},
+  chip:{t:'Check-up & clean',w:['Most chips are repaired in a single unhurried visit. We check the tooth underneath first, then make it look like nothing ever happened.','A chip that has waited a few weeks should be sealed soon — exposed edges stain and wear. The repair itself is quick and painless.','Even an old chip is very fixable. We will check the tooth is sound underneath, then restore the edge in one visit.'],u:[1,1,1]},
+  stain:{t:'Whitening',w:['Early dullness is usually just the surface — chai leaves its signature on everyone. A polish may be all it takes.','A few weeks of dullness is typically surface staining. In-chair whitening lifts it in about an hour, matched to your natural shade.','Deeper, settled staining still responds well to whitening. We check for anything underneath first, then brighten honestly — whiter, not fake.'],u:[0,0,0]},
+  check:{t:'Check-up & clean',w:['The easiest appointment we do. Full exam, gentle clean and an honest all-clear — booked as a full 45 minutes, like everything here.','The easiest appointment we do. Full exam, gentle clean and an honest all-clear — booked as a full 45 minutes, like everything here.','Been a while? No lectures here, ever. A full exam and a gentle clean, and you leave with a written plan only if you actually need one.'],u:[0,0,0]}
+ };
+ var scOut=document.getElementById('scOut'),scS=null,scD=null,scFired=false;
+ function scPick(list,btn){list.forEach(function(x){x.setAttribute('aria-pressed',x===btn?'true':'false')})}
+ function scRender(){
+  if(scS===null||scD===null)return;
+  var r=SC[scS],treat=Array.isArray(r.t)?r.t[scD]:r.t,soon=r.u[scD]===1;
+  scOut.innerHTML='<span class="sc-kicker">Sounds like a visit for</span>'+
+   '<b class="sc-treat">'+treat+'</b>'+
+   '<p class="sc-why">'+r.w[scD]+'</p>'+
+   '<span class="sc-urg '+(soon?'soon':'fine')+'">'+(soon?'Worth booking this week':'A routine visit is fine')+'</span>'+
+   '<a class="btn" href="#book">Book that visit</a>'+
+   '<p class="sc-note">This is guidance, not a diagnosis — a dentist confirms in person.</p>';
+  if(!scFired){scFired=true;if(typeof gtag==='function')gtag('event','usp_tool_use',{tool:'Smile Check'})}
+ }
+ var scSym=[].slice.call(document.querySelectorAll('.chip[data-s]')),scDur=[].slice.call(document.querySelectorAll('.chip[data-d]'));
+ scSym.forEach(function(c){c.addEventListener('click',function(){scS=c.dataset.s;scPick(scSym,c);scRender()})});
+ scDur.forEach(function(c){c.addEventListener('click',function(){scD=+c.dataset.d;scPick(scDur,c);scRender()})});
 })();
 </script>
 </body>

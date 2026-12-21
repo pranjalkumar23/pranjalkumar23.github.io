@@ -141,6 +141,38 @@ footer{padding:46px 0;background:var(--ivory);color:rgba(250,246,238,.78)}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
 
+/* ---------- the marigold math ---------- */
+.math h2{font-size:clamp(1.9rem,4vw,3.2rem);max-width:18ch}
+.math h2 em{font-style:italic;font-weight:400;color:var(--saff-deep)}
+.math .lead{color:var(--ivory-dim);margin-top:20px;max-width:52ch}
+.mathg{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4.5vw,64px);margin-top:54px;align-items:start}
+.mform{display:grid;gap:36px}
+.mlab{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:.76rem;letter-spacing:.28em;text-transform:uppercase;color:var(--saff-deep);font-weight:400;margin-bottom:12px}
+.mlab output{font-family:var(--disp);font-size:1.7rem;font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--ivory)}
+.mnote{font-size:.82rem;color:var(--ivory-dim);margin-top:10px}
+.math input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+.math input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line)}
+.math input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-12px;border-radius:50%;background:var(--saff);border:2px solid var(--saff-deep)}
+.math input[type=range]::-moz-range-track{height:2px;background:var(--line)}
+.math input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--saff);border:2px solid var(--saff-deep)}
+.mhint{display:flex;justify-content:space-between;font-size:.74rem;letter-spacing:.08em;color:var(--ivory-dim);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-family:var(--body);font-weight:400;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;background:var(--card);border:1px solid var(--line);border-radius:2px;color:var(--ivory-dim);padding:13px 20px;min-height:48px;cursor:pointer;transition:border-color .25s,color .25s,background .25s}
+.chip:hover{border-color:var(--saff-deep);color:var(--ivory)}
+.chip[aria-pressed="true"]{background:var(--ivory);border-color:var(--ivory);color:var(--night)}
+.mcard{border:1px solid var(--line);border-radius:4px;background:var(--card);padding:36px 32px}
+.mcard .mk{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--saff-deep);font-weight:400;margin-bottom:14px}
+.mtotal{font-family:var(--disp);font-weight:500;font-size:clamp(2.3rem,5vw,3.3rem);line-height:1.05;color:var(--saff-deep)}
+.mper{color:var(--ivory-dim);font-size:.92rem;margin-top:10px}
+.msplit{margin-top:26px}
+.msplit div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:13px 0;border-top:1px solid var(--line);font-size:.92rem}
+.msplit dt{color:var(--ivory-dim)}
+.msplit dd{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mwit{font-family:var(--disp);font-style:italic;font-weight:400;font-size:1.4rem;line-height:1.3;margin:24px 0 28px;color:var(--ivory)}
+.mcard .pill{display:block;text-align:center}
+.mfine{margin-top:16px;font-size:.78rem;color:var(--ivory-dim)}
+@media (max-width:860px){.mathg{grid-template-columns:1fr}.mcard{padding:30px 24px}}
+
 /* ---------- mobile ---------- */
 @media (max-width:860px){
   nav{position:fixed;inset:70px 14px auto 14px;background:var(--night2);border:1px solid var(--line);border-radius:18px;flex-direction:column;align-items:stretch;gap:0;padding:8px 18px;transform:translateY(-16px);opacity:0;visibility:hidden;transition:.3s;max-height:calc(100svh - 90px);overflow-y:auto;z-index:50}
@@ -194,6 +226,7 @@ body.rm .chap .still img{filter:sepia(.15) brightness(.85)}
     <nav id="nav">
       <a href="#story">The week</a>
       <a href="#plans">Plans</a>
+      <a href="#math">The math</a>
       <a href="#visit">Visit</a>
       <a class="pill" href="#visit">Plan yours</a>
     </nav>
@@ -281,6 +314,63 @@ body.rm .chap .still img{filter:sepia(.15) brightness(.85)}
         <ul><li>Site visits and venue negotiation</li><li>Guest travel and stay desk</li><li>On-ground team of 15</li><li>Rain plan for every outdoor moment</li></ul><a class="pill" href="#visit">Book a chai chat</a></article>
     </div>
     <p class="fine rv">Starting fees, excluding venue, catering and decor budget. Larger weddings are quoted as a share of the event budget. Illustrative for this concept.</p>
+  </div>
+</section>
+
+<section class="math" id="math">
+  <div class="wrap">
+    <p class="kicker rv">The Marigold Math</p>
+    <h2 class="rv">What will the week <em>honestly</em> cost?</h2>
+    <p class="lead rv">Slide, tap, and get the same first number we would sketch for you at a chai chat — before anyone says the word "quotation".</p>
+    <div class="mathg">
+      <div class="mform rv">
+        <div>
+          <label class="mlab" for="mguests">Guests <output id="mgout" for="mguests">250</output></label>
+          <input type="range" id="mguests" min="50" max="1000" step="10" value="250">
+          <div class="mhint" aria-hidden="true"><span>50</span><span>1000</span></div>
+        </div>
+        <div>
+          <span class="mlab" id="mlab-ev">Functions</span>
+          <div class="chips" role="group" aria-labelledby="mlab-ev" data-k="events">
+            <button type="button" class="chip" data-v="2" aria-pressed="false">2</button>
+            <button type="button" class="chip" data-v="3" aria-pressed="true">3</button>
+            <button type="button" class="chip" data-v="4" aria-pressed="false">4+</button>
+          </div>
+          <p class="mnote">Haldi, sangeet, pheras, reception — count the ones you are keeping.</p>
+        </div>
+        <div>
+          <span class="mlab" id="mlab-ve">Venue style</span>
+          <div class="chips" role="group" aria-labelledby="mlab-ve" data-k="venue">
+            <button type="button" class="chip" data-v="home" aria-pressed="false">Home courtyard</button>
+            <button type="button" class="chip" data-v="banquet" aria-pressed="true">Banquet hall</button>
+            <button type="button" class="chip" data-v="heritage" aria-pressed="false">Heritage palace</button>
+            <button type="button" class="chip" data-v="dest" aria-pressed="false">Destination</button>
+          </div>
+        </div>
+        <div>
+          <span class="mlab" id="mlab-se">Season</span>
+          <div class="chips" role="group" aria-labelledby="mlab-se" data-k="season">
+            <button type="button" class="chip" data-v="peak" aria-pressed="true">Peak winter</button>
+            <button type="button" class="chip" data-v="shoulder" aria-pressed="false">Shoulder</button>
+            <button type="button" class="chip" data-v="summer" aria-pressed="false">Summer</button>
+          </div>
+        </div>
+      </div>
+      <div class="mcard rv" aria-live="polite">
+        <p class="mk">Your first sketch</p>
+        <p class="mtotal" id="mtotal">₹—</p>
+        <p class="mper" id="mper"></p>
+        <dl class="msplit">
+          <div><dt>Venue &amp; decor</dt><dd id="msv">—</dd></div>
+          <div><dt>Food &amp; feasting</dt><dd id="msf">—</dd></div>
+          <div><dt>Photo &amp; film</dt><dd id="msp">—</dd></div>
+          <div><dt>The Marigold Hour planning fee</dt><dd id="msm">—</dd></div>
+        </dl>
+        <p class="mwit" id="mwit"></p>
+        <a class="pill solid" href="#visit">Book a chai chat</a>
+        <p class="mfine">A first sketch, not a quote. Illustrative figures for this concept.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -445,6 +535,67 @@ function frame(t){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* ---------- the marigold math ---------- */
+(function(){
+'use strict';
+var guests=document.getElementById('mguests');
+if(!guests)return;
+var gout=document.getElementById('mgout'),
+    mtotal=document.getElementById('mtotal'),mper=document.getElementById('mper'),
+    msv=document.getElementById('msv'),msf=document.getElementById('msf'),
+    msp=document.getElementById('msp'),msm=document.getElementById('msm'),
+    mwit=document.getElementById('mwit');
+var state={events:3,venue:'banquet',season:'peak'};
+var V={home:{food:1100,base:150000,per:250},banquet:{food:1600,base:350000,per:450},
+       heritage:{food:2400,base:850000,per:650},dest:{food:3000,base:1300000,per:900}};
+var S={peak:1.15,shoulder:1,summer:.88};
+var fired=false;
+
+function fmtL(v){
+  var L=v/1e5;
+  if(L>=100)return '₹'+((Math.round(L/10)/10)>=10?Math.round(L/100):(Math.round(L/10)/10))+' Cr';
+  if(L>=20)return '₹'+Math.round(L)+'L';
+  return '₹'+(Math.round(L*10)/10)+'L';
+}
+function witty(g,ev){
+  if(ev>=4)return 'Four ceremonies. One calm planner.';
+  if(state.venue==='dest')return 'Pack the lehengas. We will carry the run-sheet.';
+  if(state.venue==='heritage')return 'A palace for the week, and your name at the gate.';
+  if(state.season==='summer')return 'A summer wedding — braver hearts, kinder budgets.';
+  if(g>=600)return 'Six hundred plates, and your mother still gets the best seat.';
+  if(ev===2)return 'Two functions, zero chaos. The minimalist\u2019s shaadi.';
+  return 'Big enough to dance, small enough to breathe.';
+}
+function compute(byUser){
+  var g=+guests.value,ev=state.events,v=V[state.venue],m=S[state.season];
+  var venue=(v.base+g*v.per)*ev*m;
+  var food=g*v.food*ev*m;
+  var photo=(250000+90000*ev)*(state.venue==='dest'?1.5:1)*m;
+  var fee=Math.max(180000,(venue+food+photo)*.09);
+  var total=venue+food+photo+fee;
+  mtotal.textContent=fmtL(total*.9)+' \u2013 '+fmtL(total*1.12);
+  mper.textContent='About \u20B9'+Math.round(total/g).toLocaleString('en-IN')+' per guest, across the whole week.';
+  msv.textContent=fmtL(venue);
+  msf.textContent=fmtL(food);
+  msp.textContent=fmtL(photo);
+  msm.textContent=fmtL(fee);
+  mwit.textContent=witty(g,ev);
+  if(byUser&&!fired){fired=true;if(typeof gtag==='function')gtag('event','usp_tool_use',{tool:'The Marigold Math'})}
+}
+guests.addEventListener('input',function(){gout.textContent=guests.value;compute(true)});
+document.querySelectorAll('#math .chips').forEach(function(grp){
+  grp.addEventListener('click',function(e){
+    var b=e.target.closest('.chip');if(!b)return;
+    grp.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false')});
+    var val=b.getAttribute('data-v');
+    state[grp.getAttribute('data-k')]=grp.getAttribute('data-k')==='events'?+val:val;
+    compute(true);
+  });
+});
+compute(false);
 })();
 </script>
 </body>

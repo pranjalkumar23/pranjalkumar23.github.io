@@ -450,6 +450,95 @@ h1 em { animation: in-em 1.2s ease 0.72s both; }
 .address-card .micro { font-size: 12.5px; color: #7a7570; margin-top: 10px; }
 .address-card .micro a { border-bottom: 1px solid rgba(255,255,255,0.25); }
 
+/* voltage quiz */
+.voltage { border-top: 1px solid var(--border-soft); }
+.volt-quiz { margin-top: 48px; max-width: 640px; }
+.vq-progress { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+.vq-count {
+  font-family: "Instrument Serif", Times, serif; font-style: italic;
+  font-size: 15px; color: var(--ember); letter-spacing: 0.02em; flex: none;
+}
+.vq-line { flex: 1; height: 1px; background: var(--border-soft); }
+.vq-sparks { display: flex; gap: 10px; flex: none; }
+.vq-spark {
+  width: 17px; height: 17px; color: rgba(255,255,255,0.22);
+  transition: color 0.35s ease, filter 0.35s ease;
+}
+.vq-spark.lit {
+  color: var(--ember); filter: drop-shadow(0 0 6px rgba(183,238,46,0.6));
+  animation: spark-pop 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes spark-pop { 0% { transform: scale(0.4); } 70% { transform: scale(1.3); } 100% { transform: scale(1); } }
+.vq-q { display: none; }
+.vq-q.active { display: block; animation: vq-in 0.45s cubic-bezier(0.16,1,0.3,1) both; }
+@keyframes vq-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.vq-q h3 {
+  font-family: "Anton", "Arial Narrow", Impact, sans-serif; font-weight: 400;
+  font-size: clamp(24px, 3.4vw, 36px); letter-spacing: 0.01em; line-height: 1.08;
+  text-transform: uppercase; color: #fff;
+}
+.vq-q h3 .qn {
+  font-family: "Instrument Serif", Times, serif; font-style: italic; font-weight: 400;
+  text-transform: none; color: var(--ember); font-size: 0.56em; margin-right: 12px;
+  letter-spacing: 0.02em; vertical-align: 0.12em;
+}
+.vq-opts { display: grid; gap: 10px; margin-top: 26px; }
+.vq-opt {
+  display: flex; align-items: center; gap: 16px; width: 100%; min-height: 58px;
+  padding: 16px 18px; text-align: left; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--border);
+  background: linear-gradient(160deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015) 55%, rgba(183,238,46,0.05));
+  color: #f2f5ea; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.35;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+.vq-opt .k {
+  font-family: "Instrument Serif", Times, serif; font-style: italic;
+  color: var(--ember); font-size: 14px; flex: none; width: 18px;
+}
+.vq-opt:hover {
+  border-color: rgba(203,255,106,0.5); transform: translateY(-2px); color: #fff;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.45), 0 0 18px rgba(183,238,46,0.1);
+}
+.vq-result {
+  display: none; border: 1px solid var(--border-soft); border-radius: 14px;
+  padding: 32px 30px 30px;
+  background: linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.012) 60%, rgba(183,238,46,0.07));
+}
+.vq-result.show { display: block; animation: vq-in 0.55s cubic-bezier(0.16,1,0.3,1) both; }
+.vq-tag {
+  font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--ember); font-weight: 600;
+}
+.vq-track {
+  font-family: "Anton", "Arial Narrow", Impact, sans-serif; font-weight: 400;
+  font-size: clamp(30px, 4.4vw, 48px); letter-spacing: 0.01em; line-height: 1.02;
+  text-transform: uppercase; color: var(--ember); margin-top: 12px;
+  text-shadow: 0 0 34px rgba(183,238,46,0.3);
+}
+.vq-prog { margin-top: 10px; color: #e4edd4; font-size: 15px; line-height: 1.55; }
+.vq-why {
+  margin-top: 16px; font-family: "Instrument Serif", Times, serif; font-style: italic;
+  font-size: 18.5px; line-height: 1.45; color: #e9e4df;
+}
+.vq-rhythm {
+  display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline;
+  margin-top: 16px; font-size: 13.5px; color: var(--stat);
+}
+.vq-rhythm b { color: var(--ember); font-weight: 600; letter-spacing: 0.02em; }
+.vq-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+.vq-retake {
+  background: none; border: 0; cursor: pointer; color: var(--muted);
+  font-size: 13.5px; padding: 12px 2px; line-height: 1;
+  border-bottom: 1px solid rgba(255,255,255,0.25);
+  transition: color 0.25s, border-color 0.25s;
+}
+.vq-retake:hover { color: #fff; border-color: #fff; }
+@media (max-width: 560px) {
+  .vq-result { padding: 26px 20px 24px; }
+  .vq-actions .btn { width: 100%; }
+  .vq-retake { width: 100%; text-align: center; border-bottom: 0; text-decoration: underline; text-underline-offset: 3px; }
+}
+
 /* footer */
 footer.site-footer {
   position: relative; z-index: 1; border-top: 1px solid var(--border-soft);
@@ -589,6 +678,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ember); outline
       <a class="nav-pill appear appear--scale" style="--d:0.16s" href="#programs">Programs</a>
       <a class="nav-pill appear appear--soft" style="--d:0.28s" href="#floor">Inside VOLT</a>
       <a class="nav-pill appear appear--scale" style="--d:0.40s" href="#why">Why VOLT</a>
+      <a class="nav-pill appear appear--soft" style="--d:0.46s" href="#voltage">Your Voltage</a>
       <a class="nav-pill appear appear--soft" style="--d:0.52s" href="#visit">Timings &amp; Contact</a>
     </nav>
     <a class="btn btn-solid header-cta appear appear--scale" style="--d:0.34s" href="#visit">Start Training</a>
@@ -745,6 +835,62 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ember); outline
   </div>
 </section>
 
+<!-- ============ PICK YOUR VOLTAGE ============ -->
+<section class="section voltage" id="voltage">
+  <p class="eyebrow reveal">Pick Your Voltage</p>
+  <h2 class="reveal" style="--rd:0.08s">Three taps to <em>your track</em>.</h2>
+  <p class="section-sub reveal" style="--rd:0.16s">Answer three quick questions and the floor sorts itself out — the right program, the right hour, the right crowd. Nothing leaves this page.</p>
+  <div class="volt-quiz reveal" style="--rd:0.22s">
+    <div class="vq-progress">
+      <span class="vq-count" id="vq-count">01 / 03</span>
+      <span class="vq-line" aria-hidden="true"></span>
+      <span class="vq-sparks" aria-hidden="true">
+        <svg class="vq-spark" viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 2 4.8 13.4h4.9L8.4 22l8.8-11.4h-4.9z"/></svg>
+        <svg class="vq-spark" viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 2 4.8 13.4h4.9L8.4 22l8.8-11.4h-4.9z"/></svg>
+        <svg class="vq-spark" viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 2 4.8 13.4h4.9L8.4 22l8.8-11.4h-4.9z"/></svg>
+      </span>
+    </div>
+    <div id="vq-stage">
+      <div class="vq-q active" role="group" aria-labelledby="vq-q1-label">
+        <h3 id="vq-q1-label"><span class="qn">Q1 —</span>What are you chasing?</h3>
+        <div class="vq-opts">
+          <button class="vq-opt" type="button" data-v="lose"><span class="k">a</span>Lose weight</button>
+          <button class="vq-opt" type="button" data-v="strong"><span class="k">b</span>Get stronger</button>
+          <button class="vq-opt" type="button" data-v="move"><span class="k">c</span>Just move more</button>
+          <button class="vq-opt" type="button" data-v="event"><span class="k">d</span>Train for something</button>
+        </div>
+      </div>
+      <div class="vq-q" role="group" aria-labelledby="vq-q2-label">
+        <h3 id="vq-q2-label"><span class="qn">Q2 —</span>Your energy peaks&hellip;</h3>
+        <div class="vq-opts">
+          <button class="vq-opt" type="button" data-v="morning"><span class="k">a</span>Early morning</button>
+          <button class="vq-opt" type="button" data-v="lunch"><span class="k">b</span>Lunch break</button>
+          <button class="vq-opt" type="button" data-v="evening"><span class="k">c</span>After work</button>
+        </div>
+      </div>
+      <div class="vq-q" role="group" aria-labelledby="vq-q3-label">
+        <h3 id="vq-q3-label"><span class="qn">Q3 —</span>Solo or squad?</h3>
+        <div class="vq-opts">
+          <button class="vq-opt" type="button" data-v="solo"><span class="k">a</span>Headphones in, solo</button>
+          <button class="vq-opt" type="button" data-v="small"><span class="k">b</span>Small group</button>
+          <button class="vq-opt" type="button" data-v="class"><span class="k">c</span>Full class energy</button>
+        </div>
+      </div>
+    </div>
+    <div class="vq-result" id="vq-result" aria-live="polite">
+      <p class="vq-tag">Your track</p>
+      <h3 class="vq-track" id="vq-track"></h3>
+      <p class="vq-prog" id="vq-prog"></p>
+      <p class="vq-why" id="vq-why"></p>
+      <p class="vq-rhythm"><b>Weekly rhythm</b><span id="vq-rhythm"></span></p>
+      <div class="vq-actions">
+        <a class="btn btn-solid" href="#visit">Book a Free Trial</a>
+        <button class="vq-retake" type="button" id="vq-retake">Retake the quiz</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ VISIT ============ -->
 <section class="section visit" id="visit">
   <p class="eyebrow reveal">Visit us</p>
@@ -867,7 +1013,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ember); outline
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
     }, { rootMargin: "-35% 0px -55% 0px" });
-    ["programs", "floor", "why", "visit"].forEach(function (id) {
+    ["programs", "floor", "why", "voltage", "visit"].forEach(function (id) {
       var s = document.getElementById(id); if (s) spy.observe(s);
     });
     new IntersectionObserver(function (es) {
@@ -894,6 +1040,67 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ember); outline
   var mq = window.matchMedia("(min-width: 901px)");
   (mq.addEventListener ? mq.addEventListener("change", onMq) : mq.addListener(onMq));
   function onMq(e) { if (e.matches) closeMenu(); }
+})();
+</script>
+<script>
+(function () {
+  // Pick Your Voltage — 3-question class-fit quiz (pure client-side)
+  var stage = document.getElementById("vq-stage");
+  if (!stage) return;
+  var qs = [].slice.call(stage.querySelectorAll(".vq-q"));
+  var sparks = [].slice.call(document.querySelectorAll(".vq-spark"));
+  var count = document.getElementById("vq-count");
+  var result = document.getElementById("vq-result");
+  var answers = [];
+  var gaFired = false;
+  var TRACKS = {
+    lose:   { name: "The Burn Circuit",  prog: "Cardio & Conditioning, with a Functional Fitness finisher.",            rhythm: "Mon/Wed/Fri · 45 min, plus one easy Saturday session." },
+    strong: { name: "The Iron Block",    prog: "Strength Training — racks, free weights and progressive overload.",     rhythm: "Mon/Wed/Fri · 60 min, heavy and unhurried." },
+    move:   { name: "The Daily Current", prog: "Functional Fitness — kettlebells, circuits, core and mobility.",        rhythm: "Tue/Thu/Sat · 45 min, out the door feeling better." },
+    event:  { name: "The Charge-Up",     prog: "Personal Training — a coach and a plan built around your goal.",        rhythm: "3 coached sessions + 1 solo run-through a week." }
+  };
+  var TIMES = {
+    morning: { word: "early morning", floor: "5:30 AM floor" },
+    lunch:   { word: "lunch break",   floor: "midday floor" },
+    evening: { word: "after work",    floor: "7 PM floor" }
+  };
+  var STYLES = { solo: "headphones in", small: "small group", class: "squad" };
+  function show(i) {
+    qs.forEach(function (q, j) { q.classList.toggle("active", j === i); });
+    count.textContent = "0" + (i + 1) + " / 03";
+  }
+  function finish() {
+    qs.forEach(function (q) { q.classList.remove("active"); });
+    count.textContent = "03 / 03";
+    var t = TRACKS[answers[0]] || TRACKS.move;
+    var time = TIMES[answers[1]] || TIMES.evening;
+    var style = STYLES[answers[2]] || "solo";
+    document.getElementById("vq-track").textContent = t.name;
+    document.getElementById("vq-prog").textContent = t.prog;
+    document.getElementById("vq-why").textContent =
+      "You said " + style + " + " + time.word + " — that's our " + time.floor + ".";
+    document.getElementById("vq-rhythm").textContent = t.rhythm;
+    result.classList.add("show");
+    if (!gaFired) {
+      gaFired = true;
+      if (typeof gtag === "function") gtag("event", "usp_tool_use", { tool: "Pick Your Voltage" });
+    }
+  }
+  stage.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".vq-opt") : null;
+    if (!btn) return;
+    var i = qs.indexOf(btn.closest(".vq-q"));
+    if (i < 0) return;
+    answers[i] = btn.getAttribute("data-v");
+    if (sparks[i]) sparks[i].classList.add("lit");
+    if (i < qs.length - 1) { show(i + 1); } else { finish(); }
+  });
+  document.getElementById("vq-retake").addEventListener("click", function () {
+    answers = [];
+    result.classList.remove("show");
+    sparks.forEach(function (s) { s.classList.remove("lit"); });
+    show(0);
+  });
 })();
 </script>
 </body>
