@@ -64,13 +64,13 @@ gtag('config', 'G-DQP9GMPNK0');
 }
 body[data-mode="day"]{
   --bg:#F6F1E7; --bg2:#EFE7D7; --panel:#EFE7D7; --panel2:#E9DFC9;
-  --ink:#201B14; --ink2:#5B5243; --hair:rgba(32,27,20,.16);
-  --card:#F2EBDC; --card-ink:#201B14; --card-sub:#655C4C;
+  --ink:#201B14; --ink2:#4E4537; --hair:rgba(32,27,20,.16);
+  --card:#F2EBDC; --card-ink:#201B14; --card-sub:#5B5143;
   --accent:#C23420;
   --plate-line:#2A2118; --plate-rib:#2A2118; --plate-paper:#F8F2E2;
   --plate-off:.45; --plate-dim:.85; --plate-glow:0; --plate-grain:.5;
-  --ph-filter: grayscale(1) brightness(1.55) contrast(.8);
-  --ph-op:.92; --grain-op:.55; --paper-veil:.42; --dots-op:.34; --halo:0 0 0 rgba(0,0,0,0);
+  --ph-filter: grayscale(1) sepia(.42) brightness(1.48) contrast(.84) saturate(.72);
+  --ph-op:.94; --grain-op:.5; --paper-veil:.34; --dots-op:.34; --halo:0 0 0 rgba(0,0,0,0);
   --btn-ink:#F6F1E7;
 }
 body[data-mode="night"]{
@@ -79,7 +79,7 @@ body[data-mode="night"]{
   --card:#171C2E; --card-ink:#F2E9D8; --card-sub:#B3A892;
   --accent:var(--amber);
   --plate-line:#CBBFA4; --plate-rib:#4A3014; --plate-paper:#1E2336;
-  --plate-off:0; --plate-dim:.28; --plate-glow:1; --plate-grain:0;
+  --plate-off:0; --plate-dim:.5; --plate-glow:1; --plate-grain:0;
   --ph-filter:none; --ph-op:1; --grain-op:0; --paper-veil:0; --dots-op:0;
   --halo:0 16px 48px -16px rgba(255,170,80,.28);
   --btn-ink:#10131F;
@@ -107,7 +107,7 @@ section[id]{scroll-margin-top:84px}
   transform:translate(-50%,-50%) scale(0)}
 #ring.day{border-color:rgba(255,240,214,.95);
   box-shadow:0 0 36px 14px rgba(246,241,231,.55), inset 0 0 30px 8px rgba(246,241,231,.3)}
-#ring.go{animation:ringGrow 700ms var(--ease-move) forwards}
+#ring.go{animation:ringGrow 880ms var(--ease-move) forwards}
 @keyframes ringGrow{0%{opacity:.95;transform:translate(-50%,-50%) scale(0)}70%{opacity:.75}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
 
 /* ————— header ————— */
@@ -164,7 +164,8 @@ body[data-mode="night"] .dusk .knob .ks{stroke:#201B14;fill:#FFD9A5}
 #fab{display:none;position:fixed;right:16px;bottom:16px;z-index:60;height:54px;padding:0 20px 0 15px;border-radius:999px;
   border:1.5px solid var(--hair);background:var(--panel);cursor:pointer;align-items:center;gap:9px;
   font:inherit;font-size:13.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);
-  box-shadow:0 10px 30px rgba(0,0,0,.18);transition:background var(--dur),box-shadow var(--dur),color var(--dur)}
+  box-shadow:0 10px 30px rgba(0,0,0,.18);transition:background var(--dur),box-shadow var(--dur),color var(--dur),opacity .35s,transform .35s var(--ease-out)}
+#fab.hid{opacity:0;pointer-events:none;transform:translateY(10px)}
 body[data-mode="night"] #fab{box-shadow:0 0 24px rgba(255,180,92,.4)}
 #fab svg{width:18px;height:22px}
 #fab .ks{fill:none;stroke:var(--ink);stroke-width:1.6;transition:stroke var(--dur),fill var(--dur)}
@@ -178,6 +179,9 @@ body[data-mode="night"] #fab .ks{stroke:#201B14;fill:var(--amber)}
   border:1px solid var(--hair);border-radius:999px;padding:8px 16px;background:var(--panel);
 }
 .kyoto-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;transition:background var(--dur)}
+.kyoto-chip .rem{background:none;border:none;cursor:pointer;font:inherit;font-size:12.5px;font-weight:700;
+  color:var(--accent);text-decoration:underline;text-underline-offset:3px;padding:2px 0 2px 6px;transition:color var(--dur)}
+body[data-mode="night"] .kyoto-chip .rem{color:var(--amber)}
 body[data-mode="night"] .kyoto-chip .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}
 .hero h1{font-size:clamp(38px,7vw,86px);font-weight:800;max-width:14ch;margin:0 auto}
 .hero h1 .ev{font-style:italic;font-weight:600;color:var(--accent);transition:color var(--dur)}
@@ -189,6 +193,7 @@ body[data-mode="night"] .hero h1 .ev{color:var(--amber);text-shadow:0 0 26px rgb
   font:inherit;font-weight:700;font-size:16px;
   padding:15px 30px;border-radius:999px;position:relative;overflow:hidden;
   transition:background var(--dur) var(--ease-move),color var(--dur),transform .3s var(--ease-out),box-shadow var(--dur);
+  transition-delay:var(--ig,0ms),var(--ig,0ms),0ms,var(--ig,0ms);
 }
 body[data-mode="night"] .cta{background:var(--amber);color:#201B14;box-shadow:0 8px 34px rgba(255,180,92,.35)}
 .cta:hover{transform:translateY(-2px)}
@@ -197,16 +202,30 @@ body[data-mode="night"] .cta{background:var(--amber);color:#201B14;box-shadow:0 
   font-family:'Shippori Mincho',serif;font-size:19px;letter-spacing:.42em;color:var(--ink2);opacity:.75;
   transition:color var(--dur)}
 body[data-mode="night"] .vrail{color:var(--amber);opacity:.65}
-/* arch window */
-.arch{
-  width:min(760px,86%);margin:50px auto -2px;border-radius:999px 999px 0 0;overflow:hidden;
+/* the hero plate: the shop itself, drawn */
+.heroScene{
+  width:min(1080px,92%);margin:46px auto 0;border-radius:26px 26px 0 0;overflow:hidden;
   border:1px solid var(--hair);border-bottom:none;position:relative;
-  box-shadow:var(--halo);transition:box-shadow var(--dur) var(--ease-move);
+  background:var(--card);
+  box-shadow:var(--halo);
+  transition:box-shadow var(--dur) var(--ease-move),background var(--dur) var(--ease-move),border-color var(--dur);
+  transition-delay:var(--ig,0ms);
 }
-.arch img{width:100%;height:clamp(300px,44vw,480px);object-fit:cover}
-.arch.bloom img{animation:bloom 900ms var(--ease-out) var(--ig,0ms)}
-@keyframes bloom{0%{filter:brightness(1)}30%{filter:brightness(1.3) saturate(1.15)}100%{filter:brightness(1)}}
+.heroScene svg{width:100%;height:clamp(300px,42vw,470px);display:block}
+.heroScene::after{
+  content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:var(--plate-grain);
+  transition:opacity var(--dur);transition-delay:var(--ig,0ms);
+  background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect width="140" height="140" filter="url(%23n)" opacity="0.35"/></svg>');
+  background-size:140px;
+}
 .hero-tail{border-bottom:1px solid var(--hair);transition:border-color var(--dur)}
+/* ignition secondary motion */
+.p-swing{transform-box:fill-box;transform-origin:50% 0%}
+.pop .p-swing{animation:sway 1.7s var(--ease-out)}
+@keyframes sway{0%{transform:rotate(0)}22%{transform:rotate(1.7deg)}52%{transform:rotate(-1.2deg)}78%{transform:rotate(.5deg)}100%{transform:rotate(0)}}
+.pop .p-glowfill{animation:flick .85s var(--ease-out)}
+@keyframes flick{0%{opacity:0}30%{opacity:.9}45%{opacity:.55}62%{opacity:1}78%{opacity:.85}100%{opacity:1}}
+.ig{transition-delay:var(--ig,0ms)}
 /* the pull chain */
 .chain{position:absolute;z-index:3;top:0;right:16%;background:none;border:none;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;padding:0 10px 6px;font:inherit}
@@ -288,14 +307,14 @@ body[data-mode="night"] .card:hover{box-shadow:0 22px 70px -14px rgba(255,170,80
   background-size:140px;
 }
 .badge{
-  position:absolute;top:14px;left:14px;z-index:2;
+  position:absolute;top:14px;right:14px;z-index:2;
   background:#C23420;color:#F6F1E7;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  padding:6px 10px;border-radius:4px;transform:rotate(-4deg);
+  padding:6px 10px;border-radius:4px;transform:rotate(3deg);
 }
 .cbody{padding:16px 20px 20px;border-top:1px solid var(--hair);transition:border-color var(--dur)}
 .cbody h3{font-size:21px;font-weight:700;display:flex;align-items:baseline;gap:9px}
 .cbody h3 .kj{font-size:14px;color:var(--accent);font-weight:600;transition:color var(--dur)}
-.cbody .meta{font-size:13.5px;color:var(--card-sub);margin:4px 0 10px;transition:color var(--dur);min-height:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbody .meta{font-size:13.5px;color:var(--card-sub);margin:4px 0 10px;transition:color var(--dur);min-height:42px}
 .cbody .prow{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .cbody .price{font-weight:700;font-size:15px}
 .cbody .details{font-size:13.5px;font-weight:700;color:var(--accent);transition:color var(--dur)}
@@ -320,7 +339,7 @@ body[data-mode="night"] .plate .p-halo{opacity:.85}
 body[data-mode="night"] .plate .p-pool{opacity:.6}
 .plate .p-dim{opacity:var(--plate-dim);transition:opacity var(--dur);transition-delay:var(--ig,0ms)}
 .plate .p-dim line,.plate .p-dim path{stroke:var(--plate-line);stroke-width:1;fill:none;transition:stroke var(--dur)}
-.plate .p-dim text{fill:var(--plate-line);font-size:12px;letter-spacing:.08em;transition:fill var(--dur)}
+.plate .p-dim text{fill:var(--plate-line);font-size:13px;letter-spacing:.08em;transition:fill var(--dur)}
 .plate .p-no{fill:var(--ink2);font-size:11.5px;letter-spacing:.24em;transition:fill var(--dur)}
 .plate .p-seal rect{fill:var(--vermilion)}
 .plate .p-seal text{fill:#F6F1E7;font-family:'Shippori Mincho',serif;font-size:15px;font-weight:700}
@@ -336,6 +355,7 @@ body[data-mode="night"] .plate .p-pool{opacity:.6}
 
 /* ————— quick view ————— */
 dialog#qv{border:none;border-radius:26px;padding:0;max-width:min(880px,92vw);width:100%;
+  margin:auto;max-height:min(92vh,760px);overflow:auto;
   background:var(--card);color:var(--ink);box-shadow:0 40px 120px rgba(0,0,0,.45)}
 dialog#qv::backdrop{background:rgba(8,10,18,.6);backdrop-filter:blur(4px)}
 .qv-in{display:grid;grid-template-columns:1fr 1fr}
@@ -416,7 +436,7 @@ body[data-mode="night"] .lan .body::before,body[data-mode="night"] .lan .body::a
 .scene .caption{position:absolute;bottom:12px;left:14px;right:14px;text-align:center;font-size:13px;color:var(--ink2);transition:color var(--dur);z-index:3}
 /* result: the lit plate in a dark room */
 .scene .rplate{position:absolute;inset:0;padding:8% 10% 12%;opacity:0;pointer-events:none;transition:opacity .6s var(--ease-out);z-index:2}
-.scene.result-on{background:linear-gradient(#141827 72%,#0E1120 72%)}
+.scene.result-on{background:linear-gradient(#161B2C, #0D101E 86%)}
 .scene.result-on .rplate{opacity:1}
 .scene.result-on .lan,.scene.result-on .win{opacity:0}
 .scene.result-on .floorline{background:rgba(255,180,92,.25)}
@@ -513,8 +533,8 @@ body[data-mode="night"] #motes{opacity:1}
 }
 @media (max-width:720px){
   .hbar{flex-wrap:wrap;gap:6px 16px;padding:11px 0}
-  nav{gap:0;margin-left:0;width:100%;order:3;justify-content:space-between}
-  nav a{font-size:13.5px;padding:4px 2px}
+  nav{gap:0;margin-left:0;width:100%;order:3;justify-content:space-between;padding:0 6px}
+  nav a{font-size:14px;padding:6px 8px}
   .brand .wm{font-size:19px}
   .brand .wm small{font-size:9.5px;letter-spacing:.22em}
   header .dusk{display:none}
@@ -542,7 +562,7 @@ body[data-mode="night"] #motes{opacity:1}
 <div id="ring" aria-hidden="true"></div>
 <div id="motes" aria-hidden="true"></div>
 
-<header>
+<header class="ig">
   <div class="wrap hbar">
     <a class="brand" href="#top" aria-label="Tomoshi home">
       <svg class="mark" viewBox="0 0 30 34" aria-hidden="true">
@@ -573,15 +593,13 @@ body[data-mode="night"] #motes{opacity:1}
   <section class="hero">
     <span class="vrail" aria-hidden="true">灯を待つ夕暮れ</span>
     <div class="wrap">
-      <p class="kyoto-chip"><span class="dot"></span><span id="kyotoLine">It's evening in Kyoto — the lamps are lit.</span></p>
-      <h1>Lanterns that keep <span class="ev">the evening</span>.</h1>
-      <p class="sub">Kurotani washi, pasted by hand over split bamboo in a Higashiyama workshop.
+      <p class="kyoto-chip ig"><span class="dot"></span><span id="kyotoLine">It's evening in Kyoto — the lamps are lit.</span><button class="rem" id="remindBtn" type="button">remind me at dusk</button></p>
+      <h1 class="ig">Lanterns that keep <span class="ev">the evening</span>.</h1>
+      <p class="sub ig">Handmade washi lanterns from Kyoto, folded to order — Kurotani paper over split bamboo.
       By day this catalogue is a printed page. At dusk, every lantern in it is lit.</p>
       <button class="cta" id="heroCta"><span class="txt">Light the lamps&nbsp;→</span></button>
     </div>
-    <div class="arch ph" id="arch">
-      <img src="assets/hero.webp" alt="A row of hand-painted washi chochin lanterns glowing amber in the dark" width="1280" height="853" fetchpriority="high">
-      <span class="offreg" aria-hidden="true"></span>
+    <div class="heroScene" id="heroScene">
       <button class="chain" id="chain" aria-label="Pull the chain — light every lantern">
         <span class="cord"></span><span class="ringpull"></span>
         <span class="klab" id="chainLab">点灯</span>
@@ -702,6 +720,7 @@ body[data-mode="night"] #motes{opacity:1}
         <h2 class="rise"><span>Visit the atelier</span></h2>
         <p class="addr"><b>Tomoshi 灯</b><br>3-27 Yasaka-dori, Higashiyama-ku<br>Kyoto 605-0827 — two lanes south of Yasaka Pagoda</p>
         <p class="hrs">Open Tuesday–Sunday, 11:00–19:00. The lamps go on at dusk — that's the hour worth coming for.</p>
+        <p class="hrs">Viewings are free and unhurried — your lantern waits lit on the counter. Nothing is paid until you have seen it burn.</p>
         <p id="visitNote" hidden>You're coming to see the <b id="visitNoteName"></b> — we'll have it lit on the counter.</p>
         <div class="faq" id="faq">
           <details><summary>Do I need an appointment?</summary><p>No. Walk in, warm your hands, watch the bench. Commissions are discussed over tea, after closing if you like.</p></details>
@@ -753,7 +772,7 @@ body[data-mode="night"] #motes{opacity:1}
         <button class="cta" id="qvReserve"><span class="txt">Reserve a viewing →</span></button>
         <button class="ghost" id="qvFitter">Ask the Fitter instead</button>
       </div>
-      <p class="qv-note">Folded to order in about three weeks. Ships worldwide — the Fitter quotes delivery.</p>
+      <p class="qv-note">Folded to order in about three weeks. Orders from abroad begin with a letter — write, and a reply comes within the week with a paper sketch and a firm quote.</p>
     </div>
   </div>
 </dialog>
@@ -812,8 +831,9 @@ body[data-mode="night"] #motes{opacity:1}
       '<line x1="'+(x-5)+'" y1="'+y1+'" x2="'+(x+5)+'" y2="'+y1+'"/><line x1="'+(x-5)+'" y1="'+y2+'" x2="'+(x+5)+'" y2="'+y2+'"/>'+
       '<text x="'+(x+9)+'" y="'+((y1+y2)/2+4)+'">'+label+'</text></g>';
   }
-  function seal(k){
-    return '<g class="p-seal" transform="translate(386 282) rotate(-4)"><rect x="0" y="0" width="26" height="26" rx="2"/>'+
+  function seal(k, x, y){
+    x = (x==null)?386:x; y = (y==null)?282:y;
+    return '<g class="p-seal" transform="translate('+x+' '+y+') rotate(-4)"><rect x="0" y="0" width="26" height="26" rx="2"/>'+
       '<text x="13" y="19" text-anchor="middle">'+k+'</text></g>';
   }
   function halo(cx,cy,r,u){
@@ -876,28 +896,60 @@ body[data-mode="night"] #motes{opacity:1}
     }
   };
   var plateCount = 0;
-  function plateSVG(id){
+  function lanternParts(id){
     plateCount++;
     var u = id + '-' + plateCount;
     var p = PRODUCTS[id], g = GEO[id]();
     var clip = '<clipPath id="clip-'+u+'"><path d="'+g.body+'"/></clipPath>';
-    return '<svg class="plate" viewBox="0 0 440 330" role="img" aria-label="Engraved plate of the '+p.name+'">'+
-      defs(u)+'<defs>'+clip+'</defs>'+
-      '<text class="p-no" x="18" y="30">PLATE '+p.no+' — '+p.name.toUpperCase()+'</text>'+
-      halo(g.halo[0],g.halo[1],g.halo[2],u)+
-      pool(g.pool,u)+
-      '<path class="p-line" d="M60 272h320" stroke-width="1"/>'+
-      '<g class="p-swing">'+
+    var swing = '<g class="p-swing">'+
         (g.extra||'')+
         '<path class="p-off" transform="translate(2.4 1.8)" d="'+g.body+'"/>'+
         '<path class="p-base" d="'+g.body+'"/>'+
         '<path class="p-glowfill" d="'+g.body+'" fill="url(#warm-'+u+')" stroke="none"/>'+
         '<g class="p-ribs" clip-path="url(#clip-'+u+')">'+g.ribs+'</g>'+
         '<path d="'+g.body+'" fill="none" class="p-line" stroke-width="1.7"/>'+
-      '</g>'+
+      '</g>';
+    return {u:u, p:p, g:g, defs:defs(u)+'<defs>'+clip+'</defs>', swing:swing};
+  }
+  function plateSVG(id){
+    var pt = lanternParts(id), p = pt.p, g = pt.g, u = pt.u;
+    return '<svg class="plate" viewBox="0 0 440 330" role="img" aria-label="Engraved plate of the '+p.name+'">'+
+      pt.defs+
+      '<text class="p-no" x="18" y="30">PLATE '+p.no+' — '+p.name.toUpperCase()+'</text>'+
+      halo(g.halo[0],g.halo[1],g.halo[2],u)+
+      pool(g.pool,u)+
+      '<path class="p-line" d="M60 272h320" stroke-width="1"/>'+
+      pt.swing+
       g.dims + seal(p.kanji) +
       '</svg>';
   }
+  /* the hero plate: the shop itself — three lanterns over the counter */
+  function heroSVG(){
+    var L = [
+      {id:'masu', x:95,  y:150, s:0.78},
+      {id:'ozora',x:360, y:186, s:1.06},
+      {id:'kiku', x:742, y:118, s:0.95}
+    ];
+    var cords='', groups='', pools='';
+    L.forEach(function(it){
+      var pt = lanternParts(it.id), g = pt.g, u = pt.u;
+      var cx = it.x + 220*it.s;
+      var topY = it.y + 18*it.s;
+      cords += '<path class="p-line" stroke-width="1.7" d="M'+cx.toFixed(1)+' 0V'+topY.toFixed(1)+'"/>';
+      pools += '<ellipse class="p-pool" cx="'+cx.toFixed(1)+'" cy="474" rx="'+(g.pool*it.s*1.35).toFixed(0)+'" ry="10" fill="url(#pool-'+u+')"/>';
+      groups += '<g class="hl">'+pt.defs+
+        '<g transform="translate('+it.x+' '+it.y+') scale('+it.s+')">'+
+        halo(g.halo[0],g.halo[1],g.halo[2],u)+ pt.swing +'</g></g>';
+    });
+    return '<svg class="plate" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Engraved plate of the Tomoshi shop: three washi lanterns hanging over the counter">'+
+      '<text class="p-no" x="600" y="42" text-anchor="middle">PLATE 00 — THE SHOP, 3-27 YASAKA-DORI</text>'+
+      pools + cords + groups +
+      '<path class="p-line" d="M30 472h1140" stroke-width="1.2"/>'+
+      '<path class="p-line" d="M70 481h1060" stroke-width="0.8" opacity="0.6"/>'+
+      seal('灯', 1128, 430) +
+      '</svg>';
+  }
+  document.getElementById('heroScene').insertAdjacentHTML('afterbegin', heroSVG());
 
   /* ---------- build the catalog ---------- */
   var grid = document.getElementById('grid');
@@ -926,27 +978,38 @@ body[data-mode="night"] #motes{opacity:1}
   var RISE = [7.1,6.9,6.3,5.6,4.9,4.7,4.8,5.2,5.6,6.0,6.5,7.0];
   var SET  = [17.0,17.5,18.0,18.4,18.8,19.2,19.2,18.8,18.1,17.4,16.9,16.8];
   function kyotoNow(){
-    var p = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',month:'numeric',hourCycle:'h23'}).formatToParts(new Date());
+    var p = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',second:'2-digit',month:'numeric',hourCycle:'h23'}).formatToParts(new Date());
     var o = {}; p.forEach(function(x){o[x.type]=x.value});
-    return {h:(+o.hour)%24, m:+o.minute, mon:+o.month};
+    return {h:(+o.hour)%24, m:+o.minute, s:+o.second, mon:+o.month};
   }
   function kyotoIsNight(){
-    var k = kyotoNow(), t = k.h + k.m/60;
+    var k = kyotoNow(), t = k.h + k.m/60 + k.s/3600;
     return t < RISE[k.mon-1] || t >= SET[k.mon-1];
   }
   function spanTxt(mins){
     var h = Math.floor(mins/60), m = Math.round(mins%60);
     return (h? h+'h ' : '') + m + 'm';
   }
+  function tickTxt(secs){
+    secs = Math.max(0, Math.round(secs));
+    var h = Math.floor(secs/3600), m = Math.floor((secs%3600)/60), s = secs%60;
+    return (h? h+'h ' : '') + m + 'm ' + String(s).padStart(2,'0') + 's';
+  }
   function kyotoLineText(mode){
-    var k = kyotoNow(), t = k.h + k.m/60;
+    var k = kyotoNow(), t = k.h + k.m/60 + k.s/3600;
     var hm = String(k.h).padStart(2,'0')+':'+String(k.m).padStart(2,'0');
     var set = SET[k.mon-1], rise = RISE[k.mon-1];
     if (kyotoIsNight()){
       var toRise = t < rise ? (rise-t)*60 : (24-t+rise)*60;
       return 'Kyoto '+hm+' — after dusk. Lamps lit for '+spanTxt(toRise)+' more.';
     }
-    return 'Kyoto '+hm+' — dusk in '+spanTxt((set-t)*60)+'.';
+    return 'Kyoto '+hm+' — dusk in '+tickTxt((set-t)*3600)+'.';
+  }
+  function nextDuskUTC(){
+    var k = kyotoNow(), t = k.h + k.m/60 + k.s/3600;
+    var ms = (SET[k.mon-1] - t)*3600*1000;
+    if (ms < 60000) ms += 24*3600*1000;   // past dusk: tomorrow's (same month's table)
+    return new Date(Date.now() + ms);
   }
 
   /* ---------- the Dusk Switch: a wavefront of light ---------- */
@@ -956,7 +1019,6 @@ body[data-mode="night"] #motes{opacity:1}
   var heroCta = document.getElementById('heroCta');
   var chainLab = document.getElementById('chainLab');
   var fabLab = document.getElementById('fabLab');
-  var arch = document.getElementById('arch');
   var switches = [document.getElementById('duskSwitch'), document.getElementById('fab')];
   var userChose = false;
 
@@ -976,23 +1038,20 @@ body[data-mode="night"] #motes{opacity:1}
     sceneSync();
   }
   function stagger(x, y, toNight){
-    // every plate card, craft step and the hero arch ignites as the wavefront passes it
-    var els = [].slice.call(document.querySelectorAll('.card,.step')); els.push(arch);
+    // everything visible ignites as the wavefront passes it: cards, steps, hero lanterns,
+    // the headline, the chip, the CTA, the toolbar, the scene itself
+    var els = [].slice.call(document.querySelectorAll('.card,.step,.ig,.hl,.heroScene'));
     var diag = Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y));
     els.forEach(function(el){
       var r = el.getBoundingClientRect();
       if (r.bottom < -80 || r.top > innerHeight+80){ el.style.setProperty('--ig','0ms'); return; }
       var d = Math.hypot(r.left+r.width/2-x, r.top+r.height/2-y);
-      var ms = Math.round(Math.min(d/diag,1)*480);
+      var ms = Math.round(Math.min(d/diag,1)*650);
       el.style.setProperty('--ig', ms+'ms');
-      if (toNight && !reduced && el.classList.contains('card')){
-        setTimeout(function(){ el.classList.add('pop'); setTimeout(function(){ el.classList.remove('pop'); }, 750); }, ms+120);
+      if (toNight && !reduced && (el.classList.contains('card') || el.classList.contains('hl'))){
+        setTimeout(function(){ el.classList.add('pop'); setTimeout(function(){ el.classList.remove('pop'); }, 1750); }, ms+100);
       }
     });
-    if (toNight && !reduced){
-      arch.classList.remove('bloom'); void arch.offsetWidth; arch.classList.add('bloom');
-      setTimeout(function(){ arch.classList.remove('bloom'); }, 1800);
-    }
   }
   var flipping = false;
   function setMode(mode, ev, silent){
@@ -1010,7 +1069,7 @@ body[data-mode="night"] #motes{opacity:1}
     ring.classList.remove('go'); void ring.offsetWidth; ring.classList.add('go');
     stagger(x, y, mode==='night');
     paint(mode);
-    setTimeout(function(){ ring.classList.remove('go'); flipping = false; }, 760);
+    setTimeout(function(){ ring.classList.remove('go'); flipping = false; }, 940);
   }
   switches.forEach(function(b){
     b.addEventListener('click', function(e){
@@ -1022,8 +1081,44 @@ body[data-mode="night"] #motes{opacity:1}
   });
   var chain = document.getElementById('chain');
   chain.addEventListener('click', function(e){
+    if (flipping) return;
+    var target = body.getAttribute('data-mode')==='night'?'day':'night';
     chain.classList.remove('tug'); void chain.offsetWidth; chain.classList.add('tug');
-    setMode(body.getAttribute('data-mode')==='night'?'day':'night', e);
+    if (reduced){ setMode(target, e); return; }
+    // anticipation: pull, hold, then the light answers
+    flipping = true;
+    var ct = e.currentTarget;
+    setTimeout(function(){ flipping = false; setMode(target, {currentTarget: ct}); }, 240);
+  });
+
+  /* ---------- fab hides while the hero (with its own switch) is on screen ---------- */
+  var fabEl = document.getElementById('fab');
+  new IntersectionObserver(function(es){
+    es.forEach(function(en){ fabEl.classList.toggle('hid', en.isIntersecting); });
+  }, {threshold:.25}).observe(document.querySelector('.hero'));
+
+  /* ---------- dusk reminder (.ics download) ---------- */
+  var remindBtn = document.getElementById('remindBtn');
+  if (remindBtn) remindBtn.addEventListener('click', function(){
+    toolEvent('Dusk Reminder');
+    function fmt(d){ return d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''); }
+    var start = nextDuskUTC();
+    var end = new Date(start.getTime() + 30*60000);
+    var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Tomoshi//Dusk//EN','BEGIN:VEVENT',
+      'UID:tomoshi-dusk-'+Date.now()+'@pranjal.ai',
+      'DTSTAMP:'+fmt(new Date()),
+      'DTSTART:'+fmt(start),
+      'DTEND:'+fmt(end),
+      'SUMMARY:Dusk in Kyoto — the Tomoshi lamps go on',
+      'DESCRIPTION:Open the shop as the lamps come on: https://www.pranjal.ai/tomoshi-lanterns/',
+      'URL:https://www.pranjal.ai/tomoshi-lanterns/',
+      'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var a = document.createElement('a');
+    a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+    a.download = 'kyoto-dusk.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    remindBtn.textContent = 'saved to your calendar ✓';
+    setTimeout(function(){ remindBtn.textContent = 'remind me at dusk'; }, 3200);
   });
 
   /* ---------- motes ---------- */
@@ -1249,9 +1344,12 @@ body[data-mode="night"] #motes{opacity:1}
         if (userChose || body.getAttribute('data-mode')==='night') return;
         chain.classList.add('tug');
         setTimeout(function(){ chain.classList.remove('tug'); }, 600);
-        var r = chain.getBoundingClientRect();
-        setMode('night', {currentTarget: chain}, true);
-        try{ sessionStorage.removeItem('tomoshi-mode'); }catch(e){}
+        // anticipation: the cord drops, holds a beat, then the shop answers
+        setTimeout(function(){
+          if (userChose || body.getAttribute('data-mode')==='night') return;
+          setMode('night', {currentTarget: chain}, true);
+          try{ sessionStorage.removeItem('tomoshi-mode'); }catch(e){}
+        }, 260);
       }, 1500);
     } else if (kyotoIsNight()){
       paint('night');
@@ -1264,7 +1362,7 @@ body[data-mode="night"] #motes{opacity:1}
       setMode('night', null, true);
       try{ sessionStorage.removeItem('tomoshi-mode'); }catch(e){}
     }
-  }, 60000);
+  }, 1000);
   addEventListener('resize', sceneSync);
 })();
 </script>
