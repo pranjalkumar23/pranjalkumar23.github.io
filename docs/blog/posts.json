@@ -1,6 +1,74 @@
 {
   "posts": [
     {
+      "slug": "evals-are-the-moat",
+      "title": "Your Model Isn't the Moat. Your Evals Are.",
+      "date": "2026-12-21",
+      "tags": [
+        "AI",
+        "Evals",
+        "Strategy"
+      ],
+      "category": "AI · ASI",
+      "minutes": 6,
+      "image": "img/evals-moat.webp",
+      "image_source": "pixabay.com/photos/2066069",
+      "excerpt": "Models are rentable by everyone. The durable advantage is knowing, precisely, what good looks like for your work.",
+      "cat": "ai",
+      "image_alt": "An antique brass balance scale on a dark wooden table"
+    },
+    {
+      "slug": "boring-infrastructure-wins",
+      "title": "Be Boring Below, Bold Above: Infrastructure in the Agent Era",
+      "date": "2026-12-21",
+      "tags": [
+        "Software",
+        "AI agents",
+        "Infrastructure"
+      ],
+      "category": "Software",
+      "minutes": 5,
+      "image": "img/boring-infra.webp",
+      "image_source": "pixabay.com/photos/2160321",
+      "excerpt": "The more code agents write, the more your foundations should be dull, standard and well understood.",
+      "cat": "software",
+      "image_alt": "A long, dark server hall lit by a few ceiling lights"
+    },
+    {
+      "slug": "dashboards-to-actions",
+      "title": "The Dashboard Is a Waiting Room: SaaS That Acts, Not Reports",
+      "date": "2026-12-21",
+      "tags": [
+        "SaaS",
+        "AI agents",
+        "Product"
+      ],
+      "category": "SaaS",
+      "minutes": 5,
+      "image": "img/dashboards-actions.webp",
+      "image_source": "pixabay.com/photos/1841158",
+      "excerpt": "Charts admit that software knew something and couldn't act. Agent-native products close that gap.",
+      "cat": "saas",
+      "image_alt": "A tablet showing analytics charts beside printed reports on a wooden desk"
+    },
+    {
+      "slug": "first-ten-hires-without-juniors",
+      "title": "Your First Ten Hires When the Junior Work Is Automated",
+      "date": "2026-12-21",
+      "tags": [
+        "Startups",
+        "Hiring",
+        "AI agents"
+      ],
+      "category": "Startups",
+      "minutes": 5,
+      "image": "img/first-ten-hires.webp",
+      "image_source": "pixabay.com/photos/594090",
+      "excerpt": "Fewer hands, more judgment, and a deliberate investment in apprentices. How early teams should form now.",
+      "cat": "startups",
+      "image_alt": "A small team working around a table with notebooks and laptops"
+    },
+    {
       "slug": "asi-is-a-gradient",
       "title": "ASI Isn't an Event. It's a Gradient.",
       "date": "2026-12-20",

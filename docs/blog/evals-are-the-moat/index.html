@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Model Isn't the Moat. Your Evals Are. — Pranjal AI Studio Blog</title>
+<meta name="description" content="Models are rentable by everyone. The durable advantage is a measuring instrument: an eval set that encodes what good means in your product.">
+<link rel="canonical" href="https://www.pranjal.ai/blog/evals-are-the-moat/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Your Model Isn't the Moat. Your Evals Are.">
+<meta property="og:description" content="Models are rentable by everyone. The durable advantage is knowing, precisely, what good looks like for your work.">
+<meta property="og:url" content="https://www.pranjal.ai/blog/evals-are-the-moat/">
+<meta property="og:image" content="https://www.pranjal.ai/blog/img/evals-moat.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050507">
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Your Model Isn't the Moat. Your Evals Are.","description":"Models are rentable by everyone. The durable advantage is knowing, precisely, what good looks like for your work.","image":"https://www.pranjal.ai/blog/img/evals-moat.webp","datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@type":"Person","name":"Pranjal Kumar","url":"https://www.pranjal.ai/"},"publisher":{"@type":"Organization","name":"Pranjal AI Studio","logo":{"@type":"ImageObject","url":"https://www.pranjal.ai/brand/logo-256.png"}},"mainEntityOfPage":"https://www.pranjal.ai/blog/evals-are-the-moat/"}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Pranjal AI Studio home"><img class="logo-mark" src="/brand/logo-256.png" width="34" height="34" alt="">Pranjal<span>&nbsp;AI&nbsp;</span>Studio</a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="/#work">Work</a><a href="/#motion">3D</a><a href="/#apps">AI apps</a><a class="on" href="/blog/">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn sm w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="art wrap">
+    <div class="crumbs"><a href="/blog/">Blog</a><span>/</span><span>AI &amp; ASI</span></div>
+    <div class="tags"><span>AI</span><span>Evals</span><span>Strategy</span></div>
+    <h1>Your Model Isn't the Moat. Your Evals Are.</h1>
+    <div class="byline">
+      <span>Pranjal Kumar</span><span class="dot"></span>
+      <time datetime="2026-12-21">21 December 2026</time><span class="dot"></span>
+      <span>6 min read</span>
+    </div>
+    <figure class="hero-im">
+      <img src="/blog/img/evals-moat.webp" width="1280" height="853" alt="An antique brass balance scale on a dark wooden table">
+      <figcaption>Photo via Pixabay — free licence, no attribution required</figcaption>
+    </figure>
+
+    <div class="body">
+<p>When a new model lands, the internet runs the same ritual: a leaderboard screenshot, a hot take on whether the previous leader is dead, a flood of "I switched everything over" threads. If you build products on top of these systems, this ritual is a trap. The model you picked in March is not your advantage, because everyone can rent the same model in April. What you can own, and what compounds, is the thing that tells you whether a model is any good for <em>your</em> work: your evals.</p>
+<p>I'll go further. In a world where intelligence is a utility you buy by the million tokens, the durable moat is a measuring instrument. The scale in the photo above is the point. A scale doesn't make anything heavier or lighter. It makes disagreements about weight resolvable, and that turns out to be worth more than almost any individual weight.</p>
+
+<h2>Why the model is a bad place to build a moat</h2>
+<p>Capabilities leak. A trick that needed a frontier model last year runs on a laptop-sized one today. Prices fall by large factors every year. Any advantage that depends on "we use the best model" has the half-life of a news cycle. Worse, it creates a dependency you don't control: the vendor can change behaviour, deprecate a version, or shift a safety policy, and your product quietly gets worse on a Tuesday.</p>
+<p>Teams discover this the hard way. They ship a prompt that works on forty hand-checked examples, celebrate, and then a model upgrade "improves" everything on the public benchmarks while breaking their invoice-parsing flow in a way nobody notices for three weeks. The problem was never the upgrade. The problem was that they had no way to know.</p>
+
+<h2>What an eval actually is</h2>
+<p>Strip the jargon and an eval is a set of real tasks from your product, each paired with a way to judge the output, that you can run on demand. That's it. The value is in three properties.</p>
+<p><strong>It is built from your failures.</strong> The best eval cases come from production incidents, support tickets and user complaints. Each time something goes wrong, the case goes into the set. Over a year, the set becomes a map of every way your domain is hard, something no public benchmark can know about you.</p>
+<p><strong>It is cheap to run.</strong> If checking a change takes a day of manual review, people will skip it. If it takes ten minutes and a command, they run it before every prompt tweak, every model swap, every refactor. Speed of measurement sets speed of iteration.</p>
+<p><strong>It has a judge you trust.</strong> Sometimes that's exact matching, a schema check or a unit test. Often it's a stronger model grading against a rubric, which is fine provided you periodically compare its grades to a human's and keep that comparison honest. An untrusted judge is just a more expensive way of guessing.</p>
+<blockquote>The company with the better eval set can switch models in an afternoon. The company without one is married to whatever it shipped first.</blockquote>
+
+<h2>What this looks like in practice</h2>
+<p>At our studio we build small agent-driven products for clients, and the pattern repeats. In the first week, everything feels like magic and nobody wants to write tests for magic. By week six there's a quiet pile of regressions, and the team is afraid to touch the prompt. The projects that stay healthy are the ones where someone, early, sat down and wrote thirty ugly cases in a spreadsheet: the weird invoice format, the customer who writes in mixed Hindi and English, the PDF that is secretly a photo.</p>
+<p>That Indian-language case is worth dwelling on. Public benchmarks are overwhelmingly English and overwhelmingly Western in context. A model can top every chart and still stumble on a GST invoice, a transliterated name, or a user typing "kal shaam tak chahiye" and meaning something very specific. Your eval set is where local reality gets a vote. For anyone building for India's market, it is not a nice-to-have; it is the only place that reality is written down.</p>
+
+<h2>Evals change how you buy intelligence</h2>
+<p>Once you can measure, procurement becomes rational. You can ask whether the cheaper model is good enough for the easy sixty percent of traffic and route accordingly. You can test whether a long, fussy prompt is actually earning its tokens. You can try a new release the day it ships and know by lunchtime whether to adopt it. Negotiating with vendors changes too: you are no longer buying a brand, you are buying a measured score on your own distribution.</p>
+<p>It also changes how you think about progress towards more capable systems. If capability is arriving as a gradient, the question for every team is not "is the new model smarter?" but "smarter at what we care about, and how would we know?" The organisations that can answer quickly will absorb each improvement the day it appears. The rest will wait for someone else's blog post.</p>
+
+<h2>How to start without a research team</h2>
+<ul>
+<li><strong>Collect twenty real failures.</strong> Not synthetic ones. Real inputs, real bad outputs, plus what a good output would have been.</li>
+<li><strong>Write the judge before the fix.</strong> Decide what "correct" means, in a sentence a stranger could apply. If you can't, the task is underspecified, which is useful to learn.</li>
+<li><strong>Run it on every change.</strong> Wire it into CI or a single command. A suite nobody runs is documentation.</li>
+<li><strong>Grow it by one case per bug.</strong> The discipline is boring. The compounding is not.</li>
+<li><strong>Audit the judge quarterly.</strong> Hand-grade a sample, compare, and fix the rubric where it drifts.</li>
+</ul>
+
+<h2>The measuring instrument is the asset</h2>
+<p>Model quality will keep rising and prices will keep falling, and neither fact will belong to you. What will belong to you is the accumulated, specific, hard-won knowledge of what "good" means in your product, encoded in a form a machine can check. That is slow to build, impossible to copy from the outside, and gets more valuable with every model release instead of less. Pick your model lightly. Build your scale carefully.</p>
+    </div>
+
+    <div class="pfoot">
+      <div class="cta">
+        <div>
+          <h3>Building something with AI?</h3>
+          <p>Pranjal AI Studio designs and ships websites, web apps and AI features. Free first call, one written quote.</p>
+        </div>
+        <a class="btn w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      </div>
+      <div class="nextprev">
+        <a href="/blog/">← All posts</a>
+        <a href="/blog/boring-infrastructure-wins/">Next: Be Boring Below, Bold Above: Infrastructure in the Agent Era →</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap fbot">
+    <span>© 2026 Pranjal AI Studio · Bengaluru, India</span>
+    <span><a href="/blog/">Blog</a> · <a href="/#work">Work</a> · <a href="/#contact">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>8),{passive:true});nav.classList.toggle('solid',scrollY>8);
+const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+</script>
+</body>
+</html>
