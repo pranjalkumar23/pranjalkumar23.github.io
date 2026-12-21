@@ -1,0 +1,39 @@
+# Pranjal AI Studio
+
+> Pranjal AI Studio designs and builds websites, web apps and AI features for small businesses and startups, based in Bengaluru, India and working with clients anywhere. Engagement model: a free first call, then one fixed written quote for the whole job — no hourly billing. Clients own the code, the domain and the content. Typical build time is weeks, not months. Contact: https://www.pranjal.ai/#contact or WhatsApp +91 81971 01199.
+
+Key facts: 15+ years of engineering experience; products built here have served 2M+ users; replies within one working day. The studio builds cinematic marketing sites (WebGL, 3D, scroll animation), business websites with WhatsApp-based booking/enquiry flows (the default for Indian businesses), and AI-powered web apps.
+
+## Services
+
+- [Websites for gyms and fitness studios](https://www.pranjal.ai/websites-for-gyms/): trial bookings on WhatsApp, class timetables, coach pages
+- [Websites for clinics and dentists](https://www.pranjal.ai/websites-for-clinics/): treatment pages, doctor profiles, appointment requests
+- [Websites for hotels, restaurants and cafes](https://www.pranjal.ai/websites-for-hotels-restaurants/): direct bookings without aggregator commission
+- [Websites for salons and spas](https://www.pranjal.ai/websites-for-salons-spas/): service menus, bookings, before/after galleries
+
+## Guides
+
+Practical, India-focused guides for business owners choosing or commissioning a website.
+
+- [Guides index](https://www.pranjal.ai/guides/)
+- [How much does a business website cost in India?](https://www.pranjal.ai/guides/business-website-cost-india/): honest cost ranges for DIY builders, freelancers, studios and agencies, plus the yearly costs quotes leave out
+
+## Showcase (fictional concept builds — live demos, not client work)
+
+Self-initiated demonstration sites showing the studio's range. Each is a working site.
+
+- [KILN](https://www.pranjal.ai/kiln/): cinematic strength-gym site
+- [Royal Crest](https://www.pranjal.ai/royal-crest/): endless WebGL photo-zoom for a residential project
+- [The Marigold Hour](https://www.pranjal.ai/marigold-hour/): wedding-planner scroll story with canvas petal cinema
+- [Thirteen Keys](https://www.pranjal.ai/thirteen-keys/): boutique-hotel site with direct enquiry flow
+- [Wash & Flow](https://www.pranjal.ai/washflow/): laundry service with an AI "Stain Doctor" assistant
+- [Resona](https://www.pranjal.ai/resona/): sound-meditation experience with live cymatics
+- Full, growing list: https://www.pranjal.ai/sitemap.xml
+
+## Blog
+
+- [Blog index](https://www.pranjal.ai/blog/): essays on AI, software and startups
+
+## Optional
+
+- [Homepage](https://www.pranjal.ai/): full portfolio wall, process, FAQ and contact form
