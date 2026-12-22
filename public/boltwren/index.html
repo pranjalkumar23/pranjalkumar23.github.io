@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boltwren Robotics Lab — Kids' Robotics Classes in Tallinn</title>
+<meta name="description" content="Boltwren is a robotics lab for ages 7–15 in Kalamaja, Tallinn: real motors, real solder, eight kids per mentor. Play today's Rover Run to find your child's class.">
+<link rel="canonical" href="https://www.pranjal.ai/boltwren/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Boltwren Robotics Lab — Build it. Break it. Bolt it back.">
+<meta property="og:description" content="Kids' robotics classes in Tallinn. Play Rover Run, a daily coding puzzle, and see which Boltwren class fits your kid.">
+<meta property="og:url" content="https://www.pranjal.ai/boltwren/">
+<meta property="og:image" content="https://www.pranjal.ai/boltwren/assets/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Boltwren Robotics Lab — a boy holding a wired wheeled rover he built">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Boltwren Robotics Lab — Build it. Break it. Bolt it back.">
+<meta name="twitter:description" content="Kids' robotics classes in Tallinn. Play today's Rover Run puzzle.">
+<meta name="twitter:image" content="https://www.pranjal.ai/boltwren/assets/share-card.jpg">
+<meta name="twitter:image:alt" content="Boltwren Robotics Lab — a boy holding a wired wheeled rover he built">
+<meta property="og:locale" content="en_GB">
+<meta name="theme-color" content="#F2F0FB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317123A'/%3E%3Cpath d='M4 16l3-5h5l3 5-3 5H7z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M15 16h7' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M21 11h4l3 5-3 5h-4z' fill='%235B3DF5'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Boltwren Robotics Lab","url":"https://www.pranjal.ai/boltwren/","image":"https://www.pranjal.ai/boltwren/assets/share-card.jpg","description":"After-school robotics and coding classes for ages 7–15 in Kalamaja, Tallinn. Concept website.","address":{"@type":"PostalAddress","addressLocality":"Kalamaja, Tallinn","addressRegion":"Harju","addressCountry":"EE"},"areaServed":"Tallinn","openingHours":["We 16:00-20:00","Sa 09:30-15:30"],"priceRange":"€€"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+<style>
+:root{--lilac:#F2F0FB;--lilac2:#E4E0F7;--ink:#17123A;--uv:#5B3DF5;--uv2:#8F7BFF;--org:#FF7A1A;--out:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.65,0,.35,1);--pop:cubic-bezier(.34,1.56,.64,1);--soft:cubic-bezier(.22,1,.36,1);--disp:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif;background:var(--lilac);color:var(--ink);line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--uv);outline-offset:3px;border-radius:6px}
+.mono{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--disp);font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.005em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:var(--lilac);display:grid;place-items:center;clip-path:circle(150vmax at 50% 50%)}
+#intro svg{width:min(60vw,300px);overflow:visible}
+#intro .b{stroke:var(--ink);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s var(--out) .15s forwards}
+#intro .n{fill:var(--uv);transform:translateX(-46px) rotate(-30deg);transform-box:fill-box;transform-origin:center;opacity:0;animation:screw 1s var(--out) .8s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes screw{0%{opacity:0;transform:translateX(30px) rotate(-240deg)}20%{opacity:1}100%{opacity:1;transform:translateX(0) rotate(0)}}
+.noscript #intro,.nointro #intro{display:none}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:transform .5s var(--out)}
+header::before{content:"";position:absolute;inset:0;background:rgba(242,240,251,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(23,18,58,.08)}
+.hd{position:relative;display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--disp);font-weight:900;font-size:26px;letter-spacing:.02em;text-transform:uppercase}
+.logo{width:48px;height:32px;overflow:visible}
+.logo .s{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.logo .nutg{transition:transform .55s var(--out);transform-box:fill-box}
+.logo .nutg path:first-child{fill:var(--uv);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.brand:hover .nutg,.brand:focus-visible .nutg{transform:translateX(-9px)}
+.logo.draw .s{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s var(--out) forwards}
+nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+nav a{text-decoration:none;font-weight:500;font-size:15px}
+nav a:not(.cta){position:relative}
+nav a:not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--uv);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--out)}
+nav a:not(.cta):hover::after{transform:scaleX(1)}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .45s var(--pop),background .3s}
+.cta:hover{transform:translateY(-3px);background:var(--uv)}
+.burger{display:none;width:44px;height:44px;border-radius:12px;background:var(--ink);position:relative}
+.burger i{position:absolute;left:12px;right:12px;height:2px;background:#fff;transition:transform .4s var(--out),top .4s var(--out)}
+.burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:26px}
+.burger[aria-expanded=true] i:nth-child(1){top:21px;transform:rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){top:21px;transform:rotate(-45deg)}
+
+/* hero */
+.hero{min-height:100svh;padding:104px 0 56px;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;width:100%}
+.hero h1{font-size:clamp(64px,min(9.4vw,17.5vh*1.1),160px)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln span{display:block;transform:translateY(105%)}
+.hero h1 .uv{color:var(--uv)}
+.loaded .hero h1 .ln span{animation:rise 1s var(--out) forwards}
+.loaded .hero h1 .ln:nth-child(2) span{animation-delay:.09s}
+.loaded .hero h1 .ln:nth-child(3) span{animation-delay:.18s}
+@keyframes rise{to{transform:none}}
+.hero .sub{max-width:480px;margin:28px 0 28px;font-size:19px;opacity:0}
+.loaded .hero .sub,.loaded .hero .heroact,.loaded .hero .stats{animation:fadeup .9s var(--out) .45s forwards}
+@keyframes fadeup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.heroact{display:flex;gap:16px;align-items:center;flex-wrap:wrap;opacity:0}
+.heroact .cta{font-size:17px;padding:16px 26px;background:var(--uv)}
+.heroact .cta:hover{background:var(--ink)}
+.heroact .cta svg{width:18px;height:18px;transition:transform .5s var(--out)}
+.heroact .cta:hover svg{transform:translateY(4px)}
+.heroact .lnk{font-weight:700;font-size:16px;text-underline-offset:5px}
+.win{position:relative;aspect-ratio:4/5;border-radius:36px;overflow:hidden;background:var(--ink);clip-path:inset(18% 18% 18% 18% round 36px)}
+.loaded .win{animation:open 1.3s var(--out) .15s forwards}
+@keyframes open{to{clip-path:inset(0 0 0 0 round 36px)}}
+.win img{width:100%;height:100%;object-fit:cover;object-position:35% 50%;transform:scale(1.18);transition:transform 1.6s var(--out)}
+.loaded .win img{transform:scale(1)}
+.tag{position:absolute;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--lilac);color:var(--ink);padding:7px 11px;border-radius:8px;opacity:0;transform:translateY(8px)}
+.tag::before{content:"";position:absolute;width:7px;height:7px;background:var(--uv);border-radius:50%;left:-3px;top:-3px;box-shadow:0 0 0 4px rgba(91,61,245,.25)}
+.loaded .tag{animation:fadeup .8s var(--out) forwards}
+.t1{left:8%;top:30%;animation-delay:1.2s!important}.t2{right:6%;top:52%;animation-delay:1.35s!important}.t3{left:12%;bottom:12%;animation-delay:1.5s!important}
+.stats{display:flex;gap:34px;margin-top:34px;opacity:0}
+.stats b{display:block;font-family:var(--disp);font-size:46px;font-weight:900;line-height:1}
+.stats span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+
+/* tool */
+.tool{padding:90px 0 110px;background:var(--ink);color:#fff;position:relative}
+.tool .eyebrow{color:var(--uv2)}
+.tool h2{font-size:clamp(54px,8vw,120px);margin:10px 0 18px}
+.tool h2 .uv{color:var(--uv2)}
+.tool .lead{max-width:560px;opacity:.82;font-size:18px}
+.rr{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:48px;margin-top:48px;align-items:start}
+.gridbox{position:relative}
+.grid{position:relative;aspect-ratio:1;border-radius:28px;background-color:#241d55;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:20% 20%;overflow:hidden;box-shadow:0 30px 60px -30px #000,inset 0 0 0 1px rgba(255,255,255,.1)}
+.cellitem{position:absolute;width:20%;height:20%;display:grid;place-items:center}
+.cellitem svg{width:62%;height:62%}
+.rock{background:#3a3170;border-radius:30% 40% 35% 45%;width:70%;height:70%;box-shadow:inset 0 -8px 0 rgba(0,0,0,.25)}
+.charger svg{width:70%;height:70%}
+.bat{transition:transform .5s var(--pop),opacity .3s}
+.bat.got{transform:scale(0) rotate(60deg);opacity:0}
+.rover{position:absolute;left:0;top:0;width:20%;height:20%;display:grid;place-items:center;transform:translate(calc(var(--x)*100%),calc(var(--y)*100%));transition:transform .34s var(--io);z-index:3}
+.rover svg{width:78%;height:78%;overflow:visible}
+.rover.bump svg{animation:bump .5s var(--pop)}
+@keyframes bump{0%{transform:translateX(0)}25%{transform:translateX(9px) rotate(5deg)}55%{transform:translateX(-7px) rotate(-5deg)}100%{transform:none}}
+.rover.win svg{animation:celebrate .9s var(--pop)}
+@keyframes celebrate{0%{transform:scale(1)}40%{transform:scale(1.25) rotate(-8deg)}100%{transform:scale(1)}}
+.trail{position:absolute;inset:0;z-index:1;pointer-events:none}
+.msg{position:absolute;left:12px;right:12px;bottom:12px;z-index:5;background:var(--lilac);color:var(--ink);border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px;transform:translateY(130%);transition:transform .5s var(--pop)}
+.msg.on{transform:none}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px;flex-wrap:wrap}
+.streak{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.cells{display:flex;gap:4px}
+.cells i{width:16px;height:26px;border-radius:5px;background:rgba(255,255,255,.14);position:relative;transition:background .5s,transform .5s var(--pop)}
+.cells i.on{background:var(--org);transform:translateY(-2px)}
+.cells i.today{outline:2px solid rgba(255,255,255,.55);outline-offset:2px}
+.panel{background:rgba(255,255,255,.06);border-radius:28px;padding:26px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.panel h3{font-size:30px;margin-bottom:6px}
+.panel p.s{opacity:.7;font-size:15px;margin-bottom:18px}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:22px}
+.key,.slot .tk,.codev .k{font-family:'Hanken Grotesk',system-ui,sans-serif!important;font-weight:700!important}
+.key{height:76px;border-radius:16px;background:#fff;color:var(--ink);font-family:var(--disp);font-weight:900;font-size:36px;box-shadow:0 7px 0 #b9b0f5,0 14px 24px -10px rgba(0,0,0,.6);transition:transform .15s var(--io),box-shadow .15s var(--io),background .3s;position:relative;display:grid;place-items:center}
+.key:hover{background:#f2eeff}
+.key:active,.key.press{transform:translateY(6px);box-shadow:0 1px 0 #b9b0f5,0 4px 8px -4px rgba(0,0,0,.6)}
+.key.x2{background:var(--uv);color:#fff;box-shadow:0 7px 0 #3a22b8,0 14px 24px -10px rgba(0,0,0,.6)}
+.key.x2:active,.key.x2.press{box-shadow:0 1px 0 #3a22b8}
+.key small{position:absolute;bottom:5px;font-family:var(--mono);font-size:9px;letter-spacing:.06em;opacity:.55;font-weight:400}
+.prog{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin-bottom:18px}
+.slot{aspect-ratio:1;border-radius:14px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12);display:grid;place-items:center;position:relative}
+.slot .tk{width:100%;height:100%;border-radius:14px;background:#fff;color:var(--ink);font-family:var(--disp);font-weight:900;font-size:28px;display:grid;place-items:center;animation:popin .45s var(--pop);box-shadow:0 4px 0 #b9b0f5}
+.slot .tk.x2{background:var(--uv);color:#fff;box-shadow:0 4px 0 #3a22b8}
+.slot .tk.run{background:var(--org);color:#fff;box-shadow:0 4px 0 #b34c00}
+@keyframes popin{0%{transform:scale(.3)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.acts{display:flex;gap:12px;align-items:center}
+.runbtn{flex:1;white-space:nowrap;height:60px;border-radius:999px;background:var(--org);color:#fff;font-family:var(--disp);font-weight:900;font-size:26px;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 6px 0 #b34c00;transition:transform .2s var(--io),box-shadow .2s var(--io),background .4s,border-radius .4s var(--out)}
+.runbtn:active{transform:translateY(5px);box-shadow:0 1px 0 #b34c00}
+.runbtn[data-s=running]{background:#fff;color:var(--ink);box-shadow:0 6px 0 #b9b0f5;pointer-events:none}
+.runbtn[data-s=done]{background:var(--uv);box-shadow:0 6px 0 #3a22b8}
+.ghost{height:60px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.1);font-weight:700;font-size:14px;transition:background .3s,transform .4s var(--pop)}
+.ghost:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.age{margin:26px 0 4px}
+.age label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:30px}
+.rng{position:relative;height:44px}
+.rng:focus-within .knob{outline:3px solid var(--uv2);outline-offset:3px}
+.rng input{position:absolute;inset:0;width:100%;opacity:0;cursor:grab;margin:0;z-index:2;height:44px}
+.rng .track{position:absolute;left:0;right:0;top:19px;height:6px;border-radius:3px;background:rgba(255,255,255,.14)}
+.rng .fill{position:absolute;left:0;top:19px;height:6px;border-radius:3px;background:var(--uv2)}
+.rng .knob{position:absolute;top:10px;width:24px;height:24px;border-radius:50%;background:#fff;margin-left:-12px;box-shadow:0 4px 12px rgba(0,0,0,.5);transition:transform .3s var(--pop)}
+.rng:active .knob{transform:scale(1.25)}
+.rng .bub{position:absolute;bottom:41px;transform:translateX(-50%);background:var(--uv);color:#fff;font-family:var(--disp);font-weight:900;font-size:24px;min-width:42px;text-align:center;padding:2px 10px;border-radius:10px}
+.rng .bub::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:var(--uv);transform:translateX(-50%) rotate(45deg)}
+.result{margin-top:22px;border-radius:24px;background:#fff;color:var(--ink);padding:26px;display:none;position:relative;overflow:hidden}
+.result.on{display:block;animation:cardin .7s var(--pop)}
+@keyframes cardin{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
+.stars{font-size:26px;letter-spacing:4px;color:var(--org)}
+.stars .off{color:#d8d3ef}
+.result .why{font-size:15px;margin:6px 0 14px}
+.verdict{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:2px dashed #d8d3ef;padding-top:16px}
+.verdict h3{font-size:46px;color:var(--uv)}
+.verdict .when{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;opacity:.7}
+.price{display:flex;align-items:baseline;font-family:var(--disp);font-weight:900;font-size:64px;line-height:1;height:64px;overflow:hidden}
+.price .d{display:inline-block;height:64px;overflow:hidden}
+.price .d span{display:block;transition:transform .9s var(--out)}
+.price .d span b{display:block;height:64px;line-height:64px;font-weight:900}
+.price small{font-size:14px;font-family:var(--mono);margin-left:6px;opacity:.6;font-weight:400}
+.ract{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ract button{min-height:46px;padding:0 18px;border-radius:999px;font-weight:700;font-size:14px;background:var(--ink);color:#fff;transition:transform .4s var(--pop),background .35s}
+.ract button:hover{transform:translateY(-3px);background:var(--uv)}
+.ract button.sec{background:var(--lilac2);color:var(--ink)}
+.ract button.ok{background:var(--uv)}
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--lilac2);padding:5px 10px;border-radius:8px;margin-bottom:8px}
+.priv{font-family:var(--mono);font-size:11px;opacity:.55;margin-top:14px}
+
+/* rod */
+.rod{height:380vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--lilac)}
+.flood{position:absolute;inset:0;clip-path:circle(0 at 50% 80%);z-index:1}
+.fa{background:var(--ink)}.fb{background:var(--uv)}
+.strip{position:absolute;top:0;left:0;height:100%;width:400vw;display:flex;z-index:2}
+.pn{width:100vw;height:100%;position:relative;padding:12vh 7vw 0;color:var(--ink);transition:color .4s}
+.pn.lt{color:#fff}
+.pn .num{font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.pn h2{font-size:clamp(70px,17vh,190px);margin:6px 0 14px}
+.pn h2 .m{display:block;overflow:hidden;padding-bottom:.05em}
+.pn h2 .m span{display:block;will-change:transform}
+.pn p{max-width:340px;font-size:17px}
+.pn .vis{position:absolute;right:7vw;top:11vh;width:40vw;height:58vh;border-radius:28px;overflow:hidden;background:#fff}
+.pn .vis img{width:100%;height:100%;object-fit:cover}
+.pn .vis.duo{background:var(--uv)}.pn .vis.duo img{filter:grayscale(1) contrast(1.25) brightness(1.1);mix-blend-mode:multiply}
+.co{position:absolute;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--lilac);color:var(--ink);padding:6px 10px;border-radius:8px}
+.co::before{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--org);left:-4px;top:-4px}
+.pcbsvg{position:absolute;inset:0;width:100%;height:100%}
+.pcbsvg path{fill:none;stroke:var(--org);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.codev{display:flex;flex-wrap:wrap;gap:12px;padding:30px;align-content:center;height:100%;background:var(--ink)}
+.codev .k{width:70px;height:70px;border-radius:16px;background:#fff;color:var(--ink);font-family:var(--disp);font-weight:900;font-size:38px;display:grid;place-items:center;box-shadow:0 6px 0 #b9b0f5}
+.codev .k.x2{background:var(--uv);color:#fff;box-shadow:0 6px 0 #3a22b8}
+.codev .cap{width:100%;font-family:var(--mono);font-size:12px;color:#fff;opacity:.7;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+.arena{background:var(--ink)}
+.arena svg{width:100%;height:100%}
+.shaft{position:absolute;left:0;right:0;top:calc(80% - 10px);height:20px;z-index:3;background:repeating-linear-gradient(105deg,#fff 0 4px,#8f7bff 4px 14px,#5b3df5 14px 46px);background-position-x:var(--sh,0px);box-shadow:0 4px 0 rgba(23,18,58,.35);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.nut{position:absolute;left:50%;top:80%;transform:translate(-50%,-50%);width:clamp(130px,30vh,300px);z-index:4;filter:drop-shadow(0 18px 18px rgba(23,18,58,.35))}
+.hint{position:absolute;left:7vw;bottom:5vh;z-index:5;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.pn.lt~.hint{color:#fff}
+.vnut{display:none}
+
+/* classes */
+.classes{padding:120px 0 60px}
+.classes h2{font-size:clamp(54px,8vw,120px);margin:16px 0 46px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tier{border-radius:30px;padding:30px;min-height:430px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .55s var(--out);background:var(--lilac2)}
+.tier:hover{transform:translateY(-12px) scale(1.015)}
+.tier.c2{background:var(--uv);color:#fff}
+.tier.c3{background:var(--ink);color:#fff}
+.tier h3{font-size:92px;margin:8px 0 14px}
+.tier .age{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0}
+.tier ul{list-style:none;margin:0 0 20px}
+.tier li{padding:9px 0;border-top:1px solid currentColor;border-color:rgba(127,127,160,.35);font-size:16px}
+.tier .pr{font-family:var(--disp);font-weight:900;font-size:56px;line-height:1}
+.tier .pr small{font-family:var(--mono);font-size:12px;font-weight:400;margin-left:6px;opacity:.7}
+.tier.match{outline:4px solid var(--org);outline-offset:6px}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px;padding-top:34px;border-top:2px solid var(--ink)}
+.trust div b{display:block;font-family:var(--disp);font-size:34px;font-weight:900;text-transform:uppercase;line-height:1}
+.trust div span{font-size:15px;opacity:.8}
+.tick{overflow:hidden;background:var(--ink);color:#fff;padding:18px 0;margin-top:80px;white-space:nowrap}
+.tick div{display:inline-block;animation:mq 38s linear infinite;font-family:var(--disp);font-weight:800;font-size:34px;text-transform:uppercase;letter-spacing:.02em}
+.tick i{color:var(--uv2);font-style:normal;margin:0 22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* visit */
+.visit{padding:110px 0 40px}
+.visit .g{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.visit h2{font-size:clamp(54px,8vw,120px);margin-bottom:20px}
+.visit .ph{border-radius:30px;overflow:hidden;aspect-ratio:4/3}
+.visit .ph img{width:100%;height:100%;object-fit:cover}
+.clock{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:16px;padding:14px 18px;margin:18px 0}
+.clock b{font-family:var(--disp);font-size:38px;font-weight:900;line-height:1}
+.dot{width:10px;height:10px;border-radius:50%;background:#7a7aa0}
+.dot.open{background:#3ddc84;box-shadow:0 0 0 5px rgba(61,220,132,.25)}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid rgba(23,18,58,.18);max-width:420px}
+footer{padding:60px 0 24px;overflow:hidden}
+.big{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:23.2vw;line-height:.8;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;margin:0 -1vw}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:26px;font-size:14px}
+.foot small{opacity:.75;max-width:640px}
+
+@media (max-width:820px){
+ .wrap{padding:0 20px}
+ nav{position:fixed;left:0;right:0;top:64px;background:var(--lilac);padding:10px 20px 26px;transform:translateY(-130%);transition:transform .5s var(--out);border-bottom:1px solid rgba(23,18,58,.1);z-index:-1}
+ nav.open{transform:none}
+ nav ul{flex-direction:column;align-items:stretch;gap:0}
+ nav li a{display:block;padding:16px 0;font-size:22px;font-weight:700;border-bottom:1px solid rgba(23,18,58,.1)}
+ nav li:last-child a{border:0;margin-top:14px;text-align:center;justify-content:center}
+ .burger{display:block}
+ .hero{padding:88px 0 40px;align-items:flex-start}
+ .hero .wrap{grid-template-columns:1fr;gap:26px}
+ .hero h1{font-size:clamp(60px,19vw,110px)}
+ .win{aspect-ratio:4/4.2}
+ .stats{gap:22px}.stats b{font-size:38px}
+ .rr{grid-template-columns:1fr;gap:26px}
+ .panel{padding:20px}
+ .key{height:64px;font-size:28px}
+ .runbtn{font-size:21px}
+ .keys{gap:8px}
+ .rod{height:auto}
+ .stage{position:relative;height:auto;overflow:visible}
+ .flood,.shaft,.nut,.hint{display:none}
+ .strip{position:relative;width:100%;display:block;transform:none!important;padding-left:56px}
+ .pn{width:100%;height:auto;padding:70px 20px 20px 0;color:var(--ink)!important}
+ .pn.lt{color:var(--ink)}
+ .pn .vis{position:relative;right:auto;top:auto;width:100%;height:auto;aspect-ratio:4/3;margin-top:22px}
+ .pn h2{font-size:clamp(72px,24vw,120px)}
+ .pn h2 .m span{transform:none!important}
+ .vnut{display:block;position:sticky;top:42vh;height:0;z-index:5;margin-left:8px;width:40px}
+ .vnut svg{width:40px;height:auto}
+ .vrod{position:absolute;left:26px;top:40px;bottom:40px;width:12px;background:repeating-linear-gradient(165deg,#fff 0 3px,#8f7bff 3px 9px,#5b3df5 9px 22px);border:2px solid var(--ink);border-radius:6px;z-index:1}
+ .rod{position:relative}
+ .tiers{grid-template-columns:1fr}
+ .tier{min-height:0;gap:20px}
+ .trust{grid-template-columns:1fr 1fr}
+ .visit .g{grid-template-columns:1fr}
+ .result{padding:20px}
+ .verdict h3{font-size:38px}
+}
+@media (prefers-reduced-motion:reduce){
+ #intro{display:none}
+ html{scroll-behavior:auto}
+ *{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+ .win{clip-path:inset(0 round 36px)}
+ .hero h1 .ln span{transform:none}
+ .tick div{animation:none}
+}
+.trial{margin-top:80px;scroll-margin-top:80px}
+.tcard{display:grid;grid-template-columns:1fr 1fr;gap:34px;background:var(--ink);color:#fff;border-radius:30px;padding:36px}
+.tcard h3{font-size:64px;margin:8px 0 12px;color:#fff}
+.tcard .mono{color:var(--uv2)}
+.tcard .ract button{background:#fff;color:var(--ink);min-height:48px}
+.tcard .ract button:hover{background:var(--uv2)}
+.tcard .ract button.ok{background:var(--uv);color:#fff}
+.tcard .priv{color:#fff}
+.faq details{border-top:1px solid rgba(255,255,255,.2);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px}
+.faq p{opacity:.8;margin-top:8px;font-size:15px}
+.tier .mono a{color:inherit}
+@media (max-width:820px){.tcard{grid-template-columns:1fr;padding:24px}.tcard h3{font-size:50px}}
+</style>
+</head>
+<body class="noscript">
+<script>document.body.classList.remove('noscript');if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.body.classList.add('nointro');</script>
+
+<div id="intro" aria-hidden="true">
+ <svg viewBox="0 0 96 64"><g class="b-g">
+  <path class="b" pathLength="1" d="M6 32l7-12h11l7 12-7 12H13z"/>
+  <path class="b" pathLength="1" d="M31 32h50"/>
+  <path class="b" pathLength="1" d="M40 26l5 12M50 26l5 12M60 26l5 12"/></g>
+  <path class="n" d="M66 20h12l7 12-7 12H66l-7-12z" id="intronut"/></svg>
+</div>
+
+<header id="top">
+ <div class="wrap hd">
+  <a class="brand" href="#top" aria-label="Boltwren Robotics Lab — home">
+   <svg class="logo draw" viewBox="0 0 48 32" aria-hidden="true">
+    <path class="s" pathLength="1" d="M3 16l3.5-6h5.5l3.5 6-3.5 6H6.5z"/>
+    <path class="s" pathLength="1" d="M15.500 16H33"/>
+    <path class="s" pathLength="1" d="M20 12l2.500 8M25 12l2.500 8"/>
+    <g class="nutg"><path d="M33 16l3-5.500h6l3 5.500-3 5.500h-6z"/><circle cx="39" cy="16" r="1.800" fill="#fff"/></g>
+   </svg>
+   <span>Boltwren</span></a>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  <nav id="nav"><ul>
+   <li><a href="#classes">Classes</a></li><li><a href="#how">How it works</a></li><li><a href="#run">Rover Run</a></li><li><a href="#visit">Visit</a></li>
+   <li><a class="cta" href="#trial">Book a free trial</a></li></ul></nav>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <p class="mono" style="margin-bottom:18px">Robotics lab · Ages 7–15 · Kalamaja, Tallinn</p>
+   <h1><span class="ln"><span>Build it.</span></span><span class="ln"><span>Break it.</span></span><span class="ln"><span class="uv">Bolt it back.</span></span></h1>
+   <p class="sub">Real motors, real circuits and never more than eight kids per mentor. Your child builds a rover in twelve weeks — and you can find their class in two minutes by playing one.</p>
+   <div class="heroact"><a class="cta" href="#run">Play today's Rover Run <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a><a class="lnk" href="#trial">Or book a free trial class</a></div>
+   <div class="stats"><div><b>7–15</b><span>Ages</span></div><div><b>8 : 1</b><span>Kids per mentor</span></div><div><b>12</b><span>Weeks per term</span></div></div>
+  </div>
+  <div class="win"><img src="assets/boy-rover.jpg" width="1280" height="853" fetchpriority="high" alt="A boy holds up the wheeled rover he built, with wires and a battery pack visible on its chassis">
+   <span class="tag t1">Motor ×2</span><span class="tag t2">Hand-wired</span><span class="tag t3">Week 6 rover</span></div>
+ </div>
+</section>
+
+<section class="tool" id="run">
+ <div class="wrap">
+  <p class="mono eyebrow">New puzzle every midnight · Tallinn time</p>
+  <h2>Rover <span class="uv">Run</span></h2>
+  <p class="lead">Program the rover with the keycaps, grab both batteries, reach the charger. Fewer blocks, more stars. Then see which Boltwren class fits your kid — the answer comes first, no forms.</p>
+  <div class="rr">
+   <div class="gridbox">
+    <div class="meta"><div class="streak"><span id="streakTxt">Day 0 streak</span><div class="cells" id="cells" role="group" aria-label="Last seven days"></div></div></div>
+    <div class="grid" id="grid"><div class="msg" id="msg" role="status" aria-live="polite"></div></div>
+   </div>
+   <div>
+    <div class="panel">
+     <h3>Program the rover</h3>
+     <p class="s" id="rule">Tap keys to add blocks. <b>×2</b> repeats the next arrow. Tap a block in the row to remove it.</p>
+     <div class="keys" id="keys">
+      <button class="key" data-k="L" aria-label="Left">←</button><button class="key" data-k="U" aria-label="Up">↑</button><button class="key" data-k="D" aria-label="Down">↓</button><button class="key" data-k="R" aria-label="Right">→</button><button class="key x2" data-k="X" aria-label="Repeat next arrow twice">×2<small>NEXT</small></button>
+     </div>
+     <div class="prog" id="prog" role="group" aria-label="Your program"></div>
+     <div class="acts"><button class="runbtn" id="runbtn" data-s="idle">Run</button><button class="ghost" id="undo">Undo</button><button class="ghost" id="rand">New map</button></div>
+     <div class="age"><label for="age"><span>How old is your coder?</span><span>Moves the class match</span></label>
+      <div class="rng" id="rng"><div class="track"></div><div class="fill" id="rfill"></div><div class="knob" id="rknob"></div><div class="bub" id="rbub">10</div><input type="range" id="age" min="7" max="15" step="1" value="10" aria-label="Child's age"></div></div>
+    </div>
+    <div class="result" id="result">
+     <span class="badge" id="badge">Bolt Cadet</span>
+     <div class="stars" id="stars"></div>
+     <p class="why" id="why" aria-live="polite"></p>
+     <div class="verdict"><div><div class="mono" style="opacity:.6">Your coder starts in</div><h3 id="vname">Circuit</h3><div class="when" id="vwhen">Saturdays 10:00 · Kalamaja</div></div>
+      <div><div class="price" id="price" aria-label="Price per term"></div></div></div>
+     <div class="ract"><button id="seat">Hold a seat</button><button class="sec" id="card">Download my Rover card</button><button class="sec" id="link">Copy challenge link</button></div>
+     <p class="priv">Concept site: holding a seat only saves a note on this device. Nothing is sent anywhere.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="rod" id="how" aria-label="How a term works">
+ <div class="vrod" aria-hidden="true"></div>
+ <div class="vnut" aria-hidden="true"><svg viewBox="0 0 100 60" id="vnutsvg"></svg></div>
+ <div class="stage" id="stage">
+  <div class="flood fa" id="fa"></div><div class="flood fb" id="fb"></div>
+  <div class="strip" id="strip">
+   <article class="pn" data-i="0"><div class="num">01 · Weeks 1–3</div><h2><span class="m"><span>Build it</span></span></h2><p>A chassis, two motors and one wheel that will absolutely wobble. Everyone leaves with grease on their sleeve.</p>
+    <div class="vis"><img src="assets/hands-kit.jpg" width="1280" height="853" loading="lazy" alt="Children's hands holding a small tracked robot kit during a workshop"><span class="co" data-d="0.15" style="left:8%;top:12%">Tracks</span><span class="co" data-d="0.3" style="right:10%;top:44%">Motor pack</span><span class="co" data-d="0.45" style="left:16%;bottom:10%">Mentor's hand</span></div></article>
+   <article class="pn" data-i="1"><div class="num">02 · Weeks 4–6</div><h2><span class="m"><span>Wire it</span></span></h2><p>Trace it, test it, test it again. Spark kids snap circuits together; from age 10 they solder their own boards, supervised, with goggles and a fume extractor.</p>
+    <div class="vis duo"><img src="assets/pcb.jpg" width="1280" height="853" loading="lazy" alt="Close-up of a green printed circuit board with copper traces"><svg class="pcbsvg" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M20 40H150L190 80H300L330 50H380"/><path pathLength="1" d="M20 150H120L160 190H260L300 150H380"/><path pathLength="1" d="M60 280V220H200L230 250H380"/></svg></div></article>
+   <article class="pn" data-i="2"><div class="num">03 · Weeks 7–9</div><h2><span class="m"><span>Code it</span></span></h2><p>Arrows today, real code by spring. The blocks you play with in Rover Run are the first ones we teach.</p>
+    <div class="vis"><div class="codev" id="codev" aria-label="A sample rover program"></div></div></article>
+   <article class="pn lt" data-i="3"><div class="num">04 · Weeks 10–12</div><h2><span class="m"><span>Race it</span></span></h2><p>Showcase Saturday: parents in the stands, rovers on the track. Yours replays your own Rover Run route.</p>
+    <div class="vis arena"><svg viewBox="0 0 200 200" id="arenasvg" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div></article>
+  </div>
+  <div class="shaft" id="shaft"></div>
+  <svg class="nut" id="nut" viewBox="0 0 100 60" aria-hidden="true"></svg>
+  <div class="hint mono" id="hint">Keep scrolling — the nut screws the story forward</div>
+ </div>
+</section>
+
+<section class="classes" id="classes">
+ <div class="wrap">
+  <p class="mono">Three clubs · one term = twelve Saturdays or Wednesdays</p>
+  <h2>Pick a club</h2>
+  <div class="tiers" id="tiers">
+   <article class="tier c1" data-t="spark"><div><span class="age">Ages 7–9</span><h3>Spark</h3><ul><li>Snap-together motors &amp; sensors, no soldering</li><li>First arrow blocks, a rover by week 6</li><li>Max 8 kids per mentor</li></ul></div><div><div class="pr">€189<small>/ term</small></div><p class="mono" style="margin-top:8px">Sat 10:00–11:30 · <a href="#trial">Book a trial</a></p></div></article>
+   <article class="tier c2" data-t="circuit"><div><span class="age">Ages 10–12</span><h3>Circuit</h3><ul><li>Supervised soldering, sensors, line-followers</li><li>Blocks that turn into real code</li><li>Showcase Saturday race</li></ul></div><div><div class="pr">€229<small>/ term</small></div><p class="mono" style="margin-top:8px">Sat 13:00–15:00 · <a href="#trial">Book a trial</a></p></div></article>
+   <article class="tier c3" data-t="voltage"><div><span class="age">Ages 13–15</span><h3>Voltage</h3><ul><li>Microcontrollers &amp; Python</li><li>A robot you designed yourself</li><li>Open bench hours, Wed evenings</li></ul></div><div><div class="pr">€279<small>/ term</small></div><p class="mono" style="margin-top:8px">Wed 17:30–19:30 · <a href="#trial">Book a trial</a></p></div></article>
+  </div>
+  <div class="trust">
+   <div><b>Checked mentors</b><span>Mentors hold first-aid certificates and enhanced background checks.</span></div>
+   <div><b>8 : 1</b><span>Never more than eight kids per mentor at the bench.</span></div>
+   <div><b>Pickup code</b><span>Each parent gets a code; kids only leave with it.</span></div>
+   <div><b>Safe tools</b><span>Low-voltage kits only. Soldering is ages 10+, supervised, with goggles.</span></div>
+  </div>
+ </div>
+ <div class="tick" aria-hidden="true"><div>On the bench this term<i>◆</i>A rover that waters a cactus<i>◆</i>Line-follower sprint<i>◆</i>The wobbly wheel, solved<i>◆</i>A robot that sorts socks<i>◆</i>On the bench this term<i>◆</i>A rover that waters a cactus<i>◆</i>Line-follower sprint<i>◆</i>The wobbly wheel, solved<i>◆</i>A robot that sorts socks<i>◆</i>Siren-light doorbell<i>◆</i></div></div>
+</section>
+
+<section class="visit" id="visit">
+ <div class="wrap g">
+  <div>
+   <p class="mono">Visit the bench</p>
+   <h2>Come and<br>get oily</h2>
+   <p style="max-width:460px">Our workshop sits in a former factory unit in Kalamaja, ten minutes from the Telliskivi creative quarter. Come to a free trial class, watch the bench, try the rovers. Bring a curious kid and clothes you don't mind marking.</p>
+   <div class="clock"><span class="dot" id="dot"></span><div><div class="mono" style="opacity:.65">Tallinn · EET</div><b id="clk">--:--</b></div><span class="mono" id="openTxt" style="margin-left:6px"></span></div>
+   <ul class="hours"><li><span>Wednesday</span><span>16:00–20:00</span></li><li><span>Saturday</span><span>09:30–15:30</span></li><li><span>Open Saturday</span><span>First of the month, 11:00</span></li></ul>
+  </div>
+  <div class="ph"><img src="assets/boy-robot.jpg" width="1280" height="851" loading="lazy" alt="A boy steering a white humanoid toy robot at a dark workbench"></div>
+ </div>
+<div class="wrap trial" id="trial">
+  <div class="tcard"><div><p class="mono">Next term starts Tue 12 Jan 2027</p><h3>Free trial class</h3><p>One 90-minute class, no payment, no kit to buy. Pick a day; we note it on this device (concept site — nothing is sent).</p>
+   <div class="ract"><button id="tr1" data-w="Sat 9 Jan · 11:00">Sat 9 Jan · 11:00</button><button id="tr2" data-w="Wed 13 Jan · 17:00">Wed 13 Jan · 17:00</button></div><p class="priv" id="trmsg"></p></div>
+   <div class="faq"><details><summary>What's included in the term fee?</summary><p>All kits, materials and the rover you take home. Siblings get 10% off.</p></details><details><summary>How does pickup work?</summary><p>Each parent gets a pickup code. Kids leave only with the code holder.</p></details><details><summary>What if we miss a class?</summary><p>Make it up in any other club session that term, or we credit it.</p></details><details><summary>Refunds?</summary><p>Full refund before the second class if it isn't a fit.</p></details></div></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="big" aria-hidden="true">Boltwren</div>
+  <div class="foot">
+   <a class="brand" href="#top" aria-label="Back to top"><svg class="logo" viewBox="0 0 48 32" aria-hidden="true"><path class="s" d="M3 16l3.5-6h5.5l3.5 6-3.5 6H6.5z"/><path class="s" d="M15.500 16H33"/><path class="s" d="M20 12l2.500 8M25 12l2.500 8"/><g class="nutg"><path d="M33 16l3-5.500h6l3 5.500-3 5.500h-6z"/><circle cx="39" cy="16" r="1.800" fill="#fff"/></g></svg><span>Boltwren</span></a>
+   <small>A concept build by <a href="https://www.pranjal.ai/">Pranjal AI Studio</a>. Boltwren Robotics Lab is a fictional school; prices, mentors and times are illustrative.</small>
+  </div>
+ </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
+var ease=function(t){return 1-Math.pow(1-t,3)};
+var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+
+/* ---------- intro ---------- */
+var intro=$('#intro');
+function startSite(){document.body.classList.add('loaded')}
+if(RM||document.body.classList.contains('nointro')||!intro){startSite();if(intro)intro.remove()}
+else{
+  setTimeout(function(){
+    var t0=performance.now(),D=900;
+    (function f(now){var k=clamp((now-t0)/D,0,1);var e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+      intro.style.clipPath='circle('+(150*(1-e))+'vmax at 50% 50%)';
+      if(k<1)requestAnimationFrame(f);else intro.remove()})(t0);
+    startSite();
+  },2000);
+}
+
+/* ---------- menu ---------- */
+var bg=$('.burger'),nav=$('#nav');
+bg.addEventListener('click',function(){var o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+$$('#nav a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');bg.setAttribute('aria-expanded','false')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){nav.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
+
+/* ---------- nut renderer (side view of a hex nut, pure function of angle) ---------- */
+function renderNut(svg,th){
+  var R=42,ns='http://www.w3.org/2000/svg',h='';
+  var xs=[];for(var k=0;k<=6;k++)xs.push(50+R*Math.sin(th+k*Math.PI/3));
+  for(var k2=0;k2<6;k2++){
+    var a=xs[k2],b=xs[k2+1];if(b<=a)continue;
+    var mid=th+(k2+.5)*Math.PI/3;var l=30+34*Math.cos(mid-.5);
+    h+='<rect x="'+a.toFixed(2)+'" y="6" width="'+(b-a+.4).toFixed(2)+'" height="48" fill="hsl(252 85% '+l.toFixed(1)+'%)"/>';
+  }
+  h+='<rect x="8" y="6" width="84" height="7" fill="rgba(255,255,255,.28)"/><rect x="8" y="47" width="84" height="7" fill="rgba(0,0,0,.22)"/><rect x="8" y="13" width="84" height="1.500" fill="rgba(255,255,255,.5)"/>';
+  h+='<rect x="8" y="6" width="84" height="48" rx="6" fill="none" stroke="#17123A" stroke-width="2.500"/>';
+  svg.innerHTML=h;
+}
+
+/* ---------- Rover Run: level generator ---------- */
+function rng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var DIRS={U:[0,-1],D:[0,1],L:[-1,0],R:[1,0]};
+function key(x,y){return y*5+x}
+/* simulate a token program; returns {path:[{x,y}],crash:{x,y,dx,dy}|null,mask,at} */
+function simulate(lv,prog){
+  var x=lv.start[0],y=lv.start[1],mask=0,path=[{x:x,y:y,pick:-1}],mult=1,crash=null;
+  for(var i=0;i<prog.length&&!crash;i++){
+    var t=prog[i];if(t==='X'){mult=2;continue}
+    var d=DIRS[t];
+    for(var s=0;s<mult;s++){
+      var nx=x+d[0],ny=y+d[1];
+      if(nx<0||ny<0||nx>4||ny>4||lv.rocks.indexOf(key(nx,ny))>=0){crash={x:x,y:y,dx:d[0],dy:d[1]};break}
+      x=nx;y=ny;var bi=lv.bats.indexOf(key(x,y));var pick=-1;
+      if(bi>=0&&!(mask&(1<<bi))){mask|=1<<bi;pick=bi}
+      path.push({x:x,y:y,pick:pick});
+    }
+    mult=1;
+  }
+  return {path:path,crash:crash,mask:mask,x:x,y:y};
+}
+function solvePar(lv){
+  var full=(1<<lv.bats.length)-1,seen={},sol=[];
+  function dfs(x,y,mask,depth,max,pend){
+    if(x===lv.goal[0]&&y===lv.goal[1]&&mask===full&&!pend){return true}
+    if(depth===max)return false;
+    var sk=x+','+y+','+mask+','+pend+','+depth;if(seen[sk])return false;seen[sk]=1;
+    var toks=['U','D','L','R','X'];
+    for(var i=0;i<5;i++){
+      var t=toks[i];
+      if(t==='X'){if(pend)continue;if(dfs(x,y,mask,depth+1,max,true)){sol.unshift('X');return true}continue}
+      var d=DIRS[t],m=pend?2:1,cx=x,cy=y,cm=mask,ok=true;
+      for(var s=0;s<m;s++){var nx=cx+d[0],ny=cy+d[1];
+        if(nx<0||ny<0||nx>4||ny>4||lv.rocks.indexOf(key(nx,ny))>=0){ok=false;break}
+        cx=nx;cy=ny;var bi=lv.bats.indexOf(key(cx,cy));if(bi>=0)cm|=1<<bi}
+      if(ok&&dfs(cx,cy,cm,depth+1,max,false)){sol.unshift(t);return true}
+    }
+    return false;
+  }
+  for(var max=3;max<=8;max++){seen={};sol=[];if(dfs(lv.start[0],lv.start[1],0,0,max,false)){lv.sol=sol;return max}}
+  return 0;
+}
+function genLevel(seed){
+  for(var a=0;a<300;a++){
+    var r=rng(seed*31+a*7919);
+    var sy=Math.floor(r()*5),gy=Math.floor(r()*5);
+    var lv={seed:seed,start:[0,sy],goal:[4,gy],rocks:[],bats:[]};
+    var used={};used[key(0,sy)]=1;used[key(4,gy)]=1;
+    function pickCell(){var c,n=0;do{c=Math.floor(r()*25);n++}while(used[c]&&n<60);used[c]=1;return c}
+    for(var i=0;i<6;i++)lv.rocks.push(pickCell());
+    for(var j=0;j<2;j++)lv.bats.push(pickCell());
+    var par=solvePar(lv);
+    if(par>=4&&par<=7){lv.par=par;lv.slots=Math.min(par+2,9);return lv}
+  }
+  var fb={seed:seed,start:[0,2],goal:[4,2],rocks:[6,8,11,13,16,18],bats:[5,19]};fb.par=solvePar(fb)||6;fb.slots=Math.min(fb.par+2,9);return fb;
+}
+
+/* ---------- Rover Run: UI ---------- */
+var ROVER='<svg viewBox="0 0 40 40"><path d="M20 4v6" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/><circle cx="20" cy="4" r="2.400" fill="#FF7A1A"/><rect x="6" y="10" width="28" height="20" rx="7" fill="#fff"/><rect x="10" y="15" width="20" height="9" rx="4.500" fill="#17123A"/><circle cx="16" cy="19.500" r="2.200" fill="#8F7BFF"/><circle cx="24" cy="19.500" r="2.200" fill="#8F7BFF"/><rect x="3" y="26" width="9" height="10" rx="3" fill="#5B3DF5" stroke="#17123A" stroke-width="1.500"/><rect x="28" y="26" width="9" height="10" rx="3" fill="#5B3DF5" stroke="#17123A" stroke-width="1.500"/></svg>';
+var BATT='<svg viewBox="0 0 40 40"><rect x="9" y="8" width="22" height="26" rx="5" fill="#FF7A1A"/><rect x="15" y="4" width="10" height="5" rx="2" fill="#FF7A1A"/><path d="M21 13l-6 9h5l-2 8 7-10h-5z" fill="#fff"/></svg>';
+var CHG='<svg viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="9" fill="none" stroke="#FF7A1A" stroke-width="3" stroke-dasharray="5 4"/><path d="M22 10l-8 12h6l-2 8 9-13h-6z" fill="#FF7A1A"/></svg>';
+var ARR={U:'↑',D:'↓',L:'←',R:'→',X:'×2'};
+var gridEl=$('#grid'),progEl=$('#prog'),runBtn=$('#runbtn'),msgEl=$('#msg');
+var store;try{store=JSON.parse(localStorage.getItem('bw_rr1')||'{}')}catch(e){store={}}
+if(!store||typeof store!=='object')store={};
+store.days=store.days||{};
+function save(){try{localStorage.setItem('bw_rr1',JSON.stringify(store))}catch(e){}}
+function dstr(d){return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
+function tallinnToday(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Tallinn',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});return +(o.year+o.month+o.day)}
+var TODAY=tallinnToday();
+var qs=new URLSearchParams(location.search),qseed=parseInt(qs.get('seed'),10);
+var seed=qseed>0?qseed:TODAY;
+var level,prog=[],running=false,lastResult=null,lastSolved=null;
+function ymdToDate(n){return new Date(Math.floor(n/10000),Math.floor(n%10000/100)-1,n%100)}
+function prevDay(n){var d=ymdToDate(n);d.setDate(d.getDate()-1);return dstr(d)}
+function streak(){var n=TODAY,c=0;if(!store.days[n])n=prevDay(n);while(store.days[n]){c++;n=prevDay(n)}return c}
+function drawStreak(){
+  var s=streak();$('#streakTxt').textContent='Day '+s+' streak';
+  var c=$('#cells');c.innerHTML='';var n=TODAY,arr=[];
+  for(var i=0;i<7;i++){arr.unshift(n);n=prevDay(n)}
+  arr.forEach(function(d,i){var e=document.createElement('i');if(store.days[d])e.className='on';if(i===6)e.classList.add('today');e.title=store.days[d]?'Solved':'Open';c.appendChild(e)});
+}
+function pos(c){return {l:(c%5)*20,t:Math.floor(c/5)*20}}
+function buildGrid(){
+  $$('.cellitem,.rover,.trail',gridEl).forEach(function(n){n.remove()});
+  var h='';
+  level.rocks.forEach(function(c){var p=pos(c);h+='<div class="cellitem" style="left:'+p.l+'%;top:'+p.t+'%"><div class="rock"></div></div>'});
+  var gp=level.goal[1]*5+level.goal[0],g=pos(gp);h+='<div class="cellitem charger" style="left:'+g.l+'%;top:'+g.t+'%">'+CHG+'</div>';
+  level.bats.forEach(function(c,i){var p=pos(c);h+='<div class="cellitem" style="left:'+p.l+'%;top:'+p.t+'%"><div class="bat" id="bat'+i+'" style="width:62%;height:62%">'+BATT+'</div></div>'});
+  h+='<svg class="trail" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline id="trail" fill="none" stroke="#8F7BFF" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 3" opacity=".8"/></svg>';
+  h+='<div class="rover" id="rover" style="--x:'+level.start[0]+';--y:'+level.start[1]+'">'+ROVER+'</div>';
+  gridEl.insertAdjacentHTML('afterbegin',h);
+}
+function drawProg(){
+  var h='';
+  for(var i=0;i<level.slots;i++){
+    var t=prog[i];
+    h+='<div class="slot">'+(t?'<button class="tk '+(t==='X'?'x2':'')+'" data-i="'+i+'" aria-label="Remove block '+ARR[t]+'">'+ARR[t]+'</button>':'')+'</div>';
+  }
+  progEl.innerHTML=h;
+}
+function say(t,ms){msgEl.textContent=t;msgEl.classList.add('on');clearTimeout(say.t);if(ms)say.t=setTimeout(function(){msgEl.classList.remove('on')},ms)}
+function resetBoard(){
+  var r=$('#rover');if(r){r.style.transition='none';r.style.setProperty('--x',level.start[0]);r.style.setProperty('--y',level.start[1]);r.offsetWidth;r.style.transition=''}
+  level.bats.forEach(function(c,i){var b=$('#bat'+i);if(b)b.classList.remove('got')});
+  var tr=$('#trail');if(tr)tr.setAttribute('points','');
+  msgEl.classList.remove('on');
+}
+function setBtn(s,label){runBtn.dataset.s=s;runBtn.textContent=label}
+function newLevel(s,keepStreakDisplay){
+  seed=s;level=genLevel(s);prog=[];running=false;
+  buildGrid();drawProg();setBtn('idle','Run');
+  $('#rule').innerHTML='Slots: <b>'+level.slots+'</b> · Par: <b>'+level.par+'</b> blocks for ★★★. Tap keys to add blocks; <b>×2</b> repeats the next arrow. Tap a block to remove it.';
+  $('#result').classList.remove('on');
+  $$('.tier').forEach(function(t){t.classList.remove('match')});
+  say(s===TODAY?'Today\'s puzzle · grab both batteries, then the charger':'Challenge map '+s,3200);
+  drawStreak();
+}
+$('#keys').addEventListener('click',function(e){
+  var b=e.target.closest('.key');if(!b||running)return;
+  if(runBtn.dataset.s==='done'){setBtn('idle','Run');resetBoard();$('#result').classList.remove('on');prog=[];drawProg()}
+  if(prog.length>=level.slots){say('Out of slots — remove a block first',1600);return}
+  prog.push(b.dataset.k);drawProg();
+});
+progEl.addEventListener('click',function(e){var t=e.target.closest('.tk');if(!t||running)return;prog.splice(+t.dataset.i,1);drawProg();});
+$('#undo').addEventListener('click',function(){if(running)return;prog.pop();drawProg()});
+$('#rand').addEventListener('click',function(){if(running)return;newLevel(10000000+Math.floor(Math.random()*89999999))});
+document.addEventListener('keydown',function(e){
+  if(e.target.matches('input,textarea'))return;
+  var m={ArrowUp:'U',ArrowDown:'D',ArrowLeft:'L',ArrowRight:'R'};
+  if(running||!m[e.key]||!document.activeElement||document.activeElement.closest('#keys')===null)return;
+});
+var BADGES=[[7,'Bolt Captain'],[3,'Bolt Mechanic'],[0,'Bolt Cadet']];
+function badge(s){for(var i=0;i<BADGES.length;i++)if(s>=BADGES[i][0])return BADGES[i][1]}
+runBtn.addEventListener('click',async function(){
+  if(running)return;
+  if(runBtn.dataset.s==='done'){newLevel(10000000+Math.floor(Math.random()*89999999));return}
+  if(!prog.length){say('Add a block first',1500);return}
+  running=true;resetBoard();await sleep(60);setBtn('running','Running…');
+  var sim=simulate(level,prog),rv=$('#rover'),pts=[];
+  function cen(p){return (p.x*20+10)+','+(p.y*20+10)}
+  pts.push(cen(sim.path[0]));
+  for(var i=1;i<sim.path.length;i++){
+    var p=sim.path[i];rv.style.setProperty('--x',p.x);rv.style.setProperty('--y',p.y);
+    await sleep(RM?40:340);pts.push(cen(p));$('#trail').setAttribute('points',pts.join(' '));
+    if(p.pick>=0){$('#bat'+p.pick).classList.add('got')}
+  }
+  var full=(1<<level.bats.length)-1;
+  var atGoal=sim.x===level.goal[0]&&sim.y===level.goal[1];
+  if(sim.crash){
+    rv.classList.add('bump');await sleep(520);rv.classList.remove('bump');
+    say('Bonk! A rock. Tweak and run again — no penalty.',2600);setBtn('idle','Run again');running=false;return;
+  }
+  if(!atGoal||sim.mask!==full){
+    say(sim.mask!==full&&atGoal?'Charger reached, but a battery is still out there.':atGoal?'':'Stopped short of the charger. Add blocks and run again.',2800);
+    setBtn('idle','Run again');running=false;return;
+  }
+  /* solved */
+  rv.classList.add('win');await sleep(700);rv.classList.remove('win');
+  var used=prog.length,stars=used<=level.par?3:used<=level.par+1?2:1;
+  if(seed===TODAY){var prev=store.days[TODAY]||0;store.days[TODAY]=Math.max(prev,stars)}
+  lastSolved={seed:seed,prog:prog.slice(),path:sim.path,stars:stars,used:used};
+  store.last=lastSolved;save();drawStreak();
+  setBtn('done','Solved · Next map');
+  showResult(stars,used);running=false;
+  renderCodeVis();renderArena();
+});
+/* ---------- result + tier ---------- */
+var TIERS={spark:{n:'Spark',p:189,w:'Saturdays 10:00 · Kalamaja'},circuit:{n:'Circuit',p:229,w:'Saturdays 13:00 · Kalamaja'},voltage:{n:'Voltage',p:279,w:'Wednesdays 17:30 · Kalamaja'}};
+var ageEl=$('#age'),firstUse=true,curTier='circuit';
+function tierFor(age,stars,usedX){
+  var t=age<=9?'spark':age<=12?'circuit':'voltage',why=[],bump=false;
+  if(stars===3&&usedX&&(age===9||age===12)){t=t==='spark'?'circuit':'voltage';bump=true}
+  return {t:t,bump:bump};
+}
+function showResult(stars,used){
+  var usedX=prog.indexOf('X')>=0,age=+ageEl.value,r=tierFor(age,stars,usedX);
+  var why='Age '+age+' · '+stars+'★ in '+used+' of '+level.slots+' slots (par '+level.par+')';
+  why+=usedX?', and you used repeat — that\'s loop thinking. ':'. ';
+  why+=r.bump?'You solved it like an older coder, so we moved the match up one club.':stars===3?'Par on the nose.':'Chase par for the third star — the club fit is based on age first.';
+  var s=streak();$('#badge').textContent=badge(s)+' · Day '+s;
+  $('#stars').innerHTML=[1,2,3].map(function(i){return '<span class="'+(i<=stars?'':'off')+'">★</span>'}).join('');
+  $('#why').textContent=why;
+  lastResult={stars:stars,used:used,tier:r.t};
+  applyTier(r.t);
+  $('#result').classList.add('on');
+  if(firstUse){firstUse=false;if(typeof gtag==='function')gtag('event','usp_tool_use',{tool:'Rover Run'})}
+  setTimeout(function(){$('#result').scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'})},120);
+}
+function applyTier(t){
+  curTier=t;var T=TIERS[t];$('#vname').textContent=T.n;$('#vwhen').textContent=T.w;
+  $$('.tier').forEach(function(e){e.classList.toggle('match',e.dataset.t===t)});
+  rollPrice(T.p);
+  var st=store.seat;$('#seat').textContent=st&&st.tier===t?'Seat held on this device ✓':'Hold a seat';$('#seat').classList.toggle('ok',!!(st&&st.tier===t));
+}
+/* rolling price digits */
+var priceEl=$('#price');
+function rollPrice(v){
+  var s=String(v),first=!priceEl.firstChild;priceEl.setAttribute('role','img');priceEl.setAttribute('aria-label','€'+v+' per term');
+  if(first){priceEl.innerHTML='<span>€</span>'+s.split('').map(function(){return '<span class="d"><span>'+[0,1,2,3,4,5,6,7,8,9].map(function(n){return '<b>'+n+'</b>'}).join('')+'</span></span>'}).join('')+'<small>/ term</small>';
+    $$('.d>span',priceEl).forEach(function(c){c.style.transform='translateY(0)'});priceEl.offsetWidth}
+  $$('.d>span',priceEl).forEach(function(c,i){setTimeout(function(){c.style.transform='translateY(-'+(+s[i]*64)+'px)'},i*90)});
+}
+ageEl.addEventListener('input',function(){moveRange();if(lastResult&&$('#result').classList.contains('on')){var r=tierFor(+ageEl.value,lastResult.stars,prog.indexOf('X')>=0);applyTier(r.t)}});
+function moveRange(){var min=+ageEl.min,max=+ageEl.max,k=(+ageEl.value-min)/(max-min),w=$('#rng').clientWidth,x=12+k*(w-24);
+  $('#rknob').style.left=x+'px';$('#rfill').style.width=x+'px';$('#rbub').style.left=x+'px';$('#rbub').textContent=ageEl.value}
+window.addEventListener('resize',moveRange);
+$('#seat').addEventListener('click',function(){store.seat={tier:curTier,at:TODAY};save();this.textContent='Seat held on this device ✓';this.classList.add('ok')});
+$('#link').addEventListener('click',function(){
+  var u=location.origin+location.pathname+'?seed='+seed,b=this;
+  function ok(){b.textContent='Link copied ✓';setTimeout(function(){b.textContent='Copy challenge link'},1800)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,function(){prompt('Copy this link',u)});else{prompt('Copy this link',u)}
+});
+/* share card (spoiler-free route grid) */
+$('#card').addEventListener('click',function(){
+  if(!lastSolved)return;
+  var W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d');
+  g.fillStyle='#17123A';g.fillRect(0,0,W,H);
+  g.fillStyle='#5B3DF5';g.fillRect(0,0,W,14);
+  g.fillStyle='#fff';g.font='900 120px "Big Shoulders Display",Impact,sans-serif';g.fillText('ROVER RUN',80,200);
+  g.fillStyle='#8F7BFF';g.font='500 34px "IBM Plex Mono",monospace';g.fillText('BOLTWREN ROBOTICS LAB · TALLINN',80,260);
+  var cs=170,ox=115,oy=360;
+  var lv=genLevel(lastSolved.seed);var inPath={},i;lastSolved.path.forEach(function(p,j){inPath[p.x+','+p.y]=j});
+  for(var y=0;y<5;y++)for(var x=0;x<5;x++){
+    var k=x+','+y,cell=y*5+x,col='#2b2468';
+    if(level&&lastSolved.seed===level.seed){}
+    if(lv.rocks.indexOf(cell)>=0)col='#17123A';
+    if(k in inPath)col='#8F7BFF';
+    if(lv.bats.indexOf(cell)>=0)col='#FF7A1A';
+    if(x===lv.goal[0]&&y===lv.goal[1])col='#FFFFFF';
+    if(x===lv.start[0]&&y===lv.start[1])col='#5B3DF5';
+    g.fillStyle=col;g.beginPath();g.roundRect?g.roundRect(ox+x*cs,oy+y*cs,cs-12,cs-12,26):g.rect(ox+x*cs,oy+y*cs,cs-12,cs-12);g.fill();
+    if(lv.rocks.indexOf(cell)>=0){g.strokeStyle='#4a4090';g.lineWidth=4;g.stroke()}
+  }
+  g.fillStyle='#fff';g.font='900 150px "Big Shoulders Display",Impact,sans-serif';
+  g.fillText(lastSolved.used+' of '+genLevel(lastSolved.seed).par+' blocks',80,1360);
+  g.fillStyle='#FF7A1A';g.font='900 120px sans-serif';g.fillText('★'.repeat(lastSolved.stars)+'☆'.repeat(3-lastSolved.stars),80,1500);
+  g.fillStyle='#fff';g.font='500 40px "IBM Plex Mono",monospace';
+  g.fillText(badge(streak())+' · Day '+streak()+' streak',80,1590);
+  g.fillStyle='#8F7BFF';g.fillText('Beat my path: ?seed='+lastSolved.seed,80,1660);
+  g.fillStyle='rgba(255,255,255,.55)';g.font='400 28px "IBM Plex Mono",monospace';
+  g.fillText('Starts in '+TIERS[curTier].n+' club · pranjal.ai/boltwren (concept)',80,1840);
+  c.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='rover-run-'+lastSolved.seed+'.png';document.body.appendChild(a);a.click();a.remove()});
+});
+
+/* ---------- rod story ---------- */
+var rod=$('#rod')||$('#how'),strip=$('#strip'),shaft=$('#shaft'),nut=$('#nut'),fa=$('#fa'),fb=$('#fb'),stage=$('#stage');
+var panels=$$('.pn'),codev=$('#codev'),arena=$('#arenasvg'),vnut=$('#vnutsvg');
+function renderCodeVis(){
+  var p=(lastSolved&&lastSolved.prog)||['R','R','X','D','R','X','R'];
+  codev.innerHTML=p.map(function(t){return '<div class="k '+(t==='X'?'x2':'')+'">'+ARR[t]+'</div>'}).join('')+'<div class="cap">'+(lastSolved?'Your Rover Run program':'Sample program — play Rover Run to see yours')+'</div>';
+}
+function renderArena(){
+  var lv=lastSolved?genLevel(lastSolved.seed):level,path=lastSolved?lastSolved.path:simulate(level,['R','R','R','R']).path;
+  var h='<rect width="200" height="200" fill="#17123A"/>';
+  for(var i=1;i<5;i++)h+='<path d="M'+i*40+' 0V200M0 '+i*40+'H200" stroke="#fff" stroke-opacity=".1"/>';
+  lv.rocks.forEach(function(c){h+='<rect x="'+((c%5)*40+8)+'" y="'+(Math.floor(c/5)*40+8)+'" width="24" height="24" rx="8" fill="#3a3170"/>'});
+  h+='<rect x="'+(lv.goal[0]*40+6)+'" y="'+(lv.goal[1]*40+6)+'" width="28" height="28" rx="9" fill="none" stroke="#FF7A1A" stroke-width="3" stroke-dasharray="5 4"/>';
+  h+='<polyline id="arpath" fill="none" stroke="#8F7BFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" points="'+path.map(function(p){return (p.x*40+20)+','+(p.y*40+20)}).join(' ')+'"/>';
+  h+='<g id="arrov"><rect x="-11" y="-9" width="22" height="18" rx="6" fill="#fff"/><rect x="-7" y="-5" width="14" height="6" rx="3" fill="#17123A"/></g>';
+  arena.innerHTML=h;arena._path=path;
+}
+var isDesk=function(){return innerWidth>820};
+var lastTheta=0;
+function frame(){
+  if(isDesk()){
+    var r=stage.parentElement.getBoundingClientRect(),total=r.height-innerHeight,p=clamp(-r.top/total,0,1);
+    var dist=3*innerWidth,shift=-p*dist;
+    strip.style.transform='translate3d('+shift+'px,0,0)';
+    shaft.style.setProperty('--sh',shift+'px');
+    renderNut(nut,(-shift/46)*Math.PI*2);
+    function ramp(a,b,pp){return clamp((pp-a)/(b-a),0,1)}
+    var fA=ease(ramp(.22,.30,p))*(1-ease(ramp(.46,.55,p))),fB=ease(ramp(.70,.79,p));
+    fa.style.clipPath='circle('+(fA*150)+'vmax at 50% 80%)';fb.style.clipPath='circle('+(fB*150)+'vmax at 50% 80%)';
+    panels[1].classList.toggle('lt',fA>.5);panels[3].classList.toggle('lt',fB>.5);
+    $('#hint').style.opacity=p<.04?1:0;
+    panels.forEach(function(pn,i){
+      var d=p*3-i,rv=clamp((d+.75)/.6,0,1);
+      $$('.m span',pn)[0].style.transform='translateY('+((1-ease(rv))*108)+'%)';
+      $$('.co',pn).forEach(function(c){var k=clamp((d+.55-parseFloat(c.dataset.d))/.35,0,1);c.style.opacity=ease(k);c.style.transform='translateY('+((1-ease(k))*14)+'px)'});
+      if(i===1)$$('.pcbsvg path',pn).forEach(function(pa,j){pa.style.strokeDasharray=1;pa.style.strokeDashoffset=1-clamp((d+.55-j*.12)/.7,0,1)});
+      if(i===2)$$('.k',pn).forEach(function(k,j){var q=ease(clamp((d+.55-j*.07)/.35,0,1));k.style.opacity=q;k.style.transform='scale('+(.3+.7*q)+')'});
+      if(i===3&&arena._path){var q=ease(clamp((d+.4)/.8,0,1));var pa=$('#arpath');if(pa)pa.style.strokeDashoffset=1-q;
+        var pts=arena._path,f=q*(pts.length-1),a=Math.floor(f),b=Math.min(a+1,pts.length-1),t=f-a;
+        var x=(pts[a].x+(pts[b].x-pts[a].x)*t)*40+20,y=(pts[a].y+(pts[b].y-pts[a].y)*t)*40+20;var g=$('#arrov');if(g)g.setAttribute('transform','translate('+x+' '+y+')')}
+    });
+  }else{
+    var vr=$('#how').getBoundingClientRect();var th=(-vr.top/40);renderNut(vnut,th);
+  }
+}
+renderNut(nut,0);renderNut(vnut,0);renderCodeVis();
+var tick=false;function onS(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;frame()})}}
+addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);
+
+/* ---------- trial ---------- */
+['#tr1','#tr2'].forEach(function(id){var b=$(id);b.addEventListener('click',function(){store.trial=b.dataset.w;save();$$('.tcard .ract button').forEach(function(x){x.classList.remove('ok')});b.classList.add('ok');$('#trmsg').textContent='Noted on this device: '+b.dataset.w+'. (Concept site — nothing was sent.)'})});
+/* ---------- clock ---------- */
+function clock(){
+  var d=new Date(),f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit',weekday:'short',hour12:false}).formatToParts(d),o={};f.forEach(function(x){o[x.type]=x.value});
+  var hh=+o.hour%24,mm=+o.minute,mins=hh*60+mm;
+  $('#clk').textContent=String(hh).padStart(2,'0')+':'+o.minute;
+  var open=(o.weekday==='Wed'&&mins>=960&&mins<1200)||(o.weekday==='Sat'&&mins>=570&&mins<930);
+  $('#dot').classList.toggle('open',open);$('#openTxt').textContent=open?'Open now':'Closed · back Wed 16:00 / Sat 09:30';
+}
+clock();setInterval(clock,20000);
+
+/* ---------- init ---------- */
+window.__bw={get level(){return level},get seed(){return seed}};
+newLevel(seed);
+moveRange();rollPrice(TIERS.circuit.p);
+renderArena();
+frame();
+})();
+
+</script>
+</body>
+</html>
