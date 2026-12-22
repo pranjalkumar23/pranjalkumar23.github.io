@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hapahapa — 10-Minute Delivery App in Nairobi</title>
+<meta name="description" content="Hapahapa is a Nairobi delivery app that brings groceries to Westlands, Kilimani and Lavington in ten minutes. Drop your pin and beat the clock.">
+<link rel="canonical" href="https://www.pranjal.ai/hapahapa/">
+<meta property="og:title" content="Hapahapa — 10-Minute Delivery App in Nairobi">
+<meta property="og:description" content="Drop your pin on the Nairobi map, fill a bag, and see if the rider beats ten minutes. A concept build.">
+<meta property="og:url" content="https://www.pranjal.ai/hapahapa/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.pranjal.ai/hapahapa/assets/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hapahapa — everything here in ten minutes, Nairobi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hapahapa — 10-Minute Delivery App in Nairobi">
+<meta name="twitter:description" content="Drop your pin, fill a bag, beat the Ten.">
+<meta property="og:site_name" content="Hapahapa"><meta name="twitter:image:alt" content="Hapahapa — everything here in ten minutes, Nairobi"><meta name="twitter:image" content="https://www.pranjal.ai/hapahapa/assets/share-card.jpg">
+<meta name="theme-color" content="#0FA958">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230FA958'/%3E%3Cpath d='M7 14h18l-1.5 14h-15z' fill='%23F4F7F1' stroke='%230B1A12' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M16 3c-3 0-5 2-5 4.6 0 3 5 7.4 5 7.4s5-4.400 5-7.400C21 5 19 3 16 3z' fill='%23FFD21F' stroke='%230B1A12' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hapahapa","applicationCategory":"ShoppingApplication","description":"Ten-minute grocery and essentials delivery in Nairobi — a fictional concept app.","url":"https://www.pranjal.ai/hapahapa/","image":"https://www.pranjal.ai/hapahapa/assets/share-card.jpg","areaServed":{"@type":"City","name":"Nairobi"},"offers":{"@type":"Offer","price":"0","priceCurrency":"KES"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0FA958;--gd:#07703B;--ink:#0B1A12;--paper:#F4F7F1;--yolk:#FFD21F;--mute:#5B6B60;
+--e1:cubic-bezier(.16,1,.3,1);--e2:cubic-bezier(.65,0,.35,1);--e3:cubic-bezier(.34,1.56,.64,1);--e4:cubic-bezier(.7,0,.84,0)}
+*{box-sizing:border-box;margin:0;padding:0}
+section,#top{scroll-margin-top:72px}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;line-height:1.5}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--yolk);outline-offset:3px;border-radius:6px}
+.disp{font-family:'Bricolage Grotesque',sans-serif;font-stretch:75%;font-weight:800;letter-spacing:-.02em;line-height:.88;text-transform:none}
+.mono{font-family:'Space Mono',monospace}
+.mask{display:block;overflow:hidden;padding-bottom:.08em}
+.mask>span{display:block;transform:translateY(105%);transition:transform 1s var(--e1)}
+.in .mask>span,.mask.in>span{transform:none}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* header */
+.hd{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,3vw,36px);color:var(--paper)}
+.hd::before{content:"";position:absolute;inset:0;background:rgba(11,26,18,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .4s;z-index:-1}
+.hd.sc::before{opacity:1}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Bricolage Grotesque';font-stretch:75%;font-weight:800;font-size:26px;letter-spacing:-.01em}
+.logo{width:34px;height:34px;overflow:visible}
+.logo .d{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s var(--e1) .2s forwards}
+.logo .d2{animation-delay:.5s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.brand:hover .logo{animation:hop .55s var(--e3)}
+@keyframes hop{40%{transform:translateY(-6px) rotate(-6deg)}}
+.nav{display:flex;gap:26px;align-items:center;font-weight:500;font-size:15px}
+.nav a{text-decoration:none;opacity:.9;position:relative}
+.nav a:hover{opacity:1}
+.pill{display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border-radius:99px;padding:7px 14px 7px 10px;font-family:'Space Mono';font-size:13px;transform:translateY(-130%);opacity:0;transition:transform .7s var(--e3),opacity .4s}
+.pill.on{transform:none;opacity:1}
+.pill i{width:10px;height:10px;border-radius:50%;background:var(--yolk);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.6);opacity:.5}}
+.pill b{display:inline-block;min-width:84px;font-weight:400;overflow:hidden;height:1.3em;position:relative}
+.pill b span{display:block;transition:transform .5s var(--e1)}
+.nb{padding:9px 18px;font-size:14px}.nb:hover{transform:none}
+.mb{display:none;width:44px;height:44px;border-radius:50%;background:rgba(244,247,241,.16)}
+.mb span{display:block;width:18px;height:2px;background:currentColor;margin:5px auto;transition:transform .4s var(--e1)}
+.mb[aria-expanded=true] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.mb[aria-expanded=true] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.dr{position:fixed;inset:0;z-index:45;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 28px;clip-path:circle(0 at calc(100% - 40px) 40px);transition:clip-path .7s var(--e2);visibility:hidden}
+.dr.on{clip-path:circle(150% at calc(100% - 40px) 40px);visibility:visible}
+.dr a{font-family:'Bricolage Grotesque';font-stretch:75%;font-weight:800;font-size:15vw;line-height:1;text-decoration:none}
+/* hero */
+.hero{position:relative;min-height:100svh;background:var(--g);color:var(--paper);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero .ph{position:absolute;inset:0}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:62% 40%;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;opacity:.95;transform:scale(1.08);animation:kb 18s var(--e2) infinite alternate}
+@keyframes kb{to{transform:scale(1.2) translate(-2%,1%)}}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,112,59,.0) 30%,rgba(7,60,32,.78) 100%);z-index:1}
+.hero .in{position:relative;z-index:2;padding:0 clamp(16px,3vw,36px) 28px}
+.big{position:absolute;z-index:1;left:50%;top:11%;transform-origin:50% 0;display:flex;font-family:'Bricolage Grotesque';font-stretch:75%;font-weight:800;line-height:.8;font-size:min(40vw,46svh);color:var(--paper);letter-spacing:-.04em;white-space:nowrap;will-change:transform;margin-left:0}
+.big .dg{display:inline-block;overflow:hidden;height:.9em;position:relative}.big .dg span{line-height:.9}
+.big .dg span{display:block;transition:transform .55s var(--e1)}
+.big .co{color:var(--yolk)}.big>span:not(.dg){margin:0 .05em}
+.hero h1{font-size:clamp(42px,6.6vw,108px);max-width:12ch;margin-bottom:16px;text-shadow:0 2px 30px rgba(0,0,0,.18)}
+.hero .row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;justify-content:space-between}
+.hero p.l{max-width:36ch;font-size:clamp(16px,1.6vw,20px);font-weight:500}
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;background:var(--yolk);color:var(--ink);font-weight:700;font-size:17px;border-radius:99px;padding:16px 26px;text-decoration:none;overflow:hidden;transition:transform .4s var(--e3)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .45s var(--e2)}
+.btn:hover::before{transform:none}.btn:hover{color:var(--yolk);transform:translateY(-3px)}
+.btn>*{position:relative}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid rgba(244,247,241,.5);margin-top:26px;padding-top:14px;font-family:'Space Mono';font-size:clamp(11px,1.1vw,13px);gap:10px}
+.stats b{display:block;font-family:'Bricolage Grotesque';font-stretch:75%;font-size:clamp(30px,4vw,56px);line-height:1;font-weight:800;letter-spacing:-.02em}
+.stats small{opacity:.8}
+/* tool */
+.tool{padding:clamp(70px,9vw,130px) clamp(16px,3vw,36px) 80px;position:relative;background:var(--paper)}
+.tool h2,.hubs h2,.faq h2{font-size:clamp(48px,9vw,140px)}
+.tool .sub{max-width:52ch;margin:16px 0 34px;font-size:18px;color:#26382d}
+.lab{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
+.card{background:#fff;border-radius:26px;padding:18px;box-shadow:0 1px 0 rgba(11,26,18,.08),0 20px 50px -26px rgba(11,26,18,.35)}
+.map{position:relative;background:#E3EEDF;border-radius:20px;overflow:hidden;touch-action:pan-y}
+.map svg{display:block;width:100%;height:auto;user-select:none}
+.map .hint{position:absolute;left:12px;top:12px;background:var(--ink);color:var(--paper);font-family:'Space Mono';font-size:11px;padding:6px 10px;border-radius:99px;pointer-events:none;transition:opacity .4s}
+#pin{cursor:grab;touch-action:none}#pin:focus-visible{outline:none}#pin:focus-visible path{stroke:#07703B;stroke-width:5}
+#pin:active{cursor:grabbing}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:#E6ECE3;border-radius:16px;padding:4px;margin-top:14px}
+.seg .th{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);background:var(--ink);border-radius:12px;transition:transform .55s var(--e3)}
+.seg button{position:relative;z-index:1;padding:11px 4px;font-weight:700;font-size:14px;transition:color .3s;min-height:44px}
+.seg button[aria-pressed=true]{color:var(--paper)}
+.readout{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-top:14px}
+.eta{background:var(--ink);color:var(--paper);border-radius:20px;padding:14px 18px;position:relative;overflow:hidden}
+.eta small,.fee small{font-family:'Space Mono';font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.eta .n{font-family:'Bricolage Grotesque';font-stretch:75%;font-weight:800;font-size:clamp(56px,7vw,92px);line-height:.95;letter-spacing:-.03em}
+.eta.late .n{color:#FF7A59}
+.eta .st{font-weight:700;font-size:14px;margin-top:2px}
+.fee{background:var(--g);color:var(--ink);border-radius:20px;padding:14px 16px}
+.fee .n{font-family:'Bricolage Grotesque';font-stretch:75%;font-weight:800;font-size:clamp(34px,4vw,48px);line-height:1}
+.bagbar{height:20px;border-radius:99px;background:rgba(11,26,18,.18);margin-top:10px;overflow:hidden;position:relative}
+.bagbar i{position:absolute;inset:0;width:0;background:var(--yolk);border-radius:99px;transition:width .7s var(--e1)}
+.fee .tt{font-size:12px;font-weight:700;margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#cfd8cb;text-align:left;transition:transform .5s var(--e3),box-shadow .4s}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--e1)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(11,26,18,.82))}
+.tile:focus-within{outline:3px solid var(--yolk)}.tile:hover{transform:translateY(-5px) rotate(-1deg)}.tile:hover img{transform:scale(1.1)}
+.tile .nm{position:absolute;left:8px;right:8px;bottom:7px;z-index:3;pointer-events:none;color:#fff;font-weight:700;font-size:12.5px;line-height:1.15}
+.tile .nm em{display:block;font-style:normal;font-family:'Space Mono';font-weight:400;font-size:10.5px;opacity:.85}
+.tile .add{position:absolute;inset:0;z-index:2;width:100%;height:100%;border-radius:18px}.tile .q{position:absolute;top:7px;left:7px;z-index:3;min-width:28px;height:28px;border-radius:99px;background:var(--yolk);color:var(--ink);font-weight:700;font-size:14px;display:grid;place-items:center;transform:scale(0);transition:transform .5s var(--e3)}
+.tile.has .q{transform:scale(1)}
+.tile.has{box-shadow:0 0 0 3px var(--yolk)}
+
+.tile .mn{position:absolute;z-index:4;top:2px;right:2px;width:40px;height:40px;border-radius:99px;background:var(--paper);font-weight:700;display:none;place-items:center}
+.tile.has .mn{display:grid}
+.bagrow{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.bagico{width:56px;height:56px;flex:none}
+.bagico .fl{transition:transform .6s var(--e3);transform-origin:50% 100%}
+.bagrow .sum{flex:1;min-width:120px}
+.bagrow .sum b{font-family:'Bricolage Grotesque';font-stretch:75%;font-size:30px;font-weight:800;display:block;line-height:1}
+.bagrow .sum small{color:var(--mute);font-size:13px}
+.go{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;background:var(--g);color:var(--ink);font-weight:700;font-size:18px;border-radius:99px;padding:18px;min-height:58px;overflow:hidden;transition:background .4s,transform .4s var(--e3)}
+.go:hover{transform:scale(1.015)}
+.go .fillb{position:absolute;inset:0;background:var(--yolk);transform:scaleX(0);transform-origin:left}
+.go span{position:relative}
+.go[data-s=riding]{background:var(--ink);color:var(--paper)}
+.go[data-s=done]{background:var(--yolk)}
+.craving{display:flex;gap:12px;align-items:center;background:var(--ink);color:var(--paper);border-radius:20px;padding:12px 16px;margin-bottom:12px}
+.craving b{font-family:'Bricolage Grotesque';font-stretch:75%;font-size:24px;line-height:1;font-weight:800;color:var(--yolk)}
+.craving small{font-family:'Space Mono';font-size:11px;opacity:.8;display:block}
+.stamps{display:flex;gap:6px;margin-left:auto}
+.stamps i{width:22px;height:22px;border-radius:50%;border:2px dashed rgba(244,247,241,.5);display:grid;place-items:center;font-style:normal;font-size:12px;transition:transform .5s var(--e3),background .3s}
+.stamps i.on{background:var(--yolk);border:0;color:var(--ink);transform:rotate(-12deg) scale(1.08)}
+.result{margin-top:16px;display:none;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.result.on{display:flex}
+.rcpt{background:#FBFBF4;width:min(100%,300px);padding:18px 18px 26px;font-family:'Space Mono';font-size:12px;color:#222;position:relative;box-shadow:0 18px 40px -20px rgba(0,0,0,.5);animation:pop .8s var(--e3) both;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;-webkit-mask-composite:source-over}
+@keyframes pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
+.rcpt h3{font-family:'Bricolage Grotesque';font-stretch:75%;font-weight:800;font-size:22px;text-align:center;letter-spacing:.02em}
+.rcpt hr{border:0;border-top:1.5px dashed #999;margin:9px 0}
+.rcpt .ln{display:flex;justify-content:space-between;gap:8px}
+.rcpt .tm{font-family:'Bricolage Grotesque';font-stretch:75%;font-weight:800;font-size:54px;line-height:1;text-align:center;margin:6px 0}
+.rcpt .tm.late{color:#d4421e}
+.rcpt .c{text-align:center;font-size:11px}
+.acts{flex:1;min-width:200px;display:grid;gap:10px}
+.acts button{background:var(--ink);color:var(--paper);border-radius:99px;padding:14px 20px;font-weight:700;transition:transform .4s var(--e3),background .3s}
+.acts button:hover{transform:translateY(-3px);background:var(--gd)}
+.acts p{font-size:14px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,200%);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:99px;z-index:90;font-weight:600;transition:transform .6s var(--e3)}
+.toast.on{transform:translate(-50%,0)}
+.chal{display:none;background:var(--yolk);border-radius:18px;padding:12px 16px;margin-bottom:12px;font-weight:700}
+.chal.on{display:block}
+/* stage */
+.stage{position:relative;height:560vh;background:var(--ink)}
+.stk{position:sticky;top:0;height:100svh;overflow:hidden;color:var(--paper);display:grid;align-items:center}
+.stk .bgc{position:absolute;inset:0;transition:none}
+.stk .num{opacity:.1!important;position:absolute;left:50%;bottom:-.1em;transform:translateX(-50%);font-family:'Bricolage Grotesque';font-stretch:75%;font-weight:800;font-size:min(52vw,72svh);line-height:.8;letter-spacing:-.04em;opacity:.22;white-space:nowrap}
+.stk .lbl{position:absolute;top:84px;left:clamp(16px,3vw,36px);font-family:'Space Mono';font-size:13px;display:flex;gap:10px;align-items:center}
+.stk .lbl i{width:10px;height:10px;border-radius:50%;background:var(--yolk)}
+.ch{position:absolute;inset:0;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(16px,3vw,50px);align-items:center;padding:110px clamp(16px,3vw,36px) 60px;opacity:0;pointer-events:none}
+.ch h3{font-size:clamp(54px,9vw,150px)}
+.ch p{max-width:34ch;margin-top:18px;font-size:clamp(16px,1.6vw,21px);font-weight:500}
+.ch .im{border-radius:28px;overflow:hidden;aspect-ratio:4/3;position:relative;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.ch .im img{width:100%;height:100%;object-fit:cover}
+.door svg{width:100%;height:100%;display:block}
+.phone{width:min(260px,60%);margin:auto;background:#fff;color:var(--ink);border-radius:34px;padding:14px;aspect-ratio:9/17;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);display:grid;gap:8px;align-content:start}
+.phone .t{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.phone .t div{aspect-ratio:1;border-radius:12px;background-size:cover}
+.phone .b{background:var(--g);border-radius:99px;text-align:center;font-weight:700;padding:10px;font-size:14px}
+/* hubs */
+.hubs{background:var(--ink);color:var(--paper);padding:clamp(70px,9vw,130px) clamp(16px,3vw,36px)}
+.hubs .gr{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);margin-top:36px;align-items:center}
+.hubs ul{list-style:none}
+.hubs li{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-top:1.5px solid rgba(244,247,241,.25);transition:padding .5s var(--e1),color .3s}
+.hubs li:hover{padding-left:16px;color:var(--yolk)}
+.hubs li b{font-family:'Bricolage Grotesque';font-stretch:75%;font-weight:800;font-size:clamp(30px,4vw,54px);line-height:1}
+.hubs li span{font-family:'Space Mono';font-size:13px}
+.hubs .ph{border-radius:28px;overflow:hidden;position:relative}
+.hubs .ph img{width:100%;height:100%;object-fit:cover;min-height:340px;filter:saturate(.8) contrast(1.05)}
+.hubs .ph::after{content:"";position:absolute;inset:0;background:var(--g);mix-blend-mode:multiply;opacity:.55}
+.faq{padding:clamp(70px,9vw,130px) clamp(16px,3vw,36px);background:var(--g);position:relative;overflow:hidden}
+.faq details{border-top:2px solid var(--ink);padding:20px 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;font-family:'Bricolage Grotesque';font-stretch:75%;font-weight:800;font-size:clamp(26px,3.4vw,44px);line-height:1}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";transition:transform .5s var(--e3)}
+.faq details[open] summary::after{transform:rotate(135deg)}
+.faq details p{max-width:60ch;margin-top:12px;font-size:17px}
+.faq .w{max-width:1100px}
+.wait{background:var(--yolk);padding:clamp(60px,8vw,110px) clamp(16px,3vw,36px)}.wait h2{font-size:clamp(48px,9vw,130px)}.wait p{margin:14px 0 22px;max-width:48ch;font-weight:500}.wf{display:flex;gap:12px;flex-wrap:wrap}.wf select{font:inherit;font-weight:700;padding:16px 22px;border-radius:99px;border:2px solid var(--ink);background:#fff;min-height:56px}.wait .btn{background:var(--ink);color:var(--paper)}.wait .btn::before{background:var(--g)}.wait .btn:hover{color:var(--ink)}
+footer{background:var(--ink);color:var(--paper);padding:56px clamp(16px,3vw,36px) 20px;overflow:hidden}
+footer .cr{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:14px;opacity:.85;margin-bottom:28px}
+footer .wm{font-family:'Bricolage Grotesque';font-stretch:75%;font-weight:800;font-size:31vw;line-height:.78;letter-spacing:-.045em;color:var(--g);white-space:nowrap;margin-left:-.02em}
+footer small{display:block;margin-top:14px;opacity:.6;font-size:12px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--e1),transform .9s var(--e1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.nb{display:none}
+.nav{display:none}.mb{display:block}
+.lab,.hubs .gr,.ch{grid-template-columns:1fr}
+.tiles{grid-template-columns:repeat(4,1fr);gap:7px}
+.tile .nm{font-size:11px;left:5px;bottom:5px}.tile .nm em{font-size:10px}
+.readout{grid-template-columns:1fr}
+.big{top:13%;font-size:min(46vw,30svh)}.pill #pillS{display:none}.brand{font-size:22px}
+.ch{align-content:center;padding-top:100px;gap:18px}.ch .im{aspect-ratio:16/10}
+.door svg{width:100%;height:100%;display:block}
+.phone{display:none}
+.craving{flex-wrap:wrap}
+.stamps{margin-left:0}
+.pill b{min-width:70px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition-duration:.01ms!important}.mask>span{transform:none}.logo .d{stroke-dashoffset:0}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="lg" viewBox="0 0 32 32"><path class="d" pathLength="1" d="M7 14h18l-1.500 14h-15z" fill="#F4F7F1" stroke="#0B1A12" stroke-width="2" stroke-linejoin="round"/><path class="d d2" pathLength="1" d="M16 3c-3 0-5 2-5 4.600 0 3 5 7.400 5 7.400s5-4.400 5-7.400C21 5 19 3 16 3z" fill="#FFD21F" stroke="#0B1A12" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="7.500" r="1.700" fill="#0B1A12"/></symbol></defs></svg>
+
+<header class="hd" id="hd">
+  <a class="brand" href="#top" aria-label="Hapahapa home"><svg class="logo" aria-hidden="true"><use href="#lg"/></svg>Hapahapa</a>
+  <nav class="nav" aria-label="Main"><a href="#beat">Try it</a><a href="#stage">How it works</a><a href="#hubs">Hubs</a><a href="#faq">FAQ</a></nav>
+  <div style="display:flex;gap:10px;align-items:center"><a class="btn nb" href="#wait"><span>Get the app</span></a>
+    <div class="pill" id="pill" aria-hidden="true"><i></i><b class="mono" id="pillT"><span>10:00</span></b><span id="pillS">Packing</span></div>
+    <button class="mb" id="mb" aria-label="Menu" aria-expanded="false" aria-controls="dr"><span></span><span></span></button>
+  </div>
+</header>
+<div class="dr" id="dr"><a href="#beat">Try it</a><a href="#stage">How it works</a><a href="#hubs">Hubs</a><a href="#faq">FAQ</a><a href="#wait">Get the app</a></div>
+
+<main id="top">
+<section class="hero grain" id="hero">
+  <div class="ph"><img src="assets/hero.jpg" width="1800" height="932" alt="Nairobi skyline at dusk with the UAP tower under a pink sky" fetchpriority="high"></div>
+  <div class="big" id="big" aria-hidden="true"></div>
+  <div class="in">
+    <h1 class="disp"><span class="mask"><span>Ten minutes.</span></span><span class="mask"><span style="transition-delay:.12s">To your door.</span></span></h1>
+    <div class="row">
+      <p class="l rv">Groceries, chai and the thing you forgot — from a hub near you in Nairobi. <em style="font-style:normal;opacity:.8">Hapa hapa — Swahili for “right here”.</em><br><b>Delivery from KES 99 · free over KES 800 · late = KES 150 credit.</b></p>
+      <a class="btn rv" href="#beat"><span>Beat the Ten</span><span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="stats rv">
+      <div><b>14</b><small>hubs across Nairobi</small></div>
+      <div><b>3,200</b><small>things on the shelf</small></div>
+      <div><b>8:21</b><small>median of last 100 orders*</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="beat">
+  <h2 class="disp rv">Beat<br>the Ten.</h2>
+  <p class="sub rv">Fill a bag, drag the pin to where you actually live, then send the rider. We'll tell you straight whether it lands inside ten minutes — and what it costs.</p>
+  <div class="chal" id="chal" role="status"></div>
+  <div class="craving" id="craving"><div><small>TODAY'S CRAVING</small><b id="crName">…</b><small id="crSub"></small></div><div class="stamps" id="stamps" aria-label="Stamp card"></div></div>
+  <div class="lab">
+    <div class="card">
+      <div class="map" id="map">
+        <svg viewBox="0 0 600 420" id="svg" role="img" aria-label="Stylised map of Nairobi with three hubs. Drag the pin to set your location.">
+          <rect width="600" height="420" fill="#E3EEDF"/>
+          <path d="M-10 330 C120 300 200 360 330 300 S520 260 620 300 V430 H-10z" fill="#CFE3D2"/>
+          <g stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"><path d="M0 110H600"/><path d="M0 250H600"/><path d="M0 340H600"/><path d="M120 0V420"/><path d="M270 0V420"/><path d="M430 0V420"/><path d="M0 200 Q300 120 600 190" stroke-width="13"/></g>
+          <g stroke="#F4F7F1" stroke-width="3" fill="none"><path d="M60 0V420M200 0V420M350 0V420M510 0V420M0 60H600M0 170H600M0 295H600"/></g>
+          <g font-family="Space Mono" font-size="11" fill="#5B6B60" letter-spacing=".5"><text x="170" y="82">WESTLANDS</text><text x="330" y="44">PARKLANDS</text><text x="40" y="156">KILELESHWA</text><text x="150" y="238">KILIMANI</text><text x="22" y="276">LAVINGTON</text><text x="400" y="296">SOUTH B</text><text x="22" y="392">KAREN</text><text x="440" y="380">EMBAKASI</text></g>
+          <g id="hubpts"></g>
+          <path id="route" d="" fill="none" stroke="#0B1A12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 11" opacity="0"/>
+          <circle id="rider" r="9" fill="#FFD21F" stroke="#0B1A12" stroke-width="3" cx="-20" cy="-20"/>
+          <g id="pin" transform="translate(260,262)" tabindex="0" role="application" aria-roledescription="draggable pin" aria-label="Your location pin. Use arrow keys to move it." aria-valuetext="Kilimani"><ellipse cy="2" rx="12" ry="4" fill="rgba(0,0,0,.2)"/><path d="M0 0C-4-10-16-16-16-30c0-9 7-15 16-15s16 6 16 15C16-16 4-10 0 0z" fill="#FFD21F" stroke="#0B1A12" stroke-width="3" stroke-linejoin="round"/><circle cy="-30" r="5.500" fill="#0B1A12"/><circle r="40" cy="-20" fill="transparent"/></g>
+        </svg>
+        <div class="hint" id="hint">Drag the pin ↔</div>
+      </div>
+      <div class="seg" id="seg" role="group" aria-label="Road conditions"><i class="th" id="th"></i>
+        <button data-t="clear" aria-pressed="true">Clear roads</button><button data-t="rush" aria-pressed="false">Rush hour</button><button data-t="rain" aria-pressed="false">Rain</button></div>
+      <div class="readout">
+        <div class="eta" id="eta"><small>Estimated door time</small><div class="n" id="etaN">0:00</div><div class="st" id="etaS">—</div></div>
+        <div class="fee"><small>Delivery fee</small><div class="n" id="feeN">KES 0</div><div class="bagbar"><i id="bbar"></i></div><div class="tt" id="bbt"></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tiles" id="tiles" role="group" aria-label="Shelf — tap to add to bag"></div>
+      <div class="bagrow">
+        <svg class="bagico" viewBox="0 0 56 56" aria-hidden="true"><path d="M10 20h36l-3 32H13z" fill="#0B1A12"/><g class="fl" id="bagfl"><rect x="13" y="52" width="30" height="0" id="bagfill" fill="#FFD21F"/></g><path d="M20 20v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#0B1A12" stroke-width="3" stroke-linecap="round"/></svg>
+        <div class="sum"><b id="sumN">KES 0</b><small id="sumC">Bag is empty — tap the shelf</small></div>
+      </div>
+      <button class="go" id="go" data-s="idle"><i class="fillb" id="gofill"></i><span id="goT">Send the rider</span></button>
+      <div class="result" id="result" aria-live="polite">
+        <div class="rcpt" id="rcpt"></div>
+        <div class="acts"><button id="dl">Save receipt (9:16 PNG)</button><button id="cp">Copy “beat my time” link</button><p id="resP"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="stage" aria-label="Ten minutes, minute by minute">
+ <div class="stk" id="stk">
+  <div class="bgc" id="bgc"></div>
+  <div class="num" id="snum" aria-hidden="true">10:00</div>
+  <div class="lbl"><i></i><span id="slbl">Order placed</span></div>
+  <div class="ch" data-i="0"><div><h3 class="disp">You tap.</h3><p>Three things, one thumb. The order lands at the hub before the screen finishes its little happy bounce.</p></div><div class="phone" aria-hidden="true"><div class="t"><div style="background-image:url(assets/milk.jpg)"></div><div style="background-image:url(assets/bread.jpg)"></div><div style="background-image:url(assets/chai.jpg)"></div><div style="background-image:url(assets/eggs.jpg)"></div></div><div class="b">Place order · KES 400</div></div></div>
+  <div class="ch" data-i="1"><div><h3 class="disp">We pick.</h3><p>Every hub is laid out like your kitchen, not a warehouse. A picker walks forty steps, not four hundred.</p></div><div class="im"><img src="assets/shelves.jpg" width="1400" height="927" alt="Shelves stacked with fresh fruit and vegetables" loading="lazy"></div></div>
+  <div class="ch" data-i="2"><div><h3 class="disp">We ride.</h3><p>Through Westlands lanes and Kilimani shortcuts, on a bike that knows which gate has the shorter queue.</p></div><div class="im"><img src="assets/cbd.jpg" width="1400" height="836" alt="Aerial view of Nairobi streets and buses" loading="lazy"></div></div>
+  <div class="ch" data-i="3"><div><h3 class="disp">We knock.</h3><p>Two taps on the gate, one buzz on your phone. Your bag is already open before you find your slippers.</p></div><div class="im door" aria-hidden="true"><svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#12283A"/><rect x="120" y="30" width="160" height="240" rx="10" fill="#0B1A12" stroke="#F4F7F1" stroke-width="4"/><rect x="140" y="52" width="120" height="196" rx="6" fill="#0FA958"/><circle cx="300" cy="140" r="16" fill="#FFD21F"><animate attributeName="r" values="14;22;14" dur="1.4s" repeatCount="indefinite"/></circle><circle cx="300" cy="140" r="6" fill="#0B1A12"/><path d="M60 270l24-52h44l24 52z" fill="#F4F7F1"/><path d="M80 218v-14a14 14 0 0 1 28 0v14" fill="none" stroke="#F4F7F1" stroke-width="5"/></svg></div></div>
+  <div class="ch" data-i="4"><div><h3 class="disp">You sip.</h3><p>Chai on, ten minutes gone. That's the whole pitch. The rest is just keeping our promise.</p></div><div class="im"><img src="assets/chai.jpg" width="480" height="480" alt="Spiced chai with orange slices and star anise" loading="lazy"></div></div>
+ </div>
+</section>
+
+<section class="hubs" id="hubs">
+  <h2 class="disp rv">Where the<br>bikes sleep.</h2>
+  <div class="gr">
+    <ul class="rv"><li><b>Westlands</b><span>median 6:48</span></li><li><b>Kilimani</b><span>median 7:10</span></li><li><b>Lavington</b><span>median 8:05</span></li><li><b>Kileleshwa</b><span>median 7:32</span></li><li><b>South B</b><span>median 9:14</span></li><li><b>Karen</b><span>hub opens soon</span></li></ul>
+    <div class="ph rv"><img src="assets/shelves.jpg" width="1400" height="927" alt="Fresh produce stocked at a neighbourhood hub" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="faq grain" id="faq"><div class="w">
+  <h2 class="disp rv">Before you<br>ask.</h2>
+  <details><summary>What if you miss the ten minutes?</summary><p>You get KES 150 credit, automatically. Rain and rush hour stretch the clock, so the estimate above shows it before you order.</p></details>
+  <details><summary>How much is delivery?</summary><p>KES 99 on small bags, free once the bag passes KES 800. Rush hour and rain add a few shillings for the riders.</p></details>
+  <details><summary>How do I pay?</summary><p>M-Pesa, card or cash to the rider. Shelf prices sit within a few shillings of the supermarket — the premium is the ten minutes, and it's already in the number you see.</p></details>
+  <details><summary>When and where do you deliver?</summary><p>6am to midnight, every day, inside each hub’s ten-minute ring. Outside it, the map above tells you honestly how much longer it takes.</p></details>
+  <details><summary>Is this a real app?</summary><p>No — Hapahapa is a fictional concept for a Nairobi quick-commerce brand. The numbers marked * are illustrative.</p></details>
+</div></section>
+<section class="wait" id="wait"><div class="w2"><h2 class="disp">Get the app.</h2><p>Pick your estate and we’ll tell you where you are in the queue. (Concept — nothing is collected.)</p>
+<div class="wf"><select id="wsel" aria-label="Your estate"><option>Westlands</option><option>Kilimani</option><option>Lavington</option><option>Kileleshwa</option><option>Parklands</option><option>South B</option><option>Karen</option></select><button class="btn" id="wbtn"><span id="wbt">Save my spot</span></button></div></div></section>
+</main>
+
+<footer>
+  <div class="cr"><span>Concept app for Nairobi · figures illustrative*</span><span>A concept build by <a href="https://www.pranjal.ai/" rel="noopener">Pranjal AI Studio</a></span><a href="#top">Back to top ↑</a></div>
+  <div class="wm" aria-hidden="true">hapahapa</div>
+  <small>Fictional brand. Not a real business. No orders are taken.</small>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
+var pad=function(n){return n<10?'0'+n:''+n};
+var mmss=function(s){s=Math.max(0,Math.round(s));return pad(Math.floor(s/60))+':'+pad(s%60)};
+var mss=function(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+pad(s%60)};
+/* header */
+var hd=$('#hd'),pill=$('#pill');
+var mb=$('#mb'),dr=$('#dr');
+mb.addEventListener('click',function(){var o=dr.classList.toggle('on');mb.setAttribute('aria-expanded',o)});
+$$('#dr a').forEach(function(a){a.addEventListener('click',function(){dr.classList.remove('on');mb.setAttribute('aria-expanded','false')})});
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+$$('.rv').forEach(function(e){io.observe(e)});
+setTimeout(function(){$('#hero').classList.add('in')},150);
+/* giant clock */
+var big=$('#big'),T0=600,digs=[],inStage=false,stageLeft=600;
+big.innerHTML='<span class="dg"><span>0</span></span><span class="dg"><span>0</span></span><span>:</span><span class="dg"><span>0</span></span><span class="dg"><span>0</span></span>';
+var dgs=$$('.dg',big);
+function setBig(sec,anim){var s=mmss(sec).replace(':','');dgs.forEach(function(d,i){var sp=d.firstChild;if(sp.textContent!==s[i]){if(anim&&!RM){sp.style.transition='none';sp.style.transform='translateY(-70%)';sp.textContent=s[i];sp.offsetWidth;sp.style.transition='';sp.style.transform='none'}else sp.textContent=s[i]}})}
+var start=Date.now();
+function tick(){var el=Math.floor((Date.now()-start)/1000)%(T0+4);var left=Math.max(0,T0-el*6%T0-0);
+ left=T0-1-((Math.floor((Date.now()-start)/1000))%(T0+1));if(left<0)left=0;var hl=left;if(inStage)left=stageLeft;
+ setBig(hl,true);
+ big.classList.toggle('co',hl<20);
+ var st=left>480?'Order in':left>300?'Packing':left>120?'Riding':left>0?'At your gate':'Delivered ✓';
+ $('#pillS').textContent=st;var pt=$('#pillT');var ns=mmss(left);if(pt.firstChild.textContent!==ns)pt.firstChild.textContent=ns;}
+tick();setInterval(tick,500);
+function fit(){big.style.marginLeft=(-big.offsetWidth/2)+'px'}
+fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+function onScroll(){
+ var y=scrollY,h=innerHeight;hd.classList.toggle('sc',y>40);
+ var p=clamp(y/(h*.7),0,1);var e=1-Math.pow(1-p,3);
+ big.style.transform='translateY('+(-e*h*.2)+'px) scale('+(1-e*.9)+')';
+ big.style.opacity=1-clamp((p-.55)/.45,0,1);
+ pill.classList.toggle('on',p>.7);pill.setAttribute('aria-hidden',p>.7?'false':'true');
+ stageUpdate();
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+/* stage */
+var stg=$('#stage'),chs=$$('.ch'),bgc=$('#bgc'),snum=$('#snum'),slbl=$('#slbl');
+var cols=['#0B1A12','#07703B','#0FA958','#1B2A3A','#0B1A12'];
+var labs=['Order placed','Picking','Rider on the road','At your gate','Delivered'];
+function hex(c){return[1,3,5].map(function(i){return parseInt(c.substr(i,2),16)})}
+function mix(a,b,t){var x=hex(a),y=hex(b);return'rgb('+x.map(function(v,i){return Math.round(v+(y[i]-v)*t)}).join(',')+')'}
+function stageUpdate(){
+ var r=stg.getBoundingClientRect(),tot=r.height-innerHeight;var p=clamp(-r.top/tot,0,1);
+ inStage=r.top<innerHeight*.5&&r.bottom>innerHeight*.5;if(r.top>innerHeight||r.bottom<0)return;
+ var f=p*4.999,i=Math.floor(f),t=f-i;var j=Math.min(4,i+1);
+ var tt=clamp((t-.7)/.3,0,1);tt=tt*tt*(3-2*tt);
+ bgc.style.background=mix(cols[i],cols[j],i===4?0:tt);
+ stageLeft=Math.round(T0*(1-p));snum.textContent=mmss(stageLeft);if(inStage)tick();
+ slbl.textContent=labs[Math.round(clamp(f-.2,0,4))];
+ chs.forEach(function(c,k){var d=f-k;var o=0,y=0;
+  if(d>=0&&d<1){var inn=clamp(d/.18,0,1),out=clamp((d-.8)/.2,0,1);o=Math.min(inn,1-out);y=(1-inn)*40-out*40}
+  else if(d<0){o=0;y=40}else{o=0;y=-40}
+  c.style.opacity=o;c.style.transform='translateY('+y+'px)';c.style.pointerEvents=o>.5?'auto':'none'});
+}
+/* tool data */
+var ITEMS=[
+ {id:'milk',n:'Fresh milk 1L',p:70},{id:'eggs',n:'Eggs ×6',p:160},{id:'tomatoes',n:'Tomatoes 1kg',p:120},{id:'bananas',n:'Bananas',p:100},
+ {id:'avocado',n:'Avocado ×3',p:180},{id:'bread',n:'Bread loaf',p:70},{id:'chai',n:'Chai spice kit',p:260},{id:'carrots',n:'Carrots 1kg',p:90}];
+var CRAV=[{n:'Chai time',i:['chai','milk','bread']},{n:'Salad Sunday',i:['tomatoes','avocado','carrots']},{n:'Big breakfast',i:['eggs','bread','bananas']},{n:'Smoothie run',i:['bananas','milk','avocado']},{n:'Toast & avo',i:['bread','avocado','eggs']},{n:'Veggie stew',i:['tomatoes','carrots','eggs']},{n:'Milky mornings',i:['milk','bananas','chai']}];
+var HUBS=[{n:'Westlands',x:210,y:110},{n:'Kilimani',x:190,y:250},{n:'South B',x:430,y:340}];
+var AREAS=[['Westlands',210,100],['Parklands',350,70],['Kileleshwa',100,175],['Kilimani',200,255],['Lavington',60,255],['South B',430,310],['Karen',60,380],['Embakasi',470,385]];
+var TR={clear:{k:22,f:0,n:'clear'},rush:{k:11,f:40,n:'rush'},rain:{k:15,f:20,n:'rain'}};
+var FREE=800,PX=0.0133;
+var S={bag:{},pin:{x:260,y:262},tr:'clear',ride:false,res:null,used:false};
+function areaOf(x,y){var b=null,d=1e9;AREAS.forEach(function(a){var dd=Math.abs(a[1]-x)+Math.abs(a[2]-y);if(dd<d){d=dd;b=a[0]}});return b}
+/* day-seeded craving */
+var now=new Date(),doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
+var CR=CRAV[doy%CRAV.length];
+var iso=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+var today=iso(now);
+function st(){try{return JSON.parse(localStorage.getItem('hh_stamps')||'[]')}catch(e){return[]}}
+function saveSt(a){try{localStorage.setItem('hh_stamps',JSON.stringify(a))}catch(e){}}
+function streak(){var a=st(),n=0,d=new Date();if(a.indexOf(iso(d))<0)d.setDate(d.getDate()-1);while(a.indexOf(iso(d))>=0){n++;d.setDate(d.getDate()-1)}return n}
+function drawStamps(){var a=st(),h='';for(var k=6;k>=0;k--){var d=new Date();d.setDate(d.getDate()-k);var on=a.indexOf(iso(d))>=0;h+='<i class="'+(on?'on':'')+'" title="'+iso(d)+'">'+(on?'✓':'')+'</i>'}$('#stamps').innerHTML=h;
+ var s=streak(),a2=a.indexOf(today)>=0;$('#crName').textContent=CR.n;
+ var nx=new Date();nx.setHours(24,0,0,0);var left=Math.floor((nx-new Date())/1000);var hh=Math.floor(left/3600);
+ $('#crSub').textContent=(a2?'Stamped today ✓ · ':'')+'Streak '+s+' day'+(s===1?'':'s')+' · next craving in '+pad(hh)+':'+pad(Math.floor(left%3600/60))+':'+pad(left%60)+(a2?'':' · '+(s?"don't break it":'beat the Ten to stamp'))}
+drawStamps();setInterval(drawStamps,1000);
+/* tiles */
+var tl=$('#tiles');
+ITEMS.forEach(function(it){var b=document.createElement('div');b.className='tile';b.dataset.id=it.id;
+ b.innerHTML='<img src="assets/'+it.id+'.jpg" width="480" height="480" alt="" loading="lazy"><button type="button" class="add" aria-label="Add '+it.n+', KES '+it.p+'"></button><span class="q" aria-hidden="true">0</span><button type="button" class="mn" aria-label="Remove one '+it.n+'">−</button><span class="nm">'+it.n+'<em>KES '+it.p+(CR.i.indexOf(it.id)>=0?' ★':'')+'</em></span>';
+ tl.appendChild(b);
+ $('.add',b).addEventListener('click',function(){chg(it.id,1)});$('.mn',b).addEventListener('click',function(){chg(it.id,-1)})});
+function chg(id,d){if(S.ride)return;S.bag[id]=Math.max(0,Math.min(9,(S.bag[id]||0)+d));if(!S.bag[id])delete S.bag[id];reset();render()}
+function reset(){if(S.ride)return;S.res=null;$('#result').classList.remove('on');setGo('idle')}
+function count(){var n=0,s=0;ITEMS.forEach(function(it){var q=S.bag[it.id]||0;n+=q;s+=q*it.p});return{n:n,s:s}}
+function calc(){var c=count(),best=null,bd=1e9;HUBS.forEach(function(h){var d=Math.abs(h.x-S.pin.x)+Math.abs(h.y-S.pin.y);if(d<bd){bd=d;best=h}});
+ var km=bd*PX,t=TR[S.tr];var pack=45+Math.min(c.n,10)*9,ride=km/t.k*3600;
+ var fee=c.n===0?0:(c.s>=FREE?0:99+t.f);if(c.n&&c.s>=FREE)fee=t.f;
+ return{c:c,hub:best,km:km,total:Math.round(pack+ride),pack:pack,ride:ride,fee:fee}}
+function render(){var q=calc(),c=q.c;
+ $$('.tile').forEach(function(b){var n=S.bag[b.dataset.id]||0;b.classList.toggle('has',n>0);$('.q',b).textContent=n});
+ $('#sumN').textContent='KES '+c.s.toLocaleString('en-KE');
+ $('#sumC').textContent=c.n?c.n+' item'+(c.n>1?'s':'')+' · from '+q.hub.n+' hub · '+q.km.toFixed(1)+' km':'Bag is empty — tap the shelf';
+ var fy=Math.min(c.n,8)/8*30;$('#bagfill').setAttribute('y',52-fy);$('#bagfill').setAttribute('height',fy);
+ var fl=$('#bagfl');fl.style.transform='scale(1.08)';setTimeout(function(){fl.style.transform=''},180);
+ var late=q.total>T0&&c.n>0;$('#eta').classList.toggle('late',late);
+ $('#etaN').textContent=c.n?mss(q.total):'—';
+ $('#etaS').textContent=!c.n?'Add something to the bag':late?'About '+mss(q.total-T0)+' over — credit KES 150':'Inside ten. Nice.';
+ $('#feeN').textContent=c.n?(q.fee?'KES '+q.fee:'Free'):'—';
+ $('#bbar').style.width=clamp(c.s/FREE,0,1)*100+'%';
+ $('#bbt').textContent=!c.n?'Free over KES '+FREE:c.s>=FREE?'Free delivery unlocked':'KES '+(FREE-c.s)+' to free delivery';
+ var a=areaOf(S.pin.x,S.pin.y);$('#pin').setAttribute('aria-valuetext',a);
+ var go=$('#go');go.disabled=false;
+}
+/* map */
+var svg=$('#svg'),pin=$('#pin'),hubsG=$('#hubpts');
+HUBS.forEach(function(h){hubsG.insertAdjacentHTML('beforeend','<g transform="translate('+h.x+','+h.y+')"><rect x="-13" y="-13" width="26" height="26" rx="8" fill="#0B1A12"/><path d="M-6 -2h12l-1 8h-10z" fill="#0FA958"/><text y="28" text-anchor="middle" font-family="Space Mono" font-size="10" font-weight="700" fill="#0B1A12">HUB</text></g>')});
+function setPin(x,y){if(S.ride)return;S.pin.x=clamp(x,16,584);S.pin.y=clamp(y,50,404);pin.setAttribute('transform','translate('+S.pin.x+','+S.pin.y+')');reset();render()}
+function pt(e){var r=svg.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*600,y:(e.clientY-r.top)/r.height*420}}
+var drag=false;
+svg.addEventListener('pointerdown',function(e){if(S.ride)return;var p=pt(e);drag=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}pin.style.transition='';setPin(p.x,p.y+22);$('#hint').style.opacity=0;e.preventDefault()});
+svg.addEventListener('pointermove',function(e){if(!drag)return;var p=pt(e);setPin(p.x,p.y+22)});
+['pointerup','pointercancel'].forEach(function(n){svg.addEventListener(n,function(){drag=false})});
+pin.addEventListener('keydown',function(e){var d={ArrowLeft:[-14,0],ArrowRight:[14,0],ArrowUp:[0,-14],ArrowDown:[0,14]}[e.key];if(d){e.preventDefault();setPin(S.pin.x+d[0],S.pin.y+d[1])}});
+/* seg */
+var seg=$('#seg'),th=$('#th');
+$$('button',seg).forEach(function(b,i){b.addEventListener('click',function(){if(S.ride)return;S.tr=b.dataset.t;$$('button',seg).forEach(function(x){x.setAttribute('aria-pressed',x===b)});th.style.transform='translateX('+(i*100)+'%)';reset();render()})});
+/* go */
+function setGo(s){var g=$('#go');g.dataset.s=s;$('#goT').textContent={idle:'Send the rider',packing:'Packing…',riding:'Riding…',done:'Delivered ✓ — again?'}[s]}
+function ease(t){return 1-Math.pow(1-t,3)}
+$('#go').addEventListener('click',function(){
+ if(S.ride)return;var q=calc();if(!q.c.n){toast('Fill the bag first — tap something on the shelf');return}
+ if($('#go').dataset.s==='done'){reset();}
+ var pathD='M'+q.hub.x+' '+q.hub.y+' L'+S.pin.x+' '+q.hub.y+' L'+S.pin.x+' '+(S.pin.y-2);
+ var rt=$('#route'),rd=$('#rider');rt.setAttribute('d',pathD);rt.style.opacity=1;
+ var L=rt.getTotalLength();S.ride=true;setGo('packing');
+ var dur=RM?400:3600,t0=performance.now(),eta=$('#etaN');
+ var gf=$('#gofill');gf.style.transition='none';gf.style.transform='scaleX(0)';
+ (function f(now){var u=clamp((now-t0)/dur,0,1);
+  var pk=q.pack/q.total,ph=u<pk*.5?'packing':'riding';
+  if(ph==='riding'&&$('#go').dataset.s==='packing')setGo('riding');
+  var ru=clamp((u-pk*.5)/(1-pk*.5),0,1);var p=rt.getPointAtLength(L*ease(ru));rd.setAttribute('cx',u<pk*.5?q.hub.x:p.x);rd.setAttribute('cy',u<pk*.5?q.hub.y:p.y);
+  eta.textContent=mss(q.total*u);
+  if(u<1)requestAnimationFrame(f);else finish(q)})(t0);
+});
+function finish(q){S.ride=false;var late=q.total>T0;var c=q.c;
+ var res={t:q.total,late:late,area:areaOf(S.pin.x,S.pin.y),hub:q.hub.n,sub:c.s,fee:q.fee,tr:S.tr,n:c.n,bag:JSON.parse(JSON.stringify(S.bag)),pin:{x:S.pin.x,y:S.pin.y}};S.res=res;
+ setGo('done');$('#etaN').textContent=mss(q.total);
+ var crOK=CR.i.every(function(id){return S.bag[id]}),stamped=false;
+ if(crOK&&!late){var a=st();if(a.indexOf(today)<0){a.push(today);saveSt(a);stamped=true;drawStamps()}}
+ var rows='';ITEMS.forEach(function(it){var qq=S.bag[it.id];if(qq)rows+='<div class="ln"><span>'+qq+'× '+it.n+'</span><span>'+qq*it.p+'</span></div>'});
+ $('#rcpt').innerHTML='<h3>HAPAHAPA · '+res.area.toUpperCase()+'</h3><div class="c">hub '+res.hub+' · '+TR[res.tr].n+' roads</div><hr>'+rows+'<hr><div class="ln"><span>Delivery</span><span>'+(res.fee?res.fee:'FREE')+'</span></div><div class="ln"><b>TOTAL KES</b><b>'+(res.sub+res.fee)+'</b></div><hr><div class="tm'+(late?' late':'')+'">'+mss(res.t)+'</div><div class="c">'+(late?'late by '+mss(res.t-T0)+' · KES 150 credit':'DELIVERED UNDER TEN')+'</div><hr><div class="c">pranjal.ai/hapahapa · concept</div>';
+ $('#result').classList.add('on');
+ $('#resP').textContent=late?'Rain, rush hour and far-off pins break the promise — we show it, and refund it. Try another pin or lighter bag.':(stamped?'Stamp earned — craving done, streak '+streak()+'. Come back tomorrow for a new one.':(crOK?'On time.':'On time! Today’s craving needs: '+CR.i.join(', ')+'. Add them to earn today’s stamp.'));
+ if(typeof gtag==='function'&&!S.used){S.used=true;gtag('event','usp_tool_use',{tool:'Beat the Ten'})}
+ setTimeout(function(){$('#result').scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'})},200);
+}
+/* share */
+function link(){var r=S.res;if(!r)return location.href;var ids=ITEMS.map(function(i){return r.bag[i.id]||0}).join('');return location.origin+location.pathname+'?b='+ids+'&p='+Math.round(r.pin.x)+','+Math.round(r.pin.y)+'&r='+r.tr+'&t='+r.t+'#beat'}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on')},2600)}
+$('#cp').addEventListener('click',function(){var l=link();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(l).then(function(){toast('Link copied — dare a friend to beat '+mss(S.res.t))},function(){toast(l)});else toast(l)});
+$('#dl').addEventListener('click',function(){var r=S.res;if(!r)return;(document.fonts&&document.fonts.load?Promise.all([document.fonts.load('800 78px "Bricolage Grotesque"'),document.fonts.load('700 30px "Space Mono"')]):Promise.resolve()).then(function(){draw(r)})});
+function draw(r){var c=document.createElement('canvas');c.width=1080;c.height=1920;var x=c.getContext('2d');
+ var g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#0FA958');g.addColorStop(1,'#07703B');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.fillStyle='#FBFBF4';x.beginPath();var px=110,pw=860,py=190,ph=1380;x.moveTo(px,py);x.lineTo(px+pw,py);for(var i=0;i<=pw/30;i++){x.lineTo(px+pw-i*30,py+ph+(i%2?0:26))}x.lineTo(px,py);x.fill();
+ x.fillStyle='#0B1A12';x.textAlign='center';x.font='800 78px "Bricolage Grotesque",Impact,sans-serif';x.fillText('HAPAHAPA · '+r.area.toUpperCase(),540,330);
+ x.font='700 30px "Space Mono",monospace';x.fillStyle='#555';x.fillText('hub '+r.hub+' · '+TR[r.tr].n+' roads',540,385);
+ x.textAlign='left';x.fillStyle='#222';x.font='700 32px "Space Mono",monospace';var y=470;
+ ITEMS.forEach(function(it){var q=r.bag[it.id];if(q&&y<780){x.fillText(q+'× '+it.n,170,y);x.textAlign='right';x.fillText(''+q*it.p,910,y);x.textAlign='left';y+=52}});
+ x.fillStyle='#999';x.fillRect(160,820,760,3);
+ x.textAlign='center';x.fillStyle=r.late?'#D4421E':'#0B1A12';x.font='800 330px "Bricolage Grotesque",Impact,sans-serif';x.fillText(mss(r.t),540,1130);
+ x.fillStyle='#0B1A12';x.font='700 44px "Space Mono",monospace';x.fillText(r.late?'LATE · KES 150 CREDIT':'DELIVERED UNDER TEN',540,1230);
+ x.font='700 38px "Space Mono",monospace';x.fillStyle='#555';x.fillText('Can you beat it?',540,1360);x.fillText('KES '+(r.sub+r.fee)+' · M-Pesa',540,1420);
+ x.fillStyle='#fff';x.font='700 38px "Space Mono",monospace';x.fillText('pranjal.ai/hapahapa · a concept',540,1740);
+ c.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='hapahapa-'+mss(r.t).replace(':','m')+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);toast('Receipt saved')},'image/png')}
+$('#wbtn').addEventListener('click',function(){var n=1000+Math.floor(Math.random()*900);$('#wbt').textContent='You’re #'+n+' in '+$('#wsel').value+' ✓';if(typeof gtag==='function')gtag('event','waitlist_demo',{area:$('#wsel').value})});
+/* load: preset bag, challenge */
+(function init(){var q=new URLSearchParams(location.search),b=q.get('b');
+ if(b&&b.length===ITEMS.length&&/^\d+$/.test(b)){ITEMS.forEach(function(it,i){var n=+b[i];if(n)S.bag[it.id]=Math.min(9,n)});
+  var p=(q.get('p')||'').split(',').map(Number);if(p.length===2&&isFinite(p[0])&&isFinite(p[1])&&p[0]>0&&p[1]>0)S.pin={x:clamp(p[0],16,584),y:clamp(p[1],50,404)};
+  var r=q.get('r');if(TR[r])S.tr=r;var t=+q.get('t');
+  if(t>0&&t<5999){var ch=$('#chal');ch.textContent='A friend made it in '+mss(t)+' from '+areaOf(S.pin.x,S.pin.y)+'. Same bag, same pin, same roads — hit “Send the rider”, then try a different pin to beat it.';ch.classList.add('on')}
+  var i=['clear','rush','rain'].indexOf(S.tr);th.style.transform='translateX('+(i*100)+'%)';$$('button',seg).forEach(function(x){x.setAttribute('aria-pressed',x.dataset.t===S.tr)})}
+ else{CR.i.forEach(function(id){S.bag[id]=1})}
+ pin.setAttribute('transform','translate('+S.pin.x+','+S.pin.y+')');render();onScroll();
+})();
+})();
+</script>
+</body>
+</html>
