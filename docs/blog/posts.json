@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "dental-clinic-website-what-patients-look-for",
+      "title": "Dental Clinic Website: What Patients Actually Look For",
+      "date": "2026-12-23",
+      "tags": [
+        "Guides",
+        "Dental",
+        "Websites"
+      ],
+      "category": "Guides · Websites",
+      "cat": "guides",
+      "minutes": 8,
+      "image": "img/dental-clinic-website-what-patients-look-for.webp",
+      "image_source": "https://pixabay.com/photos/4373290/",
+      "image_alt": "A dentist seen from below wearing a mask and a headlamp that glows against a grey ceiling",
+      "excerpt": "What patients check first on a dental site in India: prices, trust, booking and local search, with a live example."
+    },
+    {
       "slug": "the-next-billion-will-talk",
       "title": "The Next Billion Will Talk to AI, Not Type to It",
       "date": "2026-12-22",
