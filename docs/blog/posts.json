@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "cloned-in-a-weekend-what-you-defend",
+      "title": "Cloned in a Weekend: What a Startup Actually Defends Now",
+      "date": "2026-12-22",
+      "tags": [
+        "Startups",
+        "Strategy",
+        "AI"
+      ],
+      "category": "Startups · Strategy",
+      "minutes": 6,
+      "image": "img/cloned-in-a-weekend-what-you-defend.webp",
+      "image_source": "pixabay.com/photos/4226797",
+      "excerpt": "A weekend can clone your product now. Defend distribution, context, trust and learning speed instead.",
+      "cat": "startups",
+      "image_alt": "A stone castle on a misty hill under a full moon at night"
+    },
+    {
       "slug": "system-of-record-survives",
       "title": "Own the Record, Not the Screen: What Survives When Agents Use Your SaaS",
       "date": "2026-12-22",
