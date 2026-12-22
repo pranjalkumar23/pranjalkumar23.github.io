@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cairnly — Habit Tracker App, Made in Toronto</title>
+<meta name="description" content="Cairnly is the habit tracker that never resets: every day you show up, a stone lands on your cairn. Miss a day and a pebble fills the gap. Made in Toronto.">
+<link rel="canonical" href="https://www.pranjal.ai/cairnly/">
+<meta name="theme-color" content="#2336f0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cairnly">
+<meta property="og:title" content="Cairnly — the habit tracker that never resets">
+<meta property="og:description" content="Stack the days. Every day you show up a stone lands on your cairn; miss one and a pebble fills the gap. Try Stick Odds to see when your habit sticks.">
+<meta property="og:url" content="https://www.pranjal.ai/cairnly/">
+<meta property="og:image" content="https://www.pranjal.ai/cairnly/assets/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 3D cairn of stacked stones on a cobalt field with the words Stack the days">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cairnly — the habit tracker that never resets">
+<meta name="twitter:description" content="Stack the days. Try Stick Odds: when will your habit actually stick?">
+<meta name="twitter:image" content="https://www.pranjal.ai/cairnly/assets/share-card.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232336f0'/%3E%3Cellipse cx='20' cy='29' rx='13' ry='5.5' fill='%23fff'/%3E%3Cellipse cx='20' cy='20.5' rx='9.5' ry='4.6' fill='%23dfe4ff'/%3E%3Cellipse cx='20' cy='12.8' rx='6' ry='3.8' fill='%23d4f24a'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cairnly","applicationCategory":"HealthApplication","operatingSystem":"iOS, Android","url":"https://www.pranjal.ai/cairnly/","image":"https://www.pranjal.ai/cairnly/assets/share-card.jpg","description":"Habit and health tracking app where every day you show up adds a stone to your cairn and a missed day adds a pebble instead of resetting your streak. Concept build.","areaServed":"CA","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"publisher":{"@type":"Organization","name":"Cairnly Studio","address":{"@type":"PostalAddress","addressLocality":"Toronto","addressRegion":"ON","addressCountry":"CA","streetAddress":"Liberty Village"}}}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--cobalt:#2336f0;--cobalt-d:#1a28b8;--fog:#e8edf1;--ink:#10131a;--lime:#d4f24a;--paper:#fff;--f-d:'Familjen Grotesk',system-ui,sans-serif;--f-u:'Instrument Sans',system-ui,sans-serif;--f-m:'Geist Mono',ui-monospace,monospace;--out:cubic-bezier(.16,1,.3,1);--smooth:cubic-bezier(.65,0,.35,1);--pop:cubic-bezier(.34,1.56,.64,1);--hdr:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--f-u);background:var(--ink);color:var(--ink);overflow-x:hidden;line-height:1.5}
+img{max-width:100%;display:block}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* header */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:50;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,3vw,40px);color:var(--hdr);transition:color .3s}
+.hdr::before{content:"";position:absolute;inset:0;background:var(--hbg,#10131a);opacity:0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);pointer-events:none;transition:opacity .3s;z-index:-1}
+.hdr.solid::before{opacity:.97}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 24px/1 var(--f-d);letter-spacing:-.02em}
+.logo{width:34px;height:34px;overflow:visible}
+.logo ellipse{stroke:currentColor;stroke-width:1.6;fill:currentColor;fill-opacity:0;stroke-dasharray:100;stroke-dashoffset:100;animation:draw .9s var(--out) forwards,fillin .4s .85s forwards}
+.logo ellipse:nth-child(2){animation-delay:.12s,.97s}.logo ellipse:nth-child(1){animation-delay:.24s,1.09s}
+.logo .top{stroke:var(--lime);fill:var(--lime);transform-box:fill-box;transform-origin:50% 100%}
+.brand:hover .top{animation:wob .6s var(--out)}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fillin{to{fill-opacity:1}}
+@keyframes wob{0%{transform:rotate(0)}30%{transform:rotate(-14deg) translateY(-1px)}60%{transform:rotate(7deg)}100%{transform:rotate(0)}}
+.nav{display:flex;gap:6px;align-items:center}
+.nav a{text-decoration:none;font:500 15px var(--f-u);padding:8px 12px;border-radius:99px;position:relative}
+.nav a.cta{background:var(--lime);color:var(--ink);font-weight:600;padding:10px 18px;transition:transform .35s var(--pop)}
+.nav a.cta:hover{transform:translateY(-2px) scale(1.04)}
+.nav a:not(.cta)::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--out)}
+.nav a:not(.cta):hover::after{transform:scaleX(1)}
+.burger{display:none;width:44px;height:44px;min-width:44px;border-radius:50%;position:relative}
+.burger i{position:absolute;left:12px;right:12px;height:2px;background:currentColor;transition:transform .4s var(--out),top .4s var(--out),opacity .2s}
+.burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:27px}
+.burger[aria-expanded=true] i:nth-child(1){top:21px;transform:rotate(45deg)}.burger[aria-expanded=true] i:nth-child(2){top:21px;transform:rotate(-45deg)}
+/* stage */
+#stage{position:relative;height:540vh;background:var(--ink)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#fff;transition:color .35s}
+.pin[data-th=light]{color:var(--ink)}
+.fl{position:absolute;inset:0;clip-path:circle(0 at 50% 62%);will-change:clip-path}
+#f0{background:var(--cobalt)}#f1{background:var(--fog)}#f2{background:var(--ink)}#f3{background:var(--cobalt)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:pointer}
+.fallback{position:absolute;right:12%;bottom:12%;width:min(34vw,360px);display:none}
+.copy{position:absolute;left:clamp(20px,5vw,80px);top:clamp(84px,13vh,150px);width:min(600px,86vw);pointer-events:none}
+.chap{position:absolute;left:0;top:0;width:100%;visibility:hidden}
+.chap.on{visibility:visible;pointer-events:auto}
+.chap .l{display:block;overflow:hidden;padding:.06em 0 .1em}
+.chap .l>span{display:block;transform:translateY(110%);transition:transform .35s cubic-bezier(.7,0,.84,0)}
+.chap.on .l>span{transform:none;transition:transform .9s var(--out);transition-delay:calc(var(--i)*90ms)}
+.dn{font-style:normal}.eyebrow{font:500 12px var(--f-m);letter-spacing:.14em;text-transform:uppercase;opacity:.88;margin-bottom:14px}
+h1,h2,h3{font-family:var(--f-d);letter-spacing:-.035em;line-height:.92;font-weight:700}
+h1{font-size:clamp(52px,min(8vw,15vh),132px)}
+.chap h2{font-size:clamp(40px,min(6vw,11vh),92px)}
+.sub{font-size:clamp(16px,1.5vw,20px);max-width:30em;margin-top:18px;line-height:1.45}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:99px;font:600 16px var(--f-u);text-decoration:none;position:relative;overflow:hidden;isolation:isolate;transition:transform .4s var(--pop)}
+.btn:hover{transform:translateY(-3px) scale(1.03)}.btn:active{transform:scale(.97)}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.ghost{box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.ghost::before{content:"";position:absolute;inset:0;background:currentColor;transform:translateY(101%);transition:transform .45s var(--out);z-index:-1;border-radius:inherit}
+.btn.ghost:hover{color:var(--cobalt)}.btn.ghost:hover::before{transform:none;background:#fff}
+.stats{display:flex;gap:28px;margin-top:30px;font:500 13px var(--f-m);flex-wrap:wrap}
+.stats b{display:block;font:700 30px var(--f-d);letter-spacing:-.03em}
+.counter{position:absolute;right:clamp(40px,5vw,84px);bottom:clamp(16px,4vh,44px);display:flex;align-items:flex-end;gap:12px;pointer-events:none}
+.counter small{font:500 12px var(--f-m);letter-spacing:.14em;text-transform:uppercase;opacity:.7;padding-bottom:.9em}
+.odo{display:inline-flex;height:1em;overflow:hidden;font:700 var(--sz,clamp(64px,min(9vw,16vh),150px))/1 var(--f-d);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.odo .col{display:block;width:.56em;height:1em;overflow:hidden;position:relative}
+.odo .col.h{width:0}
+.odo .col>div{will-change:transform}
+.odo .col>div>span{display:block;height:1em;line-height:1}
+.rail{position:absolute;right:clamp(14px,2.4vw,34px);top:96px;bottom:48px;width:2px;background:currentColor;opacity:.9}
+.rail::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.25}
+.rail i{position:absolute;left:50%;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(212,242,74,.3)}
+.hint{pointer-events:auto!important;color:inherit;position:absolute;right:clamp(40px,5vw,84px);bottom:clamp(100px,calc(4vh + min(9vw,16vh) + 12px),210px);font:500 12px var(--f-m);letter-spacing:.1em;text-transform:uppercase;opacity:.85;display:flex;gap:8px;align-items:center}
+.scrollcue{position:absolute;left:50%;bottom:22px;font:500 12px var(--f-m);letter-spacing:.12em;text-transform:uppercase;opacity:.65;transform:translateX(-50%)}
+/* sections */
+section{position:relative}
+.sec{padding:clamp(72px,11vw,150px) clamp(20px,5vw,80px)}
+.fog{background:var(--fog)}.dark{background:var(--ink);color:#fff}.blue{background:var(--cobalt);color:#fff}
+.sh{max-width:1240px;margin:0 auto 48px}
+.sh h2{font-size:clamp(40px,6.4vw,100px)}
+.sh p{max-width:36em;margin-top:18px;font-size:clamp(16px,1.4vw,19px);opacity:.8}
+.lime-w{color:var(--cobalt);position:relative}
+.dark .lime-w,.blue .lime-w{color:var(--lime)}
+/* tool */
+.tool{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:start}
+.panel{background:#fff;border-radius:32px;padding:clamp(20px,2.4vw,36px);box-shadow:0 1px 0 #fff inset,0 24px 60px -30px rgba(16,19,26,.25)}
+.q{margin-bottom:28px}.q:last-child{margin-bottom:0}
+.q>label,.q>.ql{display:flex;justify-content:space-between;font:500 12px var(--f-m);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;color:#5a6270}
+.hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hcard{position:relative;border-radius:22px;background:var(--fog);padding:16px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;font:600 14px var(--f-u);overflow:hidden;isolation:isolate;transition:transform .45s var(--pop),box-shadow .35s;min-height:92px}
+.hcard::before{content:"";position:absolute;inset:0;background:var(--lime);transform:translateY(101%);transition:transform .5s var(--out);z-index:-1;border-radius:inherit}
+.hcard svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hcard:hover{transform:translateY(-3px)}
+.hcard[aria-checked=true]{transform:translateY(-6px) scale(1.04);box-shadow:0 14px 26px -12px rgba(16,19,26,.45)}
+.hcard[aria-checked=true]::before{transform:none}
+.slider{position:relative;height:64px;touch-action:pan-y}
+.slider .track{position:absolute;left:14px;right:14px;top:34px;height:8px;border-radius:8px;background:var(--fog)}
+.slider .fillb{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--cobalt);width:0}
+.slider .ticks{position:absolute;left:14px;right:14px;top:48px;display:flex;justify-content:space-between;font:400 12px var(--f-m);color:#5b6472}
+.slider input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:grab;z-index:3;touch-action:pan-y}
+.knob{position:absolute;top:20px;width:36px;height:36px;margin-left:-4px;border-radius:50%;background:var(--lime);box-shadow:0 8px 16px -6px rgba(16,19,26,.5),inset 0 -4px 0 rgba(16,19,26,.12);transition:left .22s var(--pop),transform .3s var(--pop);pointer-events:none;display:grid;place-items:center}
+.knob::after{content:"";width:14px;height:6px;border-radius:50%;background:rgba(16,19,26,.55)}
+.slider.drag .knob{transform:scale(1.18)}
+.bub{position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font:500 12px var(--f-m);padding:4px 9px;border-radius:9px;white-space:nowrap}
+.bub::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;background:var(--ink);transform:translateX(-50%) rotate(45deg)}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--fog);border-radius:99px;padding:5px}
+.seg .th{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);border-radius:99px;background:var(--ink);transition:transform .5s var(--pop)}
+.seg button{position:relative;z-index:1;padding:11px 4px;font:600 14px var(--f-u);display:flex;gap:7px;align-items:center;justify-content:center;transition:color .3s}
+.seg button[aria-checked=true]{color:#fff}
+.seg svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}
+.res{background:var(--cobalt);color:#fff;border-radius:32px;padding:clamp(22px,2.6vw,38px);position:sticky;top:84px;overflow:hidden}
+.res .k{font:500 12px var(--f-m);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.big{display:flex;align-items:flex-end;gap:12px;margin:6px 0 4px}
+.big .odo{--sz:clamp(96px,11vw,170px)}
+.big .when{font:600 18px var(--f-u);padding-bottom:1.1em;line-height:1.2}
+.odds{display:flex;align-items:baseline;gap:10px;font:700 34px var(--f-d);letter-spacing:-.03em}
+.odds small{font:500 13px var(--f-u);opacity:.8;letter-spacing:0}
+.curve{margin:18px 0 6px;width:100%;height:150px;display:block;overflow:visible}
+.curve path.c{fill:none;stroke:var(--lime);stroke-width:3;stroke-linecap:round}
+.curve .ax{stroke:rgba(255,255,255,.35);stroke-width:1;fill:none}
+.curve text{font:400 10px var(--f-m);fill:rgba(255,255,255,.7)}
+.mini{display:flex;gap:18px;align-items:flex-end;margin-top:6px}
+.mini svg{width:92px;height:120px;flex:none}
+.note{font:500 17px/1.35 var(--f-d);letter-spacing:-.01em}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.acts .btn{padding:12px 18px;font-size:15px}
+.btn.white{background:#fff;color:var(--cobalt)}
+.est{font-size:13px;opacity:.82;margin-top:14px;line-height:1.4}
+.sbar{display:none}
+.gtoast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--ink);color:#fff;border-radius:99px;padding:14px 22px;font:500 15px var(--f-u);opacity:0;pointer-events:none;transition:transform .5s var(--out),opacity .3s;z-index:90;max-width:90vw;text-align:center;box-shadow:0 0 0 1.5px var(--lime)}.gtoast.on{transform:translate(-50%,0);opacity:1}
+.my{max-width:1240px;margin:28px auto 0;background:var(--ink);color:#fff;border-radius:32px;padding:clamp(20px,2.4vw,32px);display:none;gap:24px;align-items:center;flex-wrap:wrap}
+.my.on{display:flex}
+.my svg{width:110px;height:150px;flex:none}
+.my h3{font-size:clamp(28px,3.4vw,44px)}
+.my p{opacity:.8;margin-top:8px;max-width:34em}
+.my .acts{margin-top:14px}
+/* phone */
+.phone-wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:clamp(30px,6vw,100px);align-items:center}
+.phone{width:min(100%,320px);margin:0 auto;aspect-ratio:9/18.4;background:#05070b;border-radius:48px;padding:11px;box-shadow:0 0 0 2px #2b303b,0 50px 100px -30px rgba(35,54,240,.65);position:relative}
+.phone .scr{width:100%;height:100%;border-radius:38px;background:var(--fog);color:var(--ink);overflow:hidden;position:relative;display:flex;flex-direction:column;padding:42px 16px 14px}
+.phone .nt{position:absolute;top:10px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:20px;background:#05070b;z-index:3}
+.ph-h{display:flex;justify-content:space-between;align-items:flex-start}
+.ph-h b{font:700 24px/1 var(--f-d);letter-spacing:-.03em;display:block}.ph-h span{font:500 11px var(--f-m);color:#6b7381}
+.ph-st{background:var(--cobalt);color:#fff;border-radius:22px;margin:12px 0;padding:12px 14px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;min-height:128px}
+.ph-st svg{width:90px;height:104px;flex:none;overflow:visible}
+.ph-st div b{font:700 40px/1 var(--f-d);letter-spacing:-.04em;display:block}.ph-st div span{font:500 11px var(--f-m);opacity:.8}
+.ph-row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:9px 10px;margin-bottom:7px;text-align:left;width:100%;transition:transform .4s var(--pop)}
+.ph-row:active{transform:scale(.97)}
+.ph-row .ic{width:30px;height:30px;border-radius:10px;background:var(--fog);display:grid;place-items:center;flex:none}
+.ph-row .ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ph-row .tx{flex:1;font:600 13px var(--f-u);line-height:1.2}.ph-row .tx small{display:block;font:400 11px var(--f-u);color:#6b7381}
+.ph-row .ck{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px #c5ccd6;display:grid;place-items:center;flex:none;transition:background .35s var(--out),box-shadow .35s,transform .45s var(--pop)}
+.ph-row .ck path{stroke:var(--ink);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .4s var(--out) .1s}
+.ph-row[aria-pressed=true] .ck{background:var(--lime);box-shadow:none;transform:scale(1.12)}
+.ph-row[aria-pressed=true] .ck path{stroke-dashoffset:0}
+.ph-skip{margin-top:auto;font:500 12px var(--f-u);color:#4b5362;text-align:center;padding:8px;text-decoration:underline;text-underline-offset:3px}
+.ph-toast{position:absolute;left:14px;right:14px;bottom:56px;background:var(--ink);color:#fff;border-radius:14px;padding:10px 12px;font:500 12px var(--f-u);transform:translateY(20px);opacity:0;transition:transform .5s var(--out),opacity .3s;pointer-events:none;z-index:4}
+.ph-toast.on{transform:none;opacity:1}
+.drop{animation:dropin .7s cubic-bezier(.34,1.3,.64,1) both}
+@keyframes dropin{0%{transform:translateY(-70px);opacity:0}15%{opacity:1}100%{transform:none}}
+.feats{display:grid;gap:26px}
+.feat{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start}
+.feat svg{width:56px;height:56px;stroke:var(--lime);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{font-size:clamp(26px,3vw,38px);margin-bottom:6px}.feat p{opacity:.78;max-width:30em}
+/* people */
+.strip{scroll-padding-left:clamp(20px,5vw,80px);display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 clamp(20px,5vw,80px) 20px;scrollbar-width:none;cursor:grab}
+.strip::-webkit-scrollbar{display:none}.strip.dg{cursor:grabbing;scroll-snap-type:none}
+.ph{flex:none;width:clamp(260px,32vw,440px);aspect-ratio:3/4;border-radius:28px;overflow:hidden;position:relative;scroll-snap-align:start;background:var(--ink)}
+.ph:nth-child(even){margin-top:36px}
+.ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.78) contrast(1.06);transition:filter .12s linear;user-select:none;-webkit-user-drag:none}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,54,240,.0) 40%,rgba(16,19,60,.82)),linear-gradient(rgba(35,54,240,.14),rgba(35,54,240,.14));mix-blend-mode:normal;pointer-events:none}
+.ph figcaption{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;color:#fff}
+.ph figcaption b{display:block;font:700 26px/1.05 var(--f-d);letter-spacing:-.03em}
+.ph figcaption span{font:500 12px var(--f-m);letter-spacing:.08em;text-transform:uppercase;opacity:.85;display:block;margin-top:6px}
+.ph figcaption em{display:block;font:500 14px/1.35 var(--f-u);font-style:normal;margin-top:8px;opacity:.9}
+/* plans */
+.tg{display:inline-grid;grid-template-columns:1fr 1fr;position:relative;background:rgba(255,255,255,.16);border-radius:99px;padding:5px;margin-bottom:34px}
+.tg .th{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:99px;background:#fff;transition:transform .5s var(--pop)}
+.tg button{position:relative;z-index:1;padding:10px 22px;font:600 15px var(--f-u);transition:color .3s}
+.tg button[aria-checked=true]{color:var(--cobalt)}
+.plans{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.plan{background:rgba(255,255,255,.1);border-radius:30px;padding:30px;display:flex;flex-direction:column;gap:14px;transition:transform .5s var(--pop),background .3s}
+.plan:hover{transform:translateY(-6px);background:rgba(255,255,255,.16)}
+.plan.hot{background:var(--lime);color:var(--ink)}
+.plan h3{font-size:34px}
+.plan .pr{font:700 56px/1 var(--f-d);letter-spacing:-.04em}.plan .pr small{font:500 14px var(--f-u);letter-spacing:0;opacity:.75}
+.plan ul{list-style:none;display:grid;gap:9px;margin:6px 0 10px;font-size:15px}
+.plan li{display:flex;gap:10px}.plan li::before{content:"";width:16px;height:16px;flex:none;margin-top:3px;border-radius:50%;background:currentColor;opacity:.9;clip-path:polygon(14% 52%,0 66%,36% 100%,100% 22%,86% 8%,36% 72%)}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan.hot .btn{background:var(--ink);color:#fff}
+/* faq */
+.faq{max-width:900px;margin:0 auto}
+.faq details{border-top:1.5px solid var(--ink)}.faq details:last-child{border-bottom:1.5px solid var(--ink)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font:700 clamp(22px,2.6vw,32px)/1.1 var(--f-d);letter-spacing:-.025em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{width:34px;height:34px;border-radius:50%;background:var(--ink);flex:none;position:relative;transition:transform .5s var(--pop),background .3s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:10px;right:10px;top:16px;height:2px;background:#fff}.faq summary i::after{transform:rotate(90deg);transition:transform .4s var(--out)}
+.faq details[open] summary i{background:var(--cobalt);transform:rotate(180deg)}.faq details[open] summary i::after{transform:rotate(0)}
+.faq .a{padding:0 60px 26px 0;max-width:40em;opacity:.85}
+/* footer */
+footer{background:var(--ink);color:#fff;padding:clamp(60px,8vw,110px) clamp(20px,5vw,80px) 28px;overflow:hidden}
+.clocks{display:flex;gap:40px;flex-wrap:wrap;font:500 13px var(--f-m);letter-spacing:.08em;text-transform:uppercase;margin-bottom:30px}
+.clocks b{display:block;font:700 40px var(--f-d);letter-spacing:-.03em;text-transform:none;margin-top:4px}
+.fcols{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;font-size:15px;margin:36px 0}
+.fcols a{display:block;text-decoration:none;opacity:.8;padding:3px 0}.fcols a:hover{opacity:1;color:var(--lime)}
+.giant{font:700 clamp(90px,25vw,420px)/.8 var(--f-d);letter-spacing:-.06em;color:var(--cobalt);margin:20px 0 10px;white-space:nowrap}
+.credit{font-size:13px;opacity:.75;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.credit a{color:var(--lime)}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s var(--out),transform .9s var(--out)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:900px){
+ .tool,.phone-wrap{grid-template-columns:1fr}
+ .res{position:static}
+ .plans{grid-template-columns:1fr}
+ .sbar{display:flex;position:sticky;top:64px;z-index:20;background:var(--cobalt);color:#fff;border-radius:20px;padding:10px 16px;margin:0 0 14px;align-items:center;justify-content:space-between;font:600 15px var(--f-u);box-shadow:0 14px 30px -14px rgba(16,19,26,.5)}
+ .sbar b{font:700 30px var(--f-d);letter-spacing:-.03em}
+ .nav{position:fixed;inset:0;background:var(--ink);color:#fff;flex-direction:column;justify-content:center;gap:10px;clip-path:circle(0 at calc(100% - 38px) 32px);transition:clip-path .6s var(--smooth);z-index:-1}
+ .nav.open{clip-path:circle(150vmax at calc(100% - 38px) 32px)}
+ .nav a{font:700 40px var(--f-d);letter-spacing:-.03em}
+ .nav a.cta{font-size:22px;margin-top:16px}
+ .burger{display:block}
+ .hdr.menu{color:#fff}
+ .copy{top:92px;transform:none}
+ .rail,.hint{display:none}
+ .stats{display:none}
+ .counter{--sz:60px;right:20px}
+ .hint{display:none}
+ .ph:nth-child(even){margin-top:0}
+}
+@media (max-width:900px){.pin .stats{display:none!important}}
+@media (max-width:480px){.hgrid{gap:8px}.hcard{font-size:13px}.ctas .btn{padding:13px 18px;font-size:15px}.sub{margin-top:12px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.logo ellipse{stroke-dashoffset:0;fill-opacity:1}.chap .l>span{transform:none}}
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr">
+ <a class="brand" href="#top" aria-label="Cairnly home">
+  <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><ellipse pathLength="100" cx="20" cy="30" rx="15" ry="6.2"/><ellipse pathLength="100" cx="20" cy="20.6" rx="10.8" ry="5.2"/><ellipse class="top" pathLength="100" cx="20" cy="12.2" rx="6.6" ry="4.2"/></svg>
+  Cairnly
+ </a>
+ <nav class="nav" id="nav" aria-label="Main">
+  <a href="#odds">Stick Odds</a><a href="#day">How it works</a><a href="#people">Stories</a><a href="#plans">Plans</a><a href="#faq">FAQ</a><a class="cta" href="#plans">Get Cairnly</a>
+ </nav>
+ <button class="burger" id="burger" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+</header>
+
+<main id="top">
+<div id="stage">
+ <div class="pin" id="pin" data-th="dark">
+  <div class="fl" id="f0"></div><div class="fl" id="f1"></div><div class="fl" id="f2"></div><div class="fl" id="f3"></div>
+  <canvas id="cv" role="img" aria-label="A 3D cairn of stones that grows as you scroll. Tap it to add a stone."></canvas>
+  <svg class="fallback" id="fb" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="30" rx="15" ry="6.2" fill="#e8edf1"/><ellipse cx="20" cy="20.6" rx="10.8" ry="5.2" fill="#c8cfdc"/><ellipse cx="20" cy="12.2" rx="6.6" ry="4.2" fill="#d4f24a"/></svg>
+  <div class="copy" id="copy">
+   <div class="chap on" id="c0">
+    <p class="eyebrow l"><span style="--i:0">Habit &amp; health tracker · Made in Toronto</span></p>
+    <h1><span class="l"><span style="--i:1">Stack</span></span><span class="l"><span style="--i:2">the days.</span></span></h1>
+    <p class="sub l"><span style="--i:3">Track habits in two minutes a day on iPhone and Android. Miss a day and a pebble fills the gap — your streak never resets.</span></p>
+    <div class="ctas l"><span style="--i:4"><a class="btn lime" href="#plans">Get Cairnly — free</a> <a class="btn ghost" href="#odds">Try Stick Odds ↓</a></span></div>
+    <div class="stats l"><span style="--i:5;display:flex;gap:28px"><span><b>66</b>median days to automatic*</span><span><b>2 min</b>minimum habit</span><span><b>0</b>streaks reset</span></span></div>
+   </div>
+   <div class="chap" id="c1"><p class="eyebrow l"><span style="--i:0"><i class="dn"></i> · you skipped Tuesday</span></p><h2><span class="l"><span style="--i:1">A wobble.</span></span><span class="l"><span style="--i:2">Fine.</span></span></h2><p class="sub l"><span style="--i:3">A pebble filled the gap. Other apps would have reset you to zero. Cairnly just says: carry on.</span></p></div>
+   <div class="chap" id="c2"><p class="eyebrow l"><span style="--i:0"><i class="dn"></i> · halfway</span></p><h2><span class="l"><span style="--i:1">Leaning,</span></span><span class="l"><span style="--i:2">still standing.</span></span></h2><p class="sub l"><span style="--i:3">Nobody claps halfway through. That's the point — it's becoming yours.</span></p></div>
+   <div class="chap" id="c3"><p class="eyebrow l"><span style="--i:0"><i class="dn"></i> · automatic-ish</span></p><h2><span class="l"><span style="--i:1">Quietly</span></span><span class="l"><span style="--i:2">heavier.</span></span></h2><p class="sub l"><span style="--i:3">You stopped negotiating with yourself a while back. Did you notice?</span></p></div>
+   <div class="chap" id="c4"><p class="eyebrow l"><span style="--i:0"><i class="dn"></i> · the median habit sticks</span></p><h2><span class="l"><span style="--i:1">It holds</span></span><span class="l"><span style="--i:2">itself.</span></span></h2><div class="ctas l"><span style="--i:3"><a class="btn lime" href="#odds">When will mine stick? ↓</a></span></div></div>
+  </div>
+  <div class="counter" aria-hidden="true"><small>Day</small><div class="odo" id="odoDay" aria-hidden="true"></div></div>
+  <button class="hint" id="hint" type="button">Tap the cairn to add a stone</button>
+  <div class="rail" aria-hidden="true"><i id="railDot"></i></div>
+ </div>
+</div>
+
+<section id="odds" class="sec fog" data-th="light">
+ <div class="sh rv"><p class="eyebrow">Stick Odds · free, no sign-up</p><h2>Will it <span class="lime-w">stick?</span><br>And on which day?</h2><p>Pick a habit, drag two stones, choose your hour. Cairnly tells you the day it turns automatic — and how many stones (and pebbles) you'll have stacked by then.</p></div>
+ <div class="tool">
+  <div class="panel rv">
+   <div class="q"><div class="ql"><span>1 · The habit</span></div>
+    <div class="hgrid" role="radiogroup" aria-label="Habit" id="hg"></div></div>
+   <div class="q"><div class="ql"><span>2 · Days a week</span></div>
+    <div class="slider" id="sD"><div class="track"><div class="fillb"></div></div><div class="knob"><span class="bub"></span></div><div class="ticks"></div><input type="range" min="1" max="7" step="1" value="5" aria-label="Days a week"></div></div>
+   <div class="q"><div class="ql"><span>3 · Minutes a day</span><span>tiny wins</span></div>
+    <div class="slider" id="sM"><div class="track"><div class="fillb"></div></div><div class="knob"><span class="bub"></span></div><div class="ticks"></div><input type="range" min="2" max="30" step="1" value="10" aria-label="Minutes a day"></div></div>
+   <div class="q"><div class="ql"><span>4 · When</span></div>
+    <div class="seg" id="seg" role="radiogroup" aria-label="Time of day"><div class="th"></div>
+     <button role="radio" aria-checked="true" data-v="0"><svg viewBox="0 0 24 24"><path d="M3 17h18M7 17a5 5 0 0110 0M12 5v3M5 9l2 2M19 9l-2 2"/></svg>Morning</button>
+     <button role="radio" aria-checked="false" data-v="1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>Midday</button>
+     <button role="radio" aria-checked="false" data-v="2"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>Evening</button></div></div>
+  </div>
+  <div>
+   <div class="sbar" id="sbar"><span>Sticks on <b id="sbDay">Day 54</b></span><span id="sbOdds">78%</span></div>
+   <div class="res rv" id="res" aria-live="polite">
+    <div class="k" id="rk">Your habit turns automatic on</div>
+    <div class="big"><div class="odo" id="odoRes" aria-hidden="true"></div><span class="sr" id="srRes"></span><div class="when"><span id="rdate">14 Feb</span><br><span style="opacity:.7;font-weight:500" id="rwk">in 8 weeks</span></div></div>
+    <div class="odds"><span id="rodds">78%</span><small>stick odds</small></div>
+    <svg class="curve" id="curve" viewBox="0 0 400 150" role="img" aria-label="Automaticity curve"><path class="ax" d="M30 10V130H395"/><path class="c" id="cpath" d=""/><circle id="cdot" r="7" fill="#d4f24a"/><text x="30" y="146">today</text><text id="cend" x="395" y="146" text-anchor="end">day 120</text><text x="36" y="22">automatic</text></svg>
+    <div class="mini"><svg id="miniSvg" viewBox="0 0 90 120" aria-hidden="true"></svg><div><p class="note" id="rnote"></p><p style="font:500 13px var(--f-m);margin-top:10px;opacity:.85" id="rcount"></p></div></div>
+    <div class="acts"><button class="btn lime" id="bStart">Start my cairn</button><button class="btn white" id="bSave">Save my cairn card</button><button class="btn ghost" id="bLink">Copy plan link</button></div>
+    <p class="est">An estimate from a simple model built on the ~66-day median in habit-formation research (Lally et al., 2010; people vary from 18 to 254 days). Not medical advice.</p>
+   </div>
+  </div>
+ </div>
+ <div class="my" id="my"><svg id="mySvg" viewBox="0 0 90 120" aria-hidden="true"></svg><div style="flex:1;min-width:240px"><p class="eyebrow">Your cairn · saved on this device</p><h3 id="myT">Day 1</h3><p id="myP"></p><div class="acts"><button class="btn lime" id="myPlace">Place today's stone</button><button class="btn ghost" id="mySkip" style="color:#fff">I'm skipping today</button></div></div></div>
+</section>
+
+<section id="day" class="sec dark" data-th="dark">
+ <div class="phone-wrap">
+  <div class="rv">
+   <div class="phone" aria-label="Cairnly app preview"><div class="nt"></div>
+    <div class="scr">
+     <div class="ph-h"><div><span id="phDate">Tue 22 Dec</span><b>Morning, Sam</b></div><span>◦◦◦</span></div>
+     <div class="ph-st"><div><b id="phN">38</b><span id="phL">stones · 2 pebbles</span></div><svg id="phSvg" viewBox="0 0 90 104"></svg></div>
+     <div id="phRows"></div>
+     <button class="ph-skip" id="phSkip">Skip today — place a pebble</button>
+     <div class="ph-toast" id="phToast"></div>
+    </div>
+   </div>
+  </div>
+  <div class="rv">
+   <p class="eyebrow">A day in Cairnly</p>
+   <h2 style="font-size:clamp(40px,5.6vw,84px);margin-bottom:34px">Tap a habit.<br><span class="lime-w">Hear the stone drop.</span></h2>
+   <div class="feats">
+    <div class="feat"><svg viewBox="0 0 56 56"><ellipse cx="28" cy="40" rx="20" ry="8"/><ellipse cx="28" cy="26" rx="14" ry="6.5"/><ellipse cx="28" cy="14" rx="8" ry="5"/></svg><div><h3>It never resets.</h3><p>Miss a day and a pebble fills the gap. Your history is a cairn, not a countdown you can fail.</p></div></div>
+    <div class="feat"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="20"/><path d="M28 16v12l8 5"/></svg><div><h3>Two-minute floor.</h3><p>Every habit has a tiny version. Bad day? Do the tiny one. It still counts as a stone.</p></div></div>
+    <div class="feat"><svg viewBox="0 0 56 56"><path d="M14 40c0-14 6-24 14-24s14 10 14 24"/><path d="M10 40h36M24 46h8"/></svg><div><h3>One quiet nudge.</h3><p>A single reminder at the hour you chose in Stick Odds. No guilt streaks, no confetti cannons.</p></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="people" class="sec fog" data-th="light" style="padding-left:0;padding-right:0">
+ <div class="sh rv" style="padding:0 clamp(20px,5vw,80px)"><p class="eyebrow">Tiny habits, real days</p><h2>Cairns people<br><span class="lime-w">are building.</span></h2></div>
+ <div class="strip" id="strip">
+  <figure class="ph"><img style="object-position:8% 50%" src="assets/walk.jpg" width="1280" height="853" loading="lazy" alt="A woman in a yellow coat walking a tree-lined park path in morning light"><figcaption><b>Maya</b><span>4:50 pm walk · Day 38</span><em>"I stopped saying I'd walk when it's nice out."</em></figcaption></figure>
+  <figure class="ph"><img src="assets/journal.jpg" width="1280" height="853" loading="lazy" alt="An open notebook with a pen, laptop and coffee on a desk"><figcaption><b>Dev</b><span>3 lines of journal · Day 71</span><em>"Three lines. Some nights it's 'tired'. Still a stone."</em></figcaption></figure>
+  <figure class="ph"><img src="assets/water.jpg" width="1280" height="853" loading="lazy" alt="Hands pouring coffee into a glass beside a window"><figcaption><b>Priya</b><span>Water before coffee · Day 22</span><em>"Pebble days taught me the cairn doesn't fall."</em></figcaption></figure>
+  <figure class="ph"><img src="assets/read.jpg" width="1280" height="959" loading="lazy" alt="A person reading in a leather armchair beside a wooden bookshelf"><figcaption><b>Jonas</b><span>10 pages · Day 54</span><em>"Ten pages after dinner became forty by itself."</em></figcaption></figure>
+  <figure class="ph"><img src="assets/lake.jpg" width="1280" height="853" loading="lazy" alt="A person standing on rocks at the Toronto lakeshore at sunset facing the skyline"><figcaption><b>Ife</b><span>Lakeshore sunset · Day 12</span><em>"Same rock, same hour. The lake did the rest."</em></figcaption></figure>
+ </div>
+</section>
+
+<section id="plans" class="sec blue" data-th="dark">
+ <div class="sh rv"><p class="eyebrow">Plans · CA$</p><h2>Free until<br><span class="lime-w">it's heavy.</span></h2><p>Start free. The cairn, pebbles and Stick Odds are always free — Plus adds history, widgets and the daily nudge studio.</p></div>
+ <div style="max-width:1240px;margin:0 auto"><div class="tg" id="tg" role="radiogroup" aria-label="Billing"><div class="th"></div><button role="radio" aria-checked="true" data-v="0">Monthly</button><button role="radio" aria-checked="false" data-v="1">Yearly · save 40%</button></div></div>
+ <div class="plans">
+  <div class="plan rv"><h3>Free</h3><div class="pr">CA$0</div><ul><li>Up to 3 habits</li><li>Cairn &amp; pebbles</li><li>Stick Odds</li></ul><button class="btn ghost" data-toast>Start free</button></div>
+  <div class="plan hot rv"><h3>Plus</h3><div class="pr"><span class="pv" data-m="6.99" data-y="49">CA$6.99</span><small class="pu"> /month</small></div><ul><li>Unlimited habits</li><li>Full cairn history &amp; widgets</li><li>Hour-perfect nudges</li><li>Export your data anytime</li></ul><button class="btn" data-toast>Try Plus free for 30 days</button></div>
+  <div class="plan rv"><h3>Family</h3><div class="pr"><span class="pv" data-m="11.99" data-y="79">CA$11.99</span><small class="pu"> /month</small></div><ul><li>Up to 6 shared cairns</li><li>Gentle group challenges</li><li>Everything in Plus</li></ul><button class="btn ghost" data-toast>Start a family cairn</button></div>
+ </div>
+</section>
+
+<section id="faq" class="sec fog" data-th="light">
+ <div class="sh rv"><p class="eyebrow">Before you start</p><h2>Questions<br><span class="lime-w">worth asking.</span></h2></div>
+ <div class="faq rv">
+  <details><summary>What happens when I miss a day?<i></i></summary><div class="a">A pebble fills the gap. Your cairn keeps its height; the pebble is just an honest mark that the day happened without a stone.</div></details>
+  <details><summary>Is the 66 days thing real?<i></i></summary><div class="a">It's the median from a 2009 University College London study of how long a new daily behaviour took to feel automatic. Individuals ranged from 18 to 254 days — which is why Stick Odds asks about you.</div></details>
+  <details><summary>Where does my data live?<i></i></summary><div class="a">On your phone, by default. Your cairn here on this page lives only in your browser's local storage — nothing is sent anywhere.</div></details>
+  <details><summary>Does it work with Apple Health &amp; Google Fit?<i></i></summary><div class="a">Yes — steps, sleep and water can place stones for you. You can always override with a tap.</div></details>
+  <details><summary>Is Cairnly a real app?<i></i></summary><div class="a">This page is a concept build by Pranjal AI Studio — Cairnly, its prices and its figures are fictional.</div></details>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="clocks"><div>Toronto<b id="clT">--:--</b></div><div>Auckland<b id="clA">--:--</b></div><div>Your cairn<b>keeps standing</b></div></div>
+ <div class="fcols"><div><a href="#odds">Stick Odds</a><a href="#day">A day in Cairnly</a><a href="#plans">Plans</a></div><div><a href="#people">People</a><a href="#faq">FAQ</a><a href="#top">Back to top ↑</a></div><div style="opacity:.8;max-width:22em">Cairnly Studio · Liberty Village, Toronto, Canada.<br>*Median from habit-formation research; all numbers on this page are illustrative.</div></div>
+ <div class="giant" aria-hidden="true">Cairnly</div>
+ <div class="credit"><span>A concept build by <a href="https://www.pranjal.ai/" rel="noopener">Pranjal AI Studio</a></span><span>© Cairnly (fictional)</span></div>
+</footer>
+<div class="gtoast" id="gtoast" role="status"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,sm=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const isM=()=>innerWidth<900;
+/* ---------- odometer ---------- */
+function Odo(el,n,minD){minD=minD||n;el.innerHTML='';const cols=[];for(let i=0;i<n;i++){const c=document.createElement('span');c.className='col';const d=document.createElement('div');for(let k=0;k<11;k++){const s=document.createElement('span');s.textContent=k%10;d.appendChild(s)}c.appendChild(d);el.appendChild(c);cols.push({c,d})}
+ return v=>{v=Math.max(0,v);cols.forEach((o,i)=>{const p=n-1-i,u=Math.pow(10,p);let pos;if(p===0)pos=Math.floor(v%10)+sm(((v%10)%1-.65)/.35);else{const base=Math.floor(v/u)%10,x=(v%u)/u;pos=base+sm((x-.9)/.1)}
+  o.d.style.transform=`translateY(${-pos}em)`;o.c.classList.toggle('h',p>=minD&&v<u-.5)})}}
+const setDay=Odo($('#odoDay'),2),setRes=Odo($('#odoRes'),3,2);
+/* ---------- header / menu ---------- */
+const burger=$('#burger'),nav=$('#nav'),hdr=$('#hdr');
+burger.onclick=()=>{const o=!nav.classList.contains('open');nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);hdr.classList.toggle('menu',o)};
+$$('#nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded',false);hdr.classList.remove('menu')}));
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>io.observe(e));
+/* ---------- clocks ---------- */
+function clocks(){const f=z=>new Date().toLocaleTimeString('en-CA',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:z});$('#clT').textContent=f('America/Toronto');$('#clA').textContent=f('Pacific/Auckland')}clocks();setInterval(clocks,20000);
+/* ---------- stage ---------- */
+const stage=$('#stage'),pin=$('#pin'),fl=[$('#f0'),$('#f1'),$('#f2'),$('#f3')];
+const chaps=$$('.chap'),railDot=$('#railDot');
+let sRaw=0,sS=0,bonus=0,bonusT=0,visible=true,tStart=performance.now(),bootDone=false;
+const stageP=()=>{const r=stage.getBoundingClientRect();return clamp(-r.top/(stage.offsetHeight-innerHeight),0,1)};
+const WIN=[[.10,.14],[.32,.36],[.62,.66]];
+function setFloods(s,tn){ // f0 time-based boot flood
+ const r0=RM?160:sm(tn)*160;fl[0].style.clipPath=`circle(${r0}vmax at 50% 78%)`;
+ WIN.forEach((w,i)=>{const t=sm((s-w[0])/(w[1]-w[0]));fl[i+1].style.clipPath=`circle(${t*160}vmax at 50% 62%)`})}
+let curD=9;function chapter(s){const a=$('.chap.on .dn');if(a)a.textContent='Day '+Math.floor(curD);const k=s<.08?0:s<.14?-1:s<.32?1:s<.36?-1:s<.60?2:s<.64?-1:s<.86?3:s<.88?-1:4;chaps.forEach((c,i)=>c.classList.toggle('on',i===k));
+ const th=(s>=.12&&s<.34)?'light':'dark';if(pin.dataset.th!==th)pin.dataset.th=th}
+/* header colour by section under it */
+function hdrTheme(){if(nav.classList.contains('open'))return;const y=40;let th='dark';const r=stage.getBoundingClientRect();if(r.top<=y&&r.bottom>y)th=pin.dataset.th;else{for(const s of $$('section[data-th]')){const b=s.getBoundingClientRect();if(b.top<=y&&b.bottom>y){th=s.dataset.th;break}}}
+ document.documentElement.style.setProperty('--hdr',th==='light'?'#10131a':'#fff');document.documentElement.style.setProperty('--hbg',th==='light'?'#e8edf1':'#10131a');hdr.classList.toggle('solid',!(r.top<=y&&r.bottom>y))}
+/* ---------- three.js cairn ---------- */
+let api=null;
+async function initThree(){
+ const cv=$('#cv');let THREE,mergeVertices;
+ try{THREE=await import('three');({mergeVertices}=await import('three/addons/utils/BufferGeometryUtils.js'))}catch(e){return null}
+ let renderer;try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){return null}
+ const mob=isM();renderer.setPixelRatio(Math.min(devicePixelRatio||1,mob?1.25:2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
+ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();$('#fb').style.display='block';cv.style.display='none'});const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,300);
+ scene.add(new THREE.HemisphereLight(0xa9bcff,0x4a3a30,1.05));
+ const key=new THREE.DirectionalLight(0xfff0dc,2.6);key.castShadow=true;key.shadow.mapSize.set(mob?1024:2048,mob?1024:2048);const sc=key.shadow.camera;sc.left=-14;sc.right=14;sc.top=14;sc.bottom=-14;sc.near=1;sc.far=120;key.shadow.bias=-.0006;key.shadow.radius=4;scene.add(key,key.target);
+ const fill=new THREE.DirectionalLight(0x7f94ff,.7);fill.position.set(-14,6,-8);scene.add(fill);const rim=new THREE.DirectionalLight(0xffe2b8,1.3);rim.position.set(10,8,-14);scene.add(rim);
+ const glow=new THREE.PointLight(0xd4f24a,0,9,1.6);scene.add(glow);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.ShadowMaterial({opacity:.38}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+ // noise
+ const hash=(x,y,z)=>{const h=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return h-Math.floor(h)};
+ const vn=(x,y,z)=>{const ix=Math.floor(x),iy=Math.floor(y),iz=Math.floor(z),fx=x-ix,fy=y-iy,fz=z-iz,u=sm(fx),v=sm(fy),w=sm(fz);
+  const c=(a,b,d)=>hash(ix+a,iy+b,iz+d);return lerp(lerp(lerp(c(0,0,0),c(1,0,0),u),lerp(c(0,1,0),c(1,1,0),u),v),lerp(lerp(c(0,0,1),c(1,0,1),u),lerp(c(0,1,1),c(1,1,1),u),v),w)};
+ let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
+ const PAL=[0x8a9096,0xa9a295,0xc4b8a2,0x74777d,0xa98a77,0x939ca6].map(h=>new THREE.Color(h));
+ const lich=new THREE.Color(0xb7c48a);
+ const detail=mob?3:4,VARS=7,geos=[],ys=[];
+ for(let v=0;v<VARS;v++){
+  let g=new THREE.IcosahedronGeometry(1,detail);g.deleteAttribute('normal');g.deleteAttribute('uv');g=mergeVertices(g,1e-4);
+  const pos=g.attributes.position,col=new Float32Array(pos.count*3),so=v*17.3+3.1,y0=.3+rnd()*.14,sx=.9+rnd()*.3,sz=.9+rnd()*.3;ys.push(y0);
+  const planes=[];for(let k=0;k<4;k++){const n=new THREE.Vector3(rnd()-.5,(rnd()-.5)*.5,rnd()-.5).normalize();planes.push([n,.62+rnd()*.2])}
+  const base=PAL[v%PAL.length],p=new THREE.Vector3(),q=new THREE.Vector3(),c=new THREE.Color();
+  for(let i=0;i<pos.count;i++){p.fromBufferAttribute(pos,i);q.copy(p);
+   const nz=vn(p.x*1.6+so,p.y*1.6,p.z*1.6)*.34+vn(p.x*3.7+so,p.y*3.7,p.z*3.7)*.12+vn(p.x*9+so,p.y*9,p.z*9)*.035;
+   p.multiplyScalar(.82+nz);p.x*=sx;p.z*=sz;
+   for(const[n,d]of planes){const dd=p.dot(n)-d;if(dd>0)p.addScaledVector(n,-dd*.92)}
+   p.y*=y0;pos.setXYZ(i,p.x,p.y,p.z);
+   const sp=vn(q.x*14+so,q.y*14,q.z*14),st=Math.sin(q.y*9+nz*14+so)*.05,li=vn(q.x*5+so*2,q.y*5,q.z*5);
+   c.copy(base).multiplyScalar(.78+sp*.38+st);if(li>.74)c.lerp(lich,(li-.74)*2.2);col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
+  g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeVertexNormals();geos.push(g)}
+ const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.93,metalness:0,flatShading:false});
+ const gapMat=new THREE.MeshStandardMaterial({vertexColors:true,color:0xe6f0a8,roughness:.9});
+ const MAXN=96,GAPS=new Set([16,33,51]),S=[];let top=0;seed=11;
+ for(let i=0;i<MAXN;i++){const gap=GAPS.has(i),v=(i*3+(gap?1:0))%VARS,r=(i===0?1.7:1.5)*Math.pow(.987,i)*(gap?.5:1)*(.92+.16*rnd()),ht=ys[v]*r*.95;
+  const m=new THREE.Mesh(geos[v],gap?gapMat:mat);m.castShadow=true;m.receiveShadow=true;m.scale.setScalar(r);
+  const x=(rnd()-.5)*.3*r,z=(rnd()-.5)*.3*r,y=top+ht;top+=ht*1.78;
+  m.rotation.set((rnd()-.5)*.1,rnd()*6.28,(rnd()-.5)*.1);m.visible=false;scene.add(m);S.push({m,x,y,z,top,r,gap})}
+ const spring=u=>{ // landing bounce after contact, closed form
+  if(u<0)return 0;return Math.exp(-7*u)*Math.cos(18*u)};
+ function topAt(d){const i=clamp(Math.floor(d),0,MAXN-1),f=sm((d-i)*1.6-.45),a=i===0?0:S[i-1].top,b=S[Math.min(i,MAXN-1)].top;return lerp(a,b,f)}
+ function size(){const w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  const m=w<900;cam.setViewOffset(w,h,m?0:-w*.2,m?-h*.3:0,w,h);cam.userData.m=m}
+ size();addEventListener('resize',size);
+ let yawT=0,yaw=0;addEventListener('pointermove',e=>{yawT=(e.clientX/innerWidth-.5)*.5},{passive:true});
+ function render(D,s,t){
+  const d=clamp(D,0,MAXN-.01);if(cam.userData.m){cam.setViewOffset(cv.clientWidth,cv.clientHeight,0,-cv.clientHeight*lerp(.3,.46,sm(s*6)),cv.clientWidth,cv.clientHeight)}
+  for(let i=0;i<MAXN;i++){const o=S[i],u=d-i;if(u<=0){o.m.visible=false;continue}o.m.visible=true;
+   let yy=o.y,sc=1;const fallT=.5;
+   if(u<fallT){const k=u/fallT;yy=o.y+14*(1-k*k)}else{yy=o.y+.12*o.r*spring((u-fallT)*1.4)*Math.min(1,o.r)}
+   o.m.position.set(o.x,yy,o.z);
+   const wob=(i===Math.floor(d)&&u>.5)?Math.sin(u*14)*Math.exp(-4*(u-.5))*.05:0;o.m.rotation.z=wob;}
+  const tp=topAt(d),viewH=clamp(tp*.9+8,13,16),dist=viewH*(cam.userData.m?2.3:1.85),ty=tp-viewH*.38;
+  yaw=lerp(yaw,yawT,.06);const ang=.45+s*1.9+yaw;
+  cam.position.set(Math.sin(ang)*dist,ty+viewH*.2,Math.cos(ang)*dist);cam.lookAt(0,ty,0);
+  key.position.set(Math.sin(ang-.9)*30+6,tp+26,Math.cos(ang-.9)*30);key.target.position.set(0,tp-8,0);key.target.updateMatrixWorld();
+  const fi=clamp(Math.floor(d)-1,0,MAXN-1);const ts=S[fi];glow.position.set(ts.x,ts.y+2.2,ts.z+1.2);glow.intensity=sm((s-.86)/.1)*26;
+  renderer.render(scene,cam)}
+ return{render,size,renderer,S}}
+/* ---------- main loop ---------- */
+const hint=$('#hint');let hintGone=false;
+function frame(now){
+ requestAnimationFrame(frame);
+ if(!visible)return;
+ const t=(now-tStart)/1000;sRaw=stageP();sS=RM?sRaw:lerp(sS,sRaw,.14);if(Math.abs(sS-sRaw)<.0004)sS=sRaw;
+ const intro=RM?9:clamp((t-1.0)*3.2,0,9),tn=RM?1:clamp((t-1.1)/.5,0,1);
+ if(bonusT>0){bonus+=(bonusT-bonus)*.08;if(Math.abs(bonusT-bonus)<.01)bonus=bonusT}
+ const D=Math.min(90,intro+57*sS+bonus);
+ curD=D;setFloods(sS,tn);chapter(sS);setDay(Math.min(99,Math.max(1,D)));
+ railDot.style.top=(sS*100)+'%';
+ if(api)api.render(D,sS,t);
+ hdrTheme();
+ if(!hintGone&&sS>.02){hintGone=true;hint.style.opacity=0}
+}
+function loadStatic(){}
+(async()=>{
+ const reduce=RM;
+ api=await initThree();
+ if(!api){$('#fb').style.display='block';$('#cv').style.display='none';$('#hint').style.display='none'}
+ if(api&&RM){tStart-=9000}
+ requestAnimationFrame(frame);
+ if(api){const add=()=>{if(sS>.98)return;bonusT=Math.min(24,bonusT+1)};$('#cv').addEventListener('click',add);$('#hint').addEventListener('click',add)}
+})();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)myRender(false)});
+new IntersectionObserver(es=>{visible=es[0].isIntersecting},{rootMargin:'200px'}).observe(stage);
+addEventListener('scroll',hdrTheme,{passive:true});hdrTheme();
+/* ---------- Stick Odds ---------- */
+const HAB=[
+ {k:'walk',n:'Walk',d:.45,svg:'<circle cx="14" cy="5" r="2"/><path d="M13 9l-3 5 3 3v5M10 14l-4 1M13 9l4 3 3-1M13 17l4 4"/>',p:'a 20-minute walk'},
+ {k:'read',n:'Read',d:.5,svg:'<path d="M4 5h7a2 2 0 012 2v13a2 2 0 00-2-2H4zM20 5h-7v13a2 2 0 012-2h5z"/>',p:'10 pages'},
+ {k:'water',n:'Water',d:.25,svg:'<path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.500 6-11 6-11z"/>',p:'a glass of water'},
+ {k:'stretch',n:'Stretch',d:.5,svg:'<circle cx="12" cy="5" r="2"/><path d="M5 9l7 2 7-2M12 11v5M9 21l3-5 3 5"/>',p:'a stretch'},
+ {k:'journal',n:'Journal',d:.6,svg:'<path d="M5 20l1-4L17 5l3 3L9 19zM15 7l3 3"/>',p:'three lines'},
+ {k:'sleep',n:'Lights out',d:.8,svg:'<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.500z"/><path d="M15 4h4l-4 4h4"/>',p:'lights out on time'}];
+const st={h:0,d:5,m:10,w:0};
+const hg=$('#hg');HAB.forEach((h,i)=>{const b=document.createElement('button');b.className='hcard';b.setAttribute('role','radio');b.setAttribute('aria-checked',i===0);b.innerHTML=`<svg viewBox="0 0 24 24">${h.svg}</svg>${h.n}`;b.onclick=()=>{st.h=i;$$('.hcard').forEach((c,j)=>c.setAttribute('aria-checked',j===i));upd(true)};hg.appendChild(b)});
+function Slider(el,key,fmt,ticks){const inp=$('input',el),knob=$('.knob',el),bub=$('.bub',el),fb=$('.fillb',el),tk=$('.ticks',el);ticks.forEach(t=>{const s=document.createElement('span');s.textContent=t;tk.appendChild(s)});
+ const pos=()=>{const mn=+inp.min,mx=+inp.max,f=(inp.value-mn)/(mx-mn),tw=el.clientWidth-28;knob.style.left=(14+f*tw-14)+'px';fb.style.width=(f*100)+'%';bub.textContent=fmt(+inp.value)};
+ inp.addEventListener('input',()=>{st[key]=+inp.value;pos();upd(false)});
+ inp.addEventListener('pointerdown',()=>el.classList.add('drag'));addEventListener('pointerup',()=>el.classList.remove('drag'));
+ addEventListener('resize',pos);el._pos=pos;el._set=v=>{inp.value=v;st[key]=+v;pos()};setTimeout(pos,50);return el}
+const sD=Slider($('#sD'),'d',v=>v+(v===1?' day':' days'),[1,2,3,4,5,6,7]),sM=Slider($('#sM'),'m',v=>v+' min',[2,10,20,30]);
+const seg=$('#seg');function segPos(){const i=st.w;$('.th',seg).style.transform=`translateX(${i*100}%)`;$$('button',seg).forEach((b,j)=>b.setAttribute('aria-checked',j===i))}
+$$('button',seg).forEach(b=>b.onclick=()=>{st.w=+b.dataset.v;segPos();upd(true)});
+function model(){const h=HAB[st.h],tf=[1.1,1,.9][st.w];const k=.0455*(.55+.45*st.d/7)*(1.18-.6*h.d)*(1-(st.m-2)/28*.45)*tf;const day=clamp(Math.round(3/k),18,254);const odds=Math.round(100/(1+Math.exp((day-115)/38)));return{k,day,odds}}
+let vShow=54,vTarget=54,oShow=78,kShow=.045,kTarget=.045;
+const fmtDate=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA',{day:'numeric',month:'short'})};
+function notes(m){const h=HAB[st.h];if(m.day<=45)return`Easy mover. ${h.p[0].toUpperCase()+h.p.slice(1)} at this pace barely needs willpower by week ${Math.round(m.day/7)}.`;if(m.day<=85)return`Right on the median. Show up most days — the pebbles will cover the rest.`;if(m.day<=140)return`Slow burn. Drop to ${Math.max(2,Math.round(st.m/2))} minutes and watch the odds jump.`;return`Heavy lift. Try fewer minutes, more mornings — make it small first.`}
+let firedTool=false;
+function upd(chip){const m=model();vTarget=m.day;kTarget=m.k;
+ $('#rdate').textContent=fmtDate(m.day);$('#rwk').textContent='in '+Math.round(m.day/7)+' weeks';$('#rodds').textContent=m.odds+'%';$('#sbDay').textContent='Day '+m.day;$('#srRes').textContent='Day '+m.day+', '+m.odds+' percent stick odds';$('#sbOdds').textContent=m.odds+'% odds';
+ const stones=Math.round(m.day*st.d/7),peb=m.day-stones;$('#rnote').textContent=notes(m);$('#rcount').textContent=`${stones} stones + ${peb} pebbles by day ${m.day}`;
+ drawStack($('#miniSvg'),Array.from({length:Math.min(14,stones)},(_,i)=>({g:false})).concat(Array.from({length:Math.min(3,peb)},()=>({g:true}))).slice(0,14),false);
+ if(!firedTool){firedTool=true;if(typeof gtag==='function')gtag('event','usp_tool_use',{tool:'Stick Odds'})}}
+function curveTick(){vShow+=(vTarget-vShow)*.14;if(Math.abs(vTarget-vShow)<.05)vShow=vTarget;kShow+=(kTarget-kShow)*.14;
+ setRes(Math.round(vShow*10)/10);const mx=Math.max(vShow*1.6,60),X=t=>30+t/mx*365,Y=t=>130-120*(1-Math.exp(-kShow*t));let p='';for(let i=0;i<=40;i++){const t=mx*i/40;p+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(t).toFixed(1)}
+ $('#cpath').setAttribute('d',p);const dt=Math.min(vShow,mx);$('#cdot').setAttribute('cx',X(dt));$('#cdot').setAttribute('cy',Y(dt));$('#cend').textContent='day '+Math.round(mx);requestAnimationFrame(curveTick)}
+/* ---------- stone stack svg ---------- */
+function drawStack(svg,list,anim){const W=+svg.viewBox.baseVal.width,H=+svg.viewBox.baseVal.height;svg.innerHTML='';const n=list.length;const tones=['#e8edf1','#c9d1de','#dfe4ee','#b9c3d6'];let y=H-6;
+ list.forEach((s,i)=>{const w=s.g?10:26-i*.8+((i*7)%5),h=s.g?3.4:7.2,cx=W/2+((i*37)%7-3)*1.1,e=document.createElementNS('http://www.w3.org/2000/svg','ellipse');e.setAttribute('cx',cx);e.setAttribute('cy',y-h);e.setAttribute('rx',Math.max(5,w));e.setAttribute('ry',h);e.setAttribute('fill',s.g?'#d4f24a':tones[i%4]);e.setAttribute('stroke','rgba(16,19,26,.25)');e.setAttribute('stroke-width','.6');if(anim&&i===n-1){e.classList.add('drop')}svg.appendChild(e);y-=h*1.55})}
+/* ---------- share card + link ---------- */
+async function saveCard(){try{await document.fonts.ready}catch(e){}const m=model(),h=HAB[st.h],c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d');
+ g.fillStyle='#2336f0';g.fillRect(0,0,1080,1920);const gr=g.createRadialGradient(540,1500,50,540,1500,900);gr.addColorStop(0,'rgba(255,255,255,.18)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,1080,1920);
+ g.fillStyle='#fff';g.font='700 56px "Familjen Grotesk",system-ui,sans-serif';g.fillText('Cairnly',70,130);
+ g.font='500 34px "Geist Mono",monospace';g.globalAlpha=.8;g.fillText('MY CAIRN · '+h.n.toUpperCase()+' · '+st.d+'×/WEEK · '+st.m+' MIN',70,230);g.globalAlpha=1;
+ g.font='700 440px "Familjen Grotesk",system-ui,sans-serif';g.fillStyle='#d4f24a';g.fillText(String(m.day),60,780);
+ g.fillStyle='#fff';g.font='700 78px "Familjen Grotesk",system-ui,sans-serif';g.fillText("It's automatic by "+fmtDate(m.day)+".",70,900);g.font='500 44px "Instrument Sans",sans-serif';g.globalAlpha=.85;g.fillText(m.odds+'% stick odds · I\'ll build it one stone at a time.',70,975);g.globalAlpha=1;
+ const stones=Math.min(16,Math.max(5,Math.round(m.day*st.d/7/4)));let y=1790;
+ for(let i=0;i<stones;i++){const w=330-i*14,hh=58-i*1.2,cx=540+Math.sin(i*2.1)*14,gp=i%6===5;const rw=gp?70:w;const gg=g.createLinearGradient(0,y-hh*2,0,y);gg.addColorStop(0,gp?'#eaf8a0':'#f4f6fa');gg.addColorStop(1,gp?'#a8c93a':'#9aa6bf');g.fillStyle='rgba(10,14,60,.3)';g.beginPath();g.ellipse(cx+10,y+6,rw,hh,0,0,7);g.fill();g.fillStyle=gg;g.beginPath();g.ellipse(cx,y-hh,rw,hh,0,0,7);g.fill();y-=hh*1.7}
+ g.fillStyle='#fff';g.font='500 34px "Geist Mono",monospace';g.globalAlpha=.7;g.fillText('Stick Odds · pranjal.ai/cairnly',70,1860);
+ const a=document.createElement('a');a.download='my-cairn.png';a.href=c.toDataURL('image/png');a.click();flash($('#bSave'),'Saved ✓')}
+function flash(b,t){const o=b.dataset.o||b.textContent;b.dataset.o=o;b.textContent=t;setTimeout(()=>b.textContent=o,1600)}
+$('#bSave').onclick=saveCard;
+$('#bLink').onclick=()=>{const u=location.origin+location.pathname+`?plan=${st.h}-${st.d}-${st.m}-${st.w}#odds`;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>flash($('#bLink'),'Copied ✓'),()=>flash($('#bLink'),'Link in address bar'));history.replaceState(null,'','?plan='+`${st.h}-${st.d}-${st.m}-${st.w}`+'#odds')};
+/* ---------- persistent cairn ---------- */
+const KEY='cairnly.v1';let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null');const p=saved&&saved.plan;if(!saved||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(saved.start)||!p||!HAB[p.h]||typeof saved.log!=='object'||!saved.log)saved=null}catch(e){saved=null}
+const ds=d=>d.toISOString().slice(0,10),todayS=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+function myRender(anim){if(!saved){$('#my').classList.remove('on');return}$('#my').classList.add('on');
+ const days=[],start=new Date(saved.start+'T00:00:00'),now=new Date(todayS()+'T00:00:00');let stones=0,peb=0;
+ for(let d=new Date(start);d<=now;d.setDate(d.getDate()+1)){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),e=saved.log[k],isT=k===todayS();if(e==='stone'){stones++;days.push({g:false})}else if(e==='pebble'||!isT){peb++;days.push({g:true})}}
+ const n=Math.max(1,Math.round((now-start)/864e5)+1);$('#myT').textContent='Day '+n+' of your cairn';const placed=saved.log[todayS()];
+ $('#myP').textContent=`${stones} stone${stones===1?'':'s'} · ${peb} pebble${peb===1?'':'s'}. `+(peb?'Missed days became pebbles on their own — the cairn is still standing.':'Come back tomorrow — one stone a day.')+` Your plan: ${HAB[saved.plan.h].n}, ${saved.plan.d}×/week, ${saved.plan.m} min.`;
+ $('#myPlace').disabled=!!placed;$('#mySkip').disabled=!!placed;$('#myPlace').textContent=placed?(placed==='stone'?"Today's stone is placed ✓":'Pebble placed — see you tomorrow'):"Place today's stone";
+ drawStack($('#mySvg'),days.slice(-14),anim)}
+$('#bStart').onclick=()=>{if(!saved)saved={start:todayS(),plan:{h:st.h,d:st.d,m:st.m,w:st.w},log:{}};else saved.plan={h:st.h,d:st.d,m:st.m,w:st.w};persist();myRender(false);flash($('#bStart'),'Cairn started ✓');setTimeout(()=>$('#my').scrollIntoView({behavior:'smooth',block:'center'}),400)};
+$('#myPlace').onclick=()=>{saved.log[todayS()]='stone';persist();myRender(true)};
+$('#mySkip').onclick=()=>{saved.log[todayS()]='pebble';persist();myRender(true)};
+/* ---------- phone ---------- */
+const PH=[{n:'Walk',s:'20 min · Morning',i:HAB[0].svg},{n:'Read',s:'10 pages · Evening',i:HAB[1].svg},{n:'Water',s:'6 glasses',i:HAB[2].svg},{n:'Stretch',s:'8 min · Midday',i:HAB[3].svg},{n:'Journal',s:'3 lines',i:HAB[4].svg}];
+let phS=38,phP=2;const phSvg=$('#phSvg'),phRows=$('#phRows'),phToast=$('#phToast');
+$('#phDate').textContent=new Date().toLocaleDateString('en-CA',{weekday:'short',day:'numeric',month:'short'});
+function phDraw(anim){const l=Array.from({length:Math.min(11,phS)},()=>({g:false}));for(let i=0;i<Math.min(2,phP);i++)l.splice(3+i*4,0,{g:true});drawStack(phSvg,l.slice(-11),anim);$('#phN').textContent=phS;$('#phL').textContent=`stones · ${phP} pebble${phP===1?'':'s'}`}
+function toast(t){phToast.textContent=t;phToast.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>phToast.classList.remove('on'),2200)}
+PH.forEach(h=>{const b=document.createElement('button');b.className='ph-row';b.setAttribute('aria-pressed','false');b.innerHTML=`<span class="ic"><svg viewBox="0 0 24 24">${h.i}</svg></span><span class="tx">${h.n}<small>${h.s}</small></span><span class="ck"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M4 10.500l4 4 8-9"/></svg></span>`;b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);phS+=on?1:-1;phDraw(on);toast(on?`Stone ${phS} placed — ${h.n}`:'Stone lifted')};phRows.appendChild(b)});
+$('#phSkip').onclick=()=>{phP++;phDraw(true);toast("Pebble placed. Your cairn is still standing.")};phDraw(false);
+/* ---------- strip drag + blur ---------- */
+const strip=$('#strip');let dn=false,sx=0,sl=0,lastL=0,vel=0;
+strip.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;dn=true;sx=e.clientX;sl=strip.scrollLeft;strip.classList.add('dg')});
+addEventListener('pointerup',()=>{dn=false;strip.classList.remove('dg')});addEventListener('pointermove',e=>{if(dn)strip.scrollLeft=sl-(e.clientX-sx)});
+function stripTick(){const v=Math.abs(strip.scrollLeft-lastL);lastL=strip.scrollLeft;vel=lerp(vel,v,.25);const b=RM?0:Math.min(5,vel*.18);const bb=b<.15?0:+b.toFixed(1);if(bb!==stripTick.l){stripTick.l=bb;$$('.ph img',strip).forEach(i=>i.style.filter=`saturate(.78) contrast(1.06) blur(${bb}px)`)}requestAnimationFrame(stripTick)}stripTick();
+/* ---------- plans toggle ---------- */
+const tg=$('#tg');$$('button',tg).forEach(b=>b.onclick=()=>{const y=+b.dataset.v;$('.th',tg).style.transform=`translateX(${y*100}%)`;$$('button',tg).forEach(x=>x.setAttribute('aria-checked',x===b));$$('.pv').forEach(p=>{p.textContent='CA$'+(y?p.dataset.y:p.dataset.m)});$$('.pu').forEach(p=>p.textContent=y?' /year':' /month')});
+$$('[data-toast]').forEach(b=>b.onclick=()=>{const t=$('#gtoast');t.textContent='Concept build — Cairnly is a fictional app. Try Stick Odds instead.';t.classList.add('on');clearTimeout(t.t);t.t=setTimeout(()=>t.classList.remove('on'),3200)});
+function arrows(root,sel){root.addEventListener('keydown',e=>{if(!/^Arrow/.test(e.key))return;const bs=$$(sel,root),i=bs.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=bs[(i+(/Right|Down/.test(e.key)?1:bs.length-1))%bs.length];n.focus();n.click()})}arrows(hg,'.hcard');arrows(seg,'button');arrows(tg,'button');
+/* ---------- boot ---------- */
+(function(){const q=new URLSearchParams(location.search).get('plan');if(q){const a=q.split('-').map(Number);if(a.length===4&&a.every(x=>Number.isInteger(x))){st.h=clamp(a[0],0,5);sD._set(clamp(a[1],1,7));sM._set(clamp(a[2],2,30));st.w=clamp(a[3],0,2);$$('.hcard').forEach((c,j)=>c.setAttribute('aria-checked',j===st.h))}}
+ segPos();upd();vShow=vTarget;kShow=kTarget;curveTick();myRender(false)})();
+</script>
+</body>
+</html>
