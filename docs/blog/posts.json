@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "system-of-record-survives",
+      "title": "Own the Record, Not the Screen: What Survives When Agents Use Your SaaS",
+      "date": "2026-12-22",
+      "tags": [
+        "SaaS",
+        "Agents",
+        "Strategy"
+      ],
+      "category": "SaaS · Product",
+      "minutes": 6,
+      "image": "img/system-of-record-survives.webp",
+      "image_source": "pixabay.com/photos/1629308",
+      "excerpt": "When agents are the front door, SaaS value retreats to records, permissions and history. Build for that.",
+      "cat": "saas",
+      "image_alt": "A grand multi-storey library with ornate iron balconies lined with bookshelves under warm lamps"
+    },
+    {
       "slug": "legible-codebases-for-agents",
       "title": "Make the Codebase Legible: The Cleverest Code Is Now a Liability",
       "date": "2026-12-22",
