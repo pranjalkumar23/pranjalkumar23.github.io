@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "fixed-price-quote-small-studio-agents",
+      "title": "Fixed Price Beats Hourly Now: How a Small Studio Should Quote With Agents",
+      "date": "2026-12-23",
+      "tags": [
+        "Startups",
+        "Pricing",
+        "Agencies"
+      ],
+      "category": "Startups · Pricing",
+      "cat": "startups",
+      "minutes": 6,
+      "image": "img/fixed-price-quote-small-studio-agents.webp",
+      "image_source": "https://pixabay.com/photos/865091/",
+      "image_alt": "A dark desk with a leather notebook, a silver pen, a phone and the corner of a laptop",
+      "excerpt": "Hourly billing punishes speed. How a small studio can write fixed-price quotes that survive scope creep."
+    },
+    {
       "slug": "dental-clinic-website-what-patients-look-for",
       "title": "Dental Clinic Website: What Patients Actually Look For",
       "date": "2026-12-23",
