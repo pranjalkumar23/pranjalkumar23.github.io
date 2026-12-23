@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut Your LLM Bill Without Cutting Quality: Five Levers, In Order — Pranjal AI Studio Blog</title>
+<meta name="description" content="Five practical levers for cutting LLM costs, from prompt caching to model routing, with the order to pull them in and how to protect quality while you do.">
+<link rel="canonical" href="https://www.pranjal.ai/blog/cut-llm-bill-five-levers/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cut Your LLM Bill Without Cutting Quality: Five Levers, In Order">
+<meta property="og:description" content="Five levers for cutting an LLM bill, in the order to pull them, and the eval check that keeps quality from slipping.">
+<meta property="og:url" content="https://www.pranjal.ai/blog/cut-llm-bill-five-levers/">
+<meta property="og:image" content="https://www.pranjal.ai/blog/img/cut-llm-bill-five-levers.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050507">
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cut Your LLM Bill Without Cutting Quality: Five Levers, In Order","description":"Five levers for cutting an LLM bill, in the order to pull them, and the eval check that keeps quality from slipping.","image":"https://www.pranjal.ai/blog/img/cut-llm-bill-five-levers.webp","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pranjal Kumar","url":"https://www.pranjal.ai/"},"publisher":{"@type":"Organization","name":"Pranjal AI Studio","logo":{"@type":"ImageObject","url":"https://www.pranjal.ai/brand/logo-256.png"}},"mainEntityOfPage":"https://www.pranjal.ai/blog/cut-llm-bill-five-levers/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which lever should I pull first?", "acceptedAnswer": {"@type": "Answer", "text": "Logging cost per task, then prompt caching. Both are quick, neither changes the model's answers, and logging tells you where the rest of the effort should go."}}, {"@type": "Question", "name": "Will a cheaper model hurt quality?", "acceptedAnswer": {"@type": "Answer", "text": "It can, on hard or unusual inputs. Route only the tasks where a small model passes your eval set, and keep a cascade so failures escalate to the larger model."}}, {"@type": "Question", "name": "Is batching worth it for a small app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if any of your work is not user-facing and urgent. Nightly summaries, tagging and evaluation runs are easy wins with very little code."}}, {"@type": "Question", "name": "When does fine-tuning pay off?", "acceptedAnswer": {"@type": "Answer", "text": "When one narrow task runs at high volume, your prompts are long because of behaviour you could train in, and you have enough clean examples. Before that, the first four levers are cheaper."}}]}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Pranjal AI Studio home"><img class="logo-mark" src="/brand/logo-256.png" width="34" height="34" alt="">Pranjal<span>&nbsp;AI&nbsp;</span>Studio</a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="/#work">Work</a><a href="/#motion">3D</a><a href="/#apps">AI apps</a><a class="on" href="/blog/">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn sm w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="art wrap">
+    <div class="crumbs"><a href="/blog/">Blog</a><span>/</span><span>AI &amp; Costs</span></div>
+    <div class="tags"><span>AI</span><span>Costs</span><span>How-to</span></div>
+    <h1>Cut Your LLM Bill Without Cutting Quality: Five Levers, In Order</h1>
+    <div class="byline">
+      <span>Pranjal Kumar</span><span class="dot"></span>
+      <time datetime="2026-12-23">23 December 2026</time><span class="dot"></span>
+      <span>7 min read</span>
+    </div>
+    <figure class="hero-im">
+      <img src="/blog/img/cut-llm-bill-five-levers.webp" width="1280" height="854" alt="Close-up of server rack drive bays with green status lights glowing in blue light">
+      <figcaption>Photo via Pixabay — free licence, no attribution required</figcaption>
+    </figure>
+
+    <div class="body">
+<p>The first LLM bill that surprises a team is rarely caused by one dramatic mistake. It is caused by a feature that quietly sends the same long instructions, the same document and the same history to the biggest available model, thousands of times a day. The good news is that most of that spend is recoverable without making the product worse, provided you pull the levers in the right order.</p>
+<p>This is the checklist I use when a studio project's AI costs start to look uncomfortable. It is ordered by effort against payoff: the first lever takes an afternoon, the last takes a quarter. Prices change often, so I use arithmetic you can redo with your own rates rather than quoting numbers that will be stale by next month.</p>
+
+<h2>Step zero: measure cost per task, not per token</h2>
+<p>Token prices are a unit of supply. What you actually care about is the cost of one finished job: one support reply, one extracted invoice, one completed agent run. Log, for every call, the feature name, the input tokens, the output tokens, whether it was a retry, and the model used. Then add them up per task.</p>
+<p>Two things usually appear within a day. First, a small number of features account for most of the spend. Second, retries and agent loops cost far more than anyone assumed. A run that takes eleven tool calls costs eleven times a single call, and its input grows each step because the history is resent. You cannot optimise what you cannot see, so do not skip this.</p>
+
+<h2>Lever 1: cache the part that never changes</h2>
+<p>Most prompts have a big stable prefix: system instructions, policy text, tool definitions, a reference document. Providers that support prompt caching let you pay a fraction of the normal input rate for a prefix they have seen recently. The saving applies to the repeated part only, so the bigger the stable block relative to the changing question, the larger the win.</p>
+<p>To make caching work, order your prompt from most stable to least stable: instructions first, then reference material, then the conversation, then the user's new message. A single changing value near the top, such as a timestamp or a user name, breaks the match for everything after it. I have seen teams lose most of the benefit to one stray date string in the first line.</p>
+<p>A quick sanity check: if your stable prefix is 6,000 tokens and the live part is 300, then roughly 95 percent of your input is cacheable. If caching cuts that portion's price by a large factor, your input bill collapses while output cost stays put. Check your provider's current cache rules and minimum sizes, and confirm the hit rate in your logs rather than assuming it.</p>
+
+<h2>Lever 2: stop sending what the model does not need</h2>
+<p>The second cheapest saving is trimming context. Common offenders are whole documents pasted in when three paragraphs would do, full conversation history carried forever, and verbose tool outputs fed back untouched.</p>
+<ul>
+<li><strong>Retrieve, do not dump.</strong> Fetch the relevant passages and send those. Keep the retrieved chunk count small and measure whether answers get worse as you cut it.</li>
+<li><strong>Summarise old turns.</strong> After a certain length, replace early messages with a short running summary and keep only the last few turns verbatim.</li>
+<li><strong>Shrink tool results.</strong> If a tool returns a 4,000-token JSON blob and the agent needs two fields, filter before returning it. Agents are the worst offenders here because every step resends everything.</li>
+<li><strong>Cap the output.</strong> Output tokens usually cost several times more than input tokens. Ask for the format you need, set a sensible maximum, and tell the model to skip preamble.</li>
+</ul>
+
+<h2>Lever 3: use the batch lane for anything that can wait</h2>
+<p>Many providers offer an asynchronous batch interface at a meaningful discount in exchange for results arriving later, often within hours. If a job does not need an instant answer, it belongs there: nightly classification, back-filling tags on an old catalogue, generating descriptions, evaluating a test set, summarising yesterday's tickets.</p>
+<p>The honest filter is whether a human is waiting. A person staring at a spinner needs the live lane. A report that is read tomorrow morning does not. Moving even a third of your volume across is a real saving with almost no engineering, and it pairs well with caching on shared prefixes.</p>
+
+<h2>Lever 4: route by difficulty</h2>
+<p>This is the lever with the largest ceiling and the largest risk. The idea is simple: most requests are easy, and a smaller, cheaper model handles them as well as the flagship does. Only the hard ones need the expensive model.</p>
+<p>There are three workable ways to route:</p>
+<ol>
+<li><strong>By task type.</strong> Classification, extraction and formatting go to the small model; open-ended reasoning and tricky edge cases go to the large one. This is deterministic and easy to explain.</li>
+<li><strong>By cascade.</strong> Try the small model first, check its answer with a cheap validator (schema check, confidence signal, a rule), and escalate only on failure. You pay for the expensive model only when needed.</li>
+<li><strong>By a router model.</strong> A tiny classifier predicts difficulty up front. This is the most flexible and the most to maintain, so I would reach for it last.</li>
+</ol>
+<p>The risk is silent quality loss: the small model is wrong in ways that look fine. That is why the next section is not optional.</p>
+
+<h2>Lever 5: fine-tune or distil, only when volume justifies it</h2>
+<p>If a single narrow task runs at very high volume, a small model trained on examples of good outputs can match a big one at a fraction of the per-call cost. It also shortens prompts, because the behaviour lives in the weights instead of in long instructions. But it adds a training pipeline, data cleaning and a model to keep current. For most small teams, levers one to four deliver most of the saving, and this one only earns its place once a single task is clearly your biggest line item.</p>
+
+<h2>Protect quality while you cut</h2>
+<p>Every lever above can degrade answers if applied blindly. The defence is the same thing I argued for in <a href="/blog/evals-are-the-moat/">Your Model Isn't the Moat. Your Evals Are.</a>: a fixed set of real examples with a pass or fail definition you trust. Before changing anything, run the set and record the score and the cost. After each change, run it again. Accept the change only if quality holds within a margin you set in advance.</p>
+<p>Keep a few rules. Change one thing at a time so you know what caused a regression. Include your ugly cases, not just the clean ones, since cheaper models fail on the edges first. And watch live traffic for a week after rollout, because test sets never cover everything. If you are running agents that act on real systems, pair this with the logging approach in <a href="/blog/agents-need-receipts/">Agents Need Receipts</a>, so a bad cheap answer can be traced and undone.</p>
+
+<h2>A sensible order for a small team</h2>
+<p>Week one: add per-task cost logging and reorder prompts for caching. Week two: trim context, cap outputs, and move the overnight jobs to the batch lane. Week three: route the easy task types to a smaller model behind your eval set. Only then ask whether any single task is large enough to deserve fine-tuning. Done in that order, I would expect a team with an untuned first version to cut its bill substantially, though the exact figure depends entirely on how wasteful the starting point was.</p>
+<p>The deeper habit is to treat cost as a product metric next to quality and speed. A feature that works but costs more per task than it earns is not finished, and in India, where customers are price-sensitive and margins thin, that discipline separates an AI feature that survives from one that gets switched off at the next budget review.</p>
+
+<h2>FAQ</h2>
+<h3>Which lever should I pull first?</h3>
+<p>Logging cost per task, then prompt caching. Both are quick, neither changes the model's answers, and logging tells you where the rest of the effort should go.</p>
+<h3>Will a cheaper model hurt quality?</h3>
+<p>It can, on hard or unusual inputs. Route only the tasks where a small model passes your eval set, and keep a cascade so failures escalate to the larger model.</p>
+<h3>Is batching worth it for a small app?</h3>
+<p>Yes, if any of your work is not user-facing and urgent. Nightly summaries, tagging and evaluation runs are easy wins with very little code.</p>
+<h3>When does fine-tuning pay off?</h3>
+<p>When one narrow task runs at high volume, your prompts are long because of behaviour you could train in, and you have enough clean examples. Before that, the first four levers are cheaper.</p>
+    </div>
+
+    <div class="pfoot">
+      <div class="cta">
+        <div>
+          <h3>Building something with AI?</h3>
+          <p>Pranjal AI Studio designs and ships websites, web apps and AI features. Free first call, one written quote.</p>
+        </div>
+        <a class="btn w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      </div>
+      <div class="nextprev">
+        <a href="/blog/sitwell-build-log-score-six-dog-school/">← Previous: Build Log: The Dog-School Site That Scored a 6 on Its First Review</a>
+        <a href="/blog/">Back to all posts →</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap fbot">
+    <span>© 2026 Pranjal AI Studio · Bengaluru, India</span>
+    <span><a href="/blog/">Blog</a> · <a href="/#work">Work</a> · <a href="/#contact">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>8),{passive:true});nav.classList.toggle('solid',scrollY>8);
+const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+</script>
+</body>
+</html>

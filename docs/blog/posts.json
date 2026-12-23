@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "cut-llm-bill-five-levers",
+      "title": "Cut Your LLM Bill Without Cutting Quality: Five Levers, In Order",
+      "date": "2026-12-23",
+      "tags": [
+        "AI",
+        "Costs",
+        "How-to"
+      ],
+      "category": "AI · Costs",
+      "minutes": 7,
+      "image": "img/cut-llm-bill-five-levers.webp",
+      "image_source": "pixabay.com/photos/8118382",
+      "excerpt": "Five levers for cutting an LLM bill, in the order to pull them, and the eval check that keeps quality from slipping.",
+      "cat": "ai",
+      "image_alt": "Close-up of server rack drive bays with green status lights glowing in blue light"
+    },
+    {
       "slug": "sitwell-build-log-score-six-dog-school",
       "title": "Build Log: The Dog-School Site That Scored a 6 on Its First Review",
       "date": "2026-12-23",
