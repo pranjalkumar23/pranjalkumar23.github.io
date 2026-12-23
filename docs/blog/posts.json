@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "sitwell-build-log-score-six-dog-school",
+      "title": "Build Log: The Dog-School Site That Scored a 6 on Its First Review",
+      "date": "2026-12-23",
+      "tags": [
+        "Build Log",
+        "Web Design",
+        "Case Study"
+      ],
+      "category": "Build Logs · Case Study",
+      "cat": "builds",
+      "minutes": 5,
+      "image": "img/sitwell-build-log-score-six-dog-school.webp",
+      "image_source": "https://pixabay.com/photos/5623231/",
+      "image_alt": "A golden dog standing on hind legs giving a high-five to a smiling woman in a straw hat on a cobbled street",
+      "excerpt": "A fictional Melbourne dog school failed its first design review. What reviewers flagged, what we changed, and the honest final score."
+    },
+    {
       "slug": "fixed-price-quote-small-studio-agents",
       "title": "Fixed Price Beats Hourly Now: How a Small Studio Should Quote With Agents",
       "date": "2026-12-23",
