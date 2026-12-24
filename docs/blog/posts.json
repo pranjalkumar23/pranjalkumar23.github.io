@@ -1,293 +1,310 @@
 {
-  "posts": [
-    {
-      "slug": "cut-llm-bill-five-levers",
-      "title": "Cut Your LLM Bill Without Cutting Quality: Five Levers, In Order",
-      "date": "2026-12-23",
-      "tags": [
-        "AI",
-        "Costs",
-        "How-to"
-      ],
-      "category": "AI · Costs",
-      "minutes": 7,
-      "image": "img/cut-llm-bill-five-levers.webp",
-      "image_source": "pixabay.com/photos/8118382",
-      "excerpt": "Five levers for cutting an LLM bill, in the order to pull them, and the eval check that keeps quality from slipping.",
-      "cat": "ai",
-      "image_alt": "Close-up of server rack drive bays with green status lights glowing in blue light"
-    },
-    {
-      "slug": "sitwell-build-log-score-six-dog-school",
-      "title": "Build Log: The Dog-School Site That Scored a 6 on Its First Review",
-      "date": "2026-12-23",
-      "tags": [
-        "Build Log",
-        "Web Design",
-        "Case Study"
-      ],
-      "category": "Build Logs · Case Study",
-      "cat": "builds",
-      "minutes": 5,
-      "image": "img/sitwell-build-log-score-six-dog-school.webp",
-      "image_source": "https://pixabay.com/photos/5623231/",
-      "image_alt": "A golden dog standing on hind legs giving a high-five to a smiling woman in a straw hat on a cobbled street",
-      "excerpt": "A fictional Melbourne dog school failed its first design review. What reviewers flagged, what we changed, and the honest final score."
-    },
-    {
-      "slug": "fixed-price-quote-small-studio-agents",
-      "title": "Fixed Price Beats Hourly Now: How a Small Studio Should Quote With Agents",
-      "date": "2026-12-23",
-      "tags": [
-        "Startups",
-        "Pricing",
-        "Agencies"
-      ],
-      "category": "Startups · Pricing",
-      "cat": "startups",
-      "minutes": 6,
-      "image": "img/fixed-price-quote-small-studio-agents.webp",
-      "image_source": "https://pixabay.com/photos/865091/",
-      "image_alt": "A dark desk with a leather notebook, a silver pen, a phone and the corner of a laptop",
-      "excerpt": "Hourly billing punishes speed. How a small studio can write fixed-price quotes that survive scope creep."
-    },
-    {
-      "slug": "dental-clinic-website-what-patients-look-for",
-      "title": "Dental Clinic Website: What Patients Actually Look For",
-      "date": "2026-12-23",
-      "tags": [
-        "Guides",
-        "Dental",
-        "Websites"
-      ],
-      "category": "Guides · Websites",
-      "cat": "guides",
-      "minutes": 8,
-      "image": "img/dental-clinic-website-what-patients-look-for.webp",
-      "image_source": "https://pixabay.com/photos/4373290/",
-      "image_alt": "A dentist seen from below wearing a mask and a headlamp that glows against a grey ceiling",
-      "excerpt": "What patients check first on a dental site in India: prices, trust, booking and local search, with a live example."
-    },
-    {
-      "slug": "the-next-billion-will-talk",
-      "title": "The Next Billion Will Talk to AI, Not Type to It",
-      "date": "2026-12-22",
-      "tags": [
-        "AI",
-        "Voice",
-        "India"
-      ],
-      "category": "AI · Voice",
-      "minutes": 6,
-      "image": "img/the-next-billion-will-talk.webp",
-      "image_source": "pixabay.com/photos/7495739",
-      "excerpt": "The next billion AI users will speak, not type, and rarely in English. That changes what we build.",
-      "cat": "ai",
-      "image_alt": "A studio microphone and headphones glowing in purple light in a dark recording room"
-    },
-    {
-      "slug": "cloned-in-a-weekend-what-you-defend",
-      "title": "Cloned in a Weekend: What a Startup Actually Defends Now",
-      "date": "2026-12-22",
-      "tags": [
-        "Startups",
-        "Strategy",
-        "AI"
-      ],
-      "category": "Startups · Strategy",
-      "minutes": 6,
-      "image": "img/cloned-in-a-weekend-what-you-defend.webp",
-      "image_source": "pixabay.com/photos/4226797",
-      "excerpt": "A weekend can clone your product now. Defend distribution, context, trust and learning speed instead.",
-      "cat": "startups",
-      "image_alt": "A stone castle on a misty hill under a full moon at night"
-    },
-    {
-      "slug": "system-of-record-survives",
-      "title": "Own the Record, Not the Screen: What Survives When Agents Use Your SaaS",
-      "date": "2026-12-22",
-      "tags": [
-        "SaaS",
-        "Agents",
-        "Strategy"
-      ],
-      "category": "SaaS · Product",
-      "minutes": 6,
-      "image": "img/system-of-record-survives.webp",
-      "image_source": "pixabay.com/photos/1629308",
-      "excerpt": "When agents are the front door, SaaS value retreats to records, permissions and history. Build for that.",
-      "cat": "saas",
-      "image_alt": "A grand multi-storey library with ornate iron balconies lined with bookshelves under warm lamps"
-    },
-    {
-      "slug": "legible-codebases-for-agents",
-      "title": "Make the Codebase Legible: The Cleverest Code Is Now a Liability",
-      "date": "2026-12-22",
-      "tags": [
-        "Software",
-        "Agents",
-        "Engineering"
-      ],
-      "category": "Software · Agents",
-      "minutes": 6,
-      "image": "img/legible-codebases-for-agents.webp",
-      "image_source": "pixabay.com/photos/4688477",
-      "excerpt": "Agents read your repo before they edit it. Clever code is now a liability; legibility is the virtue.",
-      "cat": "software",
-      "image_alt": "A dim futuristic corridor lined with labelled equipment panels, warning signs and glowing indicator lights"
-    },
-    {
-      "slug": "agents-need-receipts",
-      "title": "Agents Need Receipts: The Audit Trail Is the Product",
-      "date": "2026-12-21",
-      "tags": [
-        "AI",
-        "Agents",
-        "Governance"
-      ],
-      "category": "AI · ASI",
-      "minutes": 6,
-      "image": "img/agents-need-receipts.webp",
-      "image_source": "pixabay.com/photos/1659717",
-      "excerpt": "When agents act for you, logs aren't enough. Every consequential action needs a receipt a stranger can audit.",
-      "cat": "ai",
-      "image_alt": "A row of old leather-bound ledger books on a wooden shelf"
-    },
-    {
-      "slug": "evals-are-the-moat",
-      "title": "Your Model Isn't the Moat. Your Evals Are.",
-      "date": "2026-12-21",
-      "tags": [
-        "AI",
-        "Evals",
-        "Strategy"
-      ],
-      "category": "AI · ASI",
-      "minutes": 6,
-      "image": "img/evals-moat.webp",
-      "image_source": "pixabay.com/photos/2066069",
-      "excerpt": "Models are rentable by everyone. The durable advantage is knowing, precisely, what good looks like for your work.",
-      "cat": "ai",
-      "image_alt": "An antique brass balance scale on a dark wooden table"
-    },
-    {
-      "slug": "boring-infrastructure-wins",
-      "title": "Be Boring Below, Bold Above: Infrastructure in the Agent Era",
-      "date": "2026-12-21",
-      "tags": [
-        "Software",
-        "AI agents",
-        "Infrastructure"
-      ],
-      "category": "Software",
-      "minutes": 5,
-      "image": "img/boring-infra.webp",
-      "image_source": "pixabay.com/photos/2160321",
-      "excerpt": "The more code agents write, the more your foundations should be dull, standard and well understood.",
-      "cat": "software",
-      "image_alt": "A long, dark server hall lit by a few ceiling lights"
-    },
-    {
-      "slug": "dashboards-to-actions",
-      "title": "The Dashboard Is a Waiting Room: SaaS That Acts, Not Reports",
-      "date": "2026-12-21",
-      "tags": [
-        "SaaS",
-        "AI agents",
-        "Product"
-      ],
-      "category": "SaaS",
-      "minutes": 5,
-      "image": "img/dashboards-actions.webp",
-      "image_source": "pixabay.com/photos/1841158",
-      "excerpt": "Charts admit that software knew something and couldn't act. Agent-native products close that gap.",
-      "cat": "saas",
-      "image_alt": "A tablet showing analytics charts beside printed reports on a wooden desk"
-    },
-    {
-      "slug": "first-ten-hires-without-juniors",
-      "title": "Your First Ten Hires When the Junior Work Is Automated",
-      "date": "2026-12-21",
-      "tags": [
-        "Startups",
-        "Hiring",
-        "AI agents"
-      ],
-      "category": "Startups",
-      "minutes": 5,
-      "image": "img/first-ten-hires.webp",
-      "image_source": "pixabay.com/photos/594090",
-      "excerpt": "Fewer hands, more judgment, and a deliberate investment in apprentices. How early teams should form now.",
-      "cat": "startups",
-      "image_alt": "A small team working around a table with notebooks and laptops"
-    },
-    {
-      "slug": "asi-is-a-gradient",
-      "title": "ASI Isn't an Event. It's a Gradient.",
-      "date": "2026-12-20",
-      "tags": [
-        "AI",
-        "ASI",
-        "Singularity"
-      ],
-      "category": "AI · ASI",
-      "minutes": 6,
-      "image": "img/asi-gradient.webp",
-      "image_source": "pixabay.com/photos/8229552",
-      "excerpt": "Superintelligence won't arrive with a press release. It arrives one delegated decision at a time.",
-      "cat": "ai",
-      "image_alt": "A human face rendered as woven threads of light"
-    },
-    {
-      "slug": "when-agents-write-the-code",
-      "title": "When Agents Write the Code, What's Left for the Team?",
-      "date": "2026-12-20",
-      "tags": [
-        "Software",
-        "AI agents",
-        "Engineering"
-      ],
-      "category": "Software",
-      "minutes": 6,
-      "image": "img/agentic-teams.webp",
-      "image_source": "pixabay.com/photos/933392",
-      "excerpt": "Software teams aren't disappearing — they're inverting. Review becomes the craft.",
-      "cat": "software",
-      "image_alt": "A dark code editor with amber syntax highlighting"
-    },
-    {
-      "slug": "saas-pricing-after-seats",
-      "title": "The Seat Is Dying: How AI Agents Break SaaS Pricing",
-      "date": "2026-12-20",
-      "tags": [
-        "SaaS",
-        "Pricing",
-        "AI agents"
-      ],
-      "category": "SaaS",
-      "minutes": 5,
-      "image": "img/saas-pricing.webp",
-      "image_source": "pixabay.com/photos/8598424",
-      "excerpt": "Per-seat pricing assumed the user is a human. Agents void that bet.",
-      "cat": "saas",
-      "image_alt": "A glowing cloud suspended inside a glass case"
-    },
-    {
-      "slug": "the-one-person-startup",
-      "title": "The One-Person Startup Is Finally Real (With One Catch)",
-      "date": "2026-12-20",
-      "tags": [
-        "Startups",
-        "Solo founders",
-        "AI"
-      ],
-      "category": "Startups",
-      "minutes": 5,
-      "image": "img/one-person-startup.webp",
-      "image_source": "pixabay.com/photos/593353",
-      "excerpt": "Agents removed the need for hands, not the need for error correction on the founder.",
-      "cat": "startups",
-      "image_alt": "A founder working alone on a laptop before a whiteboard"
-    }
-  ]
+ "posts": [
+  {
+   "slug": "deskwright-build-log-seat-math",
+   "title": "Build Log: An Office Fit-Out Site That Answers \"How Big, How Much, When?\"",
+   "date": "2026-12-24",
+   "tags": [
+    "Build Log",
+    "Web Design",
+    "Case Study"
+   ],
+   "category": "Build Logs",
+   "minutes": 6,
+   "image": "img/deskwright-build-log-seat-math.webp",
+   "image_source": "pixabay.com/photos/2181919",
+   "excerpt": "A point-cloud hero plus a headcount calculator, built for a fictional fit-out firm, and what the first review round got wrong.",
+   "cat": "builds",
+   "image_alt": "A bright empty office with polished concrete floor, long wooden tables and black chairs under white ceiling ducts"
+  },
+  {
+   "slug": "cut-llm-bill-five-levers",
+   "title": "Cut Your LLM Bill Without Cutting Quality: Five Levers, In Order",
+   "date": "2026-12-23",
+   "tags": [
+    "AI",
+    "Costs",
+    "How-to"
+   ],
+   "category": "AI \u00b7 Costs",
+   "minutes": 7,
+   "image": "img/cut-llm-bill-five-levers.webp",
+   "image_source": "pixabay.com/photos/8118382",
+   "excerpt": "Five levers for cutting an LLM bill, in the order to pull them, and the eval check that keeps quality from slipping.",
+   "cat": "ai",
+   "image_alt": "Close-up of server rack drive bays with green status lights glowing in blue light"
+  },
+  {
+   "slug": "sitwell-build-log-score-six-dog-school",
+   "title": "Build Log: The Dog-School Site That Scored a 6 on Its First Review",
+   "date": "2026-12-23",
+   "tags": [
+    "Build Log",
+    "Web Design",
+    "Case Study"
+   ],
+   "category": "Build Logs \u00b7 Case Study",
+   "cat": "builds",
+   "minutes": 5,
+   "image": "img/sitwell-build-log-score-six-dog-school.webp",
+   "image_source": "https://pixabay.com/photos/5623231/",
+   "image_alt": "A golden dog standing on hind legs giving a high-five to a smiling woman in a straw hat on a cobbled street",
+   "excerpt": "A fictional Melbourne dog school failed its first design review. What reviewers flagged, what we changed, and the honest final score."
+  },
+  {
+   "slug": "fixed-price-quote-small-studio-agents",
+   "title": "Fixed Price Beats Hourly Now: How a Small Studio Should Quote With Agents",
+   "date": "2026-12-23",
+   "tags": [
+    "Startups",
+    "Pricing",
+    "Agencies"
+   ],
+   "category": "Startups \u00b7 Pricing",
+   "cat": "startups",
+   "minutes": 6,
+   "image": "img/fixed-price-quote-small-studio-agents.webp",
+   "image_source": "https://pixabay.com/photos/865091/",
+   "image_alt": "A dark desk with a leather notebook, a silver pen, a phone and the corner of a laptop",
+   "excerpt": "Hourly billing punishes speed. How a small studio can write fixed-price quotes that survive scope creep."
+  },
+  {
+   "slug": "dental-clinic-website-what-patients-look-for",
+   "title": "Dental Clinic Website: What Patients Actually Look For",
+   "date": "2026-12-23",
+   "tags": [
+    "Guides",
+    "Dental",
+    "Websites"
+   ],
+   "category": "Guides \u00b7 Websites",
+   "cat": "guides",
+   "minutes": 8,
+   "image": "img/dental-clinic-website-what-patients-look-for.webp",
+   "image_source": "https://pixabay.com/photos/4373290/",
+   "image_alt": "A dentist seen from below wearing a mask and a headlamp that glows against a grey ceiling",
+   "excerpt": "What patients check first on a dental site in India: prices, trust, booking and local search, with a live example."
+  },
+  {
+   "slug": "the-next-billion-will-talk",
+   "title": "The Next Billion Will Talk to AI, Not Type to It",
+   "date": "2026-12-22",
+   "tags": [
+    "AI",
+    "Voice",
+    "India"
+   ],
+   "category": "AI \u00b7 Voice",
+   "minutes": 6,
+   "image": "img/the-next-billion-will-talk.webp",
+   "image_source": "pixabay.com/photos/7495739",
+   "excerpt": "The next billion AI users will speak, not type, and rarely in English. That changes what we build.",
+   "cat": "ai",
+   "image_alt": "A studio microphone and headphones glowing in purple light in a dark recording room"
+  },
+  {
+   "slug": "cloned-in-a-weekend-what-you-defend",
+   "title": "Cloned in a Weekend: What a Startup Actually Defends Now",
+   "date": "2026-12-22",
+   "tags": [
+    "Startups",
+    "Strategy",
+    "AI"
+   ],
+   "category": "Startups \u00b7 Strategy",
+   "minutes": 6,
+   "image": "img/cloned-in-a-weekend-what-you-defend.webp",
+   "image_source": "pixabay.com/photos/4226797",
+   "excerpt": "A weekend can clone your product now. Defend distribution, context, trust and learning speed instead.",
+   "cat": "startups",
+   "image_alt": "A stone castle on a misty hill under a full moon at night"
+  },
+  {
+   "slug": "system-of-record-survives",
+   "title": "Own the Record, Not the Screen: What Survives When Agents Use Your SaaS",
+   "date": "2026-12-22",
+   "tags": [
+    "SaaS",
+    "Agents",
+    "Strategy"
+   ],
+   "category": "SaaS \u00b7 Product",
+   "minutes": 6,
+   "image": "img/system-of-record-survives.webp",
+   "image_source": "pixabay.com/photos/1629308",
+   "excerpt": "When agents are the front door, SaaS value retreats to records, permissions and history. Build for that.",
+   "cat": "saas",
+   "image_alt": "A grand multi-storey library with ornate iron balconies lined with bookshelves under warm lamps"
+  },
+  {
+   "slug": "legible-codebases-for-agents",
+   "title": "Make the Codebase Legible: The Cleverest Code Is Now a Liability",
+   "date": "2026-12-22",
+   "tags": [
+    "Software",
+    "Agents",
+    "Engineering"
+   ],
+   "category": "Software \u00b7 Agents",
+   "minutes": 6,
+   "image": "img/legible-codebases-for-agents.webp",
+   "image_source": "pixabay.com/photos/4688477",
+   "excerpt": "Agents read your repo before they edit it. Clever code is now a liability; legibility is the virtue.",
+   "cat": "software",
+   "image_alt": "A dim futuristic corridor lined with labelled equipment panels, warning signs and glowing indicator lights"
+  },
+  {
+   "slug": "agents-need-receipts",
+   "title": "Agents Need Receipts: The Audit Trail Is the Product",
+   "date": "2026-12-21",
+   "tags": [
+    "AI",
+    "Agents",
+    "Governance"
+   ],
+   "category": "AI \u00b7 ASI",
+   "minutes": 6,
+   "image": "img/agents-need-receipts.webp",
+   "image_source": "pixabay.com/photos/1659717",
+   "excerpt": "When agents act for you, logs aren't enough. Every consequential action needs a receipt a stranger can audit.",
+   "cat": "ai",
+   "image_alt": "A row of old leather-bound ledger books on a wooden shelf"
+  },
+  {
+   "slug": "evals-are-the-moat",
+   "title": "Your Model Isn't the Moat. Your Evals Are.",
+   "date": "2026-12-21",
+   "tags": [
+    "AI",
+    "Evals",
+    "Strategy"
+   ],
+   "category": "AI \u00b7 ASI",
+   "minutes": 6,
+   "image": "img/evals-moat.webp",
+   "image_source": "pixabay.com/photos/2066069",
+   "excerpt": "Models are rentable by everyone. The durable advantage is knowing, precisely, what good looks like for your work.",
+   "cat": "ai",
+   "image_alt": "An antique brass balance scale on a dark wooden table"
+  },
+  {
+   "slug": "boring-infrastructure-wins",
+   "title": "Be Boring Below, Bold Above: Infrastructure in the Agent Era",
+   "date": "2026-12-21",
+   "tags": [
+    "Software",
+    "AI agents",
+    "Infrastructure"
+   ],
+   "category": "Software",
+   "minutes": 5,
+   "image": "img/boring-infra.webp",
+   "image_source": "pixabay.com/photos/2160321",
+   "excerpt": "The more code agents write, the more your foundations should be dull, standard and well understood.",
+   "cat": "software",
+   "image_alt": "A long, dark server hall lit by a few ceiling lights"
+  },
+  {
+   "slug": "dashboards-to-actions",
+   "title": "The Dashboard Is a Waiting Room: SaaS That Acts, Not Reports",
+   "date": "2026-12-21",
+   "tags": [
+    "SaaS",
+    "AI agents",
+    "Product"
+   ],
+   "category": "SaaS",
+   "minutes": 5,
+   "image": "img/dashboards-actions.webp",
+   "image_source": "pixabay.com/photos/1841158",
+   "excerpt": "Charts admit that software knew something and couldn't act. Agent-native products close that gap.",
+   "cat": "saas",
+   "image_alt": "A tablet showing analytics charts beside printed reports on a wooden desk"
+  },
+  {
+   "slug": "first-ten-hires-without-juniors",
+   "title": "Your First Ten Hires When the Junior Work Is Automated",
+   "date": "2026-12-21",
+   "tags": [
+    "Startups",
+    "Hiring",
+    "AI agents"
+   ],
+   "category": "Startups",
+   "minutes": 5,
+   "image": "img/first-ten-hires.webp",
+   "image_source": "pixabay.com/photos/594090",
+   "excerpt": "Fewer hands, more judgment, and a deliberate investment in apprentices. How early teams should form now.",
+   "cat": "startups",
+   "image_alt": "A small team working around a table with notebooks and laptops"
+  },
+  {
+   "slug": "asi-is-a-gradient",
+   "title": "ASI Isn't an Event. It's a Gradient.",
+   "date": "2026-12-20",
+   "tags": [
+    "AI",
+    "ASI",
+    "Singularity"
+   ],
+   "category": "AI \u00b7 ASI",
+   "minutes": 6,
+   "image": "img/asi-gradient.webp",
+   "image_source": "pixabay.com/photos/8229552",
+   "excerpt": "Superintelligence won't arrive with a press release. It arrives one delegated decision at a time.",
+   "cat": "ai",
+   "image_alt": "A human face rendered as woven threads of light"
+  },
+  {
+   "slug": "when-agents-write-the-code",
+   "title": "When Agents Write the Code, What's Left for the Team?",
+   "date": "2026-12-20",
+   "tags": [
+    "Software",
+    "AI agents",
+    "Engineering"
+   ],
+   "category": "Software",
+   "minutes": 6,
+   "image": "img/agentic-teams.webp",
+   "image_source": "pixabay.com/photos/933392",
+   "excerpt": "Software teams aren't disappearing \u2014 they're inverting. Review becomes the craft.",
+   "cat": "software",
+   "image_alt": "A dark code editor with amber syntax highlighting"
+  },
+  {
+   "slug": "saas-pricing-after-seats",
+   "title": "The Seat Is Dying: How AI Agents Break SaaS Pricing",
+   "date": "2026-12-20",
+   "tags": [
+    "SaaS",
+    "Pricing",
+    "AI agents"
+   ],
+   "category": "SaaS",
+   "minutes": 5,
+   "image": "img/saas-pricing.webp",
+   "image_source": "pixabay.com/photos/8598424",
+   "excerpt": "Per-seat pricing assumed the user is a human. Agents void that bet.",
+   "cat": "saas",
+   "image_alt": "A glowing cloud suspended inside a glass case"
+  },
+  {
+   "slug": "the-one-person-startup",
+   "title": "The One-Person Startup Is Finally Real (With One Catch)",
+   "date": "2026-12-20",
+   "tags": [
+    "Startups",
+    "Solo founders",
+    "AI"
+   ],
+   "category": "Startups",
+   "minutes": 5,
+   "image": "img/one-person-startup.webp",
+   "image_source": "pixabay.com/photos/593353",
+   "excerpt": "Agents removed the need for hands, not the need for error correction on the founder.",
+   "cat": "startups",
+   "image_alt": "A founder working alone on a laptop before a whiteboard"
+  }
+ ]
 }
