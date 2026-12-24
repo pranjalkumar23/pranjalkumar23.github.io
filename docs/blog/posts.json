@@ -1,6 +1,22 @@
 {
   "posts": [
     {
+      "slug": "free-trial-freemium-reverse-trial-ai-saas",
+      "title": "Free Trial, Freemium or Reverse Trial? How to Pick When Every Free User Costs You Money",
+      "date": "2026-12-25",
+      "tags": [
+        "SaaS",
+        "Pricing",
+        "How-to"
+      ],
+      "category": "SaaS · Pricing",
+      "minutes": 6,
+      "image": "img/free-trial-freemium-reverse-trial-ai-saas.webp",
+      "image_source": "pixabay.com/photos/428549",
+      "image_alt": "Weathered padlock hanging open on a teal painted wooden door",
+      "excerpt": "Every free AI user costs real money. A cost-per-activation test to pick trial, freemium or reverse trial."
+    },
+    {
       "slug": "woolgather-build-log-cycle-counter",
       "title": "Build Log: A Sleep App Site Built Around One Moon-Shaped Dial (and a Design Score of 6)",
       "date": "2026-12-24",
