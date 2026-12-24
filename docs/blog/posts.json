@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "woolgather-build-log-cycle-counter",
+      "title": "Build Log: A Sleep App Site Built Around One Moon-Shaped Dial (and a Design Score of 6)",
+      "date": "2026-12-24",
+      "tags": [
+        "Build Log",
+        "Web Design",
+        "Case Study"
+      ],
+      "category": "Build Logs",
+      "minutes": 5,
+      "image": "img/woolgather-build-log-cycle-counter.webp",
+      "image_source": "pixabay.com/photos/3437467",
+      "excerpt": "A draggable moon dial that turns 90-minute sleep cycles into a bedtime, and the honest story of why it shipped at a 6.",
+      "cat": "builds",
+      "image_alt": "A flock of sheep grazing in a golden field with pink mist and bare trees behind them"
+    },
+    {
       "slug": "meter-ai-usage-saas-credits-events",
       "title": "How to Meter AI Usage in Your SaaS: Events, Credits and an Invoice People Can Read",
       "date": "2026-12-24",

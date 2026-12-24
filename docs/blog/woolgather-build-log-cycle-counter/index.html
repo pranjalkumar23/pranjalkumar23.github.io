@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Log: A Sleep App Site Built Around One Moon-Shaped Dial (and a Design Score of 6) — Pranjal AI Studio Blog</title>
+<meta name="description" content="How a concept sleep-app site turned 90-minute sleep cycles into a draggable bedtime dial, and why it shipped at a design score of 6, not 7.">
+<link rel="canonical" href="https://www.pranjal.ai/blog/woolgather-build-log-cycle-counter/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Build Log: A Sleep App Site Built Around One Moon-Shaped Dial (and a Design Score of 6)">
+<meta property="og:description" content="How a concept sleep-app site turned 90-minute sleep cycles into a draggable bedtime dial, and why it shipped at a design score of 6, not 7.">
+<meta property="og:url" content="https://www.pranjal.ai/blog/woolgather-build-log-cycle-counter/">
+<meta property="og:image" content="https://www.pranjal.ai/blog/img/woolgather-build-log-cycle-counter.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050507">
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Build Log: A Sleep App Site Built Around One Moon-Shaped Dial (and a Design Score of 6)","description":"How a concept sleep-app site turned 90-minute sleep cycles into a draggable bedtime dial, and why it shipped at a design score of 6, not 7.","image":"https://www.pranjal.ai/blog/img/woolgather-build-log-cycle-counter.webp","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Person","name":"Pranjal Kumar","url":"https://www.pranjal.ai/"},"publisher":{"@type":"Organization","name":"Pranjal AI Studio","logo":{"@type":"ImageObject","url":"https://www.pranjal.ai/brand/logo-256.png"}},"mainEntityOfPage":"https://www.pranjal.ai/blog/woolgather-build-log-cycle-counter/"}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Pranjal AI Studio home"><img class="logo-mark" src="/brand/logo-256.png" width="34" height="34" alt="">Pranjal<span>&nbsp;AI&nbsp;</span>Studio</a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="/#work">Work</a><a href="/#motion">3D</a><a href="/#apps">AI apps</a><a class="on" href="/blog/">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn sm w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="art wrap">
+    <div class="crumbs"><a href="/blog/">Blog</a><span>/</span><span>Build Logs</span></div>
+    <div class="tags"><span>Build Log</span><span>Web Design</span><span>Case Study</span></div>
+    <h1>Build Log: A Sleep App Site Built Around One Moon-Shaped Dial (and a Design Score of 6)</h1>
+    <div class="byline">
+      <span>Pranjal Kumar</span><span class="dot"></span>
+      <time datetime="2026-12-24">24 December 2026</time><span class="dot"></span>
+      <span>5 min read</span>
+    </div>
+    <figure class="hero-im">
+      <img src="/blog/img/woolgather-build-log-cycle-counter.webp" width="1280" height="853" alt="A flock of sheep grazing in a golden field with pink mist and bare trees behind them">
+      <figcaption>Photo via Pixabay — free licence, no attribution required</figcaption>
+    </figure>
+
+    <div class="body">
+<p>Sleep apps tend to sell a feeling: calm, soft colours, a voice that says "breathe". Woolgather, a fictional sleep app from Te Aro in Wellington, was built to sell one piece of arithmetic instead: you sleep in roughly 90-minute cycles, so the useful question is "what time should the lights go out?" This is the log of that concept build, including the part where it never got past a design score of 6.</p>
+<p>The finished page is live at <a href="https://www.pranjal.ai/woolgather/">pranjal.ai/woolgather</a>. The brand, prices (in New Zealand dollars) and the app itself are invented. The Cycle Counter, though, is real and runs on the page.</p>
+
+<h2>The brief: one tool, one scroll story</h2>
+<p>Every concept site in the studio's wall gets the same two ingredients: a scroll-driven story that gives the page its personality, and one small working tool that answers the visitor's actual question. For a sleep app the story was easy to choose. As you scroll, dusk turns to midnight while seven copies of the logo sheep leap a fence, and the page itself falls asleep. The logo's eyes close at the end.</p>
+<p>The tool took more thought. A bedtime calculator is not new, so the design question was how to make it feel like a thing you would use rather than a form you would fill in.</p>
+
+<h2>The Cycle Counter</h2>
+<p>The tool is a 24-hour dial with a draggable moon. Three modes sit on a segmented control: wake at a time, sleep now, or sync two people. Drag the moon to a wake-up time and it tells you when to be in bed for four, five or six cycles, with the hours alongside (6 h, 7½ h, 9 h). A stepper lets you say how many minutes you usually take to drop off, because people differ.</p>
+<p>Some decisions worth recording:</p>
+<ul>
+<li><strong>A moon you can drag, and also tab to.</strong> The dial works with arrow keys when focused. A touch-only control fails a good share of visitors.</li>
+<li><strong>The answer rolls.</strong> The lights-out number counts up like an odometer instead of snapping, which makes a small change feel like cause and effect.</li>
+<li><strong>Sync two.</strong> A second, lilac moon is for a partner. The tool finds the bedtime that gives both of you whole cycles and shows how far out of step you are, which is the actual argument in most households.</li>
+<li><strong>It takes the result with you.</strong> You can pin tonight, save a 1080 × 1920 poster, or send a prefilled link. Pinned nights are kept in the browser only, in a small "Wool Bank" that tracks sleep debt. Nothing leaves the device, and the page says so.</li>
+</ul>
+<p>The FAQ is honest about the science: a 90-minute cycle is an average, most adults fall between roughly 80 and 110 minutes, and the counter is a good first guess to nudge, not a medical instrument. The footer says "not medical advice". A sleep tool that overclaims is worse than none.</p>
+
+<h2>Round one: a median of 6</h2>
+<p>As with the <a href="/blog/sitwell-build-log-score-six-dog-school/">dog-school build</a> and the <a href="/blog/deskwright-build-log-seat-math/">fit-out build</a>, the first review round came back at a median of 6 out of 10. The panel scores the page as five different visitors, including a growth lead and someone judging retention. Their shared complaints are the ones we act on. The consistent theme was that the page had a strong mood and a weaker reason to come back tomorrow.</p>
+<p>The revision pushed the tool up the page, directly under the hero, and gave it more to do after the answer: the poster, the shareable link, and the pinned nights that make a second visit worthwhile.</p>
+
+<h2>Round two: still a 6</h2>
+<p>Here is the unusual part. After the revision the page was scored again, and the median was still 6. Growth and retention had moved up to 7, but the overall number held. The studio's usual rule is to ship at 7 or above; this page shipped below the bar, and the state record says so in as many words: built after addressing the remaining concern list, shipped below the 7 bar.</p>
+<p>We think that is the right way to record it. A scoreboard where every project is a 7 or an 8 tells you nothing. The honest numbers are the useful ones, because they show what a typical first draft looks like and how much one revision actually buys. In this build it bought a better-placed tool and a stronger return loop, but not a full point on the headline score.</p>
+
+<h2>The review log</h2>
+<p>A separate technical review of the finished build flagged 70 issues, the largest count of any build so far, and 38 were fixed. That is about 54%, lower than the three-quarters we saw on <a href="/blog/deskwright-build-log-seat-math/">Deskwright</a> (26 of 34). Two readings are possible. The page was more complex, with a pinned scroll stage, a dial tool, a poster generator and local storage, so it simply had more surface to get wrong. Or the later items were more likely to be cosmetic and were skipped on purpose. Both are probably true. What matters is that the unfixed items were triaged and written down rather than ignored.</p>
+
+<h2>What a real sleep or wellness app can take from this</h2>
+<ul>
+<li><strong>Lead with the arithmetic, not the mood.</strong> "Wake 06:45, lights out 22:45" is a promise a visitor can test in ten seconds.</li>
+<li><strong>Put the tool under the hero.</strong> If the main value is a calculation, do not make people scroll through a story to find it.</li>
+<li><strong>Give the result somewhere to go.</strong> A pinned night, a poster or a link turns a one-off answer into a habit.</li>
+<li><strong>Keep health claims modest.</strong> Say it is an average, say it is not medical advice, and keep personal data on the device where you can.</li>
+<li><strong>Price like a human.</strong> The concept shows a free tier, NZ$12.99 monthly and NZ$89 yearly, and translates that into "about NZ$3 a week, less than a flat white". People compare to coffee, not to spreadsheets.</li>
+</ul>
+<p>If you are building a tool-led site for your own product, the pricing page deserves as much care as the hero. <a href="/blog/fixed-price-quote-small-studio-agents/">Fixed Price Beats Hourly Now</a> covers how a small studio can stand behind a number, and the <a href="/#contact">contact form</a> on the homepage is the place to start if you want a counter like this for your own business.</p>
+
+    </div>
+
+    <div class="pfoot">
+      <div class="cta">
+        <div>
+          <h3>Building something with AI?</h3>
+          <p>Pranjal AI Studio designs and ships websites, web apps and AI features. Free first call, one written quote.</p>
+        </div>
+        <a class="btn w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      </div>
+      <div class="nextprev">
+        <a href="/blog/meter-ai-usage-saas-credits-events/">← Previous: How to Meter AI Usage in Your SaaS: Events, Credits and an Invoice People Can Read</a>
+        <a href="/blog/">Back to all posts →</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap fbot">
+    <span>© 2026 Pranjal AI Studio · Bengaluru, India</span>
+    <span><a href="/blog/">Blog</a> · <a href="/#work">Work</a> · <a href="/#contact">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>8),{passive:true});nav.classList.toggle('solid',scrollY>8);
+const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+</script>
+</body>
+</html>
