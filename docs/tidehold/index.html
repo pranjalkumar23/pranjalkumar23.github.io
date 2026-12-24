@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidehold — Breathwork &amp; Yoga Studio in Cape Town</title>
+<meta name="description" content="Tidehold is a breathwork and yoga studio in Green Point, Cape Town. Time your breath-hold, get today's practice, and join Saturday dips in the Atlantic.">
+<link rel="canonical" href="https://www.pranjal.ai/tidehold/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Tidehold"><meta property="og:locale" content="en_ZA">
+<meta property="og:title" content="Tidehold — Breathwork &amp; Yoga Studio in Cape Town">
+<meta property="og:description" content="How long can you hold? Time your breath, get today's practice, and book an intro week at a Cape Town breathwork studio.">
+<meta property="og:url" content="https://www.pranjal.ai/tidehold/">
+<meta property="og:image" content="https://www.pranjal.ai/tidehold/assets/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tidehold — a woman sitting on a pier facing the sea, breathing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tidehold — Breathwork &amp; Yoga Studio in Cape Town">
+<meta name="twitter:description" content="How long can you hold? Time your breath and get today's practice.">
+<meta name="twitter:image" content="https://www.pranjal.ai/tidehold/assets/share-card.jpg"><meta name="twitter:image:alt" content="Tidehold — a woman sitting on a pier facing the sea, breathing">
+<meta name="theme-color" content="#FFD93B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23FFD93B'/%3E%3Cg fill='none' stroke='%230A1A2F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 8v17M24 25l-5 5M24 25l5 5'/%3E%3Cpath d='M20 17C14 16 9 26 9 36c0 4 3 5.500 6 4.500 4-1 5-5 5-8z'/%3E%3Cpath d='M28 17c6-1 11 9 11 19 0 4-3 5.500-6 4.500-4-1-5-5-5-8z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Albert+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthClub","name":"Tidehold","url":"https://www.pranjal.ai/tidehold/","image":"https://www.pranjal.ai/tidehold/assets/share-card.jpg","description":"Breathwork and yoga studio in Green Point, Cape Town, with breath-hold training, slow yoga and Saturday Atlantic dips.","priceRange":"RR","address":{"@type":"PostalAddress","addressLocality":"Cape Town","addressRegion":"Western Cape","addressCountry":"ZA","streetAddress":"Green Point"},"areaServed":"Cape Town","openingHours":["Mo-Fr 06:00-20:30","Sa 06:30-12:30","Su 08:00-18:30"]}</script>
+<style>
+:root{--sun:#FFD93B;--ink:#0A1A2F;--bone:#F6F1E4;--tide:#1F5BFF;--e1:cubic-bezier(.16,1,.3,1);--e2:cubic-bezier(.65,0,.35,1);--e3:cubic-bezier(.34,1.56,.64,1);--e4:cubic-bezier(.7,0,.84,0);--disp:'Anybody',Impact,sans-serif;--body:'Albert Sans',system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--body);background:var(--sun);color:var(--ink);font-size:17px;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--tide);outline-offset:3px;border-radius:6px}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.disp{font-family:var(--disp);font-variation-settings:"wdth" 110,"wght" 800;line-height:.9;letter-spacing:-.02em;text-transform:uppercase}
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;clip-path:inset(0 0 0 0);animation:introOut .7s var(--e2) 1.05s forwards}
+#intro svg{width:84px;height:84px}
+#intro .w{font-family:var(--disp);font-variation-settings:"wdth" 120,"wght" 800;color:var(--sun);letter-spacing:.02em;text-transform:uppercase;font-size:20px;margin-top:14px;text-align:center}
+@keyframes introOut{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+/* logo */
+.lungs{overflow:visible}
+.lungs path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s var(--e1) .1s forwards}
+.lungs .lb{transform-origin:24px 32px;transition:transform .5s var(--e3);animation-delay:.3s}
+.logo:hover .lb.l{transform:scale(1.1) translateX(-1px)}.logo:hover .lb.r{transform:scale(1.1) translateX(1px)}
+@keyframes draw{to{stroke-dashoffset:0}}
+#intro .lungs path{stroke:var(--sun)}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;height:64px}
+header::before{content:"";position:absolute;inset:0;background:rgba(255,217,59,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(10,26,47,.12)}
+header .in{position:relative;height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--disp);font-variation-settings:"wdth" 118,"wght" 850;font-size:22px;text-transform:uppercase;letter-spacing:.01em}
+.logo svg{width:34px;height:34px}
+nav ul{display:flex;gap:26px;list-style:none;padding:0}
+nav a{text-decoration:none;font-weight:600;font-size:15px;position:relative;padding:6px 0}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--e1)}
+nav a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:700;text-decoration:none;position:relative;overflow:hidden;isolation:isolate;transition:transform .4s var(--e3)}
+.btn.pri{background:var(--ink);color:var(--sun)}
+.btn.sec{box-shadow:inset 0 0 0 2px var(--ink)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--tide);transform:translateY(101%);transition:transform .5s var(--e1);z-index:-1}
+.btn.sec::before{background:var(--ink)}
+.btn:hover::before{transform:none}.btn.sec:hover{color:var(--sun)}.btn.pri:hover{color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.btn .ar{display:inline-block;transition:transform .4s var(--e3)}.btn:hover .ar{transform:translateY(3px)}
+#mbtn{display:none;width:44px;height:44px;border-radius:50%;background:var(--ink);position:relative}
+#mbtn i{position:absolute;left:13px;right:13px;height:2px;background:var(--sun);transition:transform .4s var(--e1)}
+#mbtn i:nth-child(1){top:18px}#mbtn i:nth-child(2){top:25px}
+.menu-open #mbtn i:nth-child(1){transform:translateY(3.5px) rotate(45deg)}.menu-open #mbtn i:nth-child(2){transform:translateY(-3.5px) rotate(-45deg)}
+/* hero */
+.hero{padding-top:84px;position:relative;overflow:hidden;background:var(--sun)}
+.kick{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:6px}
+#word{font-family:var(--disp);font-variation-settings:"wdth" 100,"wght" 300;text-transform:uppercase;line-height:.84;white-space:nowrap;text-align:center;letter-spacing:-.01em;margin:6px 0 10px;overflow:hidden;font-size:15vw;padding-bottom:.02em}
+#word .ln{display:block;overflow:hidden}
+
+#word .g{display:inline-block;transform:translateY(105%);animation:gUp 1s var(--e1) forwards;animation-delay:calc(1.25s + var(--i)*.09s)}
+@keyframes gUp{to{transform:none}}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:end}
+.lede{font-size:clamp(18px,2vw,22px);max-width:30em;font-weight:500}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.pacer-lab{display:flex;align-items:center;justify-content:flex-end;gap:14px}
+.pacer-lab b{font-family:var(--disp);font-variation-settings:"wdth" 130,"wght" 850;text-transform:uppercase;font-size:clamp(26px,3.4vw,44px);min-width:4.3em;text-align:right;line-height:1}
+.pacer-lab .ring{width:54px;height:54px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:18px}
+.panel{margin-top:22px;height:clamp(150px,26vh,260px);border-radius:28px 28px 0 0;overflow:hidden;position:relative}
+.panel img{width:100%;height:100%;filter:contrast(1.1) saturate(1.05);object-fit:cover;object-position:50% 28%;transform:scale(1.04)}
+.tide{position:relative;background:var(--ink);color:var(--bone);margin-top:-1px}
+.tide svg.wv{position:absolute;left:0;top:-44px;width:200%;height:46px;animation:wave 9s linear infinite}
+@keyframes wave{to{transform:translateX(-50%)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:26px 0 30px}
+.stats b{display:block;font-family:var(--disp);font-variation-settings:"wdth" 120,"wght" 850;font-size:clamp(34px,5vw,64px);line-height:1;color:var(--sun)}
+.stats span{font-size:14px;opacity:.85}
+/* tool */
+#hold{background:var(--ink);color:var(--bone);padding:clamp(56px,9vw,110px) 0}
+#hold h2,.sh{font-size:clamp(54px,11vw,150px);color:var(--sun)}
+#hold .sub{max-width:34em;font-size:19px;margin:14px 0 22px;opacity:.92}
+.safe{display:flex;gap:12px;align-items:flex-start;background:rgba(255,217,59,.1);border:1px solid rgba(255,217,59,.35);border-radius:16px;padding:14px 16px;font-size:14.5px;max-width:46em;margin-bottom:30px}
+.safe svg{flex:none;width:22px;height:22px;margin-top:2px}
+.toolgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.challenge{display:none;background:var(--sun);color:var(--ink);border-radius:16px;padding:14px 18px;margin-bottom:20px;font-weight:700}
+.challenge.on{display:block;animation:pop .6s var(--e3)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.discwrap{display:flex;flex-direction:column;align-items:center;gap:20px;position:sticky;top:84px}
+#disc{width:min(320px,74vw);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;background:#12294a;box-shadow:0 0 0 6px var(--sun),0 30px 60px -20px rgba(0,0,0,.6);transition:transform .5s var(--e3);-webkit-tap-highlight-color:transparent}
+#disc:hover{transform:scale(1.02)}#disc:active{transform:scale(.97)}
+#disc .water{position:absolute;left:0;right:0;bottom:0;height:100%;transform:translateY(100%);transition:transform .25s linear}
+#disc .water::before{content:"";position:absolute;left:0;right:0;top:-12px;height:24px;background:var(--tide);border-radius:50% 50% 0 0/100% 100% 0 0;animation:slosh 3s ease-in-out infinite alternate}
+#disc .water::after{content:"";position:absolute;inset:12px 0 0;background:var(--tide)}
+@keyframes slosh{to{transform:translateX(0) scaleX(1.1) translateY(2px)}}
+#disc .num{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:2;color:#fff}
+#disc .num b{font-family:var(--disp);font-variation-settings:"wdth" 120,"wght" 850;font-size:clamp(72px,18vw,118px);line-height:.9;font-variant-numeric:tabular-nums}
+#disc .num span{font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-top:8px;display:block;min-height:1.4em}
+.rolling{display:inline-block;overflow:hidden;height:1em;vertical-align:bottom}
+.alt{width:min(360px,100%)}
+.alt label{display:block;font-size:14px;margin-bottom:34px;opacity:.9}
+.sl{position:relative}
+.sl input{-webkit-appearance:none;appearance:none;width:100%;height:30px;border-radius:99px;background-clip:content-box;padding:10px 0;background:linear-gradient(90deg,var(--sun) var(--p,30%),rgba(255,255,255,.18) var(--p,30%));outline-offset:8px}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--sun);border:5px solid var(--ink);box-shadow:0 0 0 3px var(--sun);cursor:grab;transition:transform .3s var(--e3)}
+.sl input:active::-webkit-slider-thumb{transform:scale(1.2);cursor:grabbing}
+.sl input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--sun);border:5px solid var(--ink);box-shadow:0 0 0 3px var(--sun)}
+.sl .bub{position:absolute;top:-38px;left:calc(var(--p,30%)*1);transform:translateX(-50%);background:var(--sun);color:var(--ink);font-family:var(--mono);font-weight:700;font-size:13px;padding:3px 9px;border-radius:9px;pointer-events:none;white-space:nowrap}
+.sl .bub::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;background:var(--sun);transform:translateX(-50%) rotate(45deg)}
+.goals{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.goal{position:relative;overflow:hidden;isolation:isolate;border-radius:18px;background:rgba(255,255,255,.08);padding:14px 10px 12px;text-align:center;font-weight:600;font-size:14px;transition:transform .45s var(--e3),color .3s}
+.goal svg{width:30px;height:30px;margin:0 auto 6px;display:block}
+.goal::before{content:"";position:absolute;left:50%;top:50%;width:260%;aspect-ratio:1;border-radius:50%;background:var(--sun);transform:translate(-50%,-50%) scale(0);transition:transform .55s var(--e2);z-index:-1}
+.goal:hover{transform:translateY(-3px)}
+.goal[aria-pressed=true]{color:var(--ink);transform:translateY(-4px) scale(1.04)}
+.goal[aria-pressed=true]::before{transform:translate(-50%,-50%) scale(1)}
+.card{background:rgba(255,255,255,.07);border-radius:24px;padding:clamp(18px,3vw,30px);margin-bottom:18px}
+.card h3{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--sun);font-weight:400;margin-bottom:12px}
+.res-empty{opacity:.75;font-size:16px}
+#result{display:none}#result.on{display:block;animation:pop .7s var(--e3)}
+#band{font-size:clamp(44px,8vw,80px);color:var(--sun)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.kv div{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px}
+.kv small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.kv b{font-size:19px}
+.plan{display:grid;gap:8px;margin-top:6px}
+.plan .row{display:grid;grid-template-columns:62px 1fr 46px;align-items:center;gap:10px;font-size:14px}
+.plan .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.plan .bar i{display:block;height:100%;width:0;background:var(--sun);border-radius:99px;transition:width 1s var(--e1)}
+.cta{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:220px;height:54px;padding:0 28px;border-radius:999px;background:var(--sun);color:var(--ink);font-weight:700;overflow:hidden;transition:min-width .6s var(--e1),background .4s,transform .4s var(--e3)}
+.cta:hover{transform:translateY(-2px)}
+.cta.done{background:#fff;min-width:260px}
+.cta.alt2{background:transparent;color:var(--sun);box-shadow:inset 0 0 0 2px var(--sun)}
+.cta.alt2:hover{background:var(--sun);color:var(--ink)}
+.seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;background:rgba(255,255,255,.1);border-radius:999px;padding:5px;isolation:isolate;max-width:100%}
+.seg button{position:relative;z-index:1;min-height:44px;padding:10px 16px;font-weight:600;font-size:14px;border-radius:999px;transition:color .3s;white-space:nowrap}
+.seg button[aria-pressed=true]{color:var(--ink)}
+.seg .th{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:var(--sun);transition:transform .55s var(--e1),width .4s var(--e1)}
+#dseg{display:grid;width:100%;max-width:560px}#dseg button{padding:10px 0;text-align:center}
+.seg.light{background:rgba(10,26,47,.1)}.seg.light button[aria-pressed=true]{color:var(--sun)}.seg.light .th{background:var(--ink)}
+#pz{width:210px;height:210px;border-radius:50%;margin:10px auto 14px;border:3px solid var(--sun);display:grid;place-items:center;position:relative}
+#pz i{position:absolute;inset:0;border-radius:50%;background:var(--tide);transform:scale(.45);transition:transform 4s var(--e2)}
+#pz span{position:relative;font-family:var(--disp);font-variation-settings:"wdth" 120,"wght" 800;text-transform:uppercase;font-size:28px;color:#fff;text-align:center;line-height:1}
+#pz small{display:block;font-family:var(--mono);font-size:13px;margin-top:6px}
+.today{background:var(--sun);color:var(--ink);border-radius:18px;padding:14px 16px;margin-bottom:14px;font-weight:600}
+.today small{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:block;opacity:.7;font-weight:400}
+#line{display:none}#line.on{display:block;animation:pop .6s var(--e3)}
+#chart{width:100%;height:150px;display:block;overflow:visible}
+#chart .ln{fill:none;stroke:var(--sun);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+#chart .dot{fill:var(--ink);stroke:var(--sun);stroke-width:3;opacity:0}
+#chart .tg{stroke:rgba(255,255,255,.4);stroke-dasharray:4 5}
+#chart text{fill:var(--bone);font-family:var(--mono);font-size:10px}
+.row2{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.safe2{font-size:12.5px;opacity:.7;margin-top:12px}
+/* proof */
+.proof{background:var(--bone);padding:clamp(56px,8vw,100px) 0}
+.proof .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,4vw,48px);align-items:stretch}
+.dip{position:relative;border-radius:28px;overflow:hidden;min-height:380px;color:#fff;display:flex;align-items:flex-end}
+.dip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dip::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,26,47,.92) 20%,rgba(10,26,47,.35) 100%)}
+.dip div{position:relative;z-index:1;padding:26px}
+.dip h2{font-size:clamp(40px,6vw,74px);color:var(--sun);margin:6px 0 10px}
+.teach{display:grid;gap:14px}
+.t{background:#fff;border-radius:22px;padding:18px 20px;display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:center;transition:transform .5s var(--e3)}
+.t.reveal.in:hover{transform:translateX(6px) rotate(-.4deg)}
+.t i{width:54px;height:54px;border-radius:50%;background:var(--ink);color:var(--sun);display:grid;place-items:center;font-family:var(--disp);font-style:normal;font-variation-settings:"wdth" 120,"wght" 850;font-size:22px}
+.t q{display:block;font-weight:600;line-height:1.35;quotes:"“" "”"}.t small{opacity:.65}
+/* marquee */
+.mq{background:var(--ink);color:var(--sun);overflow:hidden;padding:16px 0;white-space:nowrap}
+.mq div{display:inline-block;animation:mq 30s linear infinite;font-family:var(--disp);font-variation-settings:"wdth" 130,"wght" 800;text-transform:uppercase;font-size:clamp(26px,4vw,48px)}
+.mq span{margin:0 .6em;opacity:.55}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* plates */
+#classes{background:var(--sun);overflow:hidden}
+.plate{position:relative;overflow:hidden;isolation:isolate;border-top:2px solid var(--ink);padding:clamp(22px,3.5vw,44px) 0 clamp(26px,4vw,48px);cursor:default}
+.plate::before{content:"";position:absolute;left:var(--x,50%);top:var(--y,50%);width:300vmax;aspect-ratio:1;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%) scale(0);transition:transform .8s var(--e2);z-index:-1}
+.plate.on::before{transform:translate(-50%,-50%) scale(1)}
+.plate .big{font-size:clamp(70px,17.5vw,270px);line-height:.82;color:transparent;-webkit-text-stroke:2px var(--ink);background-size:cover;background-position:center;-webkit-background-clip:text;background-clip:text;font-variation-settings:"wdth" 118,"wght" 900;transition:-webkit-text-stroke-color .4s;margin-bottom:.06em}
+.plate.on .big{-webkit-text-stroke-color:transparent;background-image:var(--img)}
+.plate .meta{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px;align-items:start;transition:color .5s}
+.plate.on .meta{color:var(--bone)}
+.plate .meta p{font-size:18px;font-weight:500;max-width:28em}
+.plate .meta b{font-family:var(--disp);font-variation-settings:"wdth" 120,"wght" 850;font-size:30px;display:block;line-height:1}
+.plate.on .meta b{color:var(--sun)}
+.plate:nth-child(odd){background:var(--bone)}
+/* tide table */
+#tide{background:var(--ink);color:var(--bone);padding:clamp(56px,9vw,110px) 0}
+#tide .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.clock{text-align:right}
+.clock b{font-family:var(--disp);font-variation-settings:"wdth" 120,"wght" 850;font-size:clamp(40px,7vw,80px);color:var(--sun);display:block;line-height:1;font-variant-numeric:tabular-nums}
+.slots{margin-top:22px}
+.slot{display:grid;grid-template-columns:110px 1fr 120px 150px;gap:20px;align-items:center;padding:18px 0;border-top:1px solid rgba(255,255,255,.18);animation:pop .6s var(--e3) backwards;animation-delay:calc(var(--i)*70ms)}
+.slot .tm{font-family:var(--disp);font-variation-settings:"wdth" 120,"wght" 800;font-size:30px;color:var(--sun);font-variant-numeric:tabular-nums}
+.slot h3{font-family:var(--disp);font-variation-settings:"wdth" 118,"wght" 800;text-transform:uppercase;font-size:26px;line-height:1}
+.slot p{font-size:14px;opacity:.75}
+.hb{white-space:nowrap;height:44px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--sun);color:var(--sun);font-weight:700;font-size:14px;transition:background .4s,color .4s,transform .4s var(--e3)}
+.hb:hover{background:var(--sun);color:var(--ink);transform:translateY(-2px)}
+.hb.done{background:var(--sun);color:var(--ink)}
+.next{margin-top:12px;color:var(--sun);font-family:var(--mono);font-size:13px}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.pr{border-radius:26px;padding:26px;background:rgba(255,255,255,.07);transition:transform .5s var(--e3)}
+.pr.reveal.in:hover{transform:translateY(-6px)}
+.pr.hi{background:var(--sun);color:var(--ink)}
+.pr b{font-family:var(--disp);font-variation-settings:"wdth" 125,"wght" 880;font-size:clamp(46px,6vw,76px);line-height:1;display:block;margin:6px 0}
+.pr p{font-size:15px;opacity:.85}
+/* visit */
+#visit{background:var(--bone);padding:clamp(56px,9vw,110px) 0}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px)}
+#visit h2{font-size:clamp(54px,10vw,130px)}
+.hrs{display:grid;gap:0;margin:20px 0}
+.hrs div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(10,26,47,.2);font-weight:600}
+.vimg{border-radius:28px;overflow:hidden;min-height:300px;position:relative}
+.vimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hold-cta{margin-top:18px}
+.hold-cta .cta{background:var(--ink);color:var(--sun)}
+.hold-cta .cta.done{background:var(--sun);box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+details{border-top:1px solid rgba(10,26,47,.25);padding:16px 0}
+details:last-of-type{border-bottom:1px solid rgba(10,26,47,.25)}
+summary::-webkit-details-marker{display:none}summary{min-height:44px;align-items:center;cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-family:var(--mono);transition:transform .4s var(--e3)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:10px;max-width:46em;font-size:16px}
+footer{background:var(--ink);color:var(--bone);padding:50px 0 18px;overflow:hidden}
+footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px}
+footer .logo{color:var(--sun);font-size:20px}
+footer .giant{font-family:var(--disp);font-variation-settings:"wdth" 130,"wght" 900;text-transform:uppercase;color:var(--sun);font-size:14.2vw;line-height:.8;margin:34px 0 0;white-space:nowrap;text-align:center;letter-spacing:-.02em}
+footer a{color:var(--sun)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--e1),transform .9s var(--e1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:860px){
+ .pl2{display:none}
+ nav{visibility:hidden;transition:transform .6s var(--e1),visibility 0s .6s;position:fixed;inset:64px 0 auto;background:var(--sun);padding:14px 20px 26px;transform:translateY(-120%);border-bottom:2px solid var(--ink)}
+ .menu-open nav{transform:none;visibility:visible;transition:transform .6s var(--e1),visibility 0s}
+ nav ul{flex-direction:column;gap:0}nav a{display:block;padding:16px 0;font-size:24px;font-family:var(--disp);font-variation-settings:"wdth" 120,"wght" 800;text-transform:uppercase;border-bottom:1px solid rgba(10,26,47,.2)}
+ #mbtn{display:block}header .btn{display:none}
+ .hero-grid,.toolgrid,.proof .grid,.vgrid{grid-template-columns:minmax(0,1fr)}
+ .toolgrid>*{min-width:0}.discwrap{width:100%}.alt{width:100%}
+ .pacer-lab{justify-content:flex-start}.pacer-lab b{text-align:left}
+ .discwrap{position:static}
+ .prices{grid-template-columns:1fr}
+ .plate .meta{grid-template-columns:1fr 1fr}.plate .meta p{grid-column:1/-1}
+ .slot{grid-template-columns:64px minmax(0,1fr) 104px;gap:10px;row-gap:6px}.slot .sp{display:none}.slot .tm{font-size:22px}.slot h3{font-size:19px}.hb{font-size:12.5px}
+ #pseg{display:grid;width:100%}#pseg button{padding:10px 0;font-size:12.5px;text-align:center}
+ .dip{min-height:460px}
+ .goals{grid-template-columns:repeat(2,1fr)}.plate .big{font-size:17vw}#hold h2,.sh{font-size:15vw}
+ .stats{gap:10px}.stats span{font-size:12.5px}
+ .panel{height:150px}
+}
+@media(prefers-reduced-motion:reduce){.tide .wv,#disc .water::before{animation:none}html{scroll-behavior:auto}*{animation-iteration-count:1!important;animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}.mq div{animation:none}#intro{display:none}}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><div style="text-align:center"><span class="logo-slot" data-size="84"></span><div class="w">Tidehold</div></div></div>
+<header><div class="wrap in">
+<a class="logo" href="#top" aria-label="Tidehold home"><span class="logo-slot"></span>Tidehold</a>
+<nav id="nav" aria-label="Main"><ul>
+<li><a href="#hold">Hold Line</a></li><li><a href="#classes">Classes</a></li><li><a href="#tide">Tide table</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#visit">Visit</a></li></ul></nav>
+<a class="btn pri" href="#visit">Intro week · R450</a>
+<button id="mbtn" aria-controls="nav" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+</div></header>
+
+<main id="top">
+<section class="hero">
+<div class="wrap">
+<div class="kick mono"><span>Breathwork &amp; yoga</span><span>Green Point · Cape Town</span></div>
+<h1 id="word" aria-label="Breathe"><span class="ln" aria-hidden="true"></span></h1>
+<div class="hero-grid">
+<div><p class="lede">Slow yoga, breath-hold training and cold Atlantic dips on the edge of Cape Town. We teach the pause between breaths — and it starts with finding your number.</p>
+<div class="ctas"><a class="btn pri" href="#hold">Time your hold <span class="ar">↓</span></a><a class="btn sec" href="#pricing">Intro week · R450</a></div><p class="mono" style="margin-top:14px">No experience needed · mats provided</p></div>
+<div class="pacer-lab pl2" aria-hidden="true"><b id="plab">Breathe in</b><div class="ring" id="pcount">4</div></div>
+</div>
+<div class="panel"><img src="assets/pier.jpg" width="1280" height="853" alt="A woman sits upright on a wooden pier facing the open sea, eyes lightly closed" fetchpriority="high" id="pimg"></div>
+</div>
+<div class="tide"><svg class="wv" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46V22c100-30 200-30 300 0s200 30 300 0 200-30 300 0 200 30 300 0V46z" fill="#0A1A2F"/></svg>
+<div class="wrap stats"><div><b>9</b><span>teachers, all trained in breathwork</span></div><div><b>20</b><span>classes every week</span></div><div><b>12–15°C</b><span>Atlantic on Saturday mornings</span></div></div></div>
+</section>
+
+<section id="hold"><div class="wrap">
+<span class="mono" style="color:var(--sun)">The tool · 60 seconds</span>
+<h2 class="disp">Hold Line</h2>
+<p class="sub">How long can you hold? Find your number, get a class that fits it, then watch your line climb over 28 days. No sign-up; it lives on your device.</p>
+<div class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD93B" stroke-width="2" stroke-linecap="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg><span><b>Safety first.</b> Sit down. Never test in or near water, or while driving. Skip it if you are pregnant, have asthma, a heart condition or are unwell. Do not over-breathe beforehand, and stop at the first urge — never push. Also skip it with epilepsy or high blood pressure. This is a training guide, not medical advice.</span></div>
+<div class="challenge" id="chal"></div>
+<div class="toolgrid">
+<div class="discwrap">
+<button id="disc" aria-label="Start the breath-hold timer"><div class="water" id="water"></div><div class="num"><b id="dnum">0.0</b><span id="dlab" aria-live="polite">Tap · breathe out · hold</span></div></button>
+<div class="alt"><label for="known">Already know your number? Drag to set it.</label>
+<div class="sl" id="slk"><span class="bub" id="kb">25s</span><input type="range" id="known" min="5" max="90" value="30" aria-label="My breath-hold in seconds"></div></div>
+<button class="cta alt2" id="useknown" style="height:46px;min-width:200px">Use this number</button>
+</div>
+<div>
+<div class="card"><h3>What are you here for?</h3>
+<div class="goals" id="goals">
+<button class="goal" data-g="sleep" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.500A8 8 0 019.500 4 8 8 0 1020 14.500z"/></svg>Sleep</button>
+<button class="goal" data-g="stress" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c3-5 5-5 8 0s5 5 8 0 3-3 4-2"/></svg>Stress</button>
+<button class="goal" data-g="focus" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/></svg>Focus</button>
+<button class="goal" data-g="cold" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4.500 7l15 10M19.500 7l-15 10"/></svg>Cold</button>
+</div></div>
+<div class="card" id="empty"><h3>Your result</h3><p class="res-empty">Sit comfortably, breathe normally, then tap the disc as you finish a calm exhale. Tap again at the very first urge to breathe. Your band, class and plan appear here.</p></div>
+<div id="result" class="card"><h3>Your result</h3>
+<div class="disp" id="band" aria-live="polite">Midwater</div><p id="bandtxt"></p>
+<p class="safe2" style="margin:0 0 6px">Targets are guides, not goals. Seated only, stop at the first urge, never near water. Not medical advice.</p><div class="kv"><div><small>Start with</small><b id="rclass">Hold</b></div><div><small>Daily</small><b id="rmin">8 min</b></div></div>
+<h3 style="margin-top:6px">Your 4-week tide</h3><div class="plan" id="plan"></div>
+<div class="row2"><button class="cta" id="start">Start my line</button><button class="cta alt2" id="again">Test again</button></div>
+</div>
+<div id="line" class="card"><h3>My line · <span id="lday">Day 1 of 28</span></h3>
+<svg id="chart" viewBox="0 0 320 150" role="img" aria-label="Chart of your breath-hold scores"></svg>
+<div class="kv"><div><small>Best</small><b id="lbest">–</b></div><div><small>Streak</small><b id="lstreak">–</b></div><div><small>Minutes breathed</small><b id="lmin">0</b></div><div><small>Next target</small><b id="ltarget">–</b></div></div>
+<p class="safe2">Streak keeps going through one missed day — we call it slack water.</p>
+<div class="row2"><button class="cta alt2" id="retest">Today's re-test ↑</button><button class="cta alt2" id="ics">Daily reminder (.ics)</button></div>
+</div>
+<div class="card" id="pacerCard"><h3>Pacer · today's practice</h3>
+<div class="today" id="today"><small>Day practice</small><span id="todayTxt">Calm 4·6 for 5 minutes</span></div>
+<div class="seg" id="pseg" role="group" aria-label="Pattern"><span class="th"></span>
+<button data-p="calm" aria-pressed="true">Calm 4·6</button><button data-p="box" aria-pressed="false">Box 4·4</button><button data-p="sleep" aria-pressed="false">4·7·8</button><button data-p="wake" aria-pressed="false">Wake 6·2</button></div>
+<div class="sl" id="slm" style="margin:44px 0 6px"><span class="bub" id="mb">5 min</span><input type="range" id="mins" min="1" max="10" value="5" aria-label="Minutes"></div>
+<div id="pz"><i id="pzi"></i><span id="pzt">Ready<small id="pzs"></small></span></div>
+<div style="text-align:center"><button class="cta" id="pgo">Begin breathing</button></div>
+</div>
+<div class="row2" id="sharerow" style="display:none"><button class="cta" id="card">Save my hold card</button><button class="cta alt2" id="link">Share my number</button></div>
+<p class="safe2" id="linkmsg" role="status"></p>
+</div></div></div></section>
+
+<section class="proof"><div class="wrap grid">
+<div class="dip"><img src="assets/surf.jpg" width="1280" height="853" alt="A swimmer stands waist-deep in rough surf, shoulders steaming in the cold" loading="lazy"><div>
+<span class="mono">Saturdays · 06:45 · Sea Point</span><h2 class="disp">The Saturday dip</h2><p>Twenty minutes of gentle breathwork on the promenade steps, then a calm knee-deep walk into the Atlantic. No breath-holds in or near the water. Your lead can call it off in swell. Wool hats compulsory.</p></div></div>
+<div class="teach">
+<div class="t"><i>N</i><div><q>Nobody leaves holding the same number they arrived with. That's the whole trick.</q><small>Naledi, Hold &amp; Surge</small></div></div>
+<div class="t"><i>J</i><div><q>I teach slow, because the nervous system doesn't read faster.</q><small>Jonty, Soften &amp; Settle</small></div></div>
+<div class="t"><i>A</i><div><q>Cold water is a teacher with no patience. We bring the patience.</q><small>Amira, Saturday dip lead</small></div></div>
+</div></div></section>
+
+<div class="mq" aria-hidden="true"><div>in 4 <span>·</span> hold 4 <span>·</span> out 6 <span>·</span> hold 2 <span>·</span> in 4 <span>·</span> hold 4 <span>·</span> out 6 <span>·</span> hold 2 <span>·</span> in 4 <span>·</span> hold 4 <span>·</span> out 6 <span>·</span> hold 2 <span>·</span> in 4 <span>·</span> hold 4 <span>·</span> out 6 <span>·</span> hold 2 <span>·</span> </div></div>
+
+<section id="classes">
+<div class="wrap"><h2 class="disp sh" style="padding:clamp(40px,6vw,72px) 0 24px;color:var(--ink)">Four ways in</h2></div>
+<article class="plate" data-img="hold"><div class="wrap"><div class="big disp">Hold</div><div class="meta"><p>Breath-hold tables, nasal breathing and CO₂ tolerance. Calm, seated, measured — and you leave with a number to know.</p><div><span class="mono">Level</span><b>All</b></div><div><span class="mono">60 min</span><b>R220</b></div></div></div></article>
+<article class="plate" data-img="soften"><div class="wrap"><div class="big disp">Soften</div><div class="meta"><p>Slow yin-style yoga with long exhales. Props, blankets and no one watching your hamstrings.</p><div><span class="mono">Level</span><b>Gentle</b></div><div><span class="mono">75 min</span><b>R220</b></div></div></div></article>
+<article class="plate" data-img="surf"><div class="wrap"><div class="big disp">Surge</div><div class="meta"><p>Guided breathwork journeys: rhythmic breathing, music, tingling hands, a long quiet landing. Not for pregnancy, epilepsy, heart conditions or panic disorder — tell your teacher first.</p><div><span class="mono">Level</span><b>Open</b></div><div><span class="mono">60 min</span><b>R240</b></div></div></div></article>
+<article class="plate" data-img="settle"><div class="wrap"><div class="big disp">Settle</div><div class="meta"><p>An evening wind-down: 4·7·8 breathing, supported poses and a lights-low finish before the commute.</p><div><span class="mono">Level</span><b>All</b></div><div><span class="mono">50 min</span><b>R220</b></div></div></div></article>
+</section>
+
+<section id="tide"><div class="wrap">
+<div class="head"><div><span class="mono" style="color:var(--sun)">This week</span><h2 class="disp sh">Tide table</h2></div><div class="clock"><span class="mono">Cape Town now</span><b id="clk">--:--</b></div></div>
+<div class="seg" id="dseg" role="group" aria-label="Day"><span class="th"></span></div>
+<div class="next" id="next"></div>
+<div class="slots" id="slots"></div>
+<div class="prices" id="pricing">
+<div class="pr hi"><span class="mono">Start here</span><b>R450</b><p>Intro week — seven days of unlimited classes, including a Saturday dip.</p></div>
+<div class="pr"><span class="mono">Drop-in</span><b>R220</b><p>Any class, any day. Mats, blocks and blankets are on us.</p></div>
+<div class="pr"><span class="mono">Unlimited month</span><b>R1&nbsp;450</b><p>All 20 weekly classes, the Saturday dip and the monthly Hold Line re-test.</p></div>
+</div></div></section>
+
+<section id="visit"><div class="wrap vgrid">
+<div><span class="mono">Come in</span><h2 class="disp">Green Point</h2>
+<p style="margin-top:10px;font-size:19px;max-width:28em">A first-floor studio a short walk from the Sea Point promenade. Sea-facing windows, wooden floors, one very good kettle.</p>
+<div class="hrs"><div><span>Mon – Fri</span><span>06:00 – 20:30</span></div><div><span>Saturday</span><span>06:30 – 12:30</span></div><div><span>Sunday</span><span>08:00 – 18:30</span></div></div>
+<div class="hold-cta"><button class="cta" id="reserve">Hold my intro week</button><p class="safe2" id="rmsg" role="status">Fictional demo — your code is not a real booking.</p></div>
+<div style="margin-top:34px"><h3 class="disp" style="font-size:34px;margin-bottom:6px">Before you ask</h3>
+<details><summary>Is the breath-hold safe?</summary><p>We teach it seated and never push past the first urge. If you are pregnant, have asthma, a heart condition or epilepsy, tell your teacher first — and never practise breath-holds in or near water.</p></details>
+<details><summary>I've never done yoga.</summary><p>Perfect. Hold and Settle need no flexibility at all, and every class has a gentler option on offer.</p></details>
+<details><summary>What do I wear for the Saturday dip?</summary><p>Swimwear, a towel, a woollen hat and something warm for after. Wetsuits are welcome. We always keep to knee-deep water on the first visit.</p></details>
+<details><summary>Do I need to bring a mat?</summary><p>No. Mats, bolsters and blankets are provided and cleaned between classes.</p></details></div>
+</div>
+<div class="vimg"><img src="assets/sea.jpg" width="1280" height="853" alt="Aerial view of dark green Atlantic water breaking into white foam" loading="lazy"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="row"><a class="logo" href="#top"><span class="logo-slot"></span>Tidehold</a>
+<span>Green Point, Cape Town · Mon–Sun · <a href="#hold">Hold Line</a></span>
+<span>A concept build by <a href="https://www.pranjal.ai/">Pranjal AI Studio</a> · <a href="https://www.pranjal.ai/websites-for-gyms/" rel="noopener">Get a fitness studio website like this</a></span></div>
+<div class="giant" aria-hidden="true">Tidehold</div></div></footer>
+
+<script>
+(function(){
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+/* logo */
+var LUNG='<svg class="lungs" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M24 6v19M24 25l-5 5M24 25l5 5"/><path class="lb l" pathLength="1" d="M20 17C14 16 9 26 9 36c0 4 3 5.500 6 4.500 4-1 5-5 5-8z"/><path class="lb r" pathLength="1" d="M28 17c6-1 11 9 11 19 0 4-3 5.500-6 4.500-4-1-5-5-5-8z"/></svg>';
+$$('.logo-slot').forEach(function(s){s.innerHTML=LUNG;var sz=s.dataset.size;if(sz){s.firstChild.style.width=sz+'px';s.firstChild.style.height=sz+'px'}s.style.display='inline-flex'});
+var lungsEls=$$('header .lungs');
+/* menu */
+var mb=$('#mbtn');mb.onclick=function(){var o=document.body.classList.toggle('menu-open');mb.setAttribute('aria-expanded',o)};
+$$('#nav a').forEach(function(a){a.onclick=function(){document.body.classList.remove('menu-open');mb.setAttribute('aria-expanded',false)}});
+/* hero word */
+var word=$('#word'),ln=$('.ln',word);
+['BREA','THE'].forEach(function(part,pi){var w=document.createElement('span');w.className='pt';w.style.display='inline-block';part.split('').forEach(function(c,i){var s=document.createElement('span');s.className='g';s.style.setProperty('--i',pi*4+i);s.textContent=c;w.appendChild(s)});ln.appendChild(w)});
+var cont=word.parentElement;
+var WX=150,WN=100;function fit(){WX=innerWidth<700?105:150;WN=innerWidth<700?70:100;word.style.fontVariationSettings='"wdth" '+WX+',"wght" 900';word.style.fontSize='100px';ln.style.display='inline-block';var w=ln.getBoundingClientRect().width;ln.style.display='';var W=cont.clientWidth;if(w>0)word.style.fontSize=Math.min(520,100*W/w*.99)+'px'}
+var pl=$('#plab'),pc=$('#pcount'),pimg=$('#pimg'),panel=$('.panel'),tideEl=$('.tide .wv');
+var t0=performance.now(),lastLab='',H0=null;
+function breath(t){ // returns v 0..1 plus label
+ var ph,x,lab,cnt;
+ if(t<5000){ if(t<2000){x=t/2000;lab='in';cnt=Math.ceil(2-t/1000)||1;ph=1}else{x=(t-2000)/3000;lab='out';cnt=Math.ceil(3-(t-2000)/1000)||1;ph=0} var v=ph?0.5-0.5*Math.cos(Math.PI*x):0.5+0.5*Math.cos(Math.PI*x);return{v:v,lab:lab,cnt:cnt}}
+ var u=(t-5000)%10000;if(u<4000){x=u/4000;return{v:.5-.5*Math.cos(Math.PI*x),lab:'in',cnt:Math.min(4,Math.floor(u/1000)+1)}}
+ x=(u-4000)/6000;return{v:.5+.5*Math.cos(Math.PI*x),lab:'out',cnt:Math.min(6,Math.floor((u-4000)/1000)+1)}}
+var heroVis=true;new IntersectionObserver(function(es){heroVis=es[0].isIntersecting;if(heroVis)requestAnimationFrame(loop)}).observe($('.hero'));
+function loop(now){if(!heroVis)return;var b=breath(now-t0);var v=b.v;
+ word.style.fontVariationSettings='"wdth" '+(WN+(WX-WN)*v).toFixed(1)+',"wght" '+(300+600*v).toFixed(0);
+ pimg.style.transform='scale('+(1.04+.1*v).toFixed(3)+')';
+ lungsEls.forEach(function(l){l.style.transform='scale('+(1+.06*v).toFixed(3)+')'});
+ var L=(b.lab==='in'?'Breathe in':'Breathe out');if(L!==lastLab){pl.textContent=L;lastLab=L}
+ pc.textContent=b.cnt;
+ requestAnimationFrame(loop)}
+function startHero(){fit();if(RM){word.style.fontVariationSettings='"wdth" 120,"wght" 700';return}requestAnimationFrame(loop)}
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(startHero)}else startHero();
+var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(fit,120)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('menu-open')){document.body.classList.remove('menu-open');mb.setAttribute('aria-expanded',false);mb.focus()}});
+/* reveals */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+$$('.reveal,.t,.pr,.dip').forEach(function(e){e.classList.add('reveal');io.observe(e)});
+/* plates */
+$$('.plate').forEach(function(p){p.style.setProperty('--img','url(assets/'+p.dataset.img+'.jpg)');
+ function pos(e){var r=p.getBoundingClientRect();p.style.setProperty('--x',(e.clientX-r.left)+'px');p.style.setProperty('--y',(e.clientY-r.top)+'px')}
+ p.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){pos(e);p.classList.add('on')}});p.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){pos(e);p.classList.remove('on')}})});
+var pio=new IntersectionObserver(function(es){es.forEach(function(e){if(matchMedia('(hover:none)').matches)e.target.classList.toggle('on',e.isIntersecting)})},{rootMargin:'-42% 0px -42% 0px'});
+$$('.plate').forEach(function(p){pio.observe(p)});
+/* segmented */
+function seg(el,onchange){var th=$('.th',el),bs=$$('button',el);function place(){var b=bs.filter(function(x){return x.getAttribute('aria-pressed')==='true'})[0];if(!b)return;th.style.width=b.offsetWidth+'px';th.style.transform='translateX('+b.offsetLeft+'px)'}
+ bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});place();onchange&&onchange(b)}});
+ requestAnimationFrame(place);addEventListener('resize',place);if(document.fonts)document.fonts.ready.then(place);return place}
+/* slider */
+function slider(inp,bub,fmt){function u(){var p=(inp.value-inp.min)/(inp.max-inp.min);inp.style.setProperty('--p',(p*100)+'%');bub.style.left='calc('+(p*100)+'% + '+(15-30*p)+'px)';bub.textContent=fmt(inp.value)}inp.addEventListener('input',u);u();return u}
+var known=$('#known'),kb=$('#kb');var uk=slider(known,kb,function(v){return v+'s'});
+var mins=$('#mins'),mbub=$('#mb');slider(mins,mbub,function(v){return v+' min'});
+/* state */
+var KEY='tidehold.v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+var S=load();S.holds=S.holds||[];S.sessions=S.sessions||[];
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dnum(s){var a=s.split('-');return Math.round(Date.UTC(a[0],a[1]-1,a[2])/864e5)}
+var goal='stress',score=null,fired=false;
+function fire(){if(fired)return;fired=true;if(typeof gtag==='function')gtag('event','usp_tool_use',{tool:'Hold Line'})}
+/* disc timer */
+var disc=$('#disc'),water=$('#water'),dn=$('#dnum'),dl=$('#dlab');var running=false,ts=0,raf;
+function tick(){var s=(performance.now()-ts)/1000;if(s>=90){stopDisc();return}dn.textContent=s.toFixed(1);water.style.transform='translateY('+(100-Math.min(100,s/60*100))+'%)';raf=requestAnimationFrame(tick)}
+function stopDisc(){cancelAnimationFrame(raf);running=false;var s=Math.min(90,(performance.now()-ts)/1000);s=Math.round(s*10)/10;disc.setAttribute('aria-label','Start the breath-hold timer');dl.textContent='Tap to test again';setScore(Math.round(s),s)}
+disc.onclick=function(){if(navigator.vibrate)navigator.vibrate(30);if(!running){if(innerWidth<860)disc.scrollIntoView({block:'center',behavior:'smooth'});running=true;ts=performance.now();dl.textContent='Holding… tap at first urge';disc.setAttribute('aria-label','Stop the timer at your first urge to breathe');dn.textContent='0.0';raf=requestAnimationFrame(tick)}else stopDisc()};
+$('#useknown').onclick=function(){if(running)return;var v=+known.value;dn.textContent=v.toFixed(1);water.style.transform='translateY('+(100-Math.min(100,v/60*100))+'%)';dl.textContent='Number set';setScore(v,v)};
+$$('#goals .goal').forEach(function(g){g.onclick=function(){$$('#goals .goal').forEach(function(x){x.setAttribute('aria-pressed',x===g)});goal=g.dataset.g;S.goal=goal;save(S);if(score!=null)render()}});
+/* bands */
+function band(s){return s<10?['Early tide','Everyone starts somewhere. Slow nasal breathing is the gentlest way to change this number over time.']:s<20?['Shallows','A solid starting point. Results vary from person to person and day to day.']:s<30?['Midwater','Comfortable control. You are ready for structured hold tables with a teacher watching.']:s<45?['Deep','Strong tolerance. Surge journeys and the Saturday dip are well within reach.']:['Open water','A long hold. Keep it playful, keep it seated, and never push for more.']}
+function klass(s,g){var m={sleep:'Settle',stress:'Soften',focus:'Hold',cold:'Surge'};var k=m[g];if(g==='cold'&&s<15)k='Soften';return k}
+var PAT={calm:{n:'Calm 4·6',a:[4,0,6,0]},box:{n:'Box 4·4·4·4',a:[4,4,4,4]},sleep:{n:'4·7·8',a:[4,7,8,0]},wake:{n:'Wake 6·2',a:[6,0,2,0]}};
+var WK=['calm','box','sleep','wake','box','calm','sleep'];
+function setScore(r,exact){if(r<1){dl.textContent='Too quick — tap, breathe out, then hold';return}score=r;fire();$('#empty').style.display='none';render();
+ var res=$('#result');res.classList.remove('on');void res.offsetWidth;res.classList.add('on');if(innerWidth<860)setTimeout(function(){res.scrollIntoView({block:'start',behavior:'smooth'})},350);$('#sharerow').style.display='flex';
+ if(S.start){S.holds.push({d:today(),s:r});save(S);drawLine()}
+ cmp(r)}
+function render(){var b=band(score);$('#band').textContent=b[0];$('#bandtxt').textContent=b[1];$('#rclass').textContent=klass(score,goal);$('#rmin').textContent=(score<20?5:score<35?8:12)+' min';
+ var p=$('#plan');p.innerHTML='';[3,6,9,12].forEach(function(add,i){var row=document.createElement('div');row.className='row';var tg=Math.min(score+add,120);row.innerHTML='<span class="mono">Week '+(i+1)+'</span><div class="bar"><i></i></div><b>'+tg+'s</b>';p.appendChild(row);setTimeout(function(){$('i',row).style.width=(tg/(score+14)*100)+'%'},60+i*110)});
+ var sr=$('#start');if(S.start){sr.textContent='Added to my line ✓';sr.classList.add('done')}else{sr.textContent='Start my line';sr.classList.remove('done')}}
+function cmp(r){var q=new URLSearchParams(location.search).get('h');var c=$('#chal');if(q&&+q>0&&+q<=90){c.classList.add('on');var f=+q;c.textContent=r>f?'You beat your friend’s '+f+'s by '+(r-f)+'s.':r===f?'A tie at '+f+'s. Run it back.':'Your friend held '+f+'s. Numbers vary day to day — no rush.'}}
+$('#start').onclick=function(){if(S.start)return;S.start=today();S.holds.push({d:today(),s:score});save(S);this.textContent='Added to my line ✓';this.classList.add('done');drawLine()};
+$('#again').onclick=function(){$('#disc').scrollIntoView({block:'center'});dn.textContent='0.0';water.style.transform='translateY(100%)';dl.textContent='Tap · breathe out · hold'};
+$('#retest').onclick=function(){$('#disc').scrollIntoView({block:'center',behavior:'smooth'});dl.textContent='Tap · breathe out · hold'};
+/* line */
+function streak(){var ds=Object.keys(S.holds.concat(S.sessions).reduce(function(o,x){o[x.d]=1;return o},{})).map(dnum).sort(function(a,b){return b-a});if(!ds.length)return 0;var n=dnum(today());if(n-ds[0]>2)return 0;var c=1;for(var i=1;i<ds.length;i++){if(ds[i-1]-ds[i]<=2)c++;else break}return c}
+function drawLine(){if(!S.start)return;var L=$('#line');L.classList.add('on');var day=Math.min(28,dnum(today())-dnum(S.start)+1);$('#lday').textContent='Day '+day+' of 28';
+ var hs=S.holds.slice(-14);var best=Math.max.apply(null,S.holds.map(function(h){return h.s}).concat([0]));$('#lbest').textContent=best+'s';$('#lstreak').textContent=streak()+' day'+(streak()===1?'':'s');$('#lmin').textContent=S.sessions.reduce(function(a,s){return a+s.min},0);
+ var base=S.holds[0]?S.holds[0].s:0;var wk=Math.min(3,Math.floor((day-1)/7));$('#ltarget').textContent=Math.min(120,base+3*(wk+1))+'s';
+ var tg=Math.min(120,base+3*(wk+1)),mx=Math.max(tg,best)+4,mn=Math.max(0,Math.min.apply(null,hs.map(function(h){return h.s}).concat([tg]))-6);
+ var svg=$('#chart');var X=function(i){return hs.length<2?160:20+i*(280/(hs.length-1))},Y=function(v){return 130-(v-mn)/(mx-mn)*110};
+ var d=hs.map(function(h,i){return(i?'L':'M')+X(i).toFixed(1)+' '+Y(h.s).toFixed(1)}).join(' ');if(hs.length===1)d='M20 '+Y(hs[0].s)+' L300 '+Y(hs[0].s);
+ svg.innerHTML='<line class="tg" x1="14" x2="306" y1="'+Y(tg)+'" y2="'+Y(tg)+'"/><text x="306" y="'+(Y(tg)-6)+'" text-anchor="end">target '+tg+'s</text><path class="ln" pathLength="1" d="'+d+'"/>'+hs.map(function(h,i){return'<circle class="dot" cx="'+X(i)+'" cy="'+Y(h.s)+'" r="6"/>'}).join('')+(hs.length?'<text class="lt" x="'+X(hs.length-1)+'" y="'+(Y(hs[hs.length-1].s)-14)+'" text-anchor="middle" style="opacity:0">'+hs[hs.length-1].s+'s</text>':'');
+ var ln2=$('.ln',svg);ln2.style.transition=RM?'none':'stroke-dashoffset 1.2s cubic-bezier(.65,0,.35,1)';requestAnimationFrame(function(){ln2.style.strokeDashoffset=0});
+ $$('.dot',svg).forEach(function(c,i){c.style.transition='opacity .4s '+(1.1+i*.05)+'s';c.style.opacity=1});var lt=$('.lt',svg);if(lt){lt.style.transition='opacity .4s 1.5s';lt.style.opacity=1}
+ var wi=(dnum(today())-dnum(S.start))%7,pk=WK[wi],tm=score==null?5:(score<20?5:score<35?8:12);setPat(pk);$('#todayTxt').textContent=PAT[pk].n+' for '+tm+' minutes · hold target '+tg+'s';mins.value=tm;mins.dispatchEvent(new Event('input'))}
+/* pacer */
+var pat='calm',psegPlace=seg($('#pseg'),function(b){pat=b.dataset.p;reset()});
+function setPat(k){pat=k;$$('#pseg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===k)});psegPlace()}
+var prun=false,pst=0,praf,pdur=0;var pz=$('#pzi'),pzt=$('#pzt'),go=$('#pgo');
+function reset(){cancelAnimationFrame(praf);prun=false;go.textContent='Begin breathing';go.classList.remove('done');pz.style.transition='transform .6s cubic-bezier(.65,0,.35,1)';pz.style.transform='scale(.45)';pzt.firstChild.textContent='Ready';$('#pzs').textContent=''}
+function ptick(now){var el=Math.max(0,(now-pst)/1000),a=PAT[pat].a,cyc=a[0]+a[1]+a[2]+a[3],u=el%cyc,names=['Breathe in','Hold','Breathe out','Hold'],ph=0,acc=0;while(ph<4&&(a[ph]===0||u>=acc+a[ph])){acc+=a[ph];ph++}if(ph>3)ph=3;var left=Math.ceil(acc+a[ph]-u);
+ if(ph!==pst2){pst2=ph;pz.style.transition='transform '+(ph===0||ph===2?a[ph]:.3)+'s cubic-bezier(.65,0,.35,1)';if(ph===0)pz.style.transform='scale(1)';if(ph===2)pz.style.transform='scale(.45)'}
+ pzt.firstChild.textContent=names[ph];$('#pzs').textContent=left+'s';
+ var rem=pdur-el;go.textContent='Breathing · '+Math.floor(rem/60)+':'+String(Math.max(0,Math.floor(rem%60))).padStart(2,'0');
+ if(el>=pdur){finish(true);return}praf=requestAnimationFrame(ptick)}
+var pst2=-1;
+function finish(full){cancelAnimationFrame(praf);var el=(performance.now()-pst)/1000;prun=false;fire();if(el>=15||full){var m=Math.max(1,Math.round(el/60));S.sessions.push({d:today(),min:m});save(S);if(S.start)drawLine()}
+ var logged=el>=15||full;go.textContent=logged?'Done ✓ logged':'Stopped — under 15s, not logged';go.classList.add('done');pz.style.transform='scale(.45)';pzt.firstChild.textContent='Done';$('#pzs').textContent=''}
+go.onclick=function(){if(!prun){prun=true;pst=performance.now();pdur=mins.value*60;pst2=-1;go.classList.remove('done');praf=requestAnimationFrame(ptick)}else finish(false)};
+window.__tideSkip=function(){pst-=pdur*1000+1000};
+/* card */
+function cardPNG(){var c=document.createElement('canvas');c.width=1080;c.height=1920;var x=c.getContext('2d');x.fillStyle='#FFD93B';x.fillRect(0,0,1080,1920);x.fillStyle='#0A1A2F';x.fillRect(0,1420,1080,500);
+ x.beginPath();x.moveTo(0,1420);for(var i=0;i<=1080;i+=20)x.lineTo(i,1420-Math.sin(i/90)*28);x.lineTo(1080,1500);x.lineTo(0,1500);x.fill();
+ var b=band(score);var F=function(sz,w){return w+' '+sz+'px Anybody, Impact, sans-serif'};x.fillStyle='#0A1A2F';x.textAlign='center';
+ x.font='700 34px "Space Mono", monospace';x.fillText('TIDEHOLD · HOLD LINE',540,180);
+ x.font=F(560,900);x.fillText(String(score),540,820);x.font=F(120,900);x.fillText('SECONDS',540,960);
+ x.font=F(150,900);x.fillText(b[0].toUpperCase(),540,1190);
+ x.fillStyle='#FFD93B';x.font=F(110,900);x.fillText('YOUR TURN?',540,1640);x.font='600 38px "Albert Sans", sans-serif';x.fillText('pranjal.ai/tidehold · Cape Town',540,1760);x.font='400 28px "Space Mono", monospace';x.fillText('A concept build by Pranjal AI Studio',540,1840);return c}
+function chURL(){return location.origin+location.pathname+'?h='+score}
+$('#card').onclick=function(){if(score==null)return;(document.fonts&&document.fonts.load?document.fonts.load('900 100px Anybody'):Promise.resolve()).then(function(){cardPNG().toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='tidehold-hold-'+score+'s.png';document.body.appendChild(a);a.click();a.remove();$('#linkmsg').textContent='Card saved. Post it and dare someone.'},'image/png')})};
+$('#link').onclick=function(){if(score==null)return;var u=chURL(),m=$('#linkmsg');if(navigator.share){navigator.share({title:'Beat my '+score+'s',text:'I held '+score+'s on Tidehold’s Hold Line. Beat it?',url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){m.textContent='Link copied: '+u},function(){m.textContent=u})}else m.textContent=u};
+/* ics */
+$('#ics').onclick=function(){var t=today().replace(/-/g,'');var ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Tidehold//Hold Line//EN\r\nBEGIN:VEVENT\r\nUID:holdline-'+t+'@tidehold\r\nDTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,'')+'\r\nDTSTART:'+t+'T071500\r\nDURATION:PT10M\r\nRRULE:FREQ=DAILY;COUNT=28\r\nSUMMARY:Tidehold - one minute of breath\r\nDESCRIPTION:Open the Hold Line and do today\'s practice.\r\nEND:VEVENT\r\nEND:VCALENDAR';var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics+'\r\n'],{type:'text/calendar;charset=utf-8'}));a.download='tidehold-daily.ics';document.body.appendChild(a);a.click();a.remove()};
+/* challenge on load */
+(function(){var q=new URLSearchParams(location.search).get('h');if(q&&+q>0&&+q<=90){var c=$('#chal');c.classList.add('on');c.textContent='A friend shared '+(+q)+'s. Curious about yours? Read the safety note, then tap the disc.';setTimeout(function(){$('#hold').scrollIntoView()},300)}})();
+if(S.goal){goal=S.goal;$$('#goals .goal').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.g===goal)})}
+if(S.start){var lh=S.holds[S.holds.length-1];if(lh){score=lh.s;$('#empty').style.display='none';}drawLine()}
+/* tide table */
+var SCH={1:[['06:15','Hold','Naledi','All'],['12:30','Soften','Jonty','Gentle'],['18:30','Surge','Naledi','Open']],2:[['06:15','Soften','Jonty','Gentle'],['17:45','Hold','Amira','All'],['19:30','Settle','Jonty','All']],3:[['06:15','Hold','Naledi','All'],['12:30','Soften','Jonty','Gentle'],['18:30','Surge','Amira','Open']],4:[['06:15','Surge','Amira','Open'],['17:45','Soften','Jonty','Gentle'],['19:30','Settle','Naledi','All']],5:[['06:15','Hold','Naledi','All'],['12:30','Surge','Amira','Open'],['18:00','Settle','Jonty','All']],6:[['06:45','Surge · Saturday dip','Amira','Open'],['09:00','Soften','Jonty','Gentle'],['11:00','Hold','Naledi','All']],0:[['08:30','Soften','Jonty','Gentle'],['17:00','Settle','Naledi','All']]};
+var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],order=[1,2,3,4,5,6,0];
+function sast(){var p=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Johannesburg',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var wd=DN.indexOf(o.weekday);return{d:wd<0?new Date().getDay():wd,h:+o.hour%24,m:+o.minute}}
+var dseg=$('#dseg');order.forEach(function(d){var b=document.createElement('button');b.textContent=DN[d];b.dataset.d=d;b.setAttribute('aria-pressed','false');dseg.appendChild(b)});
+var nowS=sast();var dplace=seg(dseg,function(b){showDay(+b.dataset.d)});
+function showDay(d){var el=$('#slots');el.innerHTML='';SCH[d].forEach(function(s,i){var r=document.createElement('div');r.className='slot';r.style.setProperty('--i',i);var left=3+((d*7+i*5)%9);r.innerHTML='<span class="tm">'+s[0]+'</span><div><h3>'+s[1]+'</h3><p>with '+s[2]+' · '+s[3]+'</p></div><span class="sp mono">'+left+' spots</span><button class="hb">Hold a spot</button>';$('.hb',r).onclick=function(){this.textContent='Held · TH-'+(1000+((d*131+i*57+s[0].charCodeAt(1)*7)%9000));this.classList.add('done')};el.appendChild(r)})}
+function pick(d){$$('#dseg button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.d===d)});dplace();showDay(d)}
+pick(nowS.d);
+function clock(){var n=sast();$('#clk').textContent=String(n.h).padStart(2,'0')+':'+String(n.m).padStart(2,'0');var cur=n.h*60+n.m,best=null;for(var k=0;k<7&&!best;k++){var d=(n.d+k)%7;SCH[d].forEach(function(s){var t=+s[0].slice(0,2)*60+ +s[0].slice(3);var diff=k*1440+t-cur;if(diff>0&&!best)best={diff:diff,s:s,d:d}})}
+ if(best){var h=Math.floor(best.diff/60),m=best.diff%60;$('#next').textContent='Next: '+best.s[1]+' at '+best.s[0]+' ('+DN[best.d]+') — in '+(h?h+'h ':'')+m+'m'}}
+clock();setInterval(clock,20000);
+/* reserve */
+$('#reserve').onclick=function(){this.textContent='Held ✓ TH-'+(2000+Math.floor(Math.random()*7000));this.classList.add('done');$('#rmsg').textContent='Held for you at the front desk (fictional demo — no real booking). Bring a water bottle.'};
+})();
+</script>
+</body>
+</html>
