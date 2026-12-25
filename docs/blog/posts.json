@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "earmark-bakehouse-build-log-knife-score-hero",
+      "title": "Build Log: A Bakery Site Where the Visitor Scores the Loaf (Design Score 7, 47 Issues Found)",
+      "date": "2026-12-25",
+      "tags": [
+        "Build Log",
+        "Web Design",
+        "Case Study"
+      ],
+      "category": "Build Logs · Web Design",
+      "minutes": 7,
+      "image": "img/earmark-bakehouse-build-log-knife-score-hero.webp",
+      "image_source": "pixabay.com/photos/7868229",
+      "image_alt": "Two rustic sourdough loaves with scored crusts on a dark scratched slate surface",
+      "excerpt": "A concept bakery site opened with a user-drawn knife score. What shipped, what reviewers flagged, and the honest numbers.",
+      "cat": "builds"
+    },
+    {
       "slug": "presell-before-you-build-one-week-smoke-test-ai-product",
       "title": "Pre-Sell Before You Build: A One-Week Smoke Test for Your AI Product Idea",
       "date": "2026-12-25",
@@ -9,7 +26,7 @@
         "Validation",
         "AI"
       ],
-      "category": "Startups \u00b7 Validation",
+      "category": "Startups · Validation",
       "minutes": 7,
       "image": "img/presell-before-you-build-one-week-smoke-test-ai-product.webp",
       "image_source": "pixabay.com/photos/4165307",
@@ -26,7 +43,7 @@
         "Veterinary",
         "Websites"
       ],
-      "category": "Guides \u00b7 Websites",
+      "category": "Guides · Websites",
       "minutes": 9,
       "image": "img/vet-clinic-website-what-pet-owners-check.webp",
       "image_source": "pixabay.com/photos/5003621",
@@ -43,7 +60,7 @@
         "Pricing",
         "How-to"
       ],
-      "category": "SaaS \u00b7 Pricing",
+      "category": "SaaS · Pricing",
       "minutes": 6,
       "image": "img/free-trial-freemium-reverse-trial-ai-saas.webp",
       "image_source": "pixabay.com/photos/428549",
@@ -76,7 +93,7 @@
         "Billing",
         "How-to"
       ],
-      "category": "SaaS \u00b7 Billing",
+      "category": "SaaS · Billing",
       "minutes": 7,
       "image": "img/meter-ai-usage-saas-credits-events.webp",
       "image_source": "pixabay.com/photos/4688477",
@@ -110,7 +127,7 @@
         "Costs",
         "How-to"
       ],
-      "category": "AI \u00b7 Costs",
+      "category": "AI · Costs",
       "minutes": 7,
       "image": "img/cut-llm-bill-five-levers.webp",
       "image_source": "pixabay.com/photos/8118382",
@@ -127,7 +144,7 @@
         "Web Design",
         "Case Study"
       ],
-      "category": "Build Logs \u00b7 Case Study",
+      "category": "Build Logs · Case Study",
       "cat": "builds",
       "minutes": 5,
       "image": "img/sitwell-build-log-score-six-dog-school.webp",
@@ -144,7 +161,7 @@
         "Pricing",
         "Agencies"
       ],
-      "category": "Startups \u00b7 Pricing",
+      "category": "Startups · Pricing",
       "cat": "startups",
       "minutes": 6,
       "image": "img/fixed-price-quote-small-studio-agents.webp",
@@ -161,7 +178,7 @@
         "Dental",
         "Websites"
       ],
-      "category": "Guides \u00b7 Websites",
+      "category": "Guides · Websites",
       "cat": "guides",
       "minutes": 8,
       "image": "img/dental-clinic-website-what-patients-look-for.webp",
@@ -178,7 +195,7 @@
         "Voice",
         "India"
       ],
-      "category": "AI \u00b7 Voice",
+      "category": "AI · Voice",
       "minutes": 6,
       "image": "img/the-next-billion-will-talk.webp",
       "image_source": "pixabay.com/photos/7495739",
@@ -195,7 +212,7 @@
         "Strategy",
         "AI"
       ],
-      "category": "Startups \u00b7 Strategy",
+      "category": "Startups · Strategy",
       "minutes": 6,
       "image": "img/cloned-in-a-weekend-what-you-defend.webp",
       "image_source": "pixabay.com/photos/4226797",
@@ -212,7 +229,7 @@
         "Agents",
         "Strategy"
       ],
-      "category": "SaaS \u00b7 Product",
+      "category": "SaaS · Product",
       "minutes": 6,
       "image": "img/system-of-record-survives.webp",
       "image_source": "pixabay.com/photos/1629308",
@@ -229,7 +246,7 @@
         "Agents",
         "Engineering"
       ],
-      "category": "Software \u00b7 Agents",
+      "category": "Software · Agents",
       "minutes": 6,
       "image": "img/legible-codebases-for-agents.webp",
       "image_source": "pixabay.com/photos/4688477",
@@ -246,7 +263,7 @@
         "Agents",
         "Governance"
       ],
-      "category": "AI \u00b7 ASI",
+      "category": "AI · ASI",
       "minutes": 6,
       "image": "img/agents-need-receipts.webp",
       "image_source": "pixabay.com/photos/1659717",
@@ -263,7 +280,7 @@
         "Evals",
         "Strategy"
       ],
-      "category": "AI \u00b7 ASI",
+      "category": "AI · ASI",
       "minutes": 6,
       "image": "img/evals-moat.webp",
       "image_source": "pixabay.com/photos/2066069",
@@ -331,7 +348,7 @@
         "ASI",
         "Singularity"
       ],
-      "category": "AI \u00b7 ASI",
+      "category": "AI · ASI",
       "minutes": 6,
       "image": "img/asi-gradient.webp",
       "image_source": "pixabay.com/photos/8229552",
@@ -352,7 +369,7 @@
       "minutes": 6,
       "image": "img/agentic-teams.webp",
       "image_source": "pixabay.com/photos/933392",
-      "excerpt": "Software teams aren't disappearing \u2014 they're inverting. Review becomes the craft.",
+      "excerpt": "Software teams aren't disappearing — they're inverting. Review becomes the craft.",
       "cat": "software",
       "image_alt": "A dark code editor with amber syntax highlighting"
     },
