@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Build a Golden-Set Eval for an LLM Feature in One Afternoon — Pranjal AI Studio Blog</title>
+<meta name="description" content="A practical four-hour recipe: 40 real cases, code-first checks, a 40-line Python harness, and how to use a model judge without fooling yourself.">
+<link rel="canonical" href="https://www.pranjal.ai/blog/golden-set-eval-llm-feature-one-afternoon/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Build a Golden-Set Eval for an LLM Feature in One Afternoon">
+<meta property="og:description" content="A practical four-hour recipe: 40 real cases, code-first checks, a 40-line Python harness, and how to use a model judge without fooling yourself.">
+<meta property="og:url" content="https://www.pranjal.ai/blog/golden-set-eval-llm-feature-one-afternoon/">
+<meta property="og:image" content="https://www.pranjal.ai/blog/img/golden-set-eval-llm-feature-one-afternoon.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050507">
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Build a Golden-Set Eval for an LLM Feature in One Afternoon","description":"A practical four-hour recipe: 40 real cases, code-first checks, a 40-line Python harness, and how to use a model judge without fooling yourself.","image":"https://www.pranjal.ai/blog/img/golden-set-eval-llm-feature-one-afternoon.webp","datePublished":"2026-12-26","dateModified":"2026-12-26","author":{"@type":"Person","name":"Pranjal Kumar","url":"https://www.pranjal.ai/"},"publisher":{"@type":"Organization","name":"Pranjal AI Studio","logo":{"@type":"ImageObject","url":"https://www.pranjal.ai/brand/logo-256.png"}},"mainEntityOfPage":"https://www.pranjal.ai/blog/golden-set-eval-llm-feature-one-afternoon/"}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Pranjal AI Studio home"><img class="logo-mark" src="/brand/logo-256.png" width="34" height="34" alt="A dark, blue-lit server corridor with rows of equipment panels and warning signs">Pranjal<span>&nbsp;AI&nbsp;</span>Studio</a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="/#work">Work</a><a href="/#motion">3D</a><a href="/#apps">AI apps</a><a class="on" href="/blog/">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn sm w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="art wrap">
+    <div class="crumbs"><a href="/blog/">Blog</a><span>/</span><span>AI · How-to</span></div>
+    <div class="tags"><span>LLM Evals</span><span>How-to</span><span>Python</span></div>
+    <h1>How to Build a Golden-Set Eval for an LLM Feature in One Afternoon</h1>
+    <div class="byline">
+      <span>Pranjal Kumar</span><span class="dot"></span>
+      <time datetime="2026-12-26">26 December 2026</time><span class="dot"></span>
+      <span>6 min read</span>
+    </div>
+    <figure class="hero-im">
+      <img src="/blog/img/golden-set-eval-llm-feature-one-afternoon.webp" width="1280" height="720" alt="A dark, blue-lit server corridor with rows of equipment panels and warning signs">
+      <figcaption>Photo via Pixabay — free licence, no attribution required</figcaption>
+    </figure>
+
+    <div class="body">
+<p>Most teams ship an LLM feature on vibes: a few prompts tried by hand, a demo that looked good, a release. Then someone tweaks the prompt, a model version rolls over, and nobody can say whether quality went up or down. The fix is not a framework. It is a golden set: a small, frozen list of inputs with known-good answers, plus a script that scores every change against it. You can build a useful one in an afternoon. Here is the order I use.</p>
+
+<h2>Hour one: collect 40 real cases, not 400 invented ones</h2>
+<p>Start with what users actually send. Pull 40 inputs from logs, support tickets or your own testing. If the feature is new and has no logs, ask three colleagues to use it for ten minutes each and keep every input. Real inputs are messy: typos, Hinglish, pasted email chains, half-finished questions. Synthetic ones are tidy, and a tidy test set flatters your prompt.</p>
+<p>Split the 40 roughly like this:</p>
+<ul>
+<li><strong>20 typical cases</strong> that represent the bulk of traffic.</li>
+<li><strong>10 hard cases</strong>: ambiguous, long, or needing multiple steps.</li>
+<li><strong>10 should-refuse or should-escalate cases</strong>: out of scope, missing information, or risky. Many failures live here, and demos never show them.</li>
+</ul>
+<p>Forty is enough to catch big regressions. It is not enough to prove a 2% improvement, so do not pretend it is. You are building a smoke alarm, not a laboratory.</p>
+
+<h2>Hour two: write the expected result as a check, not a paragraph</h2>
+<p>The mistake that kills most eval sets is storing a full "ideal answer" and then asking whether the model output is similar. Similarity is vague and hard to debug. Store checks instead. For each case, write one or more small assertions that must hold:</p>
+<ul>
+<li><strong>Exact fields</strong> for extraction tasks: the invoice total is 12,450, the date is 2026-11-03.</li>
+<li><strong>Must-include and must-not-include</strong> facts: the answer mentions the 30-day refund window and never promises a refund outside it.</li>
+<li><strong>Format rules</strong>: valid JSON, under 120 words, no markdown headings.</li>
+<li><strong>Behaviour</strong>: asks one clarifying question, or hands off to a human.</li>
+</ul>
+<p>Most of these are plain code: string checks, regular expressions, a JSON parse. Code checks are free, instant and perfectly repeatable, so lean on them first. Only the leftovers, such as "is the tone polite" or "does this summary miss a key point", should go to a model judge.</p>
+
+<h2>Hour three: the harness, in about forty lines</h2>
+<p>Keep the cases in a single JSON file, one object per case with an id, the input, a tag (typical, hard, refuse) and a list of checks. The runner does four things: loop over cases, call your feature, run the checks, print a table. Skeleton in Python:</p>
+<pre><code>import json, sys
+from my_app import answer          # your feature, as a plain function
+
+cases = json.load(open("golden.json"))
+fails = []
+for c in cases:
+    out = answer(c["input"])
+    for name, check in CHECKS[c["id"]]:
+        if not check(out):
+            fails.append((c["id"], name))
+
+print(f"{len(cases)-len({f[0] for f in fails})}/{len(cases)} cases pass")
+for cid, name in fails:
+    print("FAIL", cid, name)
+sys.exit(1 if fails else 0)</code></pre>
+<p>Three details matter more than they look:</p>
+<ul>
+<li><strong>Print which case failed, not just a score.</strong> A bare "82%" tells you nothing. A failing id lets you open the exact input and see what happened.</li>
+<li><strong>Return a non-zero exit code on failure.</strong> That one line lets any CI system block a bad prompt change.</li>
+<li><strong>Save every raw output</strong> next to the run date. When a case flips, you can diff last week's output against today's.</li>
+</ul>
+
+<h2>Using a model as judge, carefully</h2>
+<p>For the checks code cannot do, a second model call works, with guardrails. Give the judge one narrow yes/no question per call, not a 1 to 10 score. "Does the reply state the refund window correctly given this policy text?" is judgeable. "Rate the quality" is not. Ask for a one-line reason with the verdict so you can audit it. Then do the step people skip: hand-label ten cases yourself and compare. If the judge disagrees with you on more than two or three, fix the judge prompt before trusting any number it produces.</p>
+<p>Also avoid using the same model, same prompt, to judge its own output when a cheaper independent check exists. Models are generous graders of themselves.</p>
+
+<h2>Hour four: make the failures useful</h2>
+<p>Run it against your current prompt. Expect to fail some cases on day one; that is the point. Sort the failures into three buckets:</p>
+<ul>
+<li><strong>The feature is wrong.</strong> Fix the prompt, retrieval or tool setup.</li>
+<li><strong>The check is wrong.</strong> The model gave a reasonable answer your assertion did not anticipate. Loosen the check.</li>
+<li><strong>The case is ambiguous.</strong> Even a human would argue. Rewrite the input or drop it.</li>
+</ul>
+<p>Be honest about the second and third buckets. In practice, roughly a third of first-day failures turn out to be bad checks. That is not a waste: tightening them is how the set earns your trust.</p>
+
+<h2>Keeping it alive</h2>
+<ul>
+<li><strong>Every production bug becomes a case.</strong> When a user reports a wrong answer, add the input and a check before you fix it. The set then only grows in the places you have actually been hurt.</li>
+<li><strong>Freeze the set, version the prompt.</strong> Do not edit old cases to make a new prompt pass. Add new ones instead.</li>
+<li><strong>Run it on every model change too.</strong> Swapping to a cheaper model is the exact moment a golden set pays for itself. If you are cutting costs, the <a href="/blog/cut-llm-bill-five-levers/">five levers for cutting an LLM bill</a> are only safe to pull when a set like this is guarding quality.</li>
+<li><strong>Run each case more than once if outputs vary.</strong> For borderline cases, three runs and a majority rule beats a lucky or unlucky single call.</li>
+</ul>
+
+<h2>What this does not cover</h2>
+<p>A golden set tells you whether you broke something you already knew about. It will not find the failure you have not imagined, and it says nothing about latency, cost or how users feel. Pair it with a small sample of real production outputs reviewed by a human each week. For the bigger argument about why this habit compounds into a durable advantage, see <a href="/blog/evals-are-the-moat/">Evals Are the Moat</a>; this post is the practical starter kit for it.</p>
+<p>One afternoon of work buys you something concrete: the next time someone says "I improved the prompt", you can answer with a number and a list of cases instead of an opinion. If you would like help setting this up for a feature you are building, the <a href="/#contact">contact form</a> on the homepage is the place to start.</p>
+
+    </div>
+
+    <div class="pfoot">
+      <div class="cta">
+        <div>
+          <h3>Building something with AI?</h3>
+          <p>Pranjal AI Studio designs and ships websites, web apps and AI features. Free first call, one written quote.</p>
+        </div>
+        <a class="btn w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      </div>
+      <div class="nextprev">
+        <a href="/blog/earmark-bakehouse-build-log-knife-score-hero/">← Previous: Build Log: A Bakery Site Where the Visitor Scores the Loaf (Design Score 7, 47 Issues Found)</a>
+        <a href="/blog/">Back to all posts →</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap fbot">
+    <span>© 2026 Pranjal AI Studio · Bengaluru, India</span>
+    <span><a href="/blog/">Blog</a> · <a href="/#work">Work</a> · <a href="/#contact">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>8),{passive:true});nav.classList.toggle('solid',scrollY>8);
+const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+</script>
+</body>
+</html>

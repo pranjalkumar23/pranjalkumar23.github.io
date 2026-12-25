@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "golden-set-eval-llm-feature-one-afternoon",
+      "title": "How to Build a Golden-Set Eval for an LLM Feature in One Afternoon",
+      "date": "2026-12-26",
+      "tags": [
+        "LLM Evals",
+        "How-to",
+        "Python"
+      ],
+      "category": "AI · How-to",
+      "minutes": 6,
+      "image": "img/golden-set-eval-llm-feature-one-afternoon.webp",
+      "image_source": "pixabay.com/photos/4688477",
+      "image_alt": "A dark, blue-lit server corridor with rows of equipment panels and warning signs",
+      "excerpt": "A four-hour recipe for a golden-set eval: 40 real cases, code-first checks and a tiny Python harness.",
+      "cat": "ai"
+    },
+    {
       "slug": "earmark-bakehouse-build-log-knife-score-hero",
       "title": "Build Log: A Bakery Site Where the Visitor Scores the Loaf (Design Score 7, 47 Issues Found)",
       "date": "2026-12-25",
