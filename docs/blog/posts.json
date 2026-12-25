@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "vet-clinic-website-what-pet-owners-check",
+      "title": "Vet Clinic Website: What Worried Pet Owners Check Before They Call",
+      "date": "2026-12-25",
+      "tags": [
+        "Guides",
+        "Veterinary",
+        "Websites"
+      ],
+      "category": "Guides · Websites",
+      "minutes": 9,
+      "image": "img/vet-clinic-website-what-pet-owners-check.webp",
+      "image_source": "pixabay.com/photos/5003621",
+      "image_alt": "A cream-coloured puppy with floppy ears looking at the camera inside a veterinary clinic with blue shelving behind it",
+      "excerpt": "What worried pet owners check first on a vet site: urgent info, honest prices, trust signals and booking.",
+      "cat": "guides"
+    },
+    {
       "slug": "free-trial-freemium-reverse-trial-ai-saas",
       "title": "Free Trial, Freemium or Reverse Trial? How to Pick When Every Free User Costs You Money",
       "date": "2026-12-25",
