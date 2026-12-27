@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "wedding-planner-website-what-couples-and-families-look-for",
+      "title": "Wedding Planner Website: What Couples and Their Families Look For Before They Call",
+      "date": "2026-12-27",
+      "tags": [
+        "Guides",
+        "Weddings",
+        "Websites"
+      ],
+      "category": "Guides · Websites",
+      "cat": "guides",
+      "minutes": 7,
+      "image": "img/wedding-planner-website-what-couples-and-families-look-for.webp",
+      "image_source": "pixabay.com/photos/1854075",
+      "image_alt": "A wedding reception table set with pink hydrangea centrepiece, white lanterns and glassware beside a seaside canopy",
+      "excerpt": "What couples and parents check on a wedding planner site: real case pages, price ranges, process and a fast enquiry."
+    },
+    {
       "slug": "git-worktrees-parallel-coding-agents",
       "title": "Git Worktrees for Parallel Coding Agents: A Setup That Stops Them Overwriting Each Other",
       "date": "2026-12-27",
