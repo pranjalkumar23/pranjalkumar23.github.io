@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "annual-vs-monthly-billing-discount-small-saas",
+      "title": "Annual vs Monthly Billing for a Small SaaS: How to Set the Discount",
+      "date": "2026-12-27",
+      "tags": [
+        "SaaS",
+        "Pricing",
+        "Billing"
+      ],
+      "category": "SaaS · Pricing",
+      "cat": "saas",
+      "minutes": 7,
+      "image": "img/annual-vs-monthly-billing-discount-small-saas.webp",
+      "image_source": "pixabay.com/photos/606761",
+      "image_alt": "An iMac on a dark wooden desk showing a calendar and scheduling app, with a tablet and keyboard beside it",
+      "excerpt": "A churn-based formula for the biggest annual discount you can afford, with a worked table and India billing wrinkles."
+    },
+    {
       "slug": "wedding-planner-website-what-couples-and-families-look-for",
       "title": "Wedding Planner Website: What Couples and Their Families Look For Before They Call",
       "date": "2026-12-27",
