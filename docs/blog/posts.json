@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "barbershop-website-what-clients-check-before-they-walk-in",
+      "title": "Barbershop Website: What Clients Check Before They Walk In",
+      "date": "2026-12-28",
+      "tags": [
+        "Barbershop",
+        "Websites",
+        "Local business"
+      ],
+      "category": "Guides · Websites",
+      "cat": "guides",
+      "minutes": 7,
+      "image": "img/barbershop-website-what-clients-check-before-they-walk-in.webp",
+      "image_source": "pixabay.com/photos/1453064",
+      "image_alt": "A vintage leather barber chair with chrome arms in a warm, amber-lit barbershop with bottles and mirrors behind it",
+      "excerpt": "What clients check before they walk in: hours, prices with times, walk-in vs booking, real cuts and rebooking."
+    },
+    {
       "slug": "annual-vs-monthly-billing-discount-small-saas",
       "title": "Annual vs Monthly Billing for a Small SaaS: How to Set the Discount",
       "date": "2026-12-27",
