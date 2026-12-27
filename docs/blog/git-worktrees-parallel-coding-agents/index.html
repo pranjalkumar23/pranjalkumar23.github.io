@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git Worktrees for Parallel Coding Agents: A Setup That Stops Them Overwriting Each Other — Pranjal AI Studio Blog</title>
+<meta name="description" content="How to run several coding agents at once without collisions: one worktree per task, port and database isolation, a merge routine and cleanup.">
+<link rel="canonical" href="https://www.pranjal.ai/blog/git-worktrees-parallel-coding-agents/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Git Worktrees for Parallel Coding Agents: A Setup That Stops Them Overwriting Each Other">
+<meta property="og:description" content="How to run several coding agents at once without collisions: one worktree per task, port and database isolation, a merge routine and cleanup.">
+<meta property="og:url" content="https://www.pranjal.ai/blog/git-worktrees-parallel-coding-agents/">
+<meta property="og:image" content="https://www.pranjal.ai/blog/img/git-worktrees-parallel-coding-agents.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050507">
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Git Worktrees for Parallel Coding Agents: A Setup That Stops Them Overwriting Each Other","description":"How to run several coding agents at once without collisions: one worktree per task, port and database isolation, a merge routine and cleanup.","image":"https://www.pranjal.ai/blog/img/git-worktrees-parallel-coding-agents.webp","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Person","name":"Pranjal Kumar","url":"https://www.pranjal.ai/"},"publisher":{"@type":"Organization","name":"Pranjal AI Studio","logo":{"@type":"ImageObject","url":"https://www.pranjal.ai/brand/logo-256.png"}},"mainEntityOfPage":"https://www.pranjal.ai/blog/git-worktrees-parallel-coding-agents/"}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Pranjal AI Studio home"><img class="logo-mark" src="/brand/logo-256.png" width="34" height="34" alt="A laptop on a desk showing lines of code in a dark editor, with a monitor and a lamp behind it">Pranjal<span>&nbsp;AI&nbsp;</span>Studio</a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="/#work">Work</a><a href="/#motion">3D</a><a href="/#apps">AI apps</a><a class="on" href="/blog/">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn sm w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="art wrap">
+    <div class="crumbs"><a href="/blog/">Blog</a><span>/</span><span>Software · How-to</span></div>
+    <div class="tags"><span>Git</span><span>How-to</span><span>AI Agents</span></div>
+    <h1>Git Worktrees for Parallel Coding Agents: A Setup That Stops Them Overwriting Each Other</h1>
+    <div class="byline">
+      <span>Pranjal Kumar</span><span class="dot"></span>
+      <time datetime="2026-12-27">27 December 2026</time><span class="dot"></span>
+      <span>5 min read</span>
+    </div>
+    <figure class="hero-im">
+      <img src="/blog/img/git-worktrees-parallel-coding-agents.webp" width="1280" height="720" alt="A laptop on a desk showing lines of code in a dark editor, with a monitor and a lamp behind it">
+      <figcaption>Photo via Pixabay — free licence, no attribution required</figcaption>
+    </figure>
+
+    <div class="body">
+<p>The first time you run two coding agents in the same folder, it goes fine for about ten minutes. Then one agent reformats a file the other is halfway through editing, a test run picks up half-written changes, and you spend an hour working out which edits belong to which task. The cause is simple: two writers, one working directory. Git already has a clean answer, and it takes about five minutes to set up. It is called a worktree.</p>
+
+<h2>What a worktree gives you</h2>
+<p>A normal clone has one working directory tied to one checked-out branch. A worktree is a second (or third, or tenth) working directory that shares the same repository history, but has its own branch checked out and its own files on disk. You do not download the repo again, and commits made in any worktree are instantly visible to the others, because they share one <code>.git</code> store. Each agent gets its own folder, so nothing it writes can land in another agent's files.</p>
+
+<h2>The basic setup</h2>
+<p>From your main checkout, create a sibling folder per task, each on a new branch:</p>
+<pre><code>git worktree add ../app-fix-invoice-rounding -b fix/invoice-rounding
+git worktree add ../app-add-csv-export      -b feat/csv-export
+git worktree list</code></pre>
+<p>Now open one agent session in each folder. Because the folders sit next to the main checkout and not inside it, tools that scan the repo will not accidentally index the other worktrees. If you must keep them inside the repo, add the folder to <code>.gitignore</code>.</p>
+<p>Name the folder after the task, not after a number. When you are juggling four sessions, "app-fix-invoice-rounding" tells you what is in a terminal tab at a glance; "wt3" does not.</p>
+
+<h2>The part people miss: shared things outside git</h2>
+<p>A worktree isolates files, not the machine. Four things still collide, and they cause most of the "but I used worktrees" complaints.</p>
+<ul>
+<li><strong>Ports.</strong> Two dev servers cannot both listen on 3000. Give each worktree a port through an environment variable, for example <code>PORT=3001</code> in a local <code>.env.local</code>, and make your dev script read it.</li>
+<li><strong>Databases.</strong> If both agents run migrations against one local database, one will break the other's schema. Use a database name derived from the branch (<code>app_fix_invoice_rounding</code>), or a throwaway SQLite file per worktree.</li>
+<li><strong>Dependencies.</strong> Each worktree needs its own <code>node_modules</code> or virtual environment. It costs disk space, but sharing installs between folders is how you get mysterious version errors. A package manager with a global cache makes the second install take seconds.</li>
+<li><strong>Untracked files.</strong> Your <code>.env</code> is not in git, so a fresh worktree does not have it. Keep a small script that copies the files you need into each new folder.</li>
+</ul>
+<p>Put all of that into one helper so you never do it by hand twice:</p>
+<pre><code>#!/usr/bin/env bash
+# new-task.sh &lt;branch-name&gt; &lt;port&gt;
+set -e
+name="$1"; port="$2"
+dir="../app-$(echo "$name" | tr '/' '-')"
+git worktree add "$dir" -b "$name"
+cp .env "$dir/.env"
+echo "PORT=$port" &gt;&gt; "$dir/.env"
+echo "DB_NAME=app_$(echo "$name" | tr '/-' '__')" &gt;&gt; "$dir/.env"
+(cd "$dir" &amp;&amp; npm install)</code></pre>
+<p>It is thirteen lines, and it removes most of the friction that makes people give up on parallel work.</p>
+
+<h2>Give each agent a narrow task and a clear boundary</h2>
+<p>Worktrees stop file collisions on disk, but two agents can still produce conflicting changes to the same lines, and git will only tell you at merge time. Reduce that risk before it starts:</p>
+<ul>
+<li><strong>Split by area, not by step.</strong> "Add CSV export" and "fix invoice rounding" touch different files. "Write the API" and "write the tests for the API" touch the same ones and will fight.</li>
+<li><strong>Say which files are off limits.</strong> One sentence in the task, such as "do not touch the shared <code>config</code> folder", prevents the classic case where both agents tweak the same setting.</li>
+<li><strong>Keep shared files for a human.</strong> Lock files, migrations numbering and generated code are conflict magnets. Decide who owns them per task.</li>
+</ul>
+<p>The same habits that make a repository easy for agents to work in also make parallel work safer. If you have not looked at that side yet, <a href="/blog/legible-codebases-for-agents/">Make the Codebase Legible</a> covers it.</p>
+
+<h2>A merge routine that stays calm</h2>
+<p>With three branches finishing at different times, a fixed routine matters more than cleverness:</p>
+<ol>
+<li>Finish the task in its worktree and run the tests there, in that folder, on that branch.</li>
+<li>Before merging, rebase onto the latest main: <code>git fetch &amp;&amp; git rebase origin/main</code>. Conflicts show up now, in a folder where one agent has full context on its own change.</li>
+<li>Merge one branch at a time, and re-run the tests on main after each. Never stack three merges and then discover a failure with three suspects.</li>
+<li>Read the diff yourself before it lands. An agent's summary describes what it meant to do; the diff shows what it did.</li>
+</ol>
+<p>If two branches did overlap, merge the smaller one first and let the second agent rebase and resolve, since it knows its own intent. That is usually quicker than resolving by hand.</p>
+
+<h2>Cleaning up</h2>
+<p>Stale worktrees pile up quickly, and a branch checked out in a forgotten folder cannot be checked out elsewhere. After merging:</p>
+<pre><code>git worktree remove ../app-fix-invoice-rounding
+git branch -d fix/invoice-rounding
+git worktree prune</code></pre>
+<p>If you deleted a folder by hand, <code>git worktree prune</code> clears the dangling record. Run <code>git worktree list</code> weekly; if it shows folders you do not recognise, remove them.</p>
+
+<h2>How many agents is too many?</h2>
+<p>The limit is rarely the machine. It is your attention for review. In our own studio work, two to three parallel tasks is where review quality holds; at five, the diffs start getting skimmed, which defeats the point. Treat the number as a function of how fast you can read and judge a change, not how many terminals fit on a screen. Where the tasks have a clear pass or fail, a small test set per task, like the kind in <a href="/blog/golden-set-eval-llm-feature-one-afternoon/">a golden-set eval</a>, lets you trust a finished branch faster.</p>
+
+<h2>A quick checklist</h2>
+<ul>
+<li>One worktree and one branch per task, named after the task.</li>
+<li>Unique port, database and installed dependencies per worktree.</li>
+<li>Tasks split by area, with off-limits files stated.</li>
+<li>Rebase, test, merge one at a time, read the diff.</li>
+<li>Remove the worktree and branch when done.</li>
+</ul>
+<p>Worktrees are a small, boring feature, and that is why they work: no new tool, no service, just a folder per task. If you would like help setting up an agent-friendly workflow for your own team's repository, the <a href="/#contact">contact form</a> on the homepage is the place to start.</p>
+
+    </div>
+
+    <div class="pfoot">
+      <div class="cta">
+        <div>
+          <h3>Building something with AI?</h3>
+          <p>Pranjal AI Studio designs and ships websites, web apps and AI features. Free first call, one written quote.</p>
+        </div>
+        <a class="btn w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      </div>
+      <div class="nextprev">
+        <a href="/blog/yoga-pilates-studio-website-first-timer-booking/">← Previous: Yoga and Pilates Studio Website: What Gets a Nervous First-Timer to Book</a>
+        <a href="/blog/">Back to all posts →</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap fbot">
+    <span>© 2026 Pranjal AI Studio · Bengaluru, India</span>
+    <span><a href="/blog/">Blog</a> · <a href="/#work">Work</a> · <a href="/#contact">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>8),{passive:true});nav.classList.toggle('solid',scrollY>8);
+const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+</script>
+</body>
+</html>
