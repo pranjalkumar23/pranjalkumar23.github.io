@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "kerfline-build-log-room-plan-walkway-tool",
+      "title": "Build Log: A Furniture Store Site That Tells You If the Sofa Fits (Design Score 7, 40 Issues Found)",
+      "date": "2026-12-28",
+      "tags": [
+        "Build Log",
+        "Web Design",
+        "Case Study"
+      ],
+      "category": "Build Logs · Web Design",
+      "cat": "builds",
+      "minutes": 6,
+      "image": "img/kerfline-build-log-room-plan-walkway-tool.webp",
+      "image_source": "pixabay.com/photos/10504832",
+      "image_alt": "A grey three-seat sofa, marble coffee table and armchairs in a living room at dusk with a city skyline beyond the glass",
+      "excerpt": "A to-scale room planner that turns walkways under 60 cm red, plus the review numbers behind a concept furniture site."
+    },
+    {
       "slug": "monthly-investor-update-template-early-stage-founders",
       "title": "The Monthly Investor Update: A One-Page Template Early-Stage Founders Keep Up",
       "date": "2026-12-28",
