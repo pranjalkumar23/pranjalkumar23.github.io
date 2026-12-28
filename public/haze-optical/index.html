@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haze Optical — Independent Opticians in Seoul</title>
+<meta name="description" content="Haze Optical is an independent optician and eyewear boutique in Seongsu-dong, Seoul. Frames cut to your face, lenses ground in six days. Try Read the Wall.">
+<link rel="canonical" href="https://www.pranjal.ai/haze-optical/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Haze Optical — Everything is better in focus">
+<meta property="og:description" content="Independent opticians in Seongsu-dong, Seoul. Read the Wall: type what you see, get a Reading Slip, then wear your reading.">
+<meta property="og:url" content="https://www.pranjal.ai/haze-optical/">
+<meta property="og:image" content="https://www.pranjal.ai/haze-optical/assets/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Haze Optical — a blurred Seoul night street racking into focus">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Haze Optical — Everything is better in focus">
+<meta name="twitter:description" content="Independent opticians in Seongsu-dong, Seoul. Can you read line 6?">
+<meta name="twitter:image" content="https://www.pranjal.ai/haze-optical/assets/share-card.jpg">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 0 68 28'%3E%3Cg fill='none' stroke='%230B0B0C' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='15' cy='15' r='10'/%3E%3Ccircle cx='49' cy='15' r='10'/%3E%3Cpath d='M25 14q7-5 14 0M5 13 1 9M59 13l4-4'/%3E%3C/g%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Optician","name":"Haze Optical","url":"https://www.pranjal.ai/haze-optical/","image":"https://www.pranjal.ai/haze-optical/assets/share-card.jpg","description":"Independent optician and eyewear boutique in Seongsu-dong, Seoul. Frames cut to your face, lenses ground in six days.","address":{"@type":"PostalAddress","addressLocality":"Seoul","addressRegion":"Seongsu-dong, Seongdong-gu","addressCountry":"KR"},"areaServed":"Seoul","openingHours":["Tu-Fr 11:00-20:00","Sa-Su 11:00-19:00"],"priceRange":"₩₩₩"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Figtree:wght@400;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+<style>
+:root{--ink:#0B0B0C;--paper:#fff;--grey:#F3F3F1;--line:#E2E2DE;--sun:#FFD400;--ok:#19C37D;
+--out:cubic-bezier(.16,1,.3,1);--ease:cubic-bezier(.65,0,.35,1);--spring:cubic-bezier(.34,1.56,.64,1);
+--d:0;--h:0;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.mono{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-family:Anybody,sans-serif;font-weight:800;line-height:.95;letter-spacing:-.02em}
+h2{font-size:clamp(34px,6vw,88px);font-stretch:100%}
+/* diopter blur layers (never on nav, buttons, prices, hours) */
+.bi{filter:blur(calc(var(--d)*2.4px));transition:filter .5s var(--out)}
+.bt{filter:blur(calc(min(var(--d),3)*.9px));transition:filter .5s var(--out)}
+body.drag .bi,body.drag .bt{transition:none}
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:70;height:64px;display:flex;align-items:center;gap:20px;padding:0 var(--pad)}
+header::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.78);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(0,0,0,.06);z-index:-1}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Anybody;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.logo{width:46px;height:20px;overflow:visible}
+.logo *{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.logo .dr{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s var(--ease) .4s forwards}
+.logo .g{stroke:var(--sun);stroke-width:2;opacity:0}
+@keyframes draw{to{stroke-dashoffset:0}}
+.brand:hover .l1{animation:rack .55s var(--out)}
+.brand:hover .g{animation:glint .55s var(--out)}
+@keyframes rack{from{filter:blur(2.5px)}to{filter:blur(0)}}
+@keyframes glint{0%{opacity:0;transform:translateX(-8px)}40%{opacity:1}100%{opacity:0;transform:translateX(8px)}}
+nav.main{display:flex;gap:26px;margin-left:auto;font-size:14px;font-weight:600}
+nav.main a{text-decoration:none;opacity:.75;transition:opacity .2s}
+nav.main a:hover{opacity:1}
+.dial{display:flex;align-items:center;gap:10px;font-family:'Geist Mono';font-size:11px}
+.dial .tr{position:relative;width:110px;height:24px;cursor:ew-resize;touch-action:none;outline-offset:4px}
+.dial .tr::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:var(--line)}
+.dial .fl{position:absolute;left:0;top:11px;height:2px;background:var(--ink);width:0}
+.dial .kn{position:absolute;top:3px;left:0;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--ink);transition:transform .25s var(--spring)}
+.dial .tr:active .kn,.dial .tr:focus-visible .kn{transform:scale(1.25)}
+.dial .bub{position:absolute;top:-24px;left:0;transform:translateX(-50%);background:var(--ink);color:#fff;padding:2px 7px;border-radius:99px;white-space:nowrap;opacity:0;transition:opacity .2s}
+.dial .tr:hover .bub,.dial .tr:active .bub,.dial .tr:focus-visible .bub,.dial.on .bub{opacity:1}
+.dial label{opacity:.6;letter-spacing:.08em;text-transform:uppercase}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:99px;background:var(--sun);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none;position:relative;overflow:hidden;isolation:isolate;transition:transform .35s var(--spring)}
+.cta::after{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .45s var(--out);z-index:-1}
+.cta:hover{transform:translateY(-2px);color:#fff}.cta:hover::after{transform:none}
+.hero .cta.ghost,.dark .cta.ghost{color:#fff}.cta.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.cta.ghost::after{background:var(--sun)}.cta.ghost:hover{color:var(--ink)}
+.menu{display:none;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);font-size:18px}
+/* hero */
+.hero{position:relative;min-height:100svh;color:#fff;background:#000;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.55);transform-origin:75% 70%;filter:blur(calc(max(var(--d),var(--h))*2.4px));transition:filter .5s var(--out)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.05) 40%,rgba(0,0,0,.7));pointer-events:none}
+.hero .in{position:relative;z-index:2;padding-top:120px;padding-bottom:28px}
+.last{display:none;margin-bottom:18px;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);font-size:13px;width:fit-content}
+.last button{margin-left:10px;font-weight:700;text-decoration:underline;color:var(--sun)}
+h1{font-size:clamp(34px,8.4vw,140px);font-stretch:100%;color:#fff;margin-bottom:22px;text-transform:none}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em;white-space:nowrap}
+h1 .gl{display:inline-block;transform:translateY(105%);filter:blur(18px);opacity:0}
+.go h1 .gl{transform:none;filter:blur(calc(max(var(--d),var(--h))*3px));opacity:1;transition:transform 1s var(--out),opacity .6s,filter .5s var(--out);transition-delay:calc(var(--i)*45ms)}
+.go h1{animation:wd 1.7s var(--out) both}
+@keyframes wd{from{font-stretch:125%}to{font-stretch:100%}}
+.hero p.sub{max-width:520px;font-size:clamp(16px,1.6vw,20px);opacity:.9;margin-bottom:26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+.rise{opacity:0;transform:translateY(24px);transition:opacity .7s var(--out),transform .9s var(--out);transition-delay:var(--dl,0s)}
+.go .rise{opacity:1;transform:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid rgba(255,255,255,.25);padding-top:18px}
+.stats b{display:block;font-family:Anybody;font-size:clamp(26px,3.4vw,48px);font-weight:800;line-height:1}
+.stats span{font-size:12px;opacity:.75;font-family:'Geist Mono';text-transform:uppercase;letter-spacing:.05em}
+.counter{position:absolute;z-index:3;top:84px;left:var(--pad);font-family:'Geist Mono';font-size:13px;color:var(--sun);transition:opacity .6s}
+.counter.off{opacity:0}
+/* title card */
+#card{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;color:#fff;transition:transform .8s var(--ease)}
+#card.out{transform:translateY(-101%)}
+#card .brand{font-size:28px;color:#fff}#card .logo{width:70px;height:30px}
+/* sections */
+section{padding:clamp(70px,10vw,150px) 0;position:relative}
+.sec-grey{background:var(--grey)}
+.eyebrow{margin-bottom:16px;opacity:.6}
+.method{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,80px);align-items:center}
+.rows{margin-top:36px;border-top:1px solid var(--ink)}
+.row{border-bottom:1px solid var(--ink)}
+.row button{display:flex;width:100%;align-items:baseline;gap:18px;padding:20px 0;text-align:left}
+.row .n{font-family:'Geist Mono';font-size:12px;opacity:.5;width:28px}
+.row .v{font-family:Anybody;font-weight:800;font-size:clamp(28px,4vw,56px);letter-spacing:-.02em;transition:transform .5s var(--out)}
+.row .pl{margin-left:auto;font-size:26px;transition:transform .5s var(--spring)}
+.row.open .pl{transform:rotate(45deg)}
+.row:hover .v{transform:translateX(10px)}
+.row .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--spring)}
+.row.open .bd{grid-template-rows:1fr}
+.row .bd>div{overflow:hidden}
+.row .bd p{padding:0 46px 22px;max-width:520px;font-size:17px}
+.chartimg{position:relative;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.chartimg img{width:100%;height:auto}
+.tag{position:absolute;left:14px;bottom:14px;background:var(--ink);color:#fff;padding:4px 10px;border-radius:99px}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+.card{background:#fff;border-radius:22px;overflow:hidden;transition:transform .6s var(--out),box-shadow .6s var(--out)}
+.card:hover{transform:translateY(-8px);box-shadow:0 36px 60px -34px rgba(0,0,0,.4)}
+.card .ph{aspect-ratio:4/5;overflow:hidden;background:#fff}
+.card img{width:100%;height:100%;object-fit:cover;filter:blur(5px);transition:filter .9s var(--out),transform 1.2s var(--out);transform:scale(1.04)}
+.card:hover img,.card.seen img{filter:blur(0)}
+.card:hover img{transform:scale(1)}
+.card .tx{padding:20px 22px 24px}
+.card h3{font-size:34px;margin-bottom:6px}
+.card p.q{opacity:.75;margin-bottom:12px}
+.card .pr{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.card .mono{opacity:.6}
+.card .rs{font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px;background:none}
+.dark{background:var(--ink);color:#fff;text-align:left;overflow:hidden}
+.dark video,.dark .bgp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;filter:blur(14px);transform:scale(1.2)}
+.dark .wrap{position:relative}
+.dark h2{font-size:clamp(50px,13vw,220px);margin:10px 0 24px}
+.dark .big{color:var(--sun)}
+.lensec{padding-bottom:0}
+.stage{position:relative;margin-top:40px;border-radius:26px;overflow:hidden;aspect-ratio:16/9;max-height:78vh;width:100%;touch-action:none;cursor:none;background:#222;--lx:50%;--ly:42%}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .hz{filter:blur(16px);transform:scale(1.08)}
+.stage .sh{-webkit-mask-image:radial-gradient(circle 130px at var(--lx) var(--ly),#000 96%,transparent 100%);mask-image:radial-gradient(circle 130px at var(--lx) var(--ly),#000 96%,transparent 100%)}
+.stage .ring{position:absolute;left:var(--lx);top:var(--ly);width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;box-shadow:inset 0 0 0 3px #fff,0 0 0 1px rgba(0,0,0,.2),0 20px 50px rgba(0,0,0,.35);pointer-events:none}
+.stage .cap{position:absolute;left:20px;bottom:16px;color:#fff;background:rgba(0,0,0,.5);padding:6px 12px;border-radius:99px;backdrop-filter:blur(8px)}
+.plates{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.plate{border:1.5px solid var(--ink);border-radius:22px;padding:28px;background:#fff;transition:transform .5s var(--out),background .5s}
+.plate:hover{transform:translateY(-6px);background:var(--sun)}
+.plate b{display:block;font-family:Anybody;font-size:clamp(34px,4vw,56px);font-weight:800;line-height:1;margin:14px 0 10px}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);margin-top:44px}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:10px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-family:'Geist Mono';font-size:14px}
+.status{display:inline-flex;align-items:center;gap:8px;margin:18px 0;padding:8px 14px;border-radius:99px;background:#fff;font-weight:700}
+.status i{width:9px;height:9px;border-radius:50%;background:#bbb}
+.status.open i{background:var(--ok);box-shadow:0 0 0 0 rgba(25,195,125,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(25,195,125,0)}}
+.clocks{display:flex;gap:30px;margin-top:10px}
+.clocks b{display:block;font-family:Anybody;font-size:38px;font-weight:800}
+form{background:#fff;border-radius:22px;padding:28px;display:grid;gap:14px}
+form label{font-family:'Geist Mono';font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.65}
+form select,form input{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);font:inherit;background:var(--grey);transition:border-color .2s,background .2s}
+form select:focus,form input:focus{outline:0;border-color:var(--ink);background:#fff}
+form .cta{justify-content:center;border:0;transition:background .4s,transform .35s var(--spring)}
+form .cta.done{background:var(--ok);color:#fff}
+footer{background:var(--ink);color:#fff;padding:60px 0 20px;overflow:hidden}
+footer .wm{font-family:Anybody;font-weight:900;font-size:clamp(90px,26vw,420px);line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px var(--sun);margin:30px 0 10px;white-space:nowrap;font-stretch:130%}
+footer .row2{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;opacity:.8}
+footer a{color:var(--sun)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);z-index:200;background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:transform .5s var(--spring),opacity .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+/* takeover */
+#wall{position:fixed;inset:0;z-index:150;background:#050505;color:#fff;display:none;flex-direction:column;overflow:auto}
+#wall.on{display:flex}
+#wall .top{display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad)}
+#wall .x{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #fff;font-size:20px}
+#wall .gauge{font-family:'Geist Mono';font-size:13px;letter-spacing:.06em}
+#wall .gauge b{color:var(--sun)}
+.bar{height:3px;background:#222;margin:0 var(--pad)}.bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .6s var(--out)}
+.chart{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:20px var(--pad) 40px;min-height:0}
+.letters{font-family:Anybody;font-weight:800;color:#fff;display:flex;gap:.28em;line-height:1;transition:filter 1s,transform .6s var(--out),opacity .4s}
+.letters.out{transform:translateX(-60px);opacity:0}.letters.in0{transform:translateX(60px);opacity:0;transition:none}
+.cells{display:flex;gap:10px}
+.cells input{width:clamp(46px,12vw,66px);height:clamp(58px,14vw,80px);border-radius:16px;border:2px solid #333;background:#111;color:#fff;text-align:center;font-family:Anybody;font-weight:800;font-size:30px;text-transform:uppercase;caret-color:var(--sun);transition:border-color .2s,background .2s,transform .3s var(--spring)}
+.cells input:focus{outline:0;border-color:var(--sun);transform:translateY(-4px) scale(1.05);background:#1a1a1a}
+.cells input.f{background:#222}
+.acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.chk{min-width:170px;justify-content:center;transition:background .35s,transform .35s var(--spring),min-width .4s}
+.chk.pass{background:var(--ok);color:#fff}
+.skip{color:#aaa;font-weight:600;padding:12px 18px}
+.hint{font-size:13px;color:#888;text-align:center;max-width:380px}
+.slip{display:none;width:min(560px,100%);background:#fff;color:var(--ink);border-radius:6px;padding:28px 26px;font-family:'Geist Mono';font-size:13.5px;line-height:1.7;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:rotate(-.6deg)}
+.slip pre{white-space:pre-wrap;font:inherit;min-height:260px}
+.slip .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;font-family:Figtree}
+.slip .btns .cta{padding:10px 16px;font-size:14px}
+.slip .btns .cta.ghost{color:var(--ink)}
+.slip .btns .cta{opacity:0;pointer-events:none;transform:translateY(10px)}
+.slip.done .btns .cta{opacity:1;pointer-events:auto;transform:none;transition:opacity .5s,transform .6s var(--out)}
+@media(max-width:1040px){
+ nav.main,header .cta.hd{display:none}.menu{display:block;margin-left:auto}
+ .dial{position:fixed;left:14px;bottom:14px;z-index:60;background:#fff;padding:8px 14px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+ .dial .tr{width:90px}
+ .method,.visit{grid-template-columns:1fr}.shelf,.plates{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr 1fr;gap:10px}.stats span{font-size:10px}
+ .stage{cursor:default;aspect-ratio:4/5}
+ .stage .ring{width:200px;height:200px;margin:-100px 0 0 -100px}
+ .stage .sh{-webkit-mask-image:radial-gradient(circle 100px at var(--lx) var(--ly),#000 96%,transparent 100%);mask-image:radial-gradient(circle 100px at var(--lx) var(--ly),#000 96%,transparent 100%)}
+ .counter{top:76px}.hero .in{padding-bottom:84px}
+}
+.mnav{position:fixed;inset:0;z-index:55;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 var(--pad);clip-path:circle(0 at calc(100% - 44px) 32px);transition:clip-path .7s var(--out);visibility:hidden}
+.mnav.on{clip-path:circle(150% at calc(100% - 44px) 32px);visibility:visible}
+.mnav a{font-family:Anybody;font-weight:800;font-size:46px;text-decoration:none}
+*:focus-visible{outline:2px solid var(--sun);outline-offset:3px}.dark *:focus-visible,#wall *:focus-visible{outline-color:#fff}
+.card .ph img.ct{object-fit:contain;filter:none;transform:none}
+#wall{height:100dvh}.chart{min-height:0}
+@media(max-width:700px){.chart{justify-content:flex-start;padding-top:8vh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.rise,.go h1 .gl{opacity:1!important;transform:none!important;filter:none!important}.logo .dr{stroke-dashoffset:0}#card{display:none}}
+</style>
+</head>
+<body>
+<div id="card" aria-hidden="true"><a class="brand" tabindex="-1"><svg class="logo" viewBox="-2 0 68 28" aria-hidden="true"><use href="#lg"/></svg>Haze Optical</a></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="lg"><circle class="dr l1" pathLength="1" cx="15" cy="15" r="10"/><circle class="dr" pathLength="1" cx="49" cy="15" r="10"/><path class="dr" pathLength="1" d="M25 14q7-5 14 0"/><path class="dr" pathLength="1" d="M5 13 1 9"/><path class="dr" pathLength="1" d="M59 13l4-4"/><path class="g" d="M10 9l4-3"/></g></defs></svg>
+
+<header>
+ <a class="brand" href="#top" aria-label="Haze Optical home"><svg class="logo" viewBox="-2 0 68 28" aria-hidden="true"><use href="#lg"/></svg>Haze Optical</a>
+ <nav class="main"><a href="#" data-wall>Read the Wall</a><a href="#frames">Frames</a><a href="#visit">Visit</a></nav>
+ <div class="dial" id="dial"><label>Diopter</label><div class="tr" id="tr" role="slider" tabindex="0" aria-label="Diopter: blur the page" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div class="fl"></div><div class="kn"></div><div class="bub">−0.00 D</div></div></div>
+ <a class="cta hd" href="#visit">Reserve a try-on</a>
+ <button class="menu" id="menuBtn" aria-label="Menu">☰</button>
+</header>
+<div class="mnav" id="mnav"><a href="#" data-wall>Read the Wall</a><a href="#frames">Frames</a><a href="#visit">Visit</a><a href="#visit">Reserve a try-on</a></div>
+
+<main id="top">
+<section class="hero" id="hero" style="padding:0">
+ <video id="hv" src="assets/street.mp4" poster="assets/street-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+ <div class="counter" id="counter">−6.00 D</div>
+ <div class="wrap in">
+  <div class="last rise" id="last"></div>
+  <h1 id="h1" aria-label="Everything is better in focus."><span class="ln">Everything</span><span class="ln">is better</span><span class="ln">in focus.</span></h1>
+  <p class="sub rise" style="--dl:1.9s">Independent opticians in Seongsu-dong, Seoul. Frames cut to your face, lenses ground in six days.</p>
+  <div class="ctas rise" style="--dl:2.05s"><a class="cta" href="#" data-wall>Can you read line 6? →</a><a class="cta ghost" href="#visit">Reserve a try-on</a></div>
+  <div class="stats rise" style="--dl:2.2s"><div><b data-n="42">42</b><span>min first fitting</span></div><div><b data-n="6">6</b><span>days lens turnaround</span></div><div><b>₩0</b><span>eye check with any frame</span></div></div>
+ </div>
+</section>
+
+<section id="method"><div class="wrap method">
+ <div><p class="mono eyebrow bt">How we work</p><h2 class="bt">Four verbs.<br>One face.</h2>
+  <div class="rows" id="rows">
+   <div class="row open"><button aria-expanded="true"><span class="n">01</span><span class="v">Read</span><span class="pl">+</span></button><div class="bd"><div><p>We start with the wall chart, then your eyes, then your day: screens, night driving, hanging off a mountain.</p></div></div></div>
+   <div class="row"><button aria-expanded="false"><span class="n">02</span><span class="v">Frame</span><span class="pl">+</span></button><div class="bd"><div><p>Forty-one shapes on the wall. We pull six. You keep one.</p></div></div></div>
+   <div class="row"><button aria-expanded="false"><span class="n">03</span><span class="v">Cut</span><span class="pl">+</span></button><div class="bd"><div><p>Lenses ground and edged in the studio downstairs. Six days, door to door.</p></div></div></div>
+   <div class="row"><button aria-expanded="false"><span class="n">04</span><span class="v">Fit</span><span class="pl">+</span></button><div class="bd"><div><p>Free adjustments for as long as your nose keeps changing.</p></div></div></div>
+  </div></div>
+ <div class="chartimg"><img class="bi" src="assets/chart.jpg" width="1280" height="896" alt="Eye chart held up beside a pair of thin black glasses" loading="lazy"><span class="tag mono">20/20</span></div>
+</div></section>
+
+<section class="sec-grey" id="frames"><div class="wrap">
+ <p class="mono eyebrow">The shelf · three of forty-one</p><h2 class="bt">Frames that earn the eye contact.</h2>
+ <div class="shelf">
+  <article class="card"><div class="ph"><img class="ct" src="assets/frame-black.jpg" width="1280" height="961" alt="Round black acetate eyeglass frames on a white background" loading="lazy"></div><div class="tx"><h3>Gaon 01</h3><p class="q">The round that agrees with everyone.</p><div class="pr"><span class="mono">Acetate · from ₩260,000 with lenses</span><button class="rs" data-reserve="Gaon 01">Reserve to try on</button></div></div></article>
+  <article class="card"><div class="ph"><img src="assets/frame-rose.jpg" width="1280" height="853" alt="Round rose-tinted metal sunglasses resting on weathered wood" loading="lazy"></div><div class="tx"><h3>Nunbit Rose</h3><p class="q">Tinted for the 6pm train home.</p><div class="pr"><span class="mono">Titanium · from ₩340,000 with lenses</span><button class="rs" data-reserve="Nunbit Rose">Reserve to try on</button></div></div></article>
+  <article class="card"><div class="ph"><img src="assets/frame-desk.jpg" width="1280" height="853" alt="Dark-rimmed reading glasses lying on a notebook at a white desk" loading="lazy"></div><div class="tx"><h3>Deskwork</h3><p class="q">For people who read for a living.</p><div class="pr"><span class="mono">Bio-acetate · from ₩230,000 with lenses</span><button class="rs" data-reserve="Deskwork">Reserve to try on</button></div></div></article>
+ </div>
+</div></section>
+
+<section class="dark" id="tool">
+ <img class="bgp" src="assets/street-poster.jpg" alt="" width="1280" height="720" loading="lazy">
+ <div class="wrap"><p class="mono" style="color:var(--sun)">Tool · eight lines · 40 seconds</p>
+ <h2>Read the <span class="big">Wall.</span></h2>
+ <p style="max-width:520px;font-size:19px;opacity:.85;margin-bottom:28px">Type what you see, line by line. We'll hand you a Reading Slip, then make this whole page look the way your answer says the world does. A screening toy, not a sight test.</p>
+ <a class="cta" href="#" data-wall>Start reading →</a></div>
+</section>
+
+<section class="lensec"><div class="wrap">
+ <p class="mono eyebrow">Move your lens</p><h2 class="bt">Same street.<br>Two prescriptions.</h2>
+ <div class="stage" id="stage"><img class="hz" src="assets/portrait.jpg" width="1280" height="848" alt="" loading="lazy"><img class="sh" src="assets/portrait.jpg" width="1280" height="848" alt="Portrait of a woman in round glasses against a colourful blurred wall" loading="lazy"><div class="ring"></div><span class="cap mono">Everything under the lens is 20/20</span></div>
+</div><div style="height:clamp(70px,10vw,150px)"></div></section>
+
+<section class="sec-grey" id="prices"><div class="wrap">
+ <p class="mono eyebrow">What it costs, said plainly</p><h2>No fog in the pricing.</h2>
+ <div class="plates">
+  <div class="plate"><span class="mono">Frame + thin lenses</span><b>₩230,000+</b><p>Single-vision, 1.60 index, anti-glare, case and cloth.</p></div>
+  <div class="plate"><span class="mono">Progressives</span><b>₩480,000+</b><p>Soft-transition, tuned to how you actually read.</p></div>
+  <div class="plate"><span class="mono">Eye check</span><b>₩0</b><p>Free with any frame. ₩35,000 on its own, 25 minutes.</p></div>
+ </div>
+</div></section>
+
+<section id="visit"><div class="wrap">
+ <p class="mono eyebrow">Visit</p><h2>Come in squinting.</h2>
+ <div class="visit">
+  <div>
+   <p style="font-size:19px">Seongsu-dong, Seoul. Ground floor, round window, walk-ins welcome; reserving just guarantees the good mirror.</p>
+   <div class="status" id="status"><i></i><span id="stxt">…</span></div>
+   <table class="hours"><tr><td>Mon</td><td>Closed</td></tr><tr><td>Tue–Fri</td><td>11:00–20:00</td></tr><tr><td>Sat–Sun</td><td>11:00–19:00</td></tr></table>
+   <div class="clocks"><div><span class="mono">Seoul</span><b id="ck1">--:--</b></div><div><span class="mono">New York</span><b id="ck2">--:--</b></div></div>
+  </div>
+  <form id="rf"><label for="fs">Hold a frame for me</label><select id="fs"><option>Gaon 01</option><option>Nunbit Rose</option><option>Deskwork</option><option>Not sure yet — pull six</option></select><label for="fw">Day and time that suit you</label><input id="fw" placeholder="e.g. Saturday, after lunch"><button class="cta" id="fb" type="submit">Hold it for me</button><p class="mono" style="opacity:.5">Concept build — nothing is sent or booked.</p></form>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><a class="brand" href="#top" style="color:#fff"><svg class="logo" viewBox="-2 0 68 28" aria-hidden="true"><use href="#lg"/></svg>Haze Optical</a>
+ <div class="wm" aria-hidden="true">HAZE</div>
+ <div class="row2"><span>Seongsu-dong, Seoul · a fictional brand for a concept demo.</span><span>A concept build by <a href="https://www.pranjal.ai/">Pranjal AI Studio</a> · <a href="https://www.pranjal.ai/websites-for-clinics/" rel="noopener">Get a clinic website like this</a></span></div></div></footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div id="wall" role="dialog" aria-modal="true" aria-label="Read the Wall eye chart">
+ <div class="top"><div class="gauge" id="gauge">LINE <b>1</b> / 8 · 20/200</div><button class="x" id="wx" aria-label="Close">×</button></div>
+ <div class="bar"><i id="bar"></i></div>
+ <div class="chart" id="chart">
+  <div class="letters" id="letters" aria-live="polite"></div>
+  <div class="cells" id="cells"></div>
+  <div class="acts"><button class="cta chk" id="chk">Check line</button><button class="skip" id="cant">Can't read it</button></div>
+  <p class="hint">Hold your screen at arm's length, browser zoom 100%. Type the five letters you see. Four right passes the line. A screening toy, not a sight test.</p>
+ </div>
+ <div class="chart" id="slip" style="display:none"><div class="slip" style="display:block" id="slipc"><pre id="slipt"></pre><div class="btns"><button class="cta ghost" id="b-copy">Copy my line</button><button class="cta ghost" id="b-send">Send my blur</button><button class="cta" id="b-wear">Wear my reading</button><button class="cta ghost" id="b-res">Reserve frames</button></div></div></div>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const root=document.documentElement;
+let D=0,idleT,eased=0;
+function toast(t,ms=3200){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),ms)}
+/* hero glyphs */
+$$('#h1 .ln').forEach((ln,li)=>{const t=ln.textContent;ln.textContent='';ln.setAttribute('aria-hidden','true');[...t].forEach((c,i)=>{const s=document.createElement('span');s.className='gl';s.style.setProperty('--i',li*6+i);s.textContent=c==' '?'\u00a0':c;ln.appendChild(s)})});
+/* diopter dial */
+const tr=$('#tr'),kn=tr.querySelector('.kn'),fl=tr.querySelector('.fl'),bub=tr.querySelector('.bub');
+function setD(v,quiet){D=Math.max(0,Math.min(6,Math.round(v*4)/4));document.body.style.setProperty('--d',D);const w=tr.clientWidth,x=D/6*w;kn.style.left=x+'px';fl.style.width=x+'px';bub.style.left=x+'px';bub.textContent='−'+D.toFixed(2)+' D';tr.setAttribute('aria-valuenow',D);tr.setAttribute('aria-valuetext','minus '+D.toFixed(2)+' diopters');
+ if(D>=4&&!quiet&&!setD.said){setD.said=1;toast("That's what −4.00 looks like. Read the Wall can tell you if that's you.")}
+ clearTimeout(idleT);if(D>0&&!quiet)idleT=setTimeout(()=>ease0(1200,"Your eyes adjusted."),6000)}
+function anim(from,to,ms,fn,done){const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-p,4);fn(from+(to-from)*e);p<1?requestAnimationFrame(f):done&&done()})(t0)}
+function ease0(ms,msg){const f=D;if(!f)return;anim(f,0,ms,v=>setD(v,true),()=>{setD(0,true);msg&&toast(msg)})}
+function dragTo(e){const r=tr.getBoundingClientRect();setD((e.clientX-r.left)/r.width*6)}
+tr.addEventListener('pointerdown',e=>{tr.setPointerCapture(e.pointerId);document.body.classList.add('drag');$('#dial').classList.add('on');dragTo(e);tr.onpointermove=dragTo});
+const up=()=>{tr.onpointermove=null;document.body.classList.remove('drag');$('#dial').classList.remove('on')};tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',up);tr.addEventListener('lostpointercapture',up);
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){setD(D+.25);e.preventDefault()}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){setD(D-.25);e.preventDefault()}});
+addEventListener('resize',()=>setD(D,true));
+/* intro */
+const hv=$('#hv');if(reduce)hv.removeAttribute('autoplay');
+function intro(){
+ let sk=false;try{sk=!!sessionStorage.getItem('hz_seen')}catch(e){}
+ const card=$('#card');
+ const start=()=>{document.body.classList.add('go');root.classList.add('go');$('#hero').classList.add('go');if(!reduce&&hv.play)hv.play().catch(()=>{});
+  const c=$('#counter');
+  if(reduce||sk){root.style.setProperty('--h',0);c.classList.add('off');return}
+  anim(6,0,1700,v=>{root.style.setProperty('--h',v);c.textContent='−'+(Math.round(v*100)/100).toFixed(2)+' D';},()=>{c.textContent='0.00 D · in focus';setTimeout(()=>c.classList.add('off'),900)});
+  $$('.stats b[data-n]').forEach(b=>{const n=+b.dataset.n;anim(0,n,1400,v=>b.textContent=Math.round(v))})};
+ root.style.setProperty('--h',sk?0:6);
+ if(sk||reduce){card.remove();start()}else{setTimeout(()=>{card.classList.add('out');setTimeout(start,350);setTimeout(()=>card.remove(),900)},900)}
+ try{sessionStorage.setItem('hz_seen','1')}catch(e){}}
+// bridge --h to hero scope (set on root, used via var in hero)
+intro();
+/* sections: accordion, menu, reveal */
+$$('#rows .row button').forEach(b=>b.addEventListener('click',()=>{const r=b.parentNode,o=r.classList.contains('open');$$('#rows .row').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});if(!o){r.classList.add('open');b.setAttribute('aria-expanded','true')}}));
+$('#menuBtn').onclick=()=>{const m=$('#mnav');m.classList.toggle('on');$('#menuBtn').setAttribute('aria-expanded',m.classList.contains('on'));$('#menuBtn').textContent=m.classList.contains('on')?'×':'☰'};
+$$('#mnav a').forEach(a=>a.addEventListener('click',()=>{$('#mnav').classList.remove('on');$('#menuBtn').textContent='☰'}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen')}}),{threshold:.35});$$('.card').forEach(c=>io.observe(c));
+/* lens cursor */
+const st=$('#stage');let touched=false;
+function lens(x,y){const r=st.getBoundingClientRect();st.style.setProperty('--lx',(x-r.left)+'px');st.style.setProperty('--ly',(y-r.top)+'px')}
+st.addEventListener('pointermove',e=>{touched=true;lens(e.clientX,e.clientY)});
+st.addEventListener('pointerdown',e=>{touched=true;lens(e.clientX,e.clientY)});
+(function drift(t){if(!touched&&!reduce){const r=st.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){st.style.setProperty('--lx',(r.width*(.5+.28*Math.sin(t/1700)))+'px');st.style.setProperty('--ly',(r.height*(.42+.18*Math.sin(t/1100)))+'px')}}requestAnimationFrame(drift)})(0);
+/* visit status + clocks */
+function tick(){const now=new Date();const f=(tz)=>new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false}).format(now);
+ $('#ck1').textContent=f('Asia/Seoul');$('#ck2').textContent=f('America/New_York');
+ const p=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(now);
+ const g=k=>p.find(x=>x.type===k).value;const wd=g('weekday'),m=(+g('hour')%24)*60+ +g('minute');
+ const wk=['Tue','Wed','Thu','Fri'].includes(wd),we=['Sat','Sun'].includes(wd);const open=wk?[660,1200]:we?[660,1140]:null;
+ const s=$('#status'),t=$('#stxt');
+ if(open&&m>=open[0]&&m<open[1]){s.classList.add('open');t.textContent='Open now · closes '+(open[1]===1200?'20:00':'19:00')+' Seoul time'}else{s.classList.remove('open');const nx={Mon:'Tue',Tue:'Wed',Wed:'Thu',Thu:'Fri',Fri:'Sat',Sat:'Sun',Sun:'Tue'}[wd];t.textContent=(open&&m<open[0])?'Closed · opens 11:00 Seoul time':'Closed · opens '+nx+' 11:00 Seoul time'}}
+tick();setInterval(tick,20000);
+/* reserve */
+$$('[data-reserve]').forEach(b=>b.addEventListener('click',()=>{$('#fs').value=b.dataset.reserve;document.getElementById('visit').scrollIntoView({behavior:'smooth'});toast(b.dataset.reserve+' queued for try-on (concept)')}));
+$('#rf').addEventListener('submit',e=>{e.preventDefault();const b=$('#fb');b.textContent='Held ✓ (concept, nothing sent)';b.classList.add('done')});
+/* ===== THE WALL ===== */
+const LET='CDHKNORSVZ',LN=[{s:150,a:'20/200',k:'200'},{s:110,a:'20/100'},{s:84,a:'20/70'},{s:64,a:'20/50'},{s:50,a:'20/40'},{s:38,a:'20/30'},{s:29,a:'20/25'},{s:22,a:'20/20'}];
+const DV={'20/20':0,'20/25':.75,'20/30':1.25,'20/40':2,'20/50':2.75,'20/70':3.5,'20/100':4.5,'20/200':6,'20/400':6};
+let li=0,cur='',conf=[],miss=0,passed=-1,over=false,usedGA=false,busy=false,tms=[],opener=null;const T=(f,n)=>tms.push(setTimeout(f,n));
+const wall=$('#wall'),cells=$('#cells');
+for(let i=0;i<5;i++){const x=document.createElement('input');x.maxLength=1;x.autocomplete='off';x.autocapitalize='characters';x.setAttribute('aria-label','Letter '+(i+1));cells.appendChild(x)}
+const ins=[...cells.children];
+function rnd(prev){let s='';while(s.length<5){const c=LET[Math.floor(Math.random()*10)];if(!s.includes(c)&&c!==prev)s+=c}return s}
+function show(){const L=LN[li],f=Math.min(1,(innerWidth-48)/(150*4.9)),px=Math.max(16,L.s*f);cur=rnd();const e=$('#letters');e.textContent=cur;e.style.fontSize=px+'px';e.style.filter='blur('+Math.min(2.2,miss*.45)+'px)';e.className='letters in0';void e.offsetWidth;e.className='letters';
+ $('#gauge').innerHTML='LINE <b>'+(li+1)+'</b> / 8 · '+L.a;$('#bar').style.width=(li/8*100)+'%';
+ ins.forEach(i=>{i.value='';i.classList.remove('f')});ins[0].focus();const c=$('#chk');c.classList.remove('pass');c.textContent='Check line';busy=false}
+function openWall(){opener=document.activeElement;tms.forEach(clearTimeout);tms=[];busy=false;['header','main','footer'].forEach(q=>{const e=$(q);e&&e.setAttribute('inert','')});li=0;conf=[];miss=0;passed=-1;over=false;wall.classList.add('on');document.body.style.overflow='hidden';$('#slip').style.display='none';$('#chart').style.display='flex';show();if(typeof gtag==='function'&&!usedGA){}}
+function closeWall(){tms.forEach(clearTimeout);tms=[];wall.classList.remove('on');document.body.style.overflow='';['header','main','footer'].forEach(q=>{const e=$(q);e&&e.removeAttribute('inert')});opener&&opener.focus&&opener.focus()}
+$$('[data-wall]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$('#mnav').classList.remove('on');$('#menuBtn').textContent='☰';openWall()}));
+$('#wx').onclick=closeWall;addEventListener('keydown',e=>{if(e.key==='Escape')closeWall()});
+ins.forEach((inp,i)=>{inp.addEventListener('focus',()=>inp.select());inp.addEventListener('input',()=>{inp.value=inp.value.replace(/[^a-z0-9]/gi,'').toUpperCase().slice(0,1);inp.classList.toggle('f',!!inp.value);if(inp.value&&ins[i+1])ins[i+1].focus()});
+ inp.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!inp.value&&ins[i-1]){ins[i-1].focus();ins[i-1].value='';ins[i-1].classList.remove('f')}if(e.key==='Enter')check();if(e.key==='ArrowLeft'&&ins[i-1])ins[i-1].focus();if(e.key==='ArrowRight'&&ins[i+1])ins[i+1].focus()})});
+function check(cant){if(over||busy)return;busy=true;let ok=0;const typ=ins.map(i=>{let v=i.value;return v==='0'?'O':v});
+ if(!cant)typ.forEach((v,i)=>{if(v===cur[i])ok++;else if(v)conf.push([cur[i],v])});
+ const pass=ok>=4;const c=$('#chk');
+ if(pass){passed=li;c.classList.add('pass');c.textContent='Line '+(li+1)+' ✓';const e=$('#letters');T(()=>e.classList.add('out'),350);T(()=>{li++;if(li>=8){fin()}else show()},800)}
+ else{miss++;c.textContent=cant?"Okay, that's your line":'Not quite — that is your line';$('#letters').style.filter='blur(0)';T(fin,1100)}}
+$('#chk').onclick=()=>check();$('#cant').onclick=()=>check(true);
+function fin(){if(over)return;over=true;const a=passed<0?'20/400':LN[passed].a;const first=conf[0];
+ const lens=({'20/20':"Sharp on this chart. If screens eat your day, ask us about blue-light lenses.",'20/25':"Sharp on this chart. If screens eat your day, ask us about blue-light lenses.",'20/30':"Mild drift. Single-vision, 1.60 thin lenses. A real test will tell us the rest.",'20/40':"Mild drift. Single-vision, 1.60 thin lenses. A real test will tell us the rest.",'20/50':"Moderate drift. Thin 1.67 lenses and a frame with depth. A real test, please.",'20/70':"Moderate drift. Thin 1.67 lenses and a frame with depth. A real test, please.",'20/100':"Come in soon. A screening can't tell us the story; a real test can.",'20/200':"Come in soon. A screening can't tell us the story; a real test can.",'20/400':"Come in soon. A screening can't tell us the story; a real test can."})[a];
+ const fr=first&&'CODQG'.includes(first[0])?'Gaon 01, the round that forgives soft edges':(DV[a]>=2.75?'Deskwork, deep lenses, calm lines':'Nunbit Rose, a round with some personality (tint on request)');
+ const cf=first?'You turned '+first[0]+' into '+first[1]+(conf.length>1?' (and '+(conf.length-1)+' other slip'+(conf.length>2?'s':'')+')':'')+". Soft edges are where you drift.":'No slips. Clean read.';
+ const lines=['READING SLIP · HAZE OPTICAL · SEONGSU','-----------------------------','Read to line '+(Math.max(passed,-1)+1)+' of 8 → '+a+'.',cf,'',lens,'',"Try: "+fr+'.','','THIS IS A SCREENING TOY, NOT A SIGHT TEST.','Only a real eye check can say what you need.','Lens prices from ₩230,000. Eye check ₩0 with a frame.'];
+ const txt=lines.join('\n');window._slip={a,txt,first};
+ try{localStorage.setItem('hz_slip',JSON.stringify({l:a,at:Date.now()}))}catch(e){}
+ if(typeof gtag==='function'&&!usedGA){usedGA=true;gtag('event','usp_tool_use',{tool:'Read the Wall'})}
+ $('#chart').style.display='none';const s=$('#slip');s.style.display='flex';const sc=$('#slipc');sc.classList.remove('done');const pre=$('#slipt');pre.textContent='';let i=0;
+ (function t(){pre.textContent=txt.slice(0,i);i+=2;if(i<=txt.length+2)setTimeout(t,reduce?0:14);else sc.classList.add('done');$('#b-copy').focus()})();
+ $('#bar').style.width='100%'}
+function cp(t,m){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(m),()=>toast(t,6000))}
+function absUrl(a){return location.origin+location.pathname+'?d='+(DV[a]||0)+'&l='+encodeURIComponent(a)}
+$('#b-copy').onclick=()=>{const s=window._slip;const m='I read '+s.a+' at Haze Optical'+(s.first?' and turned '+s.first[0]+' into '+s.first[1]:'')+'. Beat me: '+absUrl(s.a);cp(m,'Line copied.')};
+$('#b-send').onclick=()=>{const s=window._slip;cp(absUrl(s.a),'Blur link copied. They will see the page at your level.')};
+$('#b-res').onclick=()=>{closeWall();document.getElementById('visit').scrollIntoView({behavior:'smooth'})};
+$('#b-wear').onclick=()=>{const s=window._slip,v=DV[s.a]||0;closeWall();setTimeout(()=>{anim(0,v,900,x=>setD(x,true));if(v>0){toast('This is how '+s.a+' sees your site…',2800);setTimeout(()=>ease0(1600,'Corrected. That is the Haze difference.'),3600)}else toast('20/20 already. Nothing to correct — enjoy the clarity.')},300)};
+/* return visitor + shared link */
+try{const sl=JSON.parse(localStorage.getItem('hz_slip')||'null');if(sl){const d=Math.max(0,Math.round((Date.now()-sl.at)/864e5));const e=$('#last');e.style.display='block';e.textContent='Last read: '+String(sl.l).slice(0,8)+', '+(d?d+' day'+(d>1?'s':'')+' ago':'today')+' ';const rb=document.createElement('button');rb.textContent='Re-read';e.appendChild(rb);e.querySelector('button').onclick=ev=>{ev.preventDefault();openWall()}}}catch(e){}
+const q=new URLSearchParams(location.search);if(q.get('d')){const v=Math.min(6,+q.get('d')||0);setTimeout(()=>{anim(0,v,900,x=>setD(x,true));toast('A friend reads '+(q.get('l')||'a line')+'. Beat them: Read the Wall.',4500)},3000)}
+setD(0,true);
+})();
+</script>
+</body>
+</html>
