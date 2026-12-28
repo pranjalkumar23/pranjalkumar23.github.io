@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "monthly-investor-update-template-early-stage-founders",
+      "title": "The Monthly Investor Update: A One-Page Template Early-Stage Founders Keep Up",
+      "date": "2026-12-28",
+      "tags": [
+        "Startups",
+        "Fundraising",
+        "Investors"
+      ],
+      "category": "Startups · Fundraising",
+      "cat": "startups",
+      "minutes": 7,
+      "image": "img/monthly-investor-update-template-early-stage-founders.webp",
+      "image_source": "pixabay.com/photos/594091",
+      "image_alt": "Three founders around a rustic wooden table with notebooks, laptops and iced drinks, reviewing work in warm daylight",
+      "excerpt": "Five numbers, wins, misses, commitments and asks: a one-page monthly investor update you can finish in under an hour."
+    },
+    {
       "slug": "barbershop-website-what-clients-check-before-they-walk-in",
       "title": "Barbershop Website: What Clients Check Before They Walk In",
       "date": "2026-12-28",
