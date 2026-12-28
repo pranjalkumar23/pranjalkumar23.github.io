@@ -180,6 +180,28 @@ h2 { font-size: clamp(34px, 4.2vw, 60px); line-height: 1.04; letter-spacing: -.0
 .art b { font-size: clamp(18px, 1.7vw, 26px); font-weight: 600; letter-spacing: -.03em; line-height: 1; }
 .art small { display: block; margin-top: 8px; font: 400 10.5px var(--mono); opacity: .7; letter-spacing: .06em; text-transform: uppercase; }
 .wall-foot { display: flex; justify-content: center; margin-top: 40px; }
+.tile .th video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; background: var(--card2); }
+.tile .th img.kb { animation: kb 18s ease-in-out infinite alternate; }
+@keyframes kb { from { transform: scale(1.02); } to { transform: scale(1.14) translateY(-3%); } }
+@media (prefers-reduced-motion: reduce) { .tile .th img.kb { animation: none; } }
+
+/* ---------- expanded demo view ---------- */
+.xp { position: fixed; inset: 0; z-index: 60; display: none; }
+.xp.on { display: block; }
+.xp .bg { position: absolute; inset: 0; background: rgba(5,5,8,.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); opacity: 0; transition: opacity .35s; cursor: pointer; }
+.xp.in .bg { opacity: 1; }
+.xp .box { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.94) translateY(14px); opacity: 0; width: min(1020px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); overflow: auto; border-radius: 22px; background: #0b0b0f; border: 1px solid var(--line2); box-shadow: 0 60px 140px -40px rgba(0,0,0,.85); transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .35s; }
+.xp.in .box { transform: translate(-50%, -50%) scale(1) translateY(0); opacity: 1; }
+.xp .shot { position: relative; aspect-ratio: 16 / 10.4; background: var(--card2); overflow: hidden; }
+.xp .shot video, .xp .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.xp .bar { display: flex; align-items: center; justify-content: space-between; gap: 14px 18px; flex-wrap: wrap; padding: 18px 22px 20px; }
+.xp .bar h3 { font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+.xp .bar .cat2 { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.xp .acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.xp .x { position: absolute; top: 12px; right: 12px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: rgba(8,8,10,.6); backdrop-filter: blur(8px); color: #fff; font-size: 16px; line-height: 1; cursor: pointer; display: grid; place-items: center; transition: transform .3s, background .3s; }
+.xp .x:hover { transform: rotate(90deg); background: rgba(255,255,255,.16); }
+body.xp-lock { overflow: hidden; }
+@media (max-width: 640px) { .xp .bar { padding: 14px 16px 16px; } .xp .acts { width: 100%; } .xp .acts .btn { flex: 1; justify-content: center; } }
 
 /* ---------- 3D accordion ---------- */
 .acc { display: flex; gap: 10px; height: 560px; }
@@ -876,6 +898,19 @@ const demoHref = t => `#contact" data-demo="${t}`;
 
 /* ---------- wall ---------- */
 const WALL = PROJECTS.filter(p => p.group === 'wall').sort((a, b) => (b.launched || '').localeCompare(a.launched || ''));
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NOPV = new Set(['verane', 'stagehand', 'vibescape']); // tiles with no preview clip yet
+window.pvFail = el => { el.outerHTML = `<img src="shots/${el.dataset.k}.jpg" alt="${el.dataset.t} screenshot" loading="lazy" class="kb" data-k="${el.dataset.k}" data-t="${el.dataset.t}" onerror="imgFail(this)">`; };
+const wallMedia = p => {
+  if (!p.img) return artTile(p);
+  if (RM || NOPV.has(p.img)) return `<img src="shots/${p.img}.jpg" alt="${p.t} screenshot" loading="lazy" ${RM ? '' : 'class="kb"'} data-k="${p.img}" data-t="${p.t}" onerror="imgFail(this)">`;
+  return `<video class="pv" muted loop playsinline preload="none" poster="shots/${p.img}.jpg" data-src="previews/${p.img}.mp4" data-k="${p.img}" data-t="${p.t}" aria-hidden="true" tabindex="-1" onerror="pvFail(this)"></video>`;
+};
+const pvIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
+  else v.pause();
+}), { rootMargin: '140px', threshold: 0.05 }) : null;
 const TODAY_ISO = new Date().toLocaleDateString('en-CA');
 const TABS = [['all', 'All'], ['realestate', 'Real estate'], ['fitness', 'Fitness & wellness'], ['health', 'Healthcare'], ['beauty', 'Beauty & style'], ['events', 'Weddings & events'], ['education', 'Education & kids'], ['pets', 'Pets'], ['retail', 'Retail & craft'], ['local', 'Stays, food & services'], ['apps', 'Apps & AI']];
 const inTab = (p, k) => k === 'all' || (p.types || []).includes(k);
@@ -897,8 +932,9 @@ function renderWall() {
     const pill = p.url ? `<span class="pill on"><i></i>Live</span>` : `<span class="pill">Demo on request</span>`;
     const newTag = p.launched === TODAY_ISO ? `<span class="pill new">New launch</span>` : '';
     const href = p.url ? `href="${p.url}" target="_blank" rel="noopener"` : `href="${demoHref(p.t)}"`;
-    return `<a class="tile" style="--i:${i}" ${href}><div class="th">${media(p)}${pill}${newTag}</div><div class="meta"><span>${p.t}</span>${p.url ? ico('i-ne') : ''}</div><div class="cat">${p.cat}</div></a>`;
+    return `<a class="tile" style="--i:${i}" data-img="${p.img || ''}" data-t="${p.t}" ${href}><div class="th">${wallMedia(p)}${pill}${newTag}</div><div class="meta"><span>${p.t}</span>${p.url ? ico('i-ne') : ''}</div><div class="cat">${p.cat}</div></a>`;
   }).join('');
+  if (pvIO) $('wall').querySelectorAll('video.pv').forEach(v => pvIO.observe(v));
 }
 $('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; tab = b.dataset.k; wallPage = 0; renderWall(); });
 $('pager').addEventListener('click', e => {
@@ -908,6 +944,53 @@ $('pager').addEventListener('click', e => {
   $('work').scrollIntoView({ behavior: 'smooth' });
 });
 renderWall();
+
+/* ---------- expanded demo view ---------- */
+document.body.insertAdjacentHTML('beforeend', `<div class="xp" id="xp" role="dialog" aria-modal="true" aria-label="Project demo">
+  <div class="bg" data-xc></div>
+  <div class="box">
+    <button class="x" data-xc aria-label="Close demo">&#10005;</button>
+    <div class="shot" id="xpShot"></div>
+    <div class="bar">
+      <div><h3 id="xpT"></h3><div class="cat2" id="xpC"></div></div>
+      <div class="acts" id="xpA"></div>
+    </div>
+  </div>
+</div>`);
+const xpEl = $('xp');
+let xpBack = null;
+function openXp(p) {
+  xpBack = document.activeElement;
+  $('xpT').textContent = p.t;
+  $('xpC').textContent = p.cat || '';
+  const hasPv = p.img && !NOPV.has(p.img) && !RM;
+  $('xpShot').innerHTML = !p.img ? artTile(p) : hasPv
+    ? `<video src="previews/${p.img}.mp4" autoplay muted loop playsinline poster="shots/${p.img}.jpg" data-k="${p.img}" data-t="${p.t}" onerror="pvFail(this)"></video>`
+    : `<img src="shots/${p.img}.jpg" alt="${p.t} screenshot" ${RM ? '' : 'class="kb"'} data-k="${p.img}" data-t="${p.t}" onerror="imgFail(this)">`;
+  $('xpA').innerHTML = (p.url ? `<a class="btn sm w" href="${p.url}" target="_blank" rel="noopener"><span>View live website</span><span class="tip"><svg class="i"><use href="#i-ne"/></svg></span></a>` : '')
+    + `<a class="btn sm" href="#contact" data-demo="${p.t}" data-xc><span>${p.url ? 'Start from this one' : 'Request this demo'}</span><span class="tip"><svg class="i"><use href="#i-ar"/></svg></span></a>`;
+  xpEl.classList.add('on');
+  requestAnimationFrame(() => requestAnimationFrame(() => xpEl.classList.add('in')));
+  document.body.classList.add('xp-lock');
+  xpEl.querySelector('.x').focus();
+  if (typeof gtag === 'function') gtag('event', 'wall_expand', { project: p.t, page_path: location.pathname });
+}
+function closeXp() {
+  xpEl.classList.remove('in');
+  document.body.classList.remove('xp-lock');
+  setTimeout(() => { xpEl.classList.remove('on'); $('xpShot').innerHTML = ''; }, 360);
+  if (xpBack && xpBack.isConnected) xpBack.focus();
+}
+$('wall').addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest('.tile'); if (!a) return;
+  const p = WALL.find(x => x.img === a.dataset.img && x.t === a.dataset.t) || WALL.find(x => x.img === a.dataset.img);
+  if (!p) return;
+  e.preventDefault();
+  openXp(p);
+});
+xpEl.addEventListener('click', e => { if (e.target.closest('[data-xc]')) closeXp(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && xpEl.classList.contains('on')) closeXp(); });
 
 /* ---------- 3D accordion ---------- */
 const D3 = PROJECTS.filter(p => p.group === '3d');
