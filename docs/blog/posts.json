@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "kettle-col-build-log-hut-scale-pack-weight",
+      "title": "Build Log: A Trekking Site Built Around a Pack-Weight Scale (Design Score 7, 45 Issues Found)",
+      "date": "2026-12-29",
+      "tags": [
+        "Build Log",
+        "Web Design",
+        "Case Study"
+      ],
+      "category": "Build Logs",
+      "cat": "builds",
+      "minutes": 5,
+      "image": "img/kettle-col-build-log-hut-scale-pack-weight.webp",
+      "image_source": "pixabay.com/photos/594162",
+      "image_alt": "A wooden mountain hut terrace at dusk, a lit lantern and mugs on a long table beneath dark wooden walls",
+      "excerpt": "A concept Tour du Mont Blanc site puts a pack-weight scale first and links it to an elevation profile. Two review rounds: 6, then 7."
+    },
+    {
       "slug": "paid-pilot-first-b2b-customer-one-page-brief-startup",
       "title": "The Paid Pilot: How to Turn a First B2B Customer's \"Let's Try It\" Into a Contract",
       "date": "2026-12-29",
