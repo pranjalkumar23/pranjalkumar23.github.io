@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Siete">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Log in: Siete Athletic Hub</title>
+<meta name="description" content="Log in to Siete Athletic Hub with your mobile number to see your BIB or entry pass, event-day timings, results and certificates.">
+<meta name="theme-color" content="#1E3534">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="icons/startup-750x1334.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" href="icons/startup-828x1792.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" href="icons/startup-1125x2436.png"><link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="icons/startup-1170x2532.png"><link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" href="icons/startup-1179x2556.png"><link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="icons/startup-1290x2796.png">
+<link rel="canonical" href="https://www.sieteathletichub.com/login">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Siete Athletic Hub">
+<meta property="og:title" content="Log in: Siete Athletic Hub">
+<meta property="og:description" content="Log in to Siete Athletic Hub with your mobile number to see your BIB or entry pass, event-day timings, results and certificates.">
+<meta property="og:url" content="https://www.sieteathletichub.com/login">
+<meta property="og:image" content="https://www.sieteathletichub.com/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Log in: Siete Athletic Hub">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=70">
+<meta name="robots" content="noindex">
+</head>
+<body data-app="login">
+
+<p class="mock-note">Design mockup. Try 98450 12345 for a sample participant with entries, or any other number to start a new account. Any 6 digits work as the code.</p>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Siete Athletic Hub, home"><img class="lk" src="assets/lockup-notag-teal.png" alt="Siete Athletic Hub" width="600" height="155"></a>
+    <nav aria-label="Main">
+      <ul><li><a href="index.html#events">Events</a></li><li><a href="results.html">Results</a></li><li><a href="certificates.html">Certificates</a></li><li><a href="about.html">About</a></li></ul>
+    </nav>
+    <div class="nav-end">
+      <a class="login" href="#">Log in</a>
+      <a class="btn btn-primary" href="index.html#events">Find an event</a>
+    </div>
+  </div>
+</header>
+
+<main class="auth">
+  <img class="auth-bg" src="media/w/run-sealink-1200.webp" alt="">
+  <div class="wrap auth-grid">
+    <div class="auth-copy">
+      <span class="kicker">Your Siete account</span>
+      <h1 class="display">Log in with your mobile</h1>
+      <p class="sub">No password. We text you a 6-digit code. New here? The same steps create your account.</p>
+      <ul class="auth-perks">
+        <li><b>Your BIB or entry pass</b>Kit collection, reporting time and the day’s schedule.</li>
+        <li><b>Your team</b>Captains add players and see who has confirmed.</li>
+        <li><b>Results and certificates</b>Plus payment receipts, all in one place.</li>
+      </ul>
+    </div>
+    <form class="auth-card" id="login" novalidate>
+      <ol class="reg-steps auth-steps" aria-label="Log in steps"><li aria-current="step"><b>1</b>Mobile</li><li><b>2</b>Code</li><li><b>3</b>Your details</li></ol>
+
+      <div data-stage="mob">
+        <h2>Enter your mobile number</h2>
+        <div class="field"><label for="lgMob">Mobile number</label><div class="ph"><span aria-hidden="true">+91</span><input id="lgMob" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" aria-describedby="lgMobHint lgMobErr"></div>
+        <p class="hint" id="lgMobHint">Use the number you registered with. Team players: your own number, not the captain’s.</p><p class="f-err" id="lgMobErr" hidden>Enter a 10-digit mobile number starting with 6, 7, 8 or 9.</p></div>
+        <button class="btn btn-primary btn-block" type="submit">Send code</button>
+      </div>
+
+      <div data-stage="otp" hidden>
+        <h2>Enter the code</h2>
+        <p class="auth-sent">Sent by SMS to <b id="lgSent"></b> <button type="button" class="linkish" id="lgChange">Change</button></p>
+        <div class="field"><label for="lgOtp">6-digit code</label><input id="lgOtp" class="otp-in" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="lgOtpErr"><p class="f-err" id="lgOtpErr" hidden>Enter the 6 digits from the SMS.</p></div>
+        <button class="btn btn-primary btn-block" type="submit">Verify and log in</button>
+        <button type="button" class="linkish resend" id="lgResend" disabled>Resend code in 30s</button>
+      </div>
+
+      <div data-stage="profile" hidden>
+        <h2>A few details</h2>
+        <p class="hint">Saved to your account, so you only fill this once. Your name prints on BIBs and certificates.</p>
+        <div class="field"><label for="pfName">Full name</label><input id="pfName" autocomplete="name" aria-describedby="pfNameErr"><p class="f-err" id="pfNameErr" hidden>Enter your full name.</p></div>
+        <div class="field"><label for="pfEmail">Email</label><input id="pfEmail" type="email" autocomplete="email" aria-describedby="pfEmailErr"><p class="f-err" id="pfEmailErr" hidden>Enter an email address, like name@example.com.</p></div>
+        <div id="pfDobGen"></div>
+        <div class="field"><label for="pfCity">City <i>Optional</i></label><input id="pfCity" autocomplete="address-level2"></div>
+        <div class="two"><div class="field"><label for="pfEc">Emergency contact <i>Optional</i></label><input id="pfEc" autocomplete="off" placeholder="Name" aria-describedby="pfEcHint"><p class="hint" id="pfEcHint">Needed before you pay for an event.</p></div>
+        <div class="field"><label for="pfEcMob">Their mobile</label><div class="ph"><span aria-hidden="true">+91</span><input id="pfEcMob" type="tel" inputmode="numeric" maxlength="16" aria-describedby="pfEcErr"></div><p class="f-err" id="pfEcErr" hidden>Enter a 10-digit mobile number starting with 6, 7, 8 or 9.</p></div></div>
+        <button class="btn btn-primary btn-block" type="submit">Save and continue</button>
+        <button type="button" class="linkish resend" id="lgSkip">Skip for now</button>
+      </div>
+
+      <p class="auth-legal">By continuing you agree to the <a href="terms.html">terms</a> and <a href="privacy.html">privacy policy</a>. We only text you about your account and events.</p>
+    </form>
+  </div>
+</main>
+
+<script src="site.js?v=70"></script>
+<script src="app.js?v=70"></script>
+</body>
+</html>

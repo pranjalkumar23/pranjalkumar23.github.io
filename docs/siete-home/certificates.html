@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Siete">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Download your certificate: Siete Athletic Hub</title>
+<meta name="description" content="Download your Siete Athletic Hub certificate without logging in. Pick your event and enter your BIB or pass number and the mobile number you registered with.">
+<meta name="theme-color" content="#1E3534">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="icons/startup-750x1334.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" href="icons/startup-828x1792.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" href="icons/startup-1125x2436.png"><link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="icons/startup-1170x2532.png"><link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" href="icons/startup-1179x2556.png"><link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="icons/startup-1290x2796.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=70">
+</head>
+<body>
+
+<p class="mock-note">Design mockup. Sample records only; the live page looks up Siete’s participant database.</p>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Siete Athletic Hub, home"><img class="lk" src="assets/lockup-notag-teal.png" alt="Siete Athletic Hub" width="600" height="155"></a>
+    <nav aria-label="Main">
+      <ul><li><a href="index.html#events">Events</a></li><li><a href="results.html">Results</a></li><li><a href="certificates.html" aria-current="page">Certificates</a></li><li><a href="about.html">About</a></li></ul>
+    </nav>
+    <div class="nav-end">
+      <a class="login" href="#">Log in</a>
+      <a class="btn btn-primary" href="index.html#events">Find an event</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="vf-hero">
+    <div class="wrap">
+      <span class="kicker">Certificates</span>
+      <h1 class="display">Download your certificate</h1>
+      <p class="sub">No login needed. Pick your event, then enter your BIB or pass number and the mobile number you registered with.</p>
+
+      <form class="dl-form" id="dl" novalidate>
+        <div class="dl-field">
+          <label for="ev">Event</label>
+          <select id="ev" name="event">
+            <option value="sr10k">Sunrise 10K · 17 Jan 2027</option>
+            <option value="5sc">Siete 5s Cup · 31 Jan 2027</option>
+            <option value="shuttle">Shuttle Open · 14 Feb 2027</option>
+          </select>
+        </div>
+        <div class="dl-field" id="fNum">
+          <label for="num" id="numLbl">BIB number</label>
+          <input id="num" aria-describedby="err" name="bib" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 1047" maxlength="6">
+        </div>
+        <div class="dl-field" id="fMob">
+          <label for="mob">Registered mobile</label>
+          <div class="dl-phone"><span>+91</span><input id="mob" aria-describedby="err" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98450 12345" maxlength="12"></div>
+        </div>
+        <button class="btn btn-primary" type="submit">Find my certificate</button>
+        <p class="dl-err" id="err" role="alert"></p>
+      </form>
+      <p class="vf-try">Try a sample:<button type="button" data-s="ok">BIB 1047, 98450 12345</button>·<button type="button" data-s="team">5s Cup player 0412</button>·<button type="button" data-s="wait">not issued yet</button>·<button type="button" data-s="bad">wrong mobile</button></p>
+    </div>
+  </section>
+
+  <div class="wrap vf-body" aria-live="polite">
+    <div class="vf-empty" id="empty">
+      <div class="perk"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></span><h3>No login, no app</h3><p>Your certificate is a PDF you can save, print or share. It is also in your dashboard if you do log in.</p></div>
+      <div class="perk"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h7"/></svg></span><h3>Where’s my number?</h3><p>Runners: the BIB number on your bib. Team players: your own pass number. Both are in your registration SMS and WhatsApp.</p></div>
+      <div class="perk"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h3>Only yours</h3><p>We show a certificate only when the number and the mobile both match the registration, so no one can download yours with your BIB alone.</p></div>
+    </div>
+
+    <article class="vf-result" id="result" hidden>
+      <div>
+        <span class="status" id="rStatus"></span>
+        <h2 id="rTitle"></h2>
+        <p class="why" id="rWhy"></p>
+        <dl class="vf-dl" id="rDl"></dl>
+        <div class="dl-acts" id="rActs">
+          <a class="btn btn-primary" id="rDown" href="#" target="_blank" rel="noopener">Download PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+          <a class="btn btn-ghost" id="rWa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+        </div>
+        <p class="vf-help" id="rHelp">Name or details wrong? Call <a href="tel:+917022721013">+91 70227 21013</a> or <a href="mailto:sieteathletichub.pvt.ltd@gmail.com">email us</a> with your event and number, and we will reissue it.</p>
+      </div>
+      <div id="rCert">
+        <div class="cert-frame"><iframe id="rFrame" title="Your certificate" tabindex="-1"></iframe></div>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand foot-brand" href="index.html"><img src="assets/lockup-teal.png" alt="Siete Athletic Hub. Healthy life, happy life." width="600" height="155"></a>
+        <p class="addr">Siete Athletic Hub Global Sports Academy Pvt. Ltd.<br>Building No 2, Tanaji Nagar, Kurar Village, Malad East, Mumbai 400097</p>
+      </div>
+      <div><h2 class="f-h">Events</h2><ul><li><a href="event.html">Sunrise 10K</a></li><li><a href="football.html">Siete 5s Cup</a></li><li><a href="badminton.html">Shuttle Open</a></li><li><a href="cricket.html">Box Cricket League</a></li><li><a href="swimming.html">Splash Mile</a></li><li><a href="mma.html">Fight Night</a></li><li><a href="index.html#events">All events</a></li><li><a href="results.html">Past events and results</a></li></ul></div>
+      <div><h2 class="f-h">Siete</h2><ul><li><a href="about.html">About us</a></li><li><a href="about.html#partners">Partner with us</a></li><li><a href="tel:+917022721013">+91 70227 21013</a></li><li><a href="mailto:sieteathletichub.pvt.ltd@gmail.com">Email us</a></li><li><a href="https://chat.whatsapp.com/DfE9Zhvt2SFDaDKfrpS5vd" target="_blank" rel="noopener">WhatsApp community</a></li><li><a href="certificates.html">Download certificate</a></li></ul></div>
+      <div><h2 class="f-h">Policies</h2><ul><li><a href="terms.html">Terms and conditions</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="refunds.html">Cancellation and refunds</a></li><li><a href="waiver.html">Waiver and fitness declaration</a></li><li><a href="credits.html">Photo credits</a></li></ul></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
+  onScroll(); addEventListener('scroll', onScroll, { passive: true });
+
+  // Sample data. In the webapp this is a server-side lookup (Cloud Function):
+  // match event + number + mobile, rate-limited, and return a signed PDF link.
+  const EVENTS = {
+    sr10k: { name: 'Sunrise 10K', sport: 'Running', date: '17 January 2027', venue: 'Cubbon Park, Bengaluru', issued: true, num: 'BIB number', ph: 'e.g. 1047' },
+    '5sc': { name: 'Siete 5s Cup', sport: 'Football', date: '31 January 2027', venue: 'HSR Layout Turf, Bengaluru', issued: true, num: 'Player pass number', ph: 'e.g. 0412' },
+    shuttle: { name: 'Shuttle Open', sport: 'Badminton', date: '14 February 2027', venue: 'Andheri Sports Complex, Mumbai', issued: false, readyOn: '15 February 2027', num: 'Player pass number', ph: 'e.g. 0210' },
+  };
+  const PEOPLE = {
+    sr10k: { 1047: { mob: '9845012345', name: 'Priya Sharma', cat: '10K Timed Run', id: 'SAH-SR10K-27-1047' }, 233: { mob: '9876500233', name: 'Kiran Rao', cat: '3K Fun Run', id: 'SAH-SR10K-27-0233' } },
+    '5sc': { 412: { mob: '9900104120', name: 'Arjun Mehta', cat: 'Open Division', id: 'SAH-5SC-27-0412' } },
+    shuttle: { 210: { mob: '9820002100', name: 'Meera Iyer', cat: 'Women’s Singles', id: 'SAH-SHO-27-0210' } },
+  };
+  const ICON = {
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    bad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    wait: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  };
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const row = (k, v) => `<dt>${k}</dt><dd>${esc(v)}</dd>`;
+  const digits = (v) => v.replace(/\D/g, '');
+
+  function syncLabel() {
+    const e = EVENTS[$('ev').value];
+    $('numLbl').textContent = e.num; $('num').placeholder = e.ph;
+  }
+  $('ev').addEventListener('change', syncLabel);
+
+  function setStatus(kind, text) { const s = $('rStatus'); s.className = 'status ' + kind; s.innerHTML = ICON[kind === 'ok' ? 'ok' : kind === 'warn' ? 'wait' : 'bad'] + text; }
+  function open() { $('empty').hidden = true; $('result').hidden = false; }
+
+  function find() {
+    const evKey = $('ev').value, e = EVENTS[evKey];
+    const num = digits($('num').value), mob = digits($('mob').value).slice(-10);
+    $('num').removeAttribute('aria-invalid'); $('mob').removeAttribute('aria-invalid'); $('fNum').classList.remove('bad'); $('fMob').classList.remove('bad');
+    if (!num) { $('err').textContent = `Enter your ${e.num.toLowerCase()}.`; $('num').setAttribute('aria-invalid', 'true'); $('fNum').classList.add('bad'); $('num').focus(); return; }
+    if (mob.length !== 10) { $('err').textContent = 'Enter the 10-digit mobile number you registered with.'; $('mob').setAttribute('aria-invalid', 'true'); $('fMob').classList.add('bad'); $('mob').focus(); return; }
+    $('err').textContent = '';
+    const url = new URL(location.href); url.search = new URLSearchParams({ event: evKey, n: num }); history.replaceState(null, '', url);
+    open();
+
+    const p = (PEOPLE[evKey] || {})[Number(num)];
+    if (!e.issued) {
+      setStatus('warn', 'Not issued yet');
+      $('rTitle').textContent = e.name;
+      $('rWhy').textContent = `Certificates for the ${e.name} go out once the results are published, by ${e.readyOn}. Come back then, or use the link we send on WhatsApp.`;
+      $('rDl').innerHTML = row('Event', e.name) + row('Held on', e.date) + row('Venue', e.venue);
+      $('rActs').hidden = true; $('rCert').hidden = true; $('rHelp').hidden = true;
+      return;
+    }
+    if (!p || p.mob !== mob) {
+      setStatus('bad', 'No match found');
+      $('rTitle').textContent = 'Check your details';
+      $('rWhy').textContent = `We couldn’t find a certificate for that ${e.num.toLowerCase()} and mobile number at the ${e.name}. Use the mobile number you registered with. Team players: use your own number, not the captain’s.`;
+      $('rDl').innerHTML = '';
+      $('rActs').hidden = true; $('rCert').hidden = true; $('rHelp').hidden = false;
+      return;
+    }
+    setStatus('ok', 'Certificate ready');
+    $('rTitle').textContent = p.name;
+    $('rWhy').textContent = `Your certificate for the ${e.name}. Download the PDF to save, print or share it.`;
+    $('rDl').innerHTML = row('Event', e.name) + row('Category', p.cat) + row('Held on', e.date) + row('Venue', e.venue) + row('Certificate ID', p.id);
+    const q = new URLSearchParams({ name: p.name, event: e.name, cat: p.cat, sport: e.sport, date: e.date, venue: e.venue, id: p.id });
+    $('rFrame').src = 'certificate.html?embed=1&' + q;
+    $('rDown').href = 'certificate.html?download=1&' + q;
+    $('rWa').href = 'https://wa.me/?text=' + encodeURIComponent(`I finished the ${e.name} (${p.cat}) with Siete Athletic Hub!`);
+    $('rActs').hidden = false; $('rCert').hidden = false; $('rHelp').hidden = false;
+  }
+
+  $('dl').addEventListener('submit', (ev) => { ev.preventDefault(); find(); });
+  const SAMPLES = { ok: ['sr10k', '1047', '98450 12345'], team: ['5sc', '0412', '99001 04120'], wait: ['shuttle', '0210', '98200 02100'], bad: ['sr10k', '1047', '90000 00000'] };
+  document.querySelectorAll('.vf-try button').forEach((b) => b.addEventListener('click', () => {
+    const [e, n, m] = SAMPLES[b.dataset.s]; $('ev').value = e; syncLabel(); $('num').value = n; $('mob').value = m; find();
+  }));
+
+  // Links from SMS/WhatsApp can prefill the event and number (never the mobile).
+  const q = new URLSearchParams(location.search);
+  if (EVENTS[q.get('event')]) $('ev').value = q.get('event');
+  syncLabel();
+  if (q.get('n')) { $('num').value = q.get('n'); $('mob').focus(); }
+})();
+</script>
+<script src="site.js?v=67"></script>
+</body>
+</html>

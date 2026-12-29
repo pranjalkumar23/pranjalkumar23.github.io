@@ -1,0 +1,91 @@
+{
+  "id": "/",
+  "name": "Siete Athletic Hub",
+  "short_name": "Siete",
+  "description": "Races and tournaments in Bengaluru and Mumbai. Your passes, event-day timings, results and certificates.",
+  "start_url": "me.html?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1E3534",
+  "theme_color": "#1E3534",
+  "lang": "en-IN",
+  "categories": [
+    "sports",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "My pass",
+      "short_name": "My pass",
+      "description": "Show your next pass full screen",
+      "url": "me.html?pass=next&source=shortcut",
+      "icons": [
+        {
+          "src": "icons/shortcut-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "My events",
+      "short_name": "My events",
+      "url": "me.html?source=shortcut",
+      "icons": [
+        {
+          "src": "icons/shortcut-96.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Find an event",
+      "short_name": "Events",
+      "url": "index.html?source=shortcut#events",
+      "icons": [
+        {
+          "src": "icons/shortcut-96.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Download a certificate",
+      "short_name": "Certificates",
+      "url": "certificates.html?source=shortcut",
+      "icons": [
+        {
+          "src": "icons/shortcut-96.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ]
+}

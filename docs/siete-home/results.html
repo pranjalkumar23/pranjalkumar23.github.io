@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Siete">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Past events and results · Siete Athletic Hub</title>
+<meta name="description" content="Results, times and certificates from every Siete Athletic Hub event in Mumbai and Bengaluru.">
+<meta name="theme-color" content="#1E3534">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="icons/startup-750x1334.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" href="icons/startup-828x1792.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" href="icons/startup-1125x2436.png"><link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="icons/startup-1170x2532.png"><link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" href="icons/startup-1179x2556.png"><link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="icons/startup-1290x2796.png">
+<link rel="canonical" href="https://www.sieteathletichub.com/results">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Siete Athletic Hub">
+<meta property="og:title" content="Past events and results · Siete Athletic Hub">
+<meta property="og:description" content="Results, times and certificates from every Siete Athletic Hub event in Mumbai and Bengaluru.">
+<meta property="og:url" content="https://www.sieteathletichub.com/results">
+<meta property="og:image" content="https://www.sieteathletichub.com/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Past events and results · Siete Athletic Hub">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=70">
+</head>
+<body>
+
+<p class="mock-note">Design mockup. 56 sample past events to show how the page copes at scale; the live page reads them from Siete’s database. Counts of zero are hidden.</p>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Siete Athletic Hub, home"><img class="lk" src="assets/lockup-notag-teal.png" alt="Siete Athletic Hub" width="600" height="155"></a>
+    <nav aria-label="Main">
+      <ul><li><a href="index.html#events">Events</a></li><li><a href="results.html" aria-current="page">Results</a></li><li><a href="certificates.html">Certificates</a></li><li><a href="about.html">About</a></li></ul>
+    </nav>
+    <div class="nav-end">
+      <a class="login" href="#">Log in</a>
+      <a class="btn btn-primary" href="index.html#events">Find an event</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="vf-hero">
+    <div class="wrap">
+      <span class="kicker">Results</span>
+      <h1 class="display">Past events and results</h1>
+      <p class="sub">Every Siete event, newest first. Find an event, then search its results by name, BIB or team.</p>
+      <ul class="counts arc-stats" id="arcStats"></ul>
+    </div>
+  </section>
+
+  <div class="on-light">
+    <!-- archive: any number of events -->
+    <section class="wrap arc" id="archive">
+      <div class="arc-bar">
+        <label class="res-search arc-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="aq" type="search" placeholder="Search events or venues" aria-label="Search past events"></label>
+        <label class="arc-sel"><span>Sport</span><select id="aSport"></select></label>
+        <label class="arc-sel"><span>City</span><select id="aCity"></select></label>
+      </div>
+      <div class="arc-years" role="group" aria-label="Year" id="aYears"></div>
+      <p class="arc-count" id="aCount" aria-live="polite"></p>
+      <div id="aList"></div>
+      <div class="more-wrap"><button class="btn btn-dark" type="button" id="aMore" hidden>Show more events</button></div>
+      <p class="res-foot">Took part in several events? All your results and certificates are together in your dashboard after you log in.</p>
+    </section>
+
+    <!-- one event's results -->
+    <section class="wrap res" id="results" hidden>
+      <a class="arc-back" href="results.html" id="rBack">← All past events</a>
+      <div class="res-head">
+        <div><span class="kicker" id="rSport" style="margin-bottom:10px"></span><h3 id="rName"></h3><p id="rMeta"></p><ul class="counts" id="rCounts" style="margin-top: 12px"></ul></div>
+        <div class="res-acts"><a class="btn btn-primary" id="rCert" href="certificates.html">Download your certificate</a><button class="btn btn-ghost btn-share" type="button" data-share id="rShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share results</button></div>
+      </div>
+      <div class="res-bar res-bar2">
+        <div class="res-tabs" role="group" aria-label="Category" id="rCats"></div>
+        <label class="res-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="rq" type="search" placeholder="Search name, BIB or team" aria-label="Search results"></label>
+      </div>
+      <table class="res-table"><thead id="rHead"></thead><tbody id="rBody"></tbody></table>
+      <div class="pager" id="rPager" aria-live="polite"></div>
+      <p class="res-foot"><span id="rFoot"></span> Names show as first name and surname initial; <a href="privacy.html#public">ask us</a> to hide yours.</p>
+    </section>
+  </div>
+
+  <section class="partners on-light" id="partners" aria-labelledby="pTitle">
+  <div class="wrap">
+    <div class="p-head">
+      <div><span class="kicker">Season 2027 partners</span><h2 id="pTitle">The brands behind the start line</h2></div>
+      <a href="mailto:sieteathletichub.pvt.ltd@gmail.com?subject=Partnering%20with%20Siete">Partner with Siete →</a>
+    </div>
+    <ul class="p-logos">
+      <li class="title-p"><a class="slot plogo" href="#" style="--pc:#1F3A5F" aria-label="Tealwave Bank, title partner (sample)"><span class="pm"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20c4-6 8-6 12 0s8 6 14 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M3 12c4-6 8-6 12 0s8 6 14 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" opacity=".55"/></svg></span><span class="pw">Tealwave<b>Bank</b></span></a><small>Title partner</small><span class="pd">Banking partner for the 2027 season</span></li>
+      <li><a class="slot plogo" href="#" style="--pc:#D9622B" aria-label="SplitLap Timing, timing (sample)"><span class="pm"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 17V10M13 3h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span class="pw">SplitLap<b>Timing</b></span></a><small>Timing</small><span class="pd">Chip timing and live results</span></li>
+      <li><a class="slot plogo" href="#" style="--pc:#2A7DE1" aria-label="Neerdhara Water, hydration (sample)"><span class="pm"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 7 9 11 9 16a9 9 0 0 1-18 0c0-5 4-9 9-16z" fill="currentColor"/><path d="M12 20a4 4 0 0 0 4 4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span><span class="pw">Neerdhara<b>Water</b></span></a><small>Hydration</small><span class="pd">Water at every station</span></li>
+      <li><a class="slot plogo" href="#" style="--pc:#C8323C" aria-label="Arogya Point Care, medical (sample)"><span class="pm"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="currentColor"/><path d="M16 9v14M9 16h14" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg></span><span class="pw">Arogya Point<b>Care</b></span></a><small>Medical</small><span class="pd">Ambulance and first aid</span></li>
+      <li><a class="slot plogo" href="#" style="--pc:#2E7D4F" aria-label="Greenfield Arenas, venue (sample)"><span class="pm"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 7v18" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="3.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span><span class="pw">Greenfield<b>Arenas</b></span></a><small>Venue</small><span class="pd">Turfs and courts in two cities</span></li>
+    </ul>
+    <p class="p-note">Sample partners for the mockup. Siete adds the real ones, with logos and links, per event in the admin panel.</p>
+  </div>
+</section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="band">
+        <img src="media/badminton-night.jpg" srcset="media/w/badminton-night-480.webp 480w, media/w/badminton-night-800.webp 800w, media/w/badminton-night-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 60vw" alt="" loading="lazy">
+        <div>
+          <h2 class="display">Hear about events first</h2>
+          <p>New dates, early-bird fees and race-day updates go out on the Siete WhatsApp community.</p>
+        </div>
+        <div class="acts">
+          <a class="btn btn-wa" href="https://chat.whatsapp.com/DfE9Zhvt2SFDaDKfrpS5vd" target="_blank" rel="noopener">Join the WhatsApp community</a>
+          <a class="btn btn-ghost" href="index.html#events">Browse events</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand foot-brand" href="index.html"><img src="assets/lockup-teal.png" alt="Siete Athletic Hub. Healthy life, happy life." width="600" height="155"></a>
+        <p class="addr">Siete Athletic Hub Global Sports Academy Pvt. Ltd.<br>Building No 2, Tanaji Nagar, Kurar Village, Malad East, Mumbai 400097</p>
+      </div>
+      <div><h2 class="f-h">Events</h2><ul><li><a href="event.html">Sunrise 10K</a></li><li><a href="football.html">Siete 5s Cup</a></li><li><a href="badminton.html">Shuttle Open</a></li><li><a href="cricket.html">Box Cricket League</a></li><li><a href="swimming.html">Splash Mile</a></li><li><a href="mma.html">Fight Night</a></li><li><a href="index.html#events">All events</a></li><li><a href="results.html">Past events and results</a></li></ul></div>
+      <div><h2 class="f-h">Siete</h2><ul><li><a href="about.html">About us</a></li><li><a href="about.html#partners">Partner with us</a></li><li><a href="tel:+917022721013">+91 70227 21013</a></li><li><a href="mailto:sieteathletichub.pvt.ltd@gmail.com">Email us</a></li><li><a href="https://chat.whatsapp.com/DfE9Zhvt2SFDaDKfrpS5vd" target="_blank" rel="noopener">WhatsApp community</a></li><li><a href="certificates.html">Download certificate</a></li></ul></div>
+      <div><h2 class="f-h">Policies</h2><ul><li><a href="terms.html">Terms and conditions</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="refunds.html">Cancellation and refunds</a></li><li><a href="waiver.html">Waiver and fitness declaration</a></li><li><a href="credits.html">Photo credits</a></li></ul></div>
+    </div>
+  </div>
+</footer>
+
+<script src="past-events.js?v=34"></script>
+<script>
+(() => {
+  const P = window.SIETE_PAST, $ = (id) => document.getElementById(id);
+  const fmt = (n) => Number(n).toLocaleString('en-IN');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const counts = (cs) => cs.filter(([n]) => n > 0).map(([n, l]) => `<li><b>${fmt(n)}</b>${l}</li>`).join('');  // zero counts are not shown
+  const PAGE_EVENTS = 15, PAGE_ROWS = 25;
+  const FOOT = { m10k: 'Full results for all 1,186 finishers.', '5sc26': 'Player of the cup: Arjun M. (HSR Strikers), 9 goals.', nbc: 'Best batter: Rakesh P., 142 runs.' };
+
+  // hero stats
+  const people = P.reduce((a, e) => a + (e.counts[1][0] && /finished/.test(e.counts[1][1]) ? e.counts[1][0] : e.counts[/teams/.test(e.counts[0][1]) ? 1 : 0][0]), 0);
+  $('arcStats').innerHTML = counts([[P.length, 'events'], [new Set(P.map((e) => e.sport)).size, 'sports'], [people, 'people took part'], [new Set(P.map((e) => e.year)).size, 'seasons']]);
+
+  // ---------- archive ----------
+  const st = { q: '', sport: '', city: '', year: '', shown: PAGE_EVENTS };
+  const opts = (key, all) => {
+    const m = new Map(); P.forEach((e) => m.set(e[key], (m.get(e[key]) || 0) + 1));
+    return `<option value="">${all} (${P.length})</option>` + [...m].sort((a, b) => b[1] - a[1]).map(([k, n]) => `<option value="${esc(k)}">${esc(k)} (${n})</option>`).join('');
+  };
+  $('aSport').innerHTML = opts('sport', 'All sports');
+  $('aCity').innerHTML = opts('city', 'All cities');
+  const years = [...new Set(P.map((e) => e.year))];
+  $('aYears').innerHTML = `<button class="chip" type="button" aria-pressed="true" data-y="">All years</button>` + years.map((y) => `<button class="chip" type="button" aria-pressed="false" data-y="${y}">${y}</button>`).join('');
+
+  const thumb = (e) => e.img ? `<img src="${e.img}" alt="" loading="lazy">` : `<span class="fb-art" aria-hidden="true"><span>${esc(e.sport)}</span></span>`;
+  function filtered() {
+    const q = st.q.toLowerCase();
+    return P.filter((e) => (!st.sport || e.sport === st.sport) && (!st.city || e.city === st.city) && (!st.year || String(e.year) === st.year)
+      && (!q || `${e.name} ${e.venue} ${e.city} ${e.sport}`.toLowerCase().includes(q)));
+  }
+  function renderArchive() {
+    const list = filtered(), vis = list.slice(0, st.shown);
+    $('aCount').innerHTML = list.length ? `Showing ${vis.length} of ${list.length} events` + (st.q || st.sport || st.city || st.year ? ' · <button type="button" class="linkbtn" id="aReset">Clear filters</button>' : '') : '';
+    let html = '', yr = null;
+    vis.forEach((e) => {
+      if (e.year !== yr) { yr = e.year; const n = list.filter((x) => x.year === yr).length; html += `${html ? '</ul>' : ''}<h3 class="arc-yr">${yr} <small>${n} event${n > 1 ? 's' : ''}</small></h3><ul class="arc-list">`; }
+      html += `<li><a class="ev-row" href="?e=${e.id}" data-e="${e.id}"><span class="res-thumb">${thumb(e)}</span><span class="dt"><b>${e.day}</b>${e.mon}</span><span class="nm"><b>${esc(e.name)}</b><span>${esc(e.sport)} · ${esc(e.venue)}, ${esc(e.city)}</span></span><ul class="counts">${counts(e.counts)}</ul><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>`;
+    });
+    $('aList').innerHTML = vis.length ? html + '</ul>' : `<div class="arc-empty"><b>No events match</b><span>Try another sport, city or year.</span><button type="button" class="btn btn-dark" id="aReset2">Clear filters</button></div>`;
+    $('aMore').hidden = list.length <= st.shown;
+    $('aMore').textContent = `Show ${Math.min(PAGE_EVENTS, list.length - st.shown)} more of ${list.length - st.shown}`;
+    ['aReset', 'aReset2'].forEach((id) => $(id) && $(id).addEventListener('click', reset));
+    [['aSport', st.sport], ['aCity', st.city]].forEach(([id, v]) => $(id).parentNode.classList.toggle('on', !!v));
+    syncUrl();
+  }
+  function reset() { Object.assign(st, { q: '', sport: '', city: '', year: '', shown: PAGE_EVENTS }); $('aq').value = ''; $('aSport').value = ''; $('aCity').value = ''; setYear(''); renderArchive(); }
+  function setYear(y) { st.year = y; [...$('aYears').children].forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.y === y))); }
+  $('aq').addEventListener('input', () => { st.q = $('aq').value.trim(); st.shown = PAGE_EVENTS; renderArchive(); });
+  $('aSport').addEventListener('change', () => { st.sport = $('aSport').value; st.shown = PAGE_EVENTS; renderArchive(); });
+  $('aCity').addEventListener('change', () => { st.city = $('aCity').value; st.shown = PAGE_EVENTS; renderArchive(); });
+  $('aYears').addEventListener('click', (ev) => { const c = ev.target.closest('.chip'); if (!c) return; setYear(c.dataset.y); st.shown = PAGE_EVENTS; renderArchive(); });
+  $('aMore').addEventListener('click', () => { st.shown += PAGE_EVENTS; renderArchive(); });
+  $('aList').addEventListener('click', (ev) => { const a = ev.target.closest('.ev-row'); if (!a) return; ev.preventDefault(); openEvent(a.dataset.e, true); });
+
+  // ---------- one event ----------
+  const rs = { id: null, cat: '', q: '', page: 0 };
+  function openEvent(id, push) {
+    const e = P.find((x) => x.id === id); if (!e) return showArchive(false);
+    Object.assign(rs, { id, cat: '', q: '', page: 0 }); $('rq').value = '';
+    const R = window.SIETE_RESULTS(id);
+    $('rSport').textContent = `${e.sport} · ${e.city}`; $('rName').textContent = e.name; $('rMeta').textContent = `${e.label} · ${e.venue}, ${e.city}`;
+    $('rCounts').innerHTML = counts(e.counts);
+    $('rShare').dataset.title = `${e.name} results · Siete Athletic Hub`; $('rShare').dataset.text = `Results from ${e.name}, ${e.label}.`;
+    $('rShare').dataset.url = `https://www.sieteathletichub.com/results/${e.id}`;
+    $('rCats').innerHTML = R.cats.length ? `<button class="chip" type="button" aria-pressed="true" data-c="">All</button>` + R.cats.map((c) => `<button class="chip" type="button" aria-pressed="false" data-c="${esc(c)}">${esc(c)}</button>`).join('') : '';
+    $('rFoot').textContent = FOOT[id] || '';
+    $('archive').hidden = true; $('results').hidden = false; document.body.classList.add('r-detail');
+    document.title = `${e.name} results · Siete Athletic Hub`;
+    if (push) history.pushState({ e: id }, '', `?e=${id}`);
+    renderRows(); scrollTo({ top: $('results').offsetTop - 90, behavior: push ? 'smooth' : 'auto' });
+  }
+  function renderRows() {
+    const R = window.SIETE_RESULTS(rs.id), q = rs.q.toLowerCase();
+    const ci = R.cols.indexOf('Category') >= 0 ? R.cols.indexOf('Category') : R.cols.indexOf('Weight class');
+    const rows = R.rows.filter((row) => (!rs.cat || row[ci] === rs.cat) && (!q || row.join(' ').toLowerCase().includes(q)));
+    const pages = Math.max(1, Math.ceil(rows.length / PAGE_ROWS)); rs.page = Math.min(rs.page, pages - 1);
+    const vis = rows.slice(rs.page * PAGE_ROWS, (rs.page + 1) * PAGE_ROWS);
+    $('rHead').innerHTML = '<tr>' + R.cols.map((c, i) => `<th scope="col" class="${R.cls[i]}">${c}</th>`).join('') + '</tr>';
+    $('rBody').innerHTML = vis.length ? vis.map((row) => `<tr class="${row[0] === 1 ? 'top' : ''}">` + row.map((c, i) => `<td class="${R.cls[i]}">${esc(c)}</td>`).join('') + '</tr>').join('')
+      : `<tr><td class="res-empty" colspan="${R.cols.length}">No results match “${esc(rs.q)}”.</td></tr>`;
+    const a = rs.page * PAGE_ROWS + 1, b = rs.page * PAGE_ROWS + vis.length;
+    $('rPager').innerHTML = rows.length > PAGE_ROWS ? `<span>${fmt(a)}–${fmt(b)} of ${fmt(rows.length)}</span><div><button class="chip" type="button" data-p="-1" ${rs.page ? '' : 'disabled'}>← Previous</button><span class="pg">Page ${rs.page + 1} of ${pages}</span><button class="chip" type="button" data-p="1" ${rs.page < pages - 1 ? '' : 'disabled'}>Next →</button></div>` : (rows.length ? `<span>${fmt(rows.length)} result${rows.length > 1 ? 's' : ''}</span>` : '');
+  }
+  $('rCats').addEventListener('click', (ev) => { const c = ev.target.closest('.chip'); if (!c) return; [...$('rCats').children].forEach((x) => x.setAttribute('aria-pressed', String(x === c))); rs.cat = c.dataset.c; rs.page = 0; renderRows(); });
+  $('rq').addEventListener('input', () => { rs.q = $('rq').value.trim(); rs.page = 0; renderRows(); });
+  $('rPager').addEventListener('click', (ev) => { const b = ev.target.closest('[data-p]'); if (!b || b.disabled) return; rs.page += Number(b.dataset.p); renderRows(); $('results').scrollIntoView({ block: 'start' }); const h = $('rPager').querySelector('span'); const tb = document.querySelector('#results table'); if (tb) { tb.setAttribute('tabindex', '-1'); tb.focus({ preventScroll: true }); } });
+  $('rBack').addEventListener('click', (ev) => { ev.preventDefault(); showArchive(true); });
+  function showArchive(push) {
+    $('archive').hidden = false; $('results').hidden = true; document.body.classList.remove('r-detail'); document.title = 'Past events and results · Siete Athletic Hub';
+    if (push) history.pushState({}, '', 'results.html' + archiveQuery()); renderArchive();
+  }
+  const archiveQuery = () => { const u = new URLSearchParams(); ['q', 'sport', 'city', 'year'].forEach((k) => st[k] && u.set(k, st[k])); const s = u.toString(); return s ? '?' + s : ''; };
+  function syncUrl() { if (!$('archive').hidden) history.replaceState({}, '', 'results.html' + archiveQuery()); }
+
+  function route() {
+    const u = new URLSearchParams(location.search), h = location.hash.slice(1);
+    const id = u.get('e') || (P.some((e) => e.id === h) ? h : null);
+    if (id) return openEvent(id, false);
+    st.q = u.get('q') || ''; st.sport = u.get('sport') || ''; st.city = u.get('city') || ''; $('aq').value = st.q; $('aSport').value = st.sport; $('aCity').value = st.city; setYear(u.get('year') || '');
+    showArchive(false);
+  }
+  addEventListener('popstate', route);
+  route();
+})();
+</script>
+<script src="site.js?v=67"></script>
+</body>
+</html>
