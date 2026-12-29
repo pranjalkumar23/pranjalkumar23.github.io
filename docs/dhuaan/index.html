@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>DHUAAN — A Tandoor House, Bengaluru</title>
+<meta name="description" content="DHUAAN (धुआँ) is a North Indian tandoor house concept in Indiranagar, Bengaluru. Clay, charcoal and ghee — the rest is patience.">
+<link rel="canonical" href="https://www.pranjal.ai/dhuaan/">
+<meta property="og:title" content="DHUAAN — A Tandoor House, Bengaluru">
+<meta property="og:description" content="A scroll-story restaurant site: six chapters of fire, a horizontal table, and a menu short on purpose.">
+<meta property="og:image" content="https://www.pranjal.ai/dhuaan/og.jpg">
+<meta property="og:url" content="https://www.pranjal.ai/dhuaan/">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+html, body { background: #0B0706; }
+
+:root{
+  --bg: #0B0706;
+  --fg: #F3E9D7;
+  --fg60: rgba(243,233,215,.6);
+  --fg40: rgba(243,233,215,.4);
+  --fg12: rgba(243,233,215,.12);
+  --ember: #E8591C;
+  --paper: #F2EADB;
+  --ink: #171009;
+  --ink60: rgba(23,16,9,.6);
+  --ink14: rgba(23,16,9,.14);
+  --serif: "Instrument Serif", serif;
+  --sans: "Inter", system-ui, sans-serif;
+  --hindi: "Tiro Devanagari Hindi", serif;
+}
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:auto; }
+body{
+  font-family: var(--sans);
+  color: var(--fg);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+::selection{ background: rgba(232,89,28,.35); color: var(--fg); }
+a{ color: inherit; text-decoration: none; }
+img, video{ display:block; width:100%; height:100%; object-fit:cover; }
+button{ font: inherit; cursor: pointer; }
+
+/* ---------- grain ---------- */
+.grain{
+  position: fixed; inset: -50%; width:200%; height:200%;
+  pointer-events:none; z-index: 60; opacity:.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  animation: grain 7s steps(10) infinite;
+}
+@keyframes grain{
+  0%,100%{ transform:translate(0,0) } 10%{ transform:translate(-3%,-2%) }
+  30%{ transform:translate(2%,-4%) } 50%{ transform:translate(-2%,3%) }
+  70%{ transform:translate(4%,1%) } 90%{ transform:translate(-3%,2%) }
+}
+
+/* ---------- loader ---------- */
+.loader{
+  position: fixed; inset:0; z-index:100; background:#070403;
+  display:flex; align-items:center; justify-content:center; flex-direction:column; gap:14px;
+}
+.loader .hindi-mark{
+  font-family: var(--hindi); font-size: clamp(56px, 10vw, 120px); color: var(--fg);
+  opacity:0; animation: loadin 1s cubic-bezier(.22,1,.36,1) .1s forwards;
+}
+.loader .sub{
+  font-size: 11px; letter-spacing:.3em; text-transform:uppercase; color:var(--fg40);
+  opacity:0; animation: loadin .8s cubic-bezier(.22,1,.36,1) .45s forwards;
+}
+@keyframes loadin{ from{ opacity:0; transform:translateY(18px) } to{ opacity:1; transform:translateY(0) } }
+.loader.done{ transition: transform .9s cubic-bezier(.76,0,.24,1); transform: translateY(-101%); }
+
+/* ---------- nav ---------- */
+.nav{
+  position: fixed; top:0; left:0; right:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 22px clamp(20px, 4vw, 56px);
+  mix-blend-mode: normal;
+}
+.nav .mark{
+  font-family: var(--serif); font-size:22px; letter-spacing:.04em;
+  display:flex; align-items:baseline; gap:8px;
+}
+.nav .mark .dot{ width:7px; height:7px; border-radius:50%; background:var(--ember); align-self:center; }
+.nav .links{ display:flex; gap:28px; align-items:center; }
+.nav .links a{
+  font-size:13px; font-weight:500; letter-spacing:.02em; color:var(--fg60);
+  position:relative; transition:color .25s;
+  text-shadow: 0 2px 16px rgba(0,0,0,.4);
+}
+.nav .links a::after{
+  content:""; position:absolute; left:0; bottom:-5px; height:1px; width:100%;
+  background:var(--ember); transform:scaleX(0); transform-origin:left; transition:transform .3s cubic-bezier(.22,1,.36,1);
+}
+.nav .links a:hover{ color:var(--fg); }
+.nav .links a:hover::after{ transform:scaleX(1); }
+.nav .cta{
+  background:var(--fg); color:var(--ink); border:none; border-radius:999px;
+  padding: 10px 22px; font-size:13px; font-weight:600; letter-spacing:.01em;
+  transition: transform .2s, background .25s;
+}
+.nav .cta:hover{ transform: translateY(-1px); background:#fff; }
+.nav .cta:active{ transform: scale(.97); }
+@media (max-width:720px){
+  .nav .links a:not(:last-child){ display:none; }
+  .hero .corner.br{ display:none; }
+  .hero .corner.bl{ left:50%; transform:translateX(-50%); white-space:nowrap; }
+  .hero .actions{ flex-direction:column; align-items:center; }
+}
+.btn-solid, .btn-ghost{ white-space:nowrap; }
+.nav.on-paper .mark{ color: var(--ink); }
+.nav.on-paper .links a{ color: var(--ink60); text-shadow:none; }
+.nav.on-paper .links a:hover{ color: var(--ink); }
+.nav.on-paper .cta{ background: var(--ink); color: var(--paper) !important; }
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative; height:100vh; height:100svh; overflow:clip;
+  display:flex; align-items:center; justify-content:center;
+}
+.hero .bg{ position:absolute; inset:0; }
+.hero .bg video{ opacity:0; transition:opacity .9s; transform:scale(1.06); }
+.hero .bg video.on{ opacity:1; }
+.hero .tint{
+  position:absolute; inset:0;
+  background: linear-gradient(180deg, rgba(11,7,6,.55) 0%, rgba(11,7,6,.05) 36%, rgba(11,7,6,.02) 62%, rgba(11,7,6,.85) 100%);
+}
+.hero .stack{ position:relative; text-align:center; z-index:2; padding:0 20px; }
+.hero .ghost{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-58%);
+  font-family:var(--hindi); font-size:clamp(200px, 38vw, 560px); line-height:1;
+  color:var(--fg); opacity:.05; pointer-events:none; white-space:nowrap;
+}
+.hero .eyebrow{
+  font-size:12px; font-weight:500; letter-spacing:.34em; text-transform:uppercase; color:var(--fg60);
+  margin-bottom: 20px; text-shadow:0 2px 18px rgba(0,0,0,.42);
+}
+.hero h1{
+  font-family: var(--serif); font-weight:400;
+  font-size: clamp(88px, 17vw, 268px); line-height:.86; letter-spacing:.015em;
+  text-shadow: 0 16px 48px rgba(0,0,0,.45);
+}
+.hero h1 .ltr{ display:inline-block; }
+.hero .sub{
+  margin: 26px auto 0; max-width: 34rem; font-size: clamp(15px,1.6vw,17.5px);
+  color: var(--fg60); text-shadow:0 2px 18px rgba(0,0,0,.42);
+}
+.hero .sub em{ font-family:var(--serif); font-style:italic; color:var(--fg); }
+.hero .actions{ margin-top:34px; display:flex; gap:14px; justify-content:center; }
+.btn-solid{
+  background:var(--fg); color:var(--ink); border:none; border-radius:999px;
+  padding: 14px 30px; font-size:14px; font-weight:600;
+  transition: transform .2s, background .25s; display:inline-block;
+}
+.btn-solid:hover{ transform:translateY(-2px); background:#fff; }
+.btn-solid:active{ transform:scale(.97); }
+.btn-ghost{
+  background:rgba(243,233,215,.07); color:var(--fg); border:1px solid var(--fg12);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-radius:999px; padding:14px 30px; font-size:14px; font-weight:500;
+  transition: background .25s, transform .2s; display:inline-block;
+}
+.btn-ghost:hover{ background:rgba(243,233,215,.14); transform:translateY(-2px); }
+.hero .corner{
+  position:absolute; z-index:2; font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--fg40); text-shadow:0 2px 14px rgba(0,0,0,.5);
+}
+.hero .corner.bl{ left:clamp(20px,4vw,56px); bottom:28px; }
+.hero .corner.br{ right:clamp(20px,4vw,56px); bottom:28px; display:flex; align-items:center; gap:10px; }
+.hero .corner.br .line{ width:36px; height:1px; background:var(--fg40); overflow:hidden; position:relative; }
+.hero .corner.br .line::after{
+  content:""; position:absolute; inset:0; background:var(--ember);
+  transform:translateX(-100%); animation: scrollhint 2.2s cubic-bezier(.4,0,.2,1) infinite;
+}
+@keyframes scrollhint{ 0%{transform:translateX(-100%)} 55%{transform:translateX(0)} 100%{transform:translateX(100%)} }
+
+/* ---------- manifesto ---------- */
+.manifesto{
+  position:relative; padding: clamp(140px,20vh,220px) clamp(20px,6vw,80px);
+  display:flex; justify-content:center;
+}
+.manifesto p{
+  max-width: 1060px; text-align:center;
+  font-family: var(--serif); font-weight:400;
+  font-size: clamp(30px, 4.6vw, 64px); line-height:1.14; letter-spacing:-.01em;
+}
+.manifesto .w{ color: rgba(243,233,215,.18); transition: color .4s; }
+.manifesto .w.lit{ color: var(--fg); }
+.manifesto .w.ember{ font-style:italic; }
+.manifesto .w.ember.lit{ color: var(--ember); }
+
+/* ---------- story ---------- */
+.story{ position: relative; }
+.story .scene{
+  position: sticky; top: 0; height: 100vh; height:100svh; overflow: clip; z-index: 1;
+}
+.story .scene video{
+  position:absolute; inset:0; opacity:0; transform:scale(1.08);
+  transition: opacity 1s cubic-bezier(.4,0,.2,1), transform 1.6s cubic-bezier(.22,1,.36,1);
+}
+.story .scene video.active{ opacity:1; transform:scale(1); }
+.story .scene .scrim{
+  position:absolute; inset:0; transition: transform .8s cubic-bezier(.4,0,.2,1);
+  background: linear-gradient(90deg, rgba(11,7,6,.72) 0%, rgba(11,7,6,.25) 45%, rgba(11,7,6,.05) 100%);
+}
+.story .scene.flip .scrim{ transform: scaleX(-1); }
+.story .scene .scrim-b{
+  position:absolute; inset:0;
+  background: linear-gradient(180deg, rgba(11,7,6,.5) 0%, transparent 25%, transparent 72%, rgba(11,7,6,.6) 100%);
+}
+.story .rail{
+  position:absolute; left: clamp(18px, 3.4vw, 48px); top:50%; transform:translateY(-50%);
+  display:flex; flex-direction:column; gap:18px; z-index:3;
+}
+.story .rail span{
+  font-size:11px; letter-spacing:.18em; color:var(--fg40);
+  transition: color .3s; display:flex; align-items:center; gap:8px;
+}
+.story .rail span::before{
+  content:""; width:14px; height:1px; background:var(--fg40); transition: background .3s, width .3s;
+}
+.story .rail span.on{ color:var(--fg); }
+.story .rail span.on::before{ background:var(--ember); width:26px; }
+@media (max-width:860px){ .story .rail{ display:none; } }
+
+.story .chapters{ position:relative; z-index:2; }
+.chap{
+  min-height: 165vh; display:flex; align-items:center;
+  padding: 0 clamp(20px, 7vw, 110px);
+}
+.chap .block{ max-width: 620px; }
+.chap:nth-child(even){ justify-content:flex-end; text-align:right; }
+.chap:nth-child(even) .meta{ justify-content:flex-end; }
+.chap .meta{
+  display:flex; align-items:center; gap:14px; margin-bottom:18px;
+  font-size:11.5px; letter-spacing:.3em; text-transform:uppercase; color:var(--fg60);
+  text-shadow: 0 2px 14px rgba(0,0,0,.5);
+}
+.chap .meta .num{ color: var(--ember); letter-spacing:.1em; }
+.chap .word{
+  font-family: var(--serif); font-weight:400;
+  font-size: clamp(72px, 11vw, 168px); line-height:.9; letter-spacing:.01em;
+  text-shadow: 0 16px 38px rgba(0,0,0,.45);
+}
+.chap .word .mask{ display:block; overflow:hidden; }
+.chap .word .mask > span{ display:block; }
+.chap .dish{
+  margin-top:22px; font-size: clamp(17px, 2vw, 22px); font-weight:600; letter-spacing:.01em;
+  text-shadow:0 2px 18px rgba(0,0,0,.5);
+}
+.chap .dish .hn{ font-family:var(--hindi); font-weight:400; color:var(--fg60); margin-left:10px; }
+.chap .body{
+  margin-top: 12px; max-width: 30rem; color: var(--fg60);
+  font-size: clamp(14.5px, 1.5vw, 16.5px); text-shadow: 0 2px 18px rgba(0,0,0,.42);
+}
+.chap:nth-child(even) .body{ margin-left:auto; }
+
+/* ---------- marquee ---------- */
+.marquee{
+  position:relative; z-index:2; border-top:1px solid var(--fg12); border-bottom:1px solid var(--fg12);
+  overflow:clip; padding: 18px 0; background: var(--bg);
+}
+.marquee .inner{ display:flex; width:max-content; animation: mq 38s linear infinite; }
+.marquee span{
+  font-family:var(--serif); font-size: clamp(18px,2.2vw,26px); letter-spacing:.14em;
+  text-transform:uppercase; color:var(--fg40); padding: 0 28px; white-space:nowrap;
+}
+.marquee span i{ font-style:normal; color: var(--ember); padding-right:28px; }
+@keyframes mq{ to{ transform: translateX(-50%); } }
+
+/* ---------- the table (horizontal rail) ---------- */
+.table-sec{ position:relative; background:var(--bg); z-index:2; }
+.table-head{
+  padding: clamp(90px,14vh,150px) clamp(20px,4vw,56px) 40px;
+  display:flex; justify-content:space-between; align-items:flex-end; gap:30px;
+}
+.table-head h2{
+  font-family:var(--serif); font-weight:400; font-size:clamp(44px,7vw,104px); line-height:.95;
+}
+.table-head h2 em{ font-style:italic; color:var(--fg60); }
+.table-head .note{ max-width: 280px; font-size:13px; color:var(--fg40); padding-bottom:10px; }
+.rail-wrap{ overflow:clip; }
+.rail-track{
+  display:flex; gap: clamp(16px,2vw,28px); padding: 0 clamp(20px,4vw,56px) 90px;
+  width:max-content;
+}
+.dish-card{
+  width: clamp(300px, 36vw, 480px); flex-shrink:0;
+}
+.dish-card .ph{
+  height: clamp(340px, 52vh, 520px); border-radius: 22px; overflow:clip; position:relative;
+  background:#140c08;
+}
+.dish-card .ph img{ transform: scale(1.05); transition: transform .8s cubic-bezier(.22,1,.36,1); }
+.dish-card:hover .ph img{ transform: scale(1.12); }
+.dish-card .ph .tag{
+  position:absolute; left:14px; top:14px; font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+  background:rgba(11,7,6,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  padding:7px 13px; border-radius:999px; color:var(--fg60);
+}
+.dish-card .row{
+  display:flex; justify-content:space-between; align-items:baseline; margin-top:14px; gap:12px;
+}
+.dish-card .row .nm{ font-weight:600; font-size:16px; }
+.dish-card .row .nm .hn{ font-family:var(--hindi); font-weight:400; color:var(--fg40); margin-left:8px; font-size:15px; }
+.dish-card .row .pr{ font-family:var(--serif); font-size:19px; color:var(--fg60); font-variant-numeric:tabular-nums; }
+.dish-card.wide{ width: clamp(420px, 56vw, 760px); }
+@media (max-width: 860px){
+  .rail-wrap{ overflow-x:auto; scrollbar-width:none; }
+  .rail-wrap::-webkit-scrollbar{ display:none; }
+}
+
+/* ---------- menu (paper) ---------- */
+.menu-sec{
+  position:relative; z-index:3; background: var(--paper); color: var(--ink);
+  border-radius: 44px 44px 0 0; margin-top: -44px;
+  padding: clamp(90px,13vh,150px) clamp(20px,4vw,56px) clamp(100px,14vh,160px);
+}
+.menu-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:30px; margin-bottom: clamp(50px,8vh,90px); }
+.menu-head h2{
+  font-family:var(--serif); font-weight:400; font-size:clamp(44px,7vw,104px); line-height:.95; color:var(--ink);
+}
+.menu-head h2 em{ font-style:italic; color:var(--ink60); }
+.menu-head .note{ max-width:300px; font-size:13px; color:var(--ink60); padding-bottom:10px; }
+.menu-grid{
+  display:grid; grid-template-columns: repeat(3, 1fr); gap: clamp(36px,5vw,72px);
+  max-width: 1360px; margin: 0 auto;
+}
+@media (max-width: 980px){ .menu-grid{ grid-template-columns:1fr; max-width:640px; } }
+.menu-col h3{
+  font-size:12px; font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:var(--ink60);
+  padding-bottom:14px; border-bottom:1px solid var(--ink14); margin-bottom:6px;
+  display:flex; align-items:center; gap:10px;
+}
+.menu-col h3::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--ember); }
+.mi{
+  display:flex; justify-content:space-between; gap:18px; padding: 16px 0;
+  border-bottom:1px solid var(--ink14);
+}
+.mi .l .nm{ font-weight:600; font-size:15.5px; transition: color .25s; }
+.mi:hover .l .nm{ color: var(--ember); }
+.mi .l .ds{ font-size:13px; color:var(--ink60); margin-top:3px; max-width:30ch; }
+.mi .pr{ font-family:var(--serif); font-size:19px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.menu-foot{ text-align:center; margin-top: clamp(50px,8vh,80px); font-size:13px; color:var(--ink60); }
+.menu-foot em{ font-family:var(--serif); font-style:italic; font-size:15px; }
+
+/* ---------- finale ---------- */
+.finale{ position:relative; background:var(--bg); z-index:2; }
+.finale .fin-scene{ position:sticky; top:0; height:100vh; height:100svh; overflow:clip; }
+.finale .fin-scene video{ transform:scale(1.15); }
+.finale .fin-scene .tint{
+  position:absolute; inset:0;
+  background: linear-gradient(180deg, rgba(11,7,6,.7) 0%, rgba(11,7,6,.15) 40%, rgba(11,7,6,.78) 100%);
+}
+.finale .fin-content{
+  position:relative; z-index:2; margin-top:-100vh; margin-top:-100svh;
+  height:100vh; height:100svh; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center; padding:0 20px;
+}
+.finale h2{
+  font-family:var(--serif); font-weight:400;
+  font-size: clamp(44px, 8vw, 120px); line-height:1; max-width: 12ch;
+  text-shadow: 0 16px 48px rgba(0,0,0,.5);
+}
+.finale h2 em{ font-style:italic; color:var(--ember); }
+.finale .sub{ margin-top:20px; color:var(--fg60); max-width:30rem; font-size:15.5px; text-shadow:0 2px 18px rgba(0,0,0,.42); }
+.finale .actions{ margin-top:32px; display:flex; gap:14px; }
+
+.reserve{
+  position:relative; z-index:3; background:var(--bg);
+  padding: clamp(80px,12vh,140px) clamp(20px,4vw,56px) 60px;
+  border-top: 1px solid var(--fg12);
+}
+.reserve .grid{
+  max-width:1200px; margin:0 auto; display:grid;
+  grid-template-columns: 1.3fr 1fr 1fr; gap: clamp(32px,5vw,70px);
+}
+@media (max-width: 900px){ .reserve .grid{ grid-template-columns:1fr; } }
+.reserve h3{
+  font-family:var(--serif); font-weight:400; font-size: clamp(34px,4vw,54px); line-height:1.05;
+}
+.reserve h3 .hn{ font-family:var(--hindi); display:block; font-size:.62em; color:var(--fg40); margin-top:10px; }
+.reserve .label{
+  font-size:11px; font-weight:600; letter-spacing:.28em; text-transform:uppercase; color:var(--fg40);
+  margin-bottom:16px;
+}
+.reserve p{ color:var(--fg60); font-size:15px; }
+.reserve a.tel{
+  display:inline-block; margin-top:14px; font-family:var(--serif); font-size:clamp(22px,2.4vw,30px);
+  color:var(--fg); border-bottom:1px solid var(--fg40); padding-bottom:2px; transition: border-color .25s, color .25s;
+}
+.reserve a.tel:hover{ color:var(--ember); border-color:var(--ember); }
+.footer{
+  margin-top: clamp(70px,10vh,110px); padding-top: 28px; border-top:1px solid var(--fg12);
+  display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  font-size:12px; color:var(--fg40); max-width:1200px; margin-left:auto; margin-right:auto;
+}
+.footer .hn{ font-family:var(--hindi); }
+
+/* ---------- reveal defaults (rest state visible) ---------- */
+.rv{ will-change: transform, opacity; }
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation-duration:.001s !important; transition-duration:.001s !important; }
+  .loader{ display:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="hindi-mark">धुआँ</div>
+  <div class="sub">Dhuaan — Tandoor House</div>
+</div>
+
+<nav class="nav">
+  <a class="mark" href="#top">DHUAAN <span class="dot" aria-hidden="true"></span></a>
+  <div class="links">
+    <a href="#story">The Fire</a>
+    <a href="#table">The Table</a>
+    <a href="#menu">Menu</a>
+    <a class="cta" href="#reserve" style="color:var(--ink)">Reserve</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="bg">
+    <video id="heroVideo" muted loop playsinline autoplay preload="auto" src="assets/v-steam.mp4"></video>
+  </div>
+  <div class="tint" aria-hidden="true"></div>
+  <div class="ghost" aria-hidden="true">धुआँ</div>
+  <div class="stack">
+    <p class="eyebrow rv" id="heroEyebrow">Tandoor House &nbsp;·&nbsp; Indiranagar, Bengaluru</p>
+    <h1 id="heroTitle" aria-label="DHUAAN">DHUAAN</h1>
+    <p class="sub rv" id="heroSub">Clay, charcoal and ghee — <em>the rest is patience.</em> Eight dishes, one fire, every evening.</p>
+    <div class="actions rv" id="heroActions">
+      <a class="btn-solid" href="#reserve" style="color:var(--ink)">Reserve a table</a>
+      <a class="btn-ghost" href="#story">Follow the smoke</a>
+    </div>
+  </div>
+  <div class="corner bl">Est. 2026 — Open fire, open kitchen</div>
+  <div class="corner br"><span>Scroll</span><span class="line" aria-hidden="true"></span></div>
+</header>
+
+<!-- MANIFESTO -->
+<section class="manifesto" aria-label="Manifesto">
+  <p id="manifesto">We cook the way the old city cooked — over fire, without hurry, and never in silence.</p>
+</section>
+
+<!-- SCROLL STORY -->
+<section class="story" id="story" aria-label="The fire, in six chapters">
+  <div class="scene">
+    <video class="chap-v" data-src="assets/v-orbit-chicken.mp4" muted loop playsinline preload="none"></video>
+    <video class="chap-v" data-src="assets/v-ghee-kebab.mp4" muted loop playsinline preload="none"></video>
+    <video class="chap-v" data-src="assets/v-biryani-rise.mp4" muted loop playsinline preload="none"></video>
+    <video class="chap-v" data-src="assets/v-makhani-pour.mp4" muted loop playsinline preload="none"></video>
+    <video class="chap-v" data-src="assets/v-naan-butter.mp4" muted loop playsinline preload="none"></video>
+    <video class="chap-v" data-src="assets/v-lassi-splash.mp4" muted loop playsinline preload="none"></video>
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="scrim-b" aria-hidden="true"></div>
+    <div class="rail" aria-hidden="true">
+      <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span>
+    </div>
+  </div>
+
+  <div class="chapters">
+    <div class="chap">
+      <div class="block">
+        <div class="meta"><span class="num">01 / 06</span><span>The Tandoor</span></div>
+        <div class="word"><span class="mask"><span>SMOKE</span></span></div>
+        <div class="dish">Tandoori Murgh<span class="hn">तंदूरी मुर्ग़</span></div>
+        <p class="body">Marinated overnight in hung curd and Kashmiri chilli, then lowered into a four-hundred-degree clay throat. What comes out is not chicken. It is smoke you can hold.</p>
+      </div>
+    </div>
+    <div class="chap">
+      <div class="block">
+        <div class="meta"><span class="num">02 / 06</span><span>The Sigri</span></div>
+        <div class="word"><span class="mask"><span>CHAR</span></span></div>
+        <div class="dish">Lamb Seekh Kebab<span class="hn">सीख़ कबाब</span></div>
+        <p class="body">Hand-pressed lamb on iron skewers over open coals. Ghee falls, the fire answers back. The crust is the recipe.</p>
+      </div>
+    </div>
+    <div class="chap">
+      <div class="block">
+        <div class="meta"><span class="num">03 / 06</span><span>The Dum</span></div>
+        <div class="word"><span class="mask"><span>GRAIN</span></span></div>
+        <div class="dish">Gosht Dum Biryani<span class="hn">दम बिरयानी</span></div>
+        <p class="body">Aged basmati, saffron and slow lamb, sealed under dough and left alone. We break the seal at your table — the steam is yours.</p>
+      </div>
+    </div>
+    <div class="chap">
+      <div class="block">
+        <div class="meta"><span class="num">04 / 06</span><span>The Kadai</span></div>
+        <div class="word"><span class="mask"><span>SILK</span></span></div>
+        <div class="dish">Murgh Makhani<span class="hn">मुर्ग़ मक्खनी</span></div>
+        <p class="body">Tomatoes, butter, cream and a tandoor-charred bird, stirred until it forgets it was ever separate things.</p>
+      </div>
+    </div>
+    <div class="chap">
+      <div class="block">
+        <div class="meta"><span class="num">05 / 06</span><span>The Oven Wall</span></div>
+        <div class="word"><span class="mask"><span>FOLD</span></span></div>
+        <div class="dish">Garlic Butter Naan<span class="hn">लहसुनी नान</span></div>
+        <p class="body">Slapped onto the hot clay wall, blistered in forty seconds, brushed with garlic butter while it still breathes.</p>
+      </div>
+    </div>
+    <div class="chap">
+      <div class="block">
+        <div class="meta"><span class="num">06 / 06</span><span>The Cold End</span></div>
+        <div class="word"><span class="mask"><span>GOLD</span></span></div>
+        <div class="dish">Mango Lassi<span class="hn">आम की लस्सी</span></div>
+        <p class="body">Alphonso pulp and whipped curd pulled over ice — the only thing in this house the fire never touched.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="inner">
+    <span>Tandoor <i>·</i> Sigri <i>·</i> Dum <i>·</i> Ghee <i>·</i> Saffron <i>·</i> Smoke <i>·</i></span>
+    <span>Tandoor <i>·</i> Sigri <i>·</i> Dum <i>·</i> Ghee <i>·</i> Saffron <i>·</i> Smoke <i>·</i></span>
+  </div>
+</div>
+
+<!-- THE TABLE -->
+<section class="table-sec" id="table" aria-label="The table">
+  <div class="table-head">
+    <h2 class="rv">What reaches <em>the table</em></h2>
+    <p class="note rv">Everything below left the fire minutes before it reaches you. Drag or scroll sideways.</p>
+  </div>
+  <div class="rail-wrap">
+    <div class="rail-track" id="railTrack">
+      <article class="dish-card"><div class="ph"><img src="assets/tandoori-chicken.jpg" alt="Tandoori chicken leg on a plate" loading="lazy"><span class="tag">Tandoor</span></div><div class="row"><span class="nm">Tandoori Murgh<span class="hn">तंदूरी मुर्ग़</span></span><span class="pr">₹545</span></div></article>
+      <article class="dish-card"><div class="ph"><img src="assets/seekh-kebab.jpg" alt="Lamb seekh kebabs on slate" loading="lazy"><span class="tag">Sigri</span></div><div class="row"><span class="nm">Lamb Seekh Kebab<span class="hn">सीख़ कबाब</span></span><span class="pr">₹595</span></div></article>
+      <article class="dish-card"><div class="ph"><img src="assets/paneer-tikka.jpg" alt="Paneer tikka skewer on a plate" loading="lazy"><span class="tag">Tandoor</span></div><div class="row"><span class="nm">Paneer Tikka Angara<span class="hn">पनीर टिक्का</span></span><span class="pr">₹465</span></div></article>
+      <article class="dish-card"><div class="ph"><img src="assets/butter-chicken.jpg" alt="Butter chicken in a copper kadai" loading="lazy"><span class="tag">Kadai</span></div><div class="row"><span class="nm">Murgh Makhani<span class="hn">मुर्ग़ मक्खनी</span></span><span class="pr">₹595</span></div></article>
+      <article class="dish-card"><div class="ph"><img src="assets/biryani-handi.jpg" alt="Copper biryani handi with steam" loading="lazy"><span class="tag">Dum</span></div><div class="row"><span class="nm">Gosht Dum Biryani<span class="hn">दम बिरयानी</span></span><span class="pr">₹645</span></div></article>
+      <article class="dish-card"><div class="ph"><img src="assets/dal-makhani.jpg" alt="Dal makhani in a clay pot" loading="lazy"><span class="tag">Overnight</span></div><div class="row"><span class="nm">Dal Makhani<span class="hn">दाल मक्खनी</span></span><span class="pr">₹425</span></div></article>
+      <article class="dish-card"><div class="ph"><img src="assets/naan.jpg" alt="Garlic butter naan on a plate" loading="lazy"><span class="tag">Oven wall</span></div><div class="row"><span class="nm">Garlic Butter Naan<span class="hn">लहसुनी नान</span></span><span class="pr">₹115</span></div></article>
+      <article class="dish-card"><div class="ph"><img src="assets/lassi.jpg" alt="Glass of mango lassi" loading="lazy"><span class="tag">Cold end</span></div><div class="row"><span class="nm">Mango Lassi<span class="hn">आम की लस्सी</span></span><span class="pr">₹225</span></div></article>
+      <article class="dish-card wide"><div class="ph"><img src="assets/feast-spread.jpg" alt="Biryani and kebabs meal spread" loading="lazy"><span class="tag">For the table</span></div><div class="row"><span class="nm">The Whole Table<span class="hn">दावत</span></span><span class="pr">₹1,850 / two</span></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-sec" id="menu" aria-label="Menu">
+  <div class="menu-head">
+    <h2 class="rv">The <em>menu</em></h2>
+    <p class="note rv">Short on purpose. Everything is cooked to order; biryani is limited to forty handis an evening.</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-col rv">
+      <h3>Sigri &amp; Tandoor</h3>
+      <div class="mi"><div class="l"><div class="nm">Tandoori Murgh</div><div class="ds">Overnight hung-curd marinade, Kashmiri chilli, half bird</div></div><div class="pr">₹545</div></div>
+      <div class="mi"><div class="l"><div class="nm">Lamb Seekh Kebab</div><div class="ds">Hand-pressed on iron skewers, finished with ghee</div></div><div class="pr">₹595</div></div>
+      <div class="mi"><div class="l"><div class="nm">Paneer Tikka Angara</div><div class="ds">Smoked over coals, mint and onion</div></div><div class="pr">₹465</div></div>
+      <div class="mi"><div class="l"><div class="nm">Tandoori Jhinga</div><div class="ds">Prawns, ajwain, charred lime</div></div><div class="pr">₹745</div></div>
+      <div class="mi"><div class="l"><div class="nm">Dahi ke Kebab</div><div class="ds">Hung curd, cashew, slow-griddled</div></div><div class="pr">₹425</div></div>
+    </div>
+    <div class="menu-col rv">
+      <h3>Handi &amp; Dum</h3>
+      <div class="mi"><div class="l"><div class="nm">Murgh Makhani</div><div class="ds">Tandoor-charred chicken, tomato, butter, cream</div></div><div class="pr">₹595</div></div>
+      <div class="mi"><div class="l"><div class="nm">Dal Makhani</div><div class="ds">Black urad simmered overnight on embers</div></div><div class="pr">₹425</div></div>
+      <div class="mi"><div class="l"><div class="nm">Gosht Dum Biryani</div><div class="ds">Aged basmati, saffron, sealed handi — opened at the table</div></div><div class="pr">₹645</div></div>
+      <div class="mi"><div class="l"><div class="nm">Subz Dum Biryani</div><div class="ds">Seasonal vegetables, the same patience</div></div><div class="pr">₹495</div></div>
+      <div class="mi"><div class="l"><div class="nm">Nalli Nihari</div><div class="ds">Shank, slow hours, saffron sheermal on the side</div></div><div class="pr">₹795</div></div>
+    </div>
+    <div class="menu-col rv">
+      <h3>Breads &amp; the Cold End</h3>
+      <div class="mi"><div class="l"><div class="nm">Garlic Butter Naan</div><div class="ds">Blistered on the oven wall, forty seconds</div></div><div class="pr">₹115</div></div>
+      <div class="mi"><div class="l"><div class="nm">Butter Naan</div><div class="ds">Plain, soft, dependable</div></div><div class="pr">₹95</div></div>
+      <div class="mi"><div class="l"><div class="nm">Laccha Paratha</div><div class="ds">Many layers, pulled by hand</div></div><div class="pr">₹105</div></div>
+      <div class="mi"><div class="l"><div class="nm">Mango Lassi</div><div class="ds">Alphonso, whipped curd, saffron threads</div></div><div class="pr">₹225</div></div>
+      <div class="mi"><div class="l"><div class="nm">Kesar Kulfi</div><div class="ds">Set overnight, falooda optional</div></div><div class="pr">₹245</div></div>
+      <div class="mi"><div class="l"><div class="nm">Gulab Jamun</div><div class="ds">Warm, soaked, two is correct</div></div><div class="pr">₹195</div></div>
+    </div>
+  </div>
+  <p class="menu-foot rv">Vegetarian handis available for every chapter of the fire. <em>Prices include nothing extra — taxes as billed.</em></p>
+</section>
+
+<!-- FINALE -->
+<section class="finale" aria-label="Reserve">
+  <div class="fin-scene">
+    <video id="finVideo" data-src="assets/v-exterior.mp4" muted loop playsinline preload="none"></video>
+    <div class="tint" aria-hidden="true"></div>
+  </div>
+  <div class="fin-content">
+    <h2 class="rv">Come stand <em>in the smoke.</em></h2>
+    <p class="sub rv">Forty-two seats, one open kitchen, and a fire that has not gone out since we lit it. Evenings fill fast — Thursdays to Sundays, faster.</p>
+    <div class="actions rv">
+      <a class="btn-solid" href="#reserve" style="color:var(--ink)">Reserve a table</a>
+      <a class="btn-ghost" href="#menu">Read the menu again</a>
+    </div>
+  </div>
+</section>
+
+<section class="reserve" id="reserve" aria-label="Visit">
+  <div class="grid">
+    <div>
+      <h3>DHUAAN<span class="hn">धुआँ — "smoke"</span></h3>
+      <p style="margin-top:18px; max-width:34ch;">A North Indian tandoor house. Open fire, open kitchen, no music louder than the coals.</p>
+    </div>
+    <div>
+      <div class="label">Find us</div>
+      <p>Off the old market lane<br>Indiranagar, Bengaluru</p>
+      <span class="tel" style="border:none; cursor:default">Reservations open 11:00 daily</span>
+    </div>
+    <div>
+      <div class="label">Hours</div>
+      <p>Tuesday – Sunday<br>12:00 – 15:30 &nbsp;/&nbsp; 19:00 – 23:30<br><span style="color:var(--fg40)">Mondays, the fire rests.</span></p>
+    </div>
+  </div>
+  <div class="footer">
+    <span>© 2026 DHUAAN — a concept restaurant</span>
+    <span class="hn">धुआँ ही स्वाद है</span>
+    <span>A concept build by <a href="https://www.pranjal.ai/" style="color:var(--fg60); text-decoration:underline">Pranjal AI Studio</a> · <a href="https://www.pranjal.ai/websites-for-hotels-restaurants/" rel="noopener" style="color:var(--fg60); text-decoration:underline">Get a restaurant website like this</a></span>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- loader ---------- */
+  var loader = document.getElementById('loader');
+  function liftLoader(){
+    if(!loader) return;
+    loader.classList.add('done');
+    setTimeout(function(){ loader.remove(); }, 1000);
+  }
+  if(reduced){ liftLoader(); } else { setTimeout(liftLoader, 1500); }
+
+  /* ---------- hero video fade-in ---------- */
+  var hv = document.getElementById('heroVideo');
+  if(hv){
+    var onHv = function(){ hv.classList.add('on'); hv.style.transform='scale(1)'; hv.style.transition='opacity .9s, transform 2s cubic-bezier(.22,1,.36,1)'; };
+    if(hv.readyState >= 2) onHv(); else hv.addEventListener('loadeddata', onHv, {once:true});
+    hv.play && hv.play().catch(function(){});
+  }
+
+  /* ---------- split hero title into letters ---------- */
+  var title = document.getElementById('heroTitle');
+  if(title){
+    var txt = title.textContent; title.textContent='';
+    for(var i=0;i<txt.length;i++){
+      var s=document.createElement('span'); s.className='ltr'; s.textContent=txt[i]; title.appendChild(s);
+    }
+  }
+
+  /* ---------- manifesto into words ---------- */
+  var man = document.getElementById('manifesto');
+  var emberWords = ['fire,','hurry,','silence.'];
+  if(man){
+    var words = man.textContent.split(' ');
+    man.textContent='';
+    words.forEach(function(w,i){
+      var s=document.createElement('span'); s.className='w'+(emberWords.indexOf(w)>-1?' ember':''); s.textContent=w;
+      man.appendChild(s);
+      if(i<words.length-1) man.appendChild(document.createTextNode(' '));
+    });
+  }
+
+  /* ---------- lazy-load story + finale videos ---------- */
+  function hydrate(v){
+    if(v.dataset.src && !v.src){ v.src = v.dataset.src; v.load(); }
+  }
+  var chapVids = Array.prototype.slice.call(document.querySelectorAll('.chap-v'));
+  var finVid = document.getElementById('finVideo');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          if(e.target.id==='finVideo'){ hydrate(finVid); finVid.play().catch(function(){}); }
+          else { chapVids.forEach(hydrate); }
+          io.unobserve(e.target);
+        }
+      });
+    }, {rootMargin:'120% 0px'});
+    var story=document.getElementById('story'); if(story) io.observe(story);
+    if(finVid) io.observe(finVid);
+  } else {
+    chapVids.forEach(hydrate); if(finVid) hydrate(finVid);
+  }
+
+  /* ---------- chapter video switching ---------- */
+  var railDots = Array.prototype.slice.call(document.querySelectorAll('.story .rail span'));
+  var current = -1;
+  function setChapter(i){
+    if(i===current) return; current=i;
+    chapVids.forEach(function(v,k){
+      if(k===i){ hydrate(v); v.classList.add('active'); v.play && v.play().catch(function(){}); }
+      else { v.classList.remove('active'); v.pause && v.pause(); }
+    });
+    railDots.forEach(function(d,k){ d.classList.toggle('on', k===i); });
+    var scene = document.querySelector('.story .scene');
+    if(scene) scene.classList.toggle('flip', i % 2 === 1);
+  }
+
+  if(!window.gsap || !window.ScrollTrigger || reduced){
+    /* graceful fallback: show first chapter video, static page */
+    setChapter(0);
+    document.querySelectorAll('.chap').forEach(function(c){ c.style.minHeight='100vh'; });
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* hero entrance */
+  var tl = gsap.timeline({delay: 1.55});
+  tl.from('#heroEyebrow', {y:24, opacity:0, duration:.7, ease:'power3.out'})
+    .from('#heroTitle .ltr', {y:90, opacity:0, duration:.9, stagger:.055, ease:'power4.out'}, '-=.4')
+    .from('#heroSub', {y:24, opacity:0, duration:.7, ease:'power3.out'}, '-=.5')
+    .from('#heroActions', {y:20, opacity:0, duration:.6, ease:'power3.out'}, '-=.45')
+    .from('.hero .corner', {opacity:0, duration:.8}, '-=.3');
+
+  /* hero parallax out */
+  gsap.to('.hero .stack', {
+    yPercent: -18, opacity: 0, ease:'none',
+    scrollTrigger:{ trigger:'.hero', start:'top top', end:'bottom top', scrub:true }
+  });
+  gsap.to('.hero .ghost', {
+    yPercent: 24, ease:'none',
+    scrollTrigger:{ trigger:'.hero', start:'top top', end:'bottom top', scrub:true }
+  });
+
+  /* manifesto word fill */
+  var ws = document.querySelectorAll('#manifesto .w');
+  ScrollTrigger.create({
+    trigger:'.manifesto', start:'top 75%', end:'bottom 45%', scrub:true,
+    onUpdate:function(self){
+      var n = Math.floor(self.progress * ws.length);
+      ws.forEach(function(w,i){ w.classList.toggle('lit', i <= n); });
+    }
+  });
+
+  /* chapters */
+  document.querySelectorAll('.chap').forEach(function(chap, i){
+    ScrollTrigger.create({
+      trigger: chap, start:'top 55%', end:'bottom 55%',
+      onEnter:function(){ setChapter(i); },
+      onEnterBack:function(){ setChapter(i); }
+    });
+    var mask = chap.querySelector('.word .mask > span');
+    gsap.from(mask, {
+      yPercent: 112, duration: 1.1, ease:'power4.out',
+      scrollTrigger:{ trigger: chap, start:'top 62%', toggleActions:'play none none reverse' }
+    });
+    gsap.from([chap.querySelector('.meta'), chap.querySelector('.dish'), chap.querySelector('.body')], {
+      y: 34, opacity: 0, duration: .9, stagger: .12, ease:'power3.out',
+      scrollTrigger:{ trigger: chap, start:'top 60%', toggleActions:'play none none reverse' }
+    });
+    gsap.fromTo(chap.querySelector('.block'), {y: 0}, {
+      y: -60, ease:'none',
+      scrollTrigger:{ trigger: chap, start:'top 40%', end:'bottom top', scrub: true }
+    });
+  });
+  setChapter(0); ScrollTrigger.refresh();
+
+  /* table heading + cards */
+  gsap.from('.table-head .rv', {
+    y: 40, opacity: 0, duration: .9, stagger: .12, ease: 'power3.out',
+    scrollTrigger: { trigger: '.table-head', start: 'top 78%' }
+  });
+
+  /* horizontal rail (desktop pin) */
+  var track = document.getElementById('railTrack');
+  function railDist(){ return Math.max(0, track.scrollWidth - window.innerWidth); }
+  var mm = gsap.matchMedia();
+  mm.add('(min-width: 861px)', function(){
+    var tween = gsap.to(track, {
+      x: function(){ return -railDist(); },
+      ease:'none',
+      scrollTrigger:{
+        trigger:'.table-sec', start:'top top', end:function(){ return '+=' + (railDist() + window.innerHeight*0.25); },
+        pin: '.table-sec', scrub: .6, invalidateOnRefresh: true, anticipatePin: 1
+      }
+    });
+    gsap.from('.dish-card', {
+      y: 60, opacity: 0, duration: .8, stagger: .07, ease:'power3.out',
+      scrollTrigger:{ trigger:'.rail-wrap', start:'top 70%' }
+    });
+    return function(){ tween.scrollTrigger && tween.scrollTrigger.kill(); };
+  });
+
+  /* menu reveals */
+  gsap.from('.menu-head .rv', {
+    y: 40, opacity: 0, duration: .9, stagger: .12, ease:'power3.out',
+    scrollTrigger:{ trigger:'.menu-sec', start:'top 72%' }
+  });
+  document.querySelectorAll('.menu-col').forEach(function(col, i){
+    gsap.from(col.querySelectorAll('h3, .mi'), {
+      y: 28, opacity: 0, duration: .7, stagger: .06, ease:'power3.out', delay: i * .08,
+      scrollTrigger:{ trigger: col, start:'top 80%' }
+    });
+  });
+  gsap.from('.menu-foot', {
+    opacity: 0, y: 20, duration: .8,
+    scrollTrigger:{ trigger:'.menu-foot', start:'top 90%' }
+  });
+
+  /* nav flips dark over the paper menu */
+  var navEl = document.querySelector('.nav');
+  ScrollTrigger.create({
+    trigger:'.menu-sec', start:'top 60px', end:'bottom 60px',
+    onToggle:function(self){ navEl.classList.toggle('on-paper', self.isActive); }
+  });
+
+  /* finale */
+  gsap.fromTo('#finVideo', {scale: 1.18}, {
+    scale: 1, ease:'none',
+    scrollTrigger:{ trigger:'.finale', start:'top bottom', end:'top top', scrub: true }
+  });
+  gsap.from('.fin-content .rv', {
+    y: 50, opacity: 0, duration: 1, stagger: .14, ease:'power3.out',
+    scrollTrigger:{ trigger:'.fin-content', start:'top 65%' }
+  });
+  gsap.from('.reserve .grid > div', {
+    y: 36, opacity: 0, duration: .8, stagger: .12, ease:'power3.out',
+    scrollTrigger:{ trigger:'.reserve', start:'top 80%' }
+  });
+})();
+</script>
+</body>
+</html>
