@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "physiotherapy-clinic-website-what-injured-patients-look-for",
+      "title": "Physiotherapy Clinic Website: What Injured Patients Look For Before They Book",
+      "date": "2026-12-29",
+      "tags": [
+        "Guides",
+        "Physiotherapy",
+        "Websites"
+      ],
+      "category": "Guides · Websites",
+      "cat": "guides",
+      "minutes": 8,
+      "image": "img/physiotherapy-clinic-website-what-injured-patients-look-for.webp",
+      "image_source": "pixabay.com/photos/2133272",
+      "image_alt": "A physiotherapist's hands gently holding and moving a patient's hand on white linen",
+      "excerpt": "What injured patients need from a physio clinic site: fees, first visit, recovery plan, real slots and honest claims."
+    },
+    {
       "slug": "tool-schema-design-llm-agents-fewer-wrong-tool-calls",
       "title": "Tool Schema Design for LLM Agents: Seven Fixes That Cut Wrong Tool Calls",
       "date": "2026-12-29",
