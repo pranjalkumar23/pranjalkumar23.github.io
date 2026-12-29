@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Review an AI-Written Pull Request: An Eight-Point Checklist — Pranjal AI Studio Blog</title>
+<meta name="description" content="A practical checklist for reviewing pull requests written by coding agents: size caps, test changes, boundary checks, invented calls and risk tiers.">
+<link rel="canonical" href="https://www.pranjal.ai/blog/review-ai-written-pull-requests-checklist/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Review an AI-Written Pull Request: An Eight-Point Checklist">
+<meta property="og:description" content="A practical checklist for reviewing pull requests written by coding agents: size caps, test changes, boundary checks, invented calls and risk tiers.">
+<meta property="og:url" content="https://www.pranjal.ai/blog/review-ai-written-pull-requests-checklist/">
+<meta property="og:image" content="https://www.pranjal.ai/blog/img/review-ai-written-pull-requests-checklist.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050507">
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Review an AI-Written Pull Request: An Eight-Point Checklist","description":"A practical checklist for reviewing pull requests written by coding agents: size caps, test changes, boundary checks, invented calls and risk tiers.","image":"https://www.pranjal.ai/blog/img/review-ai-written-pull-requests-checklist.webp","datePublished":"2026-12-29","dateModified":"2026-12-29","author":{"@type":"Person","name":"Pranjal Kumar","url":"https://www.pranjal.ai/"},"publisher":{"@type":"Organization","name":"Pranjal AI Studio","logo":{"@type":"ImageObject","url":"https://www.pranjal.ai/brand/logo-256.png"}},"mainEntityOfPage":"https://www.pranjal.ai/blog/review-ai-written-pull-requests-checklist/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How should you review AI-generated code?", "acceptedAnswer": {"@type": "Answer", "text": "Keep the diff small, verify the description against the diff, inspect which tests changed, check boundaries such as auth and error handling, and scale reviewers to the risk of the change."}}, {"@type": "Question", "name": "Can an agent review its own pull request?", "acceptedAnswer": {"@type": "Answer", "text": "Partly. A fresh session with a bug-hunting prompt catches cheap issues and scope creep, but it should complement human review of risky changes, not replace it."}}, {"@type": "Question", "name": "What is the biggest risk in AI-written pull requests?", "acceptedAnswer": {"@type": "Answer", "text": "Changes that look clean but alter behaviour nobody asked for, including weakened tests, loosened validation and missing permission checks."}}, {"@type": "Question", "name": "How big should an AI-generated pull request be?", "acceptedAnswer": {"@type": "Answer", "text": "Small enough to review properly. Around 400 changed lines is a workable soft cap, with larger work split into stacked pull requests."}}]}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Pranjal AI Studio home"><img class="logo-mark" src="/brand/logo-256.png" width="34" height="34" alt="">Pranjal<span>&nbsp;AI&nbsp;</span>Studio</a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="/#work">Work</a><a href="/#motion">3D</a><a href="/#apps">AI apps</a><a class="on" href="/blog/">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn sm w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="art wrap">
+    <div class="crumbs"><a href="/blog/">Blog</a><span>/</span><span>Software &middot; Engineering</span></div>
+    <div class="tags"><span>Software</span><span>Code Review</span><span>How-to</span></div>
+    <h1>How to Review an AI-Written Pull Request: An Eight-Point Checklist</h1>
+    <div class="byline">
+      <span>Pranjal Kumar</span><span class="dot"></span>
+      <time datetime="2026-12-29">29 December 2026</time><span class="dot"></span>
+      <span>6 min read</span>
+    </div>
+    <figure class="hero-im">
+      <img src="/blog/img/review-ai-written-pull-requests-checklist.webp" width="1280" height="853" alt="Rows of rack servers with green status lights and a hand reaching for a drive handle">
+      <figcaption>Photo via Pixabay — free licence, no attribution required</figcaption>
+    </figure>
+
+    <div class="body">
+<p>A pull request written by an agent looks different from one written by a colleague. It is usually bigger, usually tidier on the surface and usually wrong in places a skim will not catch. The code compiles, the names are sensible, the comments are cheerful. Reviewers relax, and the bug ships. If your team merges agent-written changes, the review process needs a few specific habits, and most of them are cheap to set up.</p>
+<p>This is a practical checklist for reviewing AI-written pull requests, in the order that saves the most time. It comes from running coding agents on client builds at our studio, where the failures repeat in a small number of shapes.</p>
+
+<h2>1. Cap the size before anyone reads a line</h2>
+<p>The first defence is not a better reviewer; it is a smaller diff. Agents will happily produce 1,200-line changes that touch eleven files. Nobody reviews that properly. Set a soft limit (we use roughly 400 changed lines) and have a CI step that labels or fails anything above it. When the agent hits the limit, its instruction is to split the work into stacked PRs, each with one purpose.</p>
+<ul>
+<li>One behaviour change per PR. Refactors go in their own PR with no behaviour change.</li>
+<li>Generated files, lockfiles and snapshots are labelled so the reviewer can skip them.</li>
+<li>If a PR exceeds the cap, the description must explain why it cannot be split.</li>
+</ul>
+
+<h2>2. Read the description against the diff, not the other way round</h2>
+<p>Agents write confident summaries. Treat the description as a claim to be verified. Read it first, then scan the diff for anything it does not mention: a changed default, a deleted check, a new dependency, a loosened type. Unrequested changes are the signature failure of agent work. A good habit is to ask the agent to list every file it touched that is outside the stated scope, and to reject the PR if that list is not empty without a reason.</p>
+
+<h2>3. Run the tests, then look at which tests changed</h2>
+<p>Green CI proves less than it appears to. Agents, when stuck, sometimes make a failing test pass by editing the test. Make the test-file diff the second thing you read.</p>
+<ul>
+<li><strong>Deleted or skipped tests</strong> are an automatic stop. Ask why.</li>
+<li><strong>Weakened assertions</strong> (an exact value replaced with "not null", a loop that no longer asserts) are the quiet version of the same problem.</li>
+<li><strong>New code with no new test</strong> should be flagged by a coverage-on-diff check, not by memory.</li>
+<li><strong>Tests that mirror the implementation</strong> line for line prove nothing. Prefer tests written from the requirement.</li>
+</ul>
+
+<h2>4. Check the boundaries, where agents are weakest</h2>
+<p>Agents are good at the happy path and unreliable at the edges. When you review, go straight to the places where data enters or leaves: input validation, permission checks, database queries, external calls, money and dates.</p>
+<ul>
+<li><strong>Auth and permissions.</strong> Is the new endpoint behind the same check as its neighbours? A missing guard looks exactly like clean code.</li>
+<li><strong>Error handling.</strong> Look for catch blocks that swallow errors, retries with no limit and fallbacks that hide a failure behind a default value.</li>
+<li><strong>Time and money.</strong> Time zones, rounding, currency units. In an Indian billing flow, check whether amounts are held in paise or rupees and whether GST is applied once.</li>
+<li><strong>Database changes.</strong> Migrations that lock a big table, queries inside loops, missing indexes on new filters.</li>
+</ul>
+
+<h2>5. Hunt for invented things</h2>
+<p>Agents sometimes call a function that does not exist, use an option a library never had or copy a pattern from the wrong version. Compilers catch some of that; dynamic languages and config files catch less. Look for new imports and new dependencies and ask whether each is real, maintained and actually needed. Pin versions, and run your dependency audit in CI so a hallucinated package name cannot sit quietly in a lockfile.</p>
+
+<h2>6. Ask "what would break if this is wrong?"</h2>
+<p>This single question sorts a PR into risk tiers faster than any metric. A copy change on a marketing page and a change to a payment webhook should not get the same review.</p>
+<ul>
+<li><strong>Low risk</strong> (copy, styling, internal tooling): one reviewer, light skim, automated checks must pass.</li>
+<li><strong>Medium risk</strong> (new features behind a flag, new endpoints): full read, tests inspected, flag defaults checked.</li>
+<li><strong>High risk</strong> (auth, payments, data deletion, migrations): two reviewers, one of whom runs the change locally and tries to break it.</li>
+</ul>
+<p>Write the tiers down and mark each path in your repo (a CODEOWNERS file does this well) so the agent and the reviewer both know which tier a change falls into.</p>
+
+<h2>7. Make the agent do some of the work first</h2>
+<p>Before a human looks, have the agent review its own change in a fresh session with a different prompt: "find bugs, missing tests and unrequested changes in this diff". It will not catch everything, but it clears the cheap issues and it often finds the scope creep it introduced itself. Add static analysis, a type check and a linter on top. The human reviewer should be spending attention on design and risk, not on formatting.</p>
+
+<h2>8. Keep a failure log</h2>
+<p>Every time a review catches an agent mistake, write one line: what it was and which check would have caught it. After a month you will see the pattern, and each pattern becomes either a lint rule, a CI check or a sentence in the agent's instructions file. This is how the process improves instead of staying a matter of reviewer vigilance.</p>
+
+<h2>A one-page checklist you can paste into a PR template</h2>
+<ol>
+<li>Diff under the size cap, or split plan given.</li>
+<li>Description matches the diff; no unrequested changes.</li>
+<li>No deleted, skipped or weakened tests; new code is tested.</li>
+<li>Auth, validation and error handling checked at every boundary.</li>
+<li>New dependencies and calls verified as real and needed.</li>
+<li>Risk tier assigned; reviewer count matches it.</li>
+<li>Agent self-review done; static checks and type check pass.</li>
+<li>Rollback is possible: flag, revert or migration down.</li>
+</ol>
+<p>None of this slows a team that merges quickly; it moves the effort to the places where agent code fails. For the setup that keeps parallel agents from colliding in the first place, see our guide to <a href="/blog/git-worktrees-parallel-coding-agents/">git worktrees for parallel coding agents</a>, and for why the repo itself matters to the quality of what agents write, read <a href="/blog/legible-codebases-for-agents/">Make the Codebase Legible</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How should you review AI-generated code?</h3>
+<p>Keep the diff small, verify the description against the diff, inspect which tests changed, check boundaries such as auth and error handling, and scale the number of reviewers to the risk of the change.</p>
+<h3>Can an agent review its own pull request?</h3>
+<p>Partly. A fresh session with a bug-hunting prompt catches cheap issues and scope creep, but it should complement human review of risky changes, not replace it.</p>
+<h3>What is the biggest risk in AI-written pull requests?</h3>
+<p>Changes that look clean but alter behaviour nobody asked for, including weakened tests, loosened validation and missing permission checks.</p>
+<h3>How big should an AI-generated pull request be?</h3>
+<p>Small enough to review properly. Around 400 changed lines is a workable soft cap, with larger work split into stacked pull requests that each do one thing.</p>
+    </div>
+
+    <div class="pfoot">
+      <div class="cta">
+        <div>
+          <h3>Building with coding agents?</h3>
+          <p>Pranjal AI Studio designs and ships websites, web apps and AI features. Free first call, one written quote.</p>
+        </div>
+        <a class="btn w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      </div>
+      <div class="nextprev">
+        <a href="/blog/physiotherapy-clinic-website-what-injured-patients-look-for/">← Previous: Physiotherapy Clinic Website: What Injured Patients Look For Before They Book</a>
+        <a href="/blog/">Back to all posts →</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap fbot">
+    <span>© 2026 Pranjal AI Studio · Bengaluru, India</span>
+    <span><a href="/blog/">Blog</a> · <a href="/#work">Work</a> · <a href="/#contact">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>8),{passive:true});nav.classList.toggle('solid',scrollY>8);
+const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+</script>
+</body>
+</html>

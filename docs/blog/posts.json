@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "review-ai-written-pull-requests-checklist",
+      "title": "How to Review an AI-Written Pull Request: An Eight-Point Checklist",
+      "date": "2026-12-29",
+      "tags": [
+        "Software",
+        "Code Review",
+        "How-to"
+      ],
+      "category": "Software · Engineering",
+      "cat": "software",
+      "minutes": 6,
+      "image": "img/review-ai-written-pull-requests-checklist.webp",
+      "image_source": "pixabay.com/photos/1235959",
+      "image_alt": "Rows of rack servers with green status lights and a hand reaching for a drive handle",
+      "excerpt": "Eight checks for pull requests written by coding agents: size, tests, boundaries, invented calls and risk tiers."
+    },
+    {
       "slug": "physiotherapy-clinic-website-what-injured-patients-look-for",
       "title": "Physiotherapy Clinic Website: What Injured Patients Look For Before They Book",
       "date": "2026-12-29",
