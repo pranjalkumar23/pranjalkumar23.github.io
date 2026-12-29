@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Failed Payments Are Quiet Churn: A Dunning Setup a Small SaaS Can Build in a Day — Pranjal AI Studio Blog</title>
+<meta name="description" content="Many cancellations are not decisions but declined renewals. A practical dunning setup: retries, email timing, grace period and what to measure, with rupee numbers.">
+<link rel="canonical" href="https://www.pranjal.ai/blog/failed-payments-saas-dunning-recovery-involuntary-churn/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Failed Payments Are Quiet Churn: A Dunning Setup a Small SaaS Can Build in a Day">
+<meta property="og:description" content="Many cancellations are not decisions but declined renewals. A practical dunning setup: retries, email timing, grace period and what to measure, with rupee numbers.">
+<meta property="og:url" content="https://www.pranjal.ai/blog/failed-payments-saas-dunning-recovery-involuntary-churn/">
+<meta property="og:image" content="https://www.pranjal.ai/blog/img/failed-payments-saas-dunning-recovery-involuntary-churn.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050507">
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Failed Payments Are Quiet Churn: A Dunning Setup a Small SaaS Can Build in a Day","description":"Many cancellations are not decisions but declined renewals. A practical dunning setup: retries, email timing, grace period and what to measure, with rupee numbers.","image":"https://www.pranjal.ai/blog/img/failed-payments-saas-dunning-recovery-involuntary-churn.webp","datePublished":"2026-12-29","dateModified":"2026-12-29","author":{"@type":"Person","name":"Pranjal Kumar","url":"https://www.pranjal.ai/"},"publisher":{"@type":"Organization","name":"Pranjal AI Studio","logo":{"@type":"ImageObject","url":"https://www.pranjal.ai/brand/logo-256.png"}},"mainEntityOfPage":"https://www.pranjal.ai/blog/failed-payments-saas-dunning-recovery-involuntary-churn/"}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Pranjal AI Studio home"><img class="logo-mark" src="/brand/logo-256.png" width="34" height="34" alt="">Pranjal<span>&nbsp;AI&nbsp;</span>Studio</a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="/#work">Work</a><a href="/#motion">3D</a><a href="/#apps">AI apps</a><a class="on" href="/blog/">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn sm w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="art wrap">
+    <div class="crumbs"><a href="/blog/">Blog</a><span>/</span><span>SaaS</span></div>
+    <div class="tags"><span>SaaS</span><span>Billing</span><span>How-to</span></div>
+    <h1>Failed Payments Are Quiet Churn: A Dunning Setup a Small SaaS Can Build in a Day</h1>
+    <div class="byline">
+      <span>Pranjal Kumar</span><span class="dot"></span>
+      <time datetime="2026-12-29">29 December 2026</time><span class="dot"></span>
+      <span>6 min read</span>
+    </div>
+    <figure class="hero-im">
+      <img src="/blog/img/failed-payments-saas-dunning-recovery-involuntary-churn.webp" width="1280" height="720" alt="A laptop on a dark sofa showing an analytics dashboard with cohort retention blocks, a world map and a donut chart">
+      <figcaption>Photo via Pixabay — free licence, no attribution required</figcaption>
+    </figure>
+
+    <div class="body">
+<p>When a subscriber disappears, the instinct is to ask what was wrong with the product. Often nothing was. The card expired, the bank declined a recurring charge, the e-mandate lapsed, or the payment simply timed out. The customer did not decide to leave. Your billing system decided for them, and then said nothing.</p>
+<p>This is called involuntary churn, and it is the cheapest churn to fix because the customer still wants the product. This post sets out a dunning setup (the retry-and-reminder routine around failed payments) that one person can build in a day. It complements the earlier posts on <a href="/blog/annual-vs-monthly-billing-discount-small-saas/">annual versus monthly billing</a> and <a href="/blog/free-trial-freemium-reverse-trial-ai-saas/">free trials and freemium</a>.</p>
+
+<h2>First, measure it, because most teams guess</h2>
+<p>Split your cancellations into two buckets: the ones where a user clicked cancel, and the ones where a renewal failed and the subscription ended. Most billing providers let you export both. If you run on a payment gateway with your own subscription table, a query on "ended after failed charge" gives you the second bucket.</p>
+<p>Many small subscription businesses find that a surprising share of lost subscribers falls in the second bucket, and in India, where renewals depend on card mandates and bank authentication rules, it can be a large one. Do not trust a general figure from a blog (including this one). Your own number decides how much effort this deserves. If failed renewals are under 10% of your lost subscribers, a simple setup is enough. If they are a third or more, this is the highest-return work in your backlog.</p>
+<p>A quick worked example, with invented figures: 400 subscribers on ₹799 a month is ₹3.2 lakh in monthly recurring revenue. If 6% of renewals fail each month and, without any recovery, most of those are lost, you are losing about 24 subscribers and ₹19,000 a month. Recover half of them and you keep roughly ₹9,500 a month, or ₹1.1 lakh a year, from an afternoon of work.</p>
+
+<h2>Why payments fail, and what each reason needs</h2>
+<ul>
+<li><strong>Expired or replaced card.</strong> The customer needs to update details. A retry will not help; an email will.</li>
+<li><strong>Insufficient funds or a temporary bank block.</strong> A retry a few days later often works, particularly after a salary date.</li>
+<li><strong>Authentication or mandate failure.</strong> The customer must approve something. Send a direct link to complete it, since a plain "payment failed" email leaves them stuck.</li>
+<li><strong>Technical timeouts.</strong> A quick automatic retry usually clears them, and the customer never needs to know.</li>
+</ul>
+<p>The practical lesson is to treat the decline code as an input. Your gateway returns a reason; map the reasons to those four groups, and let the groups decide whether you retry, email or both.</p>
+
+<h2>The retry schedule</h2>
+<p>Retries are free recovery, but retrying blindly can irritate banks and customers. A sensible plan for a monthly subscription:</p>
+<ul>
+<li><strong>Day 0:</strong> the original attempt fails. Retry once within a few hours if the reason looks technical.</li>
+<li><strong>Day 3:</strong> second retry, ideally at a different time of day from the first.</li>
+<li><strong>Day 7:</strong> third retry, and by now the customer has had two emails.</li>
+<li><strong>Day 12 to 14:</strong> a final retry, then the subscription pauses.</li>
+</ul>
+<p>Check what your gateway or billing provider already does. Many have built-in smart retry settings, and switching one on is faster than building your own. If you build your own, store the attempt count and the next retry time on the subscription row, and run one small job daily.</p>
+
+<h2>The email sequence: four messages, none of them rude</h2>
+<p>The tone matters more than the cleverness. The customer is not a defaulter. Write as if their card simply expired, which is the most likely truth.</p>
+<ul>
+<li><strong>Email 1, day 0:</strong> "We couldn't renew your plan." State the plan and the amount, give the one-click link to update payment, and say nothing is lost yet.</li>
+<li><strong>Email 2, day 3:</strong> a short reminder with the same link and what they will lose access to, in concrete terms ("your 14 saved reports stay safe, but new ones won't generate").</li>
+<li><strong>Email 3, day 7:</strong> mention the deadline: "Your account pauses on the 14th." Offer help if they are having trouble.</li>
+<li><strong>Email 4, on pause:</strong> confirm that data is kept for a set period and that one payment restores everything.</li>
+</ul>
+<p>Rules that raise recovery: send from a real address that accepts replies, put the update link at the top, show the last four digits of the card so they recognise it, and never ask them to log in and hunt for the billing page. For apps with mobile users, a push or in-app banner on the first login after a failure often outperforms email.</p>
+
+<h2>The grace period, and what the product does during it</h2>
+<p>Decide in advance what happens between the first failure and the pause. Two options work. A soft grace period keeps everything working for 7 to 14 days and shows a banner. A hard one limits new activity but keeps access to existing data. Avoid cutting access on day one: it punishes people for a bank problem and generates angry tickets.</p>
+<p>When the subscription pauses, keep the data and make reactivation a single step. A customer who returns after three weeks to a working account is a recovered customer; one who finds everything deleted is a new acquisition you must pay for again.</p>
+
+<h2>What to measure</h2>
+<ul>
+<li><strong>Recovery rate:</strong> failed renewals that end in a successful payment within 30 days, divided by all failed renewals.</li>
+<li><strong>Time to recover:</strong> most recoveries should land in the first week. If they cluster late, your emails are too weak.</li>
+<li><strong>Involuntary share of churn:</strong> the figure from the first section, tracked monthly.</li>
+<li><strong>Support tickets about billing:</strong> they should fall as the emails improve.</li>
+</ul>
+
+<h2>Mistakes to avoid</h2>
+<ul>
+<li><strong>Sending the dunning email from a no-reply address.</strong> Customers with a real question have nowhere to go.</li>
+<li><strong>Mixing it up with marketing emails.</strong> Billing notices are transactional, so keep them out of promotional templates and unsubscribe flows.</li>
+<li><strong>Retrying too often.</strong> Repeated declines in quick succession can make later attempts less likely to succeed.</li>
+<li><strong>Treating every failure the same.</strong> A technical timeout and an expired card need different handling.</li>
+</ul>
+
+<h2>FAQ</h2>
+<p><strong>Should I offer a discount to someone whose payment failed?</strong> Not at first. The problem is mechanical, not price-related, and discounts teach customers to let payments fail.</p>
+<p><strong>Is it worth building this if I have only 50 customers?</strong> Switching on your provider's built-in retries and writing the four emails takes a few hours, so yes. Skip any custom dashboard until you have more volume.</p>
+<p><strong>What about annual plans?</strong> They fail rarely but expensively. Add an early reminder 14 days before renewal so an expired card is fixed before the charge.</p>
+<p>The first step costs nothing: pull last quarter's cancellations and sort them into the two buckets. The ratio will tell you whether this is a one-day job or a project.</p>
+    </div>
+
+    <div class="pfoot">
+      <div class="cta">
+        <div>
+          <h3>Building something with AI?</h3>
+          <p>Pranjal AI Studio designs and ships websites, web apps and AI features. Free first call, one written quote.</p>
+        </div>
+        <a class="btn w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      </div>
+      <div class="nextprev">
+        <a href="/blog/haze-optical-build-log-eye-chart-blur-the-page/">← Previous: Build Log: An Optician Site That Blurs Itself Until You Read the Eye Chart (Design Score 7, 30 Issues Found)</a>
+        <a href="/blog/">Back to all posts →</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap fbot">
+    <span>© 2026 Pranjal AI Studio · Bengaluru, India</span>
+    <span><a href="/blog/">Blog</a> · <a href="/#work">Work</a> · <a href="/#contact">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>8),{passive:true});nav.classList.toggle('solid',scrollY>8);
+const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+</script>
+</body>
+</html>

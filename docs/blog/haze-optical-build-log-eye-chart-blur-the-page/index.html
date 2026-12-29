@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Log: An Optician Site That Blurs Itself Until You Read the Eye Chart (Design Score 7, 30 Issues Found) — Pranjal AI Studio Blog</title>
+<meta name="description" content="How a concept optician site turned an eye chart into its main tool, blurred the whole page to a visitor’s reading, and what a 7 out of 10 review found.">
+<link rel="canonical" href="https://www.pranjal.ai/blog/haze-optical-build-log-eye-chart-blur-the-page/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Build Log: An Optician Site That Blurs Itself Until You Read the Eye Chart (Design Score 7, 30 Issues Found)">
+<meta property="og:description" content="How a concept optician site turned an eye chart into its main tool, blurred the whole page to a visitor’s reading, and what a 7 out of 10 review found.">
+<meta property="og:url" content="https://www.pranjal.ai/blog/haze-optical-build-log-eye-chart-blur-the-page/">
+<meta property="og:image" content="https://www.pranjal.ai/blog/img/haze-optical-build-log-eye-chart-blur-the-page.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050507">
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Build Log: An Optician Site That Blurs Itself Until You Read the Eye Chart (Design Score 7, 30 Issues Found)","description":"How a concept optician site turned an eye chart into its main tool, blurred the whole page to a visitor’s reading, and what a 7 out of 10 review found.","image":"https://www.pranjal.ai/blog/img/haze-optical-build-log-eye-chart-blur-the-page.webp","datePublished":"2026-12-29","dateModified":"2026-12-29","author":{"@type":"Person","name":"Pranjal Kumar","url":"https://www.pranjal.ai/"},"publisher":{"@type":"Organization","name":"Pranjal AI Studio","logo":{"@type":"ImageObject","url":"https://www.pranjal.ai/brand/logo-256.png"}},"mainEntityOfPage":"https://www.pranjal.ai/blog/haze-optical-build-log-eye-chart-blur-the-page/"}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Pranjal AI Studio home"><img class="logo-mark" src="/brand/logo-256.png" width="34" height="34" alt="">Pranjal<span>&nbsp;AI&nbsp;</span>Studio</a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="/#work">Work</a><a href="/#motion">3D</a><a href="/#apps">AI apps</a><a class="on" href="/blog/">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn sm w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="art wrap">
+    <div class="crumbs"><a href="/blog/">Blog</a><span>/</span><span>Build Logs</span></div>
+    <div class="tags"><span>Build Log</span><span>Web Design</span><span>Case Study</span></div>
+    <h1>Build Log: An Optician Site That Blurs Itself Until You Read the Eye Chart (Design Score 7, 30 Issues Found)</h1>
+    <div class="byline">
+      <span>Pranjal Kumar</span><span class="dot"></span>
+      <time datetime="2026-12-29">29 December 2026</time><span class="dot"></span>
+      <span>6 min read</span>
+    </div>
+    <figure class="hero-im">
+      <img src="/blog/img/haze-optical-build-log-eye-chart-blur-the-page.webp" width="1280" height="720" alt="A woman lowering black cat-eye glasses with one hand against a dark background, looking over the frames">
+      <figcaption>Photo via Pixabay — free licence, no attribution required</figcaption>
+    </figure>
+
+    <div class="body">
+<p>An optician's website has an odd problem: the product is how well you see, and a web page cannot test that. Most sites give up and show a wall of frames with a "book an eye test" button. Haze Optical, a fictional independent optician in Seongsu-dong, Seoul, was built to try something else. Put an eye chart on the page, let the visitor read it, and make the page react to what they could not read.</p>
+<p>The finished concept is live at <a href="https://www.pranjal.ai/haze-optical/">pranjal.ai/haze-optical</a>. The shop, the prices (in Korean won) and the six-day lens turnaround are invented. The chart and the blur are real, working code. This is the build log, with the numbers from review.</p>
+
+<h2>The brief: sell clarity without pretending to test eyes</h2>
+<p>Each concept site in the studio's series gets one small tool that answers the visitor's actual question, like the room planner in the <a href="/blog/kerfline-build-log-room-plan-walkway-tool/">furniture build</a> or the loaf scorer in the <a href="/blog/earmark-bakehouse-build-log-knife-score-hero/">bakery build</a>. For an optician the visitor's question is half practical (will these frames suit my face?) and half anxious (how bad are my eyes?). A tool that touches the second one has to be careful, because a website cannot replace a sight test and a clinic that implies otherwise is in trouble.</p>
+<p>So the rule was set early: it is a screening toy, and it says so, on the page, next to the button and again inside the tool. The copy reads "A screening toy, not a sight test." The tool exists to create a moment of recognition and then hand the visitor to a real appointment, which is also the business goal.</p>
+
+<h2>The hero: a page that starts out of focus</h2>
+<p>The page loads slightly blurred, with a diopter readout in the corner showing a value like −6.00 D. As the page settles, the blur racks into focus and the number winds to zero while the headline, "Everything is better in focus.", sharpens. It is a rack-focus, borrowed from film, and it works as an entrance because the visitor feels the idea before reading it.</p>
+<p>The hero is video-led, and a three-figure strip sits underneath: a 42-minute first fitting, six days for lenses and a free eye check with any frame. The blur is a flourish and should never gate content.</p>
+
+<h2>Read the Wall: how the tool works</h2>
+<p>The tool takes over the screen. It shows an eight-line chart, from big letters down to small ones. The visitor types the five letters they see on a line, and four correct letters passes it. There is also a "Can't read it" button, because failing honestly is part of the point.</p>
+<ul>
+<li><strong>Typing, not clicking.</strong> The input is the keyboard, so the interaction feels like the chart in a clinic rather than a quiz.</li>
+<li><strong>A Reading Slip.</strong> At the end, the tool writes a short prose summary from the pattern of mistakes, for example which lines were comfortable and where letters started to swim. It is a plain-language note, not a diagnosis.</li>
+<li><strong>Wear my reading.</strong> This is the part people remember. The page blurs to the level the visitor reached, so they see the site the way they see the world, and then it corrects to sharp. A "Diopter" dial in the top bar shows the amount.</li>
+<li><strong>Share and reserve.</strong> The reading can be copied, and a link can carry the blur level so a friend sees the same fuzzy page. The last result is kept in the browser's local storage on the visitor's own device, and the final button pre-fills a frame reservation.</li>
+</ul>
+<p>The design reason for the blur is that it turns an abstract number into an experience, and it makes the next step obvious: you have just seen what you were missing, so book the fitting.</p>
+
+<h2>Colour, type and the rest of the page</h2>
+<p>Research on well-known eyewear brands showed a consistent pattern: gallery-white backgrounds, product-forward photography and a single accent. Haze follows that, with stark white alternating with ink-black chapters and one signal yellow. Headlines use a variable-width grotesque that can stretch, which echoes the chart's big letters, set against a clean sans and a monospaced face for measurements.</p>
+<p>Below the tool the page does the ordinary work an optician site needs:</p>
+<ul>
+<li><strong>Four verbs.</strong> Read, Frame, Cut and Fit, each with a sentence. It explains the process (chart, forty-one shapes on the wall, lenses ground downstairs, free adjustments) in thirty seconds.</li>
+<li><strong>A three-frame shelf</strong> with material and a "from" price that includes lenses, so no one has to guess what the headline price excludes.</li>
+<li><strong>A lens-cursor section</strong> where moving over a street photo reveals the same scene at two prescriptions.</li>
+<li><strong>Plain pricing:</strong> frame and thin lenses from ₩230,000, progressives from ₩480,000, and the eye check free with any frame or ₩35,000 alone.</li>
+<li><strong>Opening hours with two clocks</strong> and a walk-in-friendly line about the ground-floor round window.</li>
+</ul>
+
+<h2>The numbers</h2>
+<ul>
+<li><strong>Design gate: 7 out of 10.</strong> The studio's bar is 7, so the page cleared it, but only just.</li>
+<li><strong>Review: 30 issues found, 24 fixed.</strong> That is 80%. The six still open were triaged and written down rather than ignored.</li>
+</ul>
+<p>The honest caveat is the usual one. These scores come from an automated review panel and a technical pass. They say the page is coherent and largely free of obvious faults, not that it converts. A real optician would need to measure bookings, and should also have the screening wording checked against local advertising rules before using anything like it.</p>
+
+<h2>What a real optician can take from this</h2>
+<ul>
+<li><strong>Let people try the problem.</strong> A chart on the page does more than a paragraph about precision.</li>
+<li><strong>Say what the tool is not.</strong> A visible disclaimer builds trust and keeps you out of regulatory trouble.</li>
+<li><strong>Price with lenses included.</strong> It is the most common source of frustration with frame prices.</li>
+<li><strong>Keep results on the device.</strong> No sign-up wall, no data to look after.</li>
+<li><strong>Make the booking the final step of the tool,</strong> not a separate page the visitor has to find.</li>
+</ul>
+<p>The sector-guide equivalent is the <a href="/blog/vet-clinic-website-what-pet-owners-check/">vet clinic guide</a>, which covers what anxious visitors look for before they call, and the same instinct applies here. If you run a clinic or a shop where the visitor's doubt is physical, the <a href="/#contact">contact form</a> is the way to start a conversation about a tool-led page.</p>
+    </div>
+
+    <div class="pfoot">
+      <div class="cta">
+        <div>
+          <h3>Building something with AI?</h3>
+          <p>Pranjal AI Studio designs and ships websites, web apps and AI features. Free first call, one written quote.</p>
+        </div>
+        <a class="btn w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      </div>
+      <div class="nextprev">
+        <a href="/blog/review-ai-written-pull-requests-checklist/">← Previous: How to Review an AI-Written Pull Request: An Eight-Point Checklist</a>
+        <a href="/blog/failed-payments-saas-dunning-recovery-involuntary-churn/">Next: Failed Payments Are Quiet Churn: A Dunning Setup a Small SaaS Can Build in a Day →</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap fbot">
+    <span>© 2026 Pranjal AI Studio · Bengaluru, India</span>
+    <span><a href="/blog/">Blog</a> · <a href="/#work">Work</a> · <a href="/#contact">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>8),{passive:true});nav.classList.toggle('solid',scrollY>8);
+const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+</script>
+</body>
+</html>
