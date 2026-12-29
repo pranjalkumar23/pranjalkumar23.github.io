@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "tool-schema-design-llm-agents-fewer-wrong-tool-calls",
+      "title": "Tool Schema Design for LLM Agents: Seven Fixes That Cut Wrong Tool Calls",
+      "date": "2026-12-29",
+      "tags": [
+        "AI",
+        "Agents",
+        "How-to"
+      ],
+      "category": "AI · Agents",
+      "cat": "ai",
+      "minutes": 6,
+      "image": "img/tool-schema-design-llm-agents-fewer-wrong-tool-calls.webp",
+      "image_source": "pixabay.com/photos/1845426",
+      "image_alt": "A cluttered workbench of mismatched knives, wrenches, hammers and screwdrivers in black and white",
+      "excerpt": "Most agent failures are tool-definition failures. Seven fixes to names, descriptions, parameters and errors."
+    },
+    {
       "slug": "kerfline-build-log-room-plan-walkway-tool",
       "title": "Build Log: A Furniture Store Site That Tells You If the Sofa Fits (Design Score 7, 40 Issues Found)",
       "date": "2026-12-28",

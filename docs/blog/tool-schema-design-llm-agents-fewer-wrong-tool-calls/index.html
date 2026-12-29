@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool Schema Design for LLM Agents: Seven Fixes That Cut Wrong Tool Calls — Pranjal AI Studio Blog</title>
+<meta name="description" content="Most agent "reasoning failures" are tool-definition failures. Seven concrete changes to names, descriptions, parameters and errors that make agents pick the right tool.">
+<link rel="canonical" href="https://www.pranjal.ai/blog/tool-schema-design-llm-agents-fewer-wrong-tool-calls/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tool Schema Design for LLM Agents: Seven Fixes That Cut Wrong Tool Calls">
+<meta property="og:description" content="Most agent failures are tool-definition failures. Seven fixes to names, descriptions, parameters and errors.">
+<meta property="og:url" content="https://www.pranjal.ai/blog/tool-schema-design-llm-agents-fewer-wrong-tool-calls/">
+<meta property="og:image" content="https://www.pranjal.ai/blog/img/tool-schema-design-llm-agents-fewer-wrong-tool-calls.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050507">
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Tool Schema Design for LLM Agents: Seven Fixes That Cut Wrong Tool Calls", "description": "Most agent failures are tool-definition failures. Seven fixes to names, descriptions, parameters and errors.", "image": "https://www.pranjal.ai/blog/img/tool-schema-design-llm-agents-fewer-wrong-tool-calls.webp", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Person", "name": "Pranjal Kumar", "url": "https://www.pranjal.ai/"}, "publisher": {"@type": "Organization", "name": "Pranjal AI Studio", "logo": {"@type": "ImageObject", "url": "https://www.pranjal.ai/brand/logo-256.png"}}, "mainEntityOfPage": "https://www.pranjal.ai/blog/tool-schema-design-llm-agents-fewer-wrong-tool-calls/"}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Pranjal AI Studio home"><img class="logo-mark" src="/brand/logo-256.png" width="34" height="34" alt="">Pranjal<span>&nbsp;AI&nbsp;</span>Studio</a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="/#work">Work</a><a href="/#motion">3D</a><a href="/#apps">AI apps</a><a class="on" href="/blog/">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn sm w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="art wrap">
+    <div class="crumbs"><a href="/blog/">Blog</a><span>/</span><span>AI &amp; Agents</span></div>
+    <div class="tags"><span>AI</span><span>Agents</span><span>How-to</span></div>
+    <h1>Tool Schema Design for LLM Agents: Seven Fixes That Cut Wrong Tool Calls</h1>
+    <div class="byline">
+      <span>Pranjal Kumar</span><span class="dot"></span>
+      <time datetime="2026-12-29">29 December 2026</time><span class="dot"></span>
+      <span>6 min read</span>
+    </div>
+    <figure class="hero-im">
+      <img src="/blog/img/tool-schema-design-llm-agents-fewer-wrong-tool-calls.webp" width="1280" height="854" alt="A cluttered workbench of mismatched knives, wrenches, hammers and screwdrivers in black and white">
+      <figcaption>Photo via Pixabay — free licence, no attribution required</figcaption>
+    </figure>
+
+    <div class="body">
+<p>When an agent calls the wrong tool, the instinct is to blame the model and reach for a bigger one. In my experience building agents for client projects, the cause is more often sitting in plain view: the tool definitions. The model reads your tool list the way a new hire reads a wiki page. If two entries look alike, or a parameter is vague, it guesses.</p>
+<p>Here are seven changes I now make before touching the prompt or the model. Each one is cheap, and each is testable with the kind of small <a href="/blog/golden-set-eval-llm-feature-one-afternoon/">golden-set eval</a> you can build in an afternoon.</p>
+
+<h2>1. Name tools by the decision, not the system</h2>
+<p><code>db_query</code>, <code>db_lookup</code> and <code>db_fetch</code> are three names for one vague idea. The model has no way to tell them apart, so it picks by whichever token felt likelier. Name tools after what the caller is trying to accomplish: <code>find_customer_by_email</code>, <code>list_open_invoices</code>. Verb first, object second, no internal jargon. If you can't tell two tools apart from the names alone, merge them or rename them.</p>
+
+<h2>2. Write the description as a when-to-use rule</h2>
+<p>Most descriptions say what the tool does: "Searches the knowledge base." That's the least useful sentence available, because the model can usually guess it. What it can't guess is <em>when</em> to use this tool rather than the neighbouring one. A better template has three parts: what it returns, when to use it, and when <em>not</em> to.</p>
+<blockquote>Returns the five most relevant help-centre articles for a customer question. Use for policy and how-to questions. Do not use for order status; use get_order for that.</blockquote>
+<p>That final "do not use" clause does more work than any other line in the schema. Confusable pairs are where wrong calls come from, so put a pointer in both directions.</p>
+
+<h2>3. Shrink the tool list</h2>
+<p>Accuracy of tool selection falls as the list grows, and the drop is steeper when tools overlap. Past roughly fifteen to twenty tools, I stop adding and start grouping. Three options, in order of preference:</p>
+<ul>
+<li><strong>Merge near-duplicates</strong> behind one tool with an enum parameter, when the calls really are the same operation.</li>
+<li><strong>Route first.</strong> A cheap first step picks a domain (billing, shipping, account) and only that domain's tools are exposed in the next step.</li>
+<li><strong>Load on demand.</strong> Keep rarely used tools out of context until the agent asks for a category.</li>
+</ul>
+<p>Fewer, sharper tools beat a complete catalogue almost every time. Coverage feels safe; selection accuracy is what you actually ship.</p>
+
+<h2>4. Make invalid states unrepresentable</h2>
+<p>Every free-text parameter is a place for the model to improvise. Where a value comes from a known set, use an enum. Where it has a format, say so and give an example: <code>date</code> as <code>YYYY-MM-DD</code>, <code>amount_inr</code> as an integer in rupees, not "a number". Naming the unit in the parameter name removes a whole class of silent bugs. A model that sends <code>amount: 500</code> to a payments tool is guessing whether you meant rupees or paise.</p>
+<p>Also cut optional parameters ruthlessly. Each one is a decision the model must make on every call. If a default is right ninety percent of the time, hard-code it and remove the knob.</p>
+
+<h2>5. Return errors the model can act on</h2>
+<p>A bare <code>400 Bad Request</code> teaches the agent nothing, so it retries the same call. Return a message that names the field, the problem and the fix: "<code>customer_id</code> must start with <code>cus_</code>. You passed an email address; call <code>find_customer_by_email</code> first." Treat error strings as part of the prompt, because that is how they are used. In one project, rewriting about a dozen error messages removed most of our retry loops with no change to the model or the system prompt.</p>
+
+<h2>6. Return less, and say what's missing</h2>
+<p>Dumping a full database row into context costs tokens and distracts the model with fields it doesn't need. Return the handful of fields the next step will use. When a result is truncated or paginated, say so explicitly: "Showing 10 of 143 results. Narrow with <code>status</code> or pass <code>page: 2</code>." Without that line, agents routinely treat a partial list as the whole truth and answer confidently from it.</p>
+
+<h2>7. Separate reading from writing</h2>
+<p>Split tools by side effect: read-only ones in one group, anything that changes state in another. Then you can give the agent free rein on reads and put approvals, confirmations or dry-run flags on writes. For destructive actions, make the tool return a preview first and require a second call to commit. It costs one extra step and prevents the failure everyone remembers.</p>
+
+<h2>How to know it worked</h2>
+<p>Don't trust a gut feel; measure it. Collect twenty to thirty real user requests, write down which tool should fire for each, and record the model's actual first tool call. That gives you a selection accuracy number. Change one thing at a time, from the list above, and re-run. You'll usually see the biggest jumps from items 2 and 3, the description rules and the shorter list, and smaller but steady gains from 4 through 6.</p>
+<p>It also tells you when the model really is the problem. If selection is clean and arguments are valid but the plan is bad, then reach for a stronger model or better <a href="/blog/agents-need-receipts/">receipts and traceability</a>. Until then, treat your tool schema as the interface it is. It deserves the same care as any public API, because for the agent, it is one.</p>
+    </div>
+
+    <div class="pfoot">
+      <div class="cta">
+        <div>
+          <h3>Building something with AI?</h3>
+          <p>Pranjal AI Studio designs and ships websites, web apps and AI features. Free first call, one written quote.</p>
+        </div>
+        <a class="btn w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      </div>
+      <div class="nextprev">
+        <a href="/blog/kerfline-build-log-room-plan-walkway-tool/">← Previous: Build Log: A Furniture Store Site That Tells You If the Sofa Fits (Design Score 7, 40 Issues Found)</a>
+        <a href="/blog/">Back to all posts →</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap fbot">
+    <span>© 2026 Pranjal AI Studio · Bengaluru, India</span>
+    <span><a href="/blog/">Blog</a> · <a href="/#work">Work</a> · <a href="/#contact">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>8),{passive:true});nav.classList.toggle('solid',scrollY>8);
+const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+</script>
+</body>
+</html>
