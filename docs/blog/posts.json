@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "paid-pilot-first-b2b-customer-one-page-brief-startup",
+      "title": "The Paid Pilot: How to Turn a First B2B Customer's \"Let's Try It\" Into a Contract",
+      "date": "2026-12-29",
+      "tags": [
+        "Startups",
+        "B2B sales",
+        "Pilots"
+      ],
+      "category": "Startups · B2B Sales",
+      "cat": "startups",
+      "minutes": 7,
+      "image": "img/paid-pilot-first-b2b-customer-one-page-brief-startup.webp",
+      "image_source": "pixabay.com/photos/819279",
+      "image_alt": "Two hands clasped in a handshake, shown in soft black and white against a plain grey background",
+      "excerpt": "Price it, scope it, set metrics and a decision date: a one-page pilot brief that turns a first B2B 'let's try it' into a contract."
+    },
+    {
       "slug": "martial-arts-school-website-what-parents-and-beginners-look-for",
       "title": "Martial Arts School Website: What Parents and Beginners Look For Before the First Class",
       "date": "2026-12-29",
