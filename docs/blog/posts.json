@@ -1,6 +1,40 @@
 {
   "posts": [
     {
+      "slug": "salon-spa-website-what-clients-check-before-they-book",
+      "title": "Salon and Spa Website: What Clients Check Before They Book a Treatment",
+      "date": "2026-12-30",
+      "tags": [
+        "Websites",
+        "Salon & Spa",
+        "Guide"
+      ],
+      "category": "Guides · Websites",
+      "cat": "guides",
+      "minutes": 8,
+      "image": "img/salon-spa-website-what-clients-check-before-they-book.webp",
+      "image_source": "pixabay.com/photos/3715862",
+      "image_alt": "Rolled white towels with a red rose, a candle in a stone holder and stacked dark stones on a bamboo mat",
+      "excerpt": "Price menu, stylist profiles, hygiene, booking and local search: what a salon or spa site needs so clients book instead of scrolling past."
+    },
+    {
+      "slug": "rag-or-long-context-decision-table-llm-feature",
+      "title": "RAG or Long Context? A Five-Question Decision Table for Your Next LLM Feature",
+      "date": "2026-12-30",
+      "tags": [
+        "AI",
+        "RAG",
+        "How-to"
+      ],
+      "category": "AI · Engineering",
+      "cat": "ai",
+      "minutes": 6,
+      "image": "img/rag-or-long-context-decision-table-llm-feature.webp",
+      "image_source": "pixabay.com/photos/4814456",
+      "image_alt": "Close-up of glowing fibre-optic strands with amber points of light against a dark background",
+      "excerpt": "Five questions on size, freshness, permissions, cost and audit that decide between RAG and stuffing the whole corpus into the prompt."
+    },
+    {
       "slug": "kettle-col-build-log-hut-scale-pack-weight",
       "title": "Build Log: A Trekking Site Built Around a Pack-Weight Scale (Design Score 7, 45 Issues Found)",
       "date": "2026-12-29",

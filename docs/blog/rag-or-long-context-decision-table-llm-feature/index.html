@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG or Long Context? A Five-Question Decision Table for Your Next LLM Feature — Pranjal AI Studio Blog</title>
+<meta name="description" content="Retrieval or a giant prompt? Five questions on corpus size, freshness, permissions, cost and audit needs that settle it, with a worked example.">
+<link rel="canonical" href="https://www.pranjal.ai/blog/rag-or-long-context-decision-table-llm-feature/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RAG or Long Context? A Five-Question Decision Table for Your Next LLM Feature">
+<meta property="og:description" content="Retrieval or a giant prompt? Five questions on corpus size, freshness, permissions, cost and audit needs that settle it, with a worked example.">
+<meta property="og:url" content="https://www.pranjal.ai/blog/rag-or-long-context-decision-table-llm-feature/">
+<meta property="og:image" content="https://www.pranjal.ai/blog/img/rag-or-long-context-decision-table-llm-feature.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050507">
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"RAG or Long Context? A Five-Question Decision Table for Your Next LLM Feature","description":"Retrieval or a giant prompt? Five questions on corpus size, freshness, permissions, cost and audit needs that settle it, with a worked example.","image":"https://www.pranjal.ai/blog/img/rag-or-long-context-decision-table-llm-feature.webp","datePublished":"2026-12-30","dateModified":"2026-12-30","author":{"@type":"Person","name":"Pranjal Kumar","url":"https://www.pranjal.ai/"},"publisher":{"@type":"Organization","name":"Pranjal AI Studio","logo":{"@type":"ImageObject","url":"https://www.pranjal.ai/brand/logo-256.png"}},"mainEntityOfPage":"https://www.pranjal.ai/blog/rag-or-long-context-decision-table-llm-feature/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When should you use RAG instead of a long context window?", "acceptedAnswer": {"@type": "Answer", "text": "Use retrieval when the corpus is large, changes often, is permissioned per user, or when you need to show which source supported an answer. Use long context when the material is small, stable and needed as a whole."}}, {"@type": "Question", "name": "Does a bigger context window make RAG obsolete?", "acceptedAnswer": {"@type": "Answer", "text": "No. Large windows remove the need for retrieval on small corpora, but cost, latency, access control and citations still favour retrieval for large or changing data."}}, {"@type": "Question", "name": "Is long context more accurate than retrieval?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the task. Questions that need the whole document, such as summaries or contradictions, favour long context. Lookup questions over a big corpus favour good retrieval. Measure both on your own golden set."}}, {"@type": "Question", "name": "Can you combine RAG and long context?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A common pattern retrieves a generous set of whole documents or sections and passes them in full, using retrieval to choose and long context to reason."}}]}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Pranjal AI Studio home"><img class="logo-mark" src="/brand/logo-256.png" width="34" height="34" alt="">Pranjal<span>&nbsp;AI&nbsp;</span>Studio</a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="/#work">Work</a><a href="/#motion">3D</a><a href="/#apps">AI apps</a><a class="on" href="/blog/">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn sm w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="art wrap">
+    <div class="crumbs"><a href="/blog/">Blog</a><span>/</span><span>AI &middot; Engineering</span></div>
+    <div class="tags"><span>AI</span><span>RAG</span><span>How-to</span></div>
+    <h1>RAG or Long Context? A Five-Question Decision Table for Your Next LLM Feature</h1>
+    <div class="byline">
+      <span>Pranjal Kumar</span><span class="dot"></span>
+      <time datetime="2026-12-30">30 December 2026</time><span class="dot"></span>
+      <span>6 min read</span>
+    </div>
+    <figure class="hero-im">
+      <img src="/blog/img/rag-or-long-context-decision-table-llm-feature.webp" width="1280" height="853" alt="Close-up of glowing fibre-optic strands with amber points of light against a dark background">
+      <figcaption>Photo via Pixabay — free licence, no attribution required</figcaption>
+    </figure>
+
+    <div class="body">
+<p>Every team building on an LLM hits the same fork early. Do we build a retrieval pipeline, with chunking, embeddings, a vector store and a reranker, or do we paste the documents into the prompt and let a large context window do the work? Context windows now run to hundreds of thousands of tokens, so the second option is real. It is also sometimes the wrong one. The answer is not a matter of taste; it falls out of five questions about your data and your users.</p>
+<p>This is the decision table we use on client builds, followed by a worked example. It assumes you have, or will build, a small golden set to check the result, as described in our <a href="/blog/golden-set-eval-llm-feature-one-afternoon/">golden-set eval walkthrough</a>.</p>
+
+<h2>Question 1: How big is the corpus, really?</h2>
+<p>Count tokens, not pages. A 40-page policy handbook is perhaps 25,000 tokens. A support knowledge base with six years of tickets is tens of millions. If the whole corpus fits in the window with room for the question and the answer, long context is on the table. If it does not fit even once, the debate is over: you need retrieval, or a hybrid.</p>
+<p>A useful rule: if the corpus is under roughly a quarter of your usable window, stuffing it is a reasonable default. Past that, cost and quality both start to bite.</p>
+
+<h2>Question 2: How often does it change?</h2>
+<p>Static material, such as a product manual that changes twice a year, suits a prompt you can cache. Fast-moving material, such as prices, stock, tickets or policies edited weekly, needs a pipeline that re-indexes the changed pieces only. With retrieval you update one chunk. With a giant prompt you rebuild and re-send everything, and any cached prefix is invalidated the moment one line changes.</p>
+
+<h2>Question 3: Who is allowed to see what?</h2>
+<p>This is the question teams skip and regret. If every user may see the whole corpus, either approach works. If access differs per user, per team or per customer, then putting everything into a shared prompt is a leak waiting to happen. Retrieval lets you filter by permission before the model sees a single word, so the model cannot reveal what it was never given. In a multi-tenant product, that filter is the main reason to retrieve.</p>
+
+<h2>Question 4: What does a question cost you?</h2>
+<p>Long context is billed on every call. Prompt caching softens this for a stable prefix, but a cached million-token prompt still costs something on each request and adds latency. Retrieval sends a few thousand tokens per call. Do the arithmetic with your real traffic:</p>
+<ul>
+<li>Cost per answer = input tokens x input price + output tokens x output price, plus the retrieval infrastructure if you run one.</li>
+<li>At 200 questions a day on a small corpus, the prompt route is cheap and simple. At 50,000 a day on a large one, it is the budget line your finance team will ask about.</li>
+<li>Latency matters as much: a user waiting on a huge prompt feels it in a chat interface.</li>
+</ul>
+<p>For ways to bring the bill down once you have chosen, see <a href="/blog/cut-llm-bill-five-levers/">five levers for cutting an LLM bill</a>.</p>
+
+<h2>Question 5: Must the answer show its source?</h2>
+<p>If a user, an auditor or a regulator will ask "where did that come from?", retrieval gives you a natural answer: the chunks you fetched are the evidence, and you can log their identifiers. Long context can also cite, but you are asking the model to point at a location inside a huge block, and you have less to log. Where decisions are consequential, such as finance, health or legal text, the audit trail tends to settle the matter. It ties directly to the idea that <a href="/blog/agents-need-receipts/">agents need receipts</a>.</p>
+
+<h2>The decision table</h2>
+<ul>
+<li><strong>Small, stable, open to all, whole-document tasks:</strong> long context, with caching.</li>
+<li><strong>Large, changing, or permissioned per user:</strong> retrieval, with filters applied before the model call.</li>
+<li><strong>Needs citations and logs:</strong> retrieval, or hybrid.</li>
+<li><strong>Task needs the whole document at once</strong> (summarise this contract, find contradictions across these two policies): long context, even if the corpus is large. Retrieve the right documents, then pass them in full.</li>
+<li><strong>Mixed signals:</strong> hybrid. Retrieve generously, pass whole sections, and let the window do the reasoning.</li>
+</ul>
+
+<h2>A worked example</h2>
+<p>Take an HR assistant for a 300-person Indian company. The handbook is 30,000 tokens, the leave policy changes each April, and salary-band documents are visible only to HR. Run the questions. Size: handbook fits easily. Change: once a year, so a cached prompt is fine. Permissions: salary bands are restricted, so they cannot live in the shared prompt. Cost: a few hundred questions a day, trivial. Citations: employees want "which clause says this?"</p>
+<p>The result is a hybrid. The handbook and leave policy go into a cached prompt, with clause numbers in the text so the model can cite them. The restricted documents sit behind a retrieval tool that checks the caller's role before returning anything. That design took one afternoon to build and avoids a pipeline for the 95 percent of questions that do not need one.</p>
+
+<h2>Test it before you commit</h2>
+<p>Whichever way the table points, check it on twenty to fifty real questions with known answers. Score three things: whether the answer is correct, whether the cited source is the right one, and what each call costs. Teams are often surprised that a modest retrieval setup with good chunking beats a giant prompt on lookup questions, and that a giant prompt beats retrieval on questions that span a whole document. The data decides; the table only tells you where to start.</p>
+<p>If retrieval is the answer, the biggest quality gains usually come from chunking along real document structure, adding a reranker and writing tool descriptions that make the model call search at the right moment; our notes on <a href="/blog/tool-schema-design-llm-agents-fewer-wrong-tool-calls/">tool schema design for LLM agents</a> cover the last of those.</p>
+<h2>Frequently asked questions</h2>
+<h3>When should you use RAG instead of a long context window?</h3>
+<p>Use retrieval when the corpus is large, changes often, is permissioned per user, or when you need to show which source supported an answer. Use long context when the material is small, stable and needed as a whole.</p>
+<h3>Does a bigger context window make RAG obsolete?</h3>
+<p>No. Large windows remove the need for retrieval on small corpora, but cost, latency, access control and citations still favour retrieval for large or changing data.</p>
+<h3>Is long context more accurate than retrieval?</h3>
+<p>It depends on the task. Questions that need the whole document, such as summaries or contradictions, favour long context. Lookup questions over a big corpus favour good retrieval. Measure both on your own golden set.</p>
+<h3>Can you combine RAG and long context?</h3>
+<p>Yes. A common pattern retrieves a generous set of whole documents or sections and passes them in full, using retrieval to choose and long context to reason.</p>
+    </div>
+
+    <div class="pfoot">
+      <div class="cta">
+        <div>
+          <h3>Building an AI feature?</h3>
+          <p>Pranjal AI Studio designs and ships websites, web apps and AI features. Free first call, one written quote.</p>
+        </div>
+        <a class="btn w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      </div>
+      <div class="nextprev">
+        <a href="/blog/kettle-col-build-log-hut-scale-pack-weight/">← Previous: Build Log: A Trekking Site Built Around a Pack-Weight Scale (Design Score 7, 45 Issues Found)</a>
+        <a href="/blog/salon-spa-website-what-clients-check-before-they-book/">Next: Salon and Spa Website: What Clients Check Before They Book a Treatment →</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap fbot">
+    <span>© 2026 Pranjal AI Studio · Bengaluru, India</span>
+    <span><a href="/blog/">Blog</a> · <a href="/#work">Work</a> · <a href="/#contact">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>8),{passive:true});nav.classList.toggle('solid',scrollY>8);
+const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+</script>
+</body>
+</html>
