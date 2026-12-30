@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "db-migrations-expand-contract-no-downtime-small-teams",
+      "title": "Database Migrations Without Downtime: The Expand-Contract Routine for Small Teams",
+      "date": "2026-12-30",
+      "tags": [
+        "Software",
+        "Databases",
+        "How-to"
+      ],
+      "category": "Software &middot; Engineering",
+      "cat": "software",
+      "minutes": 6,
+      "image": "img/db-migrations-expand-contract-no-downtime-small-teams.webp",
+      "image_source": "pixabay.com/photos/4688477",
+      "image_alt": "A dark server corridor lit in blue, with panels of orange status lights and warning signs along the wall",
+      "excerpt": "Rename a column or split a table without an outage: the expand-contract pattern as six steps a small team can follow on any deploy."
+    },
+    {
       "slug": "salon-spa-website-what-clients-check-before-they-book",
       "title": "Salon and Spa Website: What Clients Check Before They Book a Treatment",
       "date": "2026-12-30",

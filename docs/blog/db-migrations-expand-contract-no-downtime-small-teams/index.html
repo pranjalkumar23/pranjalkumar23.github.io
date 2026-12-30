@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database Migrations Without Downtime: The Expand-Contract Routine for Small Teams — Pranjal AI Studio Blog</title>
+<meta name="description" content="Rename a column, split a table or add a constraint without taking the app down: the expand-contract pattern as a six-step routine a small team can follow.">
+<link rel="canonical" href="https://www.pranjal.ai/blog/db-migrations-expand-contract-no-downtime-small-teams/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Database Migrations Without Downtime: The Expand-Contract Routine for Small Teams">
+<meta property="og:description" content="Rename a column, split a table or add a constraint without taking the app down: the expand-contract pattern as a six-step routine a small team can follow.">
+<meta property="og:url" content="https://www.pranjal.ai/blog/db-migrations-expand-contract-no-downtime-small-teams/">
+<meta property="og:image" content="https://www.pranjal.ai/blog/img/db-migrations-expand-contract-no-downtime-small-teams.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050507">
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Database Migrations Without Downtime: The Expand-Contract Routine for Small Teams", "description": "Rename a column, split a table or add a constraint without taking the app down: the expand-contract pattern as a six-step routine a small team can follow.", "image": "https://www.pranjal.ai/blog/img/db-migrations-expand-contract-no-downtime-small-teams.webp", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "author": {"@type": "Person", "name": "Pranjal Kumar", "url": "https://www.pranjal.ai/"}, "publisher": {"@type": "Organization", "name": "Pranjal AI Studio", "logo": {"@type": "ImageObject", "url": "https://www.pranjal.ai/brand/logo-256.png"}}, "mainEntityOfPage": "https://www.pranjal.ai/blog/db-migrations-expand-contract-no-downtime-small-teams/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the expand-contract pattern?", "acceptedAnswer": {"@type": "Answer", "text": "A way to change a database schema in two safe phases: first expand it by adding the new structure alongside the old, then contract it by removing the old structure once nothing uses it."}}, {"@type": "Question", "name": "Can you rename a column without downtime?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add the new column, write to both, backfill old rows, switch reads to the new column, stop writing the old one and drop it in a later release."}}, {"@type": "Question", "name": "How many deploys does a zero-downtime migration take?", "acceptedAnswer": {"@type": "Answer", "text": "Usually three or four: one to expand, one or two to move the code across, and one to contract. That is more deploys than a single risky release, but each one is trivial to roll back."}}, {"@type": "Question", "name": "Do small teams need this?", "acceptedAnswer": {"@type": "Answer", "text": "Once real users depend on the app at all hours, yes. A five-minute outage during an Indian evening peak costs more than the extra deploys."}}]}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Pranjal AI Studio home"><img class="logo-mark" src="/brand/logo-256.png" width="34" height="34" alt="">Pranjal<span>&nbsp;AI&nbsp;</span>Studio</a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="/#work">Work</a><a href="/#motion">3D</a><a href="/#apps">AI apps</a><a class="on" href="/blog/">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn sm w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="art wrap">
+    <div class="crumbs"><a href="/blog/">Blog</a><span>/</span><span>Software &middot; Engineering</span></div>
+    <div class="tags"><span>Software</span><span>Databases</span><span>How-to</span></div>
+    <h1>Database Migrations Without Downtime: The Expand-Contract Routine for Small Teams</h1>
+    <div class="byline">
+      <span>Pranjal Kumar</span><span class="dot"></span>
+      <time datetime="2026-12-30">30 December 2026</time><span class="dot"></span>
+      <span>6 min read</span>
+    </div>
+    <figure class="hero-im">
+      <img src="/blog/img/db-migrations-expand-contract-no-downtime-small-teams.webp" width="1280" height="720" alt="A dark server corridor lit in blue, with panels of orange status lights and warning signs along the wall">
+      <figcaption>Photo via Pixabay — free licence, no attribution required</figcaption>
+    </figure>
+
+    <div class="body">
+<p>The migration that breaks production is rarely the clever one. It is the ordinary one: rename a column, make a field required, split a table in two. You run it during a quiet hour, the schema changes in a second, and the old version of the app, still running on half your servers, starts throwing errors on every query. For a small team with no database specialist, the fix is not tooling. It is a routine called expand and contract, and it fits on one page.</p>
+<p>The idea is that the schema and the code never change in the same step. The database moves first to a shape that both the old and new code can use, the code moves second, and the old shape is removed last. Each step is small, each one can be deployed alone, and any of them can be reverted without data loss.</p>
+
+<h2>Why the one-step migration fails</h2>
+<p>Deploys are not instant. For a minute or two, or much longer with a mobile app, two versions of your code talk to one database. A migration that renames <code>phone</code> to <code>mobile</code> is correct for the new code and a crash for the old. Run the migration before the deploy and the old code breaks; run it after and the new code breaks. There is no ordering that works, which is why the change has to be split into steps where every intermediate state is valid for both versions.</p>
+<p>Mobile apps make this worse. Users on a three-month-old build will keep calling your API with the old assumptions long after the server has moved on. If your backend serves an app, treat every schema change as having a long tail of old clients.</p>
+
+<h2>The six steps, using a column rename</h2>
+<p>Take the common case: rename <code>customers.phone</code> to <code>customers.mobile</code>. This is the same shape as most migrations, so learn it once.</p>
+<ol>
+<li><strong>Expand: add the new column.</strong> Add <code>mobile</code> as nullable with no default. This is a metadata-only change on most engines and takes no meaningful lock. Nothing reads it yet. Ship this migration alone.</li>
+<li><strong>Write to both.</strong> Deploy code that writes every change to <code>phone</code> and <code>mobile</code> together. Reads still use <code>phone</code>. If you must roll back, you lose nothing, because the old column is still complete.</li>
+<li><strong>Backfill the old rows.</strong> Copy <code>phone</code> into <code>mobile</code> for existing records, in batches of a few thousand with a short pause between them, never as one giant update. Batch jobs that hold a lock for ten minutes are how "zero downtime" plans turn into outages.</li>
+<li><strong>Switch reads.</strong> Deploy code that reads <code>mobile</code>. Before you do, run a check query that counts rows where the two columns differ. Move on only when it returns zero, and keep the check running for a day.</li>
+<li><strong>Stop writing the old column.</strong> Deploy code that no longer touches <code>phone</code>. Leave the column in place for at least one full release cycle, so a rollback of the previous step still works.</li>
+<li><strong>Contract: drop the old column.</strong> Only now remove <code>phone</code>, in its own migration, after confirming from logs that nothing queries it. Take a backup first. This is the one step that cannot be undone, so it gets its own deploy and its own day.</li>
+</ol>
+<p>That is four or five deploys for one rename. It feels slow the first time and routine by the third, and the total risk is lower than a single heroic release because every step is a trivial rollback.</p>
+
+<h2>The same routine for the other common changes</h2>
+<ul>
+<li><strong>Adding a required field.</strong> Add it as nullable, start writing it from the app, backfill existing rows, then add the NOT NULL constraint last. On Postgres, add the constraint as <code>NOT VALID</code> and validate it separately so the table is not locked while every row is scanned.</li>
+<li><strong>Splitting a table.</strong> Create the new table, write to both tables, backfill, move reads over, stop writing the old one, drop it later. It is the rename routine with more rows.</li>
+<li><strong>Changing a column type.</strong> Treat it as a rename into a new column of the right type. In-place type changes often rewrite the whole table and block writes while they run.</li>
+<li><strong>Adding an index.</strong> Build it concurrently (<code>CREATE INDEX CONCURRENTLY</code> on Postgres). A plain index build can block writes for as long as the table is large.</li>
+<li><strong>Dropping a table.</strong> Rename it to something like <code>_old_orders_2026_12</code> first, wait a few weeks, then drop. A rename is reversible; a drop is not.</li>
+</ul>
+
+<h2>Guardrails that keep a small team honest</h2>
+<p>A routine only helps if it survives a busy week. Three guardrails do most of the work.</p>
+<p><strong>Keep migrations separate from deploys.</strong> A migration file goes out on its own, before the code that needs it. If your pipeline runs migrations as part of the deploy, make sure each migration is still backwards-compatible with the code that is already live.</p>
+<p><strong>Set a lock timeout.</strong> Give every migration session a short lock timeout, a couple of seconds, so a migration that cannot get its lock fails fast instead of queueing behind a long query and blocking everything behind it. Retry it a minute later. A failed migration is an annoyance; a stuck one is an outage.</p>
+<p><strong>Rehearse on a copy.</strong> Restore last night's backup into a scratch database and run the migration there, with timing. Anything that takes more than a few seconds on the copy will take longer under load. If your table has a hundred million rows, you want to learn that on a Tuesday afternoon, not at deploy time.</p>
+
+<h2>What changes when an agent writes the migration</h2>
+<p>Coding agents write migrations that are correct for the end state and unsafe for the transition. Ask one to rename a column and you will usually get a single <code>ALTER TABLE ... RENAME COLUMN</code>, which is exactly the one-step change this post warns against. The fix is to put the routine in the agent's instructions file: never rename or drop in the same release as the code change, always add before removing, batch backfills, use concurrent index builds. We apply the same idea when <a href="/blog/review-ai-written-pull-requests-checklist/">reviewing AI-written pull requests</a>: database changes are one of the places a reviewer should slow down, because the diff looks tidy and the risk is in the timing, not the syntax.</p>
+<p>If you run several agents on one repo, the migration folder is also where they collide. Our notes on <a href="/blog/git-worktrees-parallel-coding-agents/">git worktrees for parallel coding agents</a> cover keeping branches apart, and the simplest rule for schema work is to let only one branch own migrations at a time.</p>
+
+<h2>A checklist for the day you run it</h2>
+<ol>
+<li>Is each step valid for both the old and new code?</li>
+<li>Is the migration alone in its own deploy?</li>
+<li>Has it run on a restored copy, with timing?</li>
+<li>Does it have a lock timeout and a retry plan?</li>
+<li>Is the backfill batched and resumable?</li>
+<li>Is there a check query proving old and new data match?</li>
+<li>Is the drop step scheduled for a later release, with a backup taken first?</li>
+</ol>
+<p>None of this needs special software. It needs the discipline to treat the schema as something that changes in public, with old and new code watching at the same time. Teams that adopt it stop scheduling migrations at midnight, because nothing about them is frightening any more.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the expand-contract pattern?</h3>
+<p>A way to change a database schema in two safe phases: first expand it by adding the new structure alongside the old, then contract it by removing the old structure once nothing uses it.</p>
+<h3>Can you rename a column without downtime?</h3>
+<p>Yes. Add the new column, write to both, backfill old rows, switch reads to the new column, stop writing the old one and drop it in a later release.</p>
+<h3>How many deploys does a zero-downtime migration take?</h3>
+<p>Usually three to five: one to expand, one or two to move the code across, and one to contract. That is more deploys than a single risky release, but each one is trivial to roll back.</p>
+<h3>Do small teams need this?</h3>
+<p>Once real users depend on the app at all hours, yes. A five-minute outage during an Indian evening peak costs more than the extra deploys.</p>
+    </div>
+
+    <div class="pfoot">
+      <div class="cta">
+        <div>
+          <h3>Building with coding agents?</h3>
+          <p>Pranjal AI Studio designs and ships websites, web apps and AI features. Free first call, one written quote.</p>
+        </div>
+        <a class="btn w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      </div>
+      <div class="nextprev">
+        <a href="/blog/salon-spa-website-what-clients-check-before-they-book/">← Previous: Salon and Spa Website: What Clients Check Before They Book a Treatment</a>
+        <a href="/blog/">Back to all posts →</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap fbot">
+    <span>© 2026 Pranjal AI Studio · Bengaluru, India</span>
+    <span><a href="/blog/">Blog</a> · <a href="/#work">Work</a> · <a href="/#contact">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>8),{passive:true});nav.classList.toggle('solid',scrollY>8);
+const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+</script>
+</body>
+</html>
