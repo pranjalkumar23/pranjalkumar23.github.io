@@ -1,6 +1,40 @@
 {
   "posts": [
     {
+      "slug": "pet-grooming-salon-website-what-dog-owners-check-before-booking",
+      "title": "Pet Grooming Salon Website: What Dog Owners Check Before They Book",
+      "date": "2026-12-30",
+      "tags": [
+        "Websites",
+        "Pet Grooming",
+        "Guide"
+      ],
+      "category": "Guides · Websites",
+      "cat": "guides",
+      "minutes": 8,
+      "image": "img/pet-grooming-salon-website-what-dog-owners-check-before-booking.webp",
+      "image_source": "pixabay.com/photos/10618131",
+      "image_alt": "A flat lay of dog grooming tools: collar, leash, brush, shampoo bottle, nail clippers, towel and bowl",
+      "excerpt": "What a dog grooming salon site needs: price table by size and coat, safety and temperament, groomer profiles, easy booking, local search."
+    },
+    {
+      "slug": "cancellation-flow-saas-save-customers-without-dark-patterns",
+      "title": "A Cancellation Flow That Saves Customers Without Dark Patterns",
+      "date": "2026-12-30",
+      "tags": [
+        "SaaS",
+        "Churn",
+        "How-to"
+      ],
+      "category": "SaaS",
+      "cat": "saas",
+      "minutes": 6,
+      "image": "img/cancellation-flow-saas-save-customers-without-dark-patterns.webp",
+      "image_source": "pixabay.com/photos/681835",
+      "image_alt": "A weathered teal double door set in an arched stone doorway",
+      "excerpt": "Make cancelling easy and still save revenue: a reason question, matched offers, pause, a clear end date, and a win-back loop."
+    },
+    {
       "slug": "roomtone-build-log-tap-eight-beats-tuning-fork",
       "title": "Build Log: A Music School Site That Starts With Eight Taps (Design Score 7, 38 Issues Found)",
       "date": "2026-12-30",
