@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Log: A Music School Site That Starts With Eight Taps (Design Score 7, 38 Issues Found) — Pranjal AI Studio Blog</title>
+<meta name="description" content="How the Roomtone music school concept was built around a tap-eight-beats tool: the brief, the particle tuning fork, the scoring logic and the review numbers.">
+<link rel="canonical" href="https://www.pranjal.ai/blog/roomtone-build-log-tap-eight-beats-tuning-fork/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Build Log: A Music School Site That Starts With Eight Taps (Design Score 7, 38 Issues Found)">
+<meta property="og:description" content="How the Roomtone music school concept was built around a tap-eight-beats tool: the brief, the particle tuning fork, the scoring logic and the review numbers.">
+<meta property="og:url" content="https://www.pranjal.ai/blog/roomtone-build-log-tap-eight-beats-tuning-fork/">
+<meta property="og:image" content="https://www.pranjal.ai/blog/img/roomtone-build-log-tap-eight-beats-tuning-fork.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050507">
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Build Log: A Music School Site That Starts With Eight Taps (Design Score 7, 38 Issues Found)", "description": "How the Roomtone music school concept was built around a tap-eight-beats tool: the brief, the particle tuning fork, the scoring logic and the review numbers.", "image": "https://www.pranjal.ai/blog/img/roomtone-build-log-tap-eight-beats-tuning-fork.webp", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "author": {"@type": "Person", "name": "Pranjal Kumar", "url": "https://www.pranjal.ai/"}, "publisher": {"@type": "Organization", "name": "Pranjal AI Studio", "logo": {"@type": "ImageObject", "url": "https://www.pranjal.ai/brand/logo-256.png"}}, "mainEntityOfPage": "https://www.pranjal.ai/blog/roomtone-build-log-tap-eight-beats-tuning-fork/"}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Pranjal AI Studio home"><img class="logo-mark" src="/brand/logo-256.png" width="34" height="34" alt="">Pranjal<span>&nbsp;AI&nbsp;</span>Studio</a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="/#work">Work</a><a href="/#motion">3D</a><a href="/#apps">AI apps</a><a class="on" href="/blog/">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn sm w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="art wrap">
+    <div class="crumbs"><a href="/blog/">Blog</a><span>/</span><span>Build Logs</span></div>
+    <div class="tags"><span>Build Log</span><span>Music School</span><span>Case Study</span></div>
+    <h1>Build Log: A Music School Site That Starts With Eight Taps (Design Score 7, 38 Issues Found)</h1>
+    <div class="byline">
+      <span>Pranjal Kumar</span><span class="dot"></span>
+      <time datetime="2026-12-30">30 December 2026</time><span class="dot"></span>
+      <span>6 min read</span>
+    </div>
+    <figure class="hero-im">
+      <img src="/blog/img/roomtone-build-log-tap-eight-beats-tuning-fork.webp" width="1280" height="853" alt="A condenser microphone in a shock mount with a pop filter, in a dark recording studio">
+      <figcaption>Photo via Pixabay — free licence, no attribution required</figcaption>
+    </figure>
+
+    <div class="body">
+<p>Most music school websites ask the visitor to take a leap before they have heard a note: fill in a form, book a trial, pick an instrument from a list. Roomtone, a fictional music school in Cape Town, was built on the opposite idea. Before anything else on the page, you play something. This is the log of that concept build, with the review numbers as they came out of the pipeline.</p>
+<p>The finished page is live at <a href="https://www.pranjal.ai/roomtone/">pranjal.ai/roomtone</a>. The school, its prices and its timetable are invented and labelled as illustrative. The tool in the hero is real and works.</p>
+
+<h2>The brief: stage energy, without the stock photo of a guitar</h2>
+<p>The research started with how established music institutions present themselves online. One large college uses a black base, a red-washed performance video and enormous cropped white type. Two others blocked automated visitors, so there was nothing to learn from them. The useful takeaway was narrow: the category sells <em>stage energy</em>, and it does that with scale and colour more than with photographs of instruments.</p>
+<p>The concept took the type scale and the stage mood and replaced the video with a flat ruby colour field. The page alternates between saturated ruby, bone and ink sections. The headings are set in Big Shoulders Display, a condensed industrial face, with Hanken Grotesk for reading text and Martian Mono for the small numeric readouts. It is loud on purpose, and the loudness comes from three type sizes and one colour, not from effects.</p>
+
+<h2>The tool: Pulse Check</h2>
+<p>The question a prospective student or parent has is rarely "what instruments do you teach?" It is "would I be any good at this, and where would I fit?" A tap test answers a version of that in ten seconds.</p>
+<ul>
+<li><strong>The input.</strong> The visitor taps eight beats on a disc in the hero, on a mouse, a trackpad or a phone screen.</li>
+<li><strong>The analysis.</strong> From the gaps between taps the page works out a tempo in beats per minute, how steady the taps were and how much swing they carry, meaning whether the offbeat taps arrive late.</li>
+<li><strong>The result.</strong> The visitor is matched to one of the school's five rooms, with a result card that plots their taps against a perfect metronome on a timeline, so you can see exactly where you rushed or dragged.</li>
+<li><strong>The reward.</strong> The tapped rhythm becomes a short loop that plays back, generated live with the browser's audio engine. The result also earns a word, FORK, and a shareable link that encodes the score in its URL fragment.</li>
+<li><strong>The challenge.</strong> A visitor can send the link to a friend as a "beat my steadiness" challenge. The best score is kept in the browser's local storage so a return visit has something to beat.</li>
+</ul>
+<p>The logic is deliberately modest. It is arithmetic on eight timestamps, not machine learning, and the page does not claim to assess musical talent. It is a toy with an honest scoring rule, and its job is to get the visitor to commit a few seconds of attention and leave with something they want to share.</p>
+
+<h2>The hero: a tuning fork made of particles</h2>
+<p>The logo is a tuning fork, and the hero makes it the interface. Particles form the fork's outline on load, and every tap on the disc makes the tines ring. On hover over the logo elsewhere, the tines vibrate; on the entrance, the stroke draws itself on. The idea came from a signature-connector pattern in the studio's motion library: one brand object that appears in the logo, in the hero and in the footer, so the page feels designed around a single idea rather than assembled from sections.</p>
+<p>The footer repeats the idea quietly. An outlined wordmark sits over a room-tone line, a flat waveform that you would hear in an empty room before a recording starts. It costs nothing and it ties the last screen to the first.</p>
+
+<h2>The rest of the page</h2>
+<p>Below the hero the page does the ordinary things a music school page must do, in the same loud type.</p>
+<ul>
+<li>A ticker with the school's facts, then a five-rooms list with a sliding highlight, one row per room.</li>
+<li>A four-verb method section that describes how lessons run in four words instead of four paragraphs.</li>
+<li>Open-mic clocks showing when the next evening sessions start.</li>
+<li>Price plates, each a plain card with a monthly figure.</li>
+<li>A trial-booking form that holds a slot, so the call to action asks for something small.</li>
+</ul>
+
+<h2>What the review found</h2>
+<p>The studio's rule is that a page must reach a median design score of 7 out of 10 from an automated review panel before it ships. Roomtone reached 7. The review and technical passes together found 38 issues, and 29 were fixed, about 76%, which leaves nine open at publication.</p>
+<p>Those numbers are worth reading with some suspicion. The reviewers are automated, so the score says the page is coherent and mostly free of obvious faults, not that it would fill a classroom. Nobody has measured whether the tap tool lifts bookings, because no real school is behind it. If a school adopted this, the first thing to track would be the share of visitors who finish eight taps and the share of those who then request a trial.</p>
+
+<h2>What a real music school can take from this</h2>
+<ul>
+<li><strong>Let the visitor do something in the first screen.</strong> Even a trivial interaction beats a paragraph about passion.</li>
+<li><strong>Make the result shareable.</strong> A score with a link turns a visitor into a small distribution channel, and parents like sharing a child's result.</li>
+<li><strong>Be honest about the scoring.</strong> A toy that says what it measures is more credible than one that implies it can grade talent.</li>
+<li><strong>Keep one brand object.</strong> A single recurring shape is cheaper than a style guide and more memorable.</li>
+<li><strong>Ask for a small commitment.</strong> A held trial slot is easier to say yes to than an enrolment form.</li>
+</ul>
+<p>The same approach, a tool that answers the buyer's real doubt, shaped the <a href="/blog/kettle-col-build-log-hut-scale-pack-weight/">trekking site built around a pack-weight scale</a> and the <a href="/blog/kerfline-build-log-room-plan-walkway-tool/">furniture planner</a>. If you are weighing what a lesson-based business needs on its own site, our guide to the <a href="/blog/martial-arts-school-website-what-parents-and-beginners-look-for/">martial arts school website</a> covers the parent's side of the same decision. And if you run a school and want a page with a working tool at the top, the contact link below is the way to start.</p>
+    </div>
+
+    <div class="pfoot">
+      <div class="cta">
+        <div>
+          <h3>Want a page with a working tool at the top?</h3>
+          <p>Pranjal AI Studio designs and ships websites, web apps and AI features. Free first call, one written quote.</p>
+        </div>
+        <a class="btn w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      </div>
+      <div class="nextprev">
+        <a href="/blog/db-migrations-expand-contract-no-downtime-small-teams/">← Previous: Database Migrations Without Downtime: The Expand-Contract Routine for Small Teams</a>
+        <a href="/blog/">Back to all posts →</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap fbot">
+    <span>© 2026 Pranjal AI Studio · Bengaluru, India</span>
+    <span><a href="/blog/">Blog</a> · <a href="/#work">Work</a> · <a href="/#contact">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>8),{passive:true});nav.classList.toggle('solid',scrollY>8);
+const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+</script>
+</body>
+</html>

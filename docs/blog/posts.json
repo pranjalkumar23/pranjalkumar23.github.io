@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "roomtone-build-log-tap-eight-beats-tuning-fork",
+      "title": "Build Log: A Music School Site That Starts With Eight Taps (Design Score 7, 38 Issues Found)",
+      "date": "2026-12-30",
+      "tags": [
+        "Build Log",
+        "Music School",
+        "Case Study"
+      ],
+      "category": "Build Logs",
+      "cat": "builds",
+      "minutes": 6,
+      "image": "img/roomtone-build-log-tap-eight-beats-tuning-fork.webp",
+      "image_source": "pixabay.com/photos/1869560",
+      "image_alt": "A condenser microphone in a shock mount with a pop filter, in a dark recording studio",
+      "excerpt": "A music school page whose hero is the tool: tap eight beats, get a tempo, steadiness and a room. What was built and what the review found."
+    },
+    {
       "slug": "db-migrations-expand-contract-no-downtime-small-teams",
       "title": "Database Migrations Without Downtime: The Expand-Contract Routine for Small Teams",
       "date": "2026-12-30",
