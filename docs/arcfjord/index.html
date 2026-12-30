@@ -211,6 +211,22 @@ footer{background:var(--ink);padding:60px 0 0;overflow:hidden}
 footer .wrap{display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between;color:var(--frost);font-size:.92rem}
 footer a{color:var(--ice)}
 .word{font-size:25vw;font-weight:700;letter-spacing:-.07em;line-height:.8;text-transform:lowercase;color:#1f4a5e;white-space:nowrap;margin:40px 0 -4vw -1vw;text-align:center}
+/* photo chapters */
+.chap{position:relative;overflow:hidden;min-height:86vh;min-height:86svh;display:grid;align-items:end;background:var(--ink2)}
+.chap img,.chap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 2.4s var(--out)}
+.chap.in img,.chap.in video{transform:scale(1.02)}
+.chap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,19,28,.3),rgba(7,19,28,0) 42%,rgba(7,19,28,.78))}
+.chap .cwrap{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:clamp(26px,5vw,60px) clamp(16px,4vw,40px)}
+.chap h2{font-size:clamp(2.4rem,6.4vw,5.4rem);max-width:15ch;color:var(--ice)}
+.chap .mono{color:var(--arc);display:block;margin-bottom:12px}
+.chap p{color:var(--ice2);max-width:48ch;margin-top:14px}
+.pstrip{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;margin:34px 0 10px}
+.pstrip figure{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/10.5;margin:0;background:var(--ink2)}
+.pstrip img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);transition:transform 1.9s var(--out)}
+.pstrip figure.in img{transform:scale(1.01)}
+.pstrip figure:hover img{transform:scale(1.07)}
+.pstrip figcaption{position:absolute;left:14px;bottom:12px;font-family:var(--m);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ice);background:rgba(7,19,28,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:6px 11px;border-radius:9px}
+@media(max-width:860px){.pstrip{grid-template-columns:1fr}.chap{min-height:68vh}}
 .js .rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .9s var(--out)}
 .js .rv.in{opacity:1;transform:none}.plate.rv.in:hover{transform:translateY(-8px)}
 @media(max-width:860px){.navlinks{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(7,19,28,.96);padding:10px 20px 20px}
@@ -291,10 +307,23 @@ footer a{color:var(--ice)}
 
 <div class="ticker" aria-hidden="true"><div id="tk"></div></div>
 
+<section class="chap rv" aria-label="Arcfjord site on a fjord road at dusk">
+  <img src="assets/ph-road.webp" alt="Four Arcfjord charge posts glowing mint-green on a rainy cliffside road above a dark fjord, one car charging" width="1376" height="768" loading="lazy">
+  <div class="cwrap">
+    <span class="mono">E16 · Hardangervidda · Sognefjell</span>
+    <h2>the road doesn't care what your dashboard says.</h2>
+    <p>So we built where estimates die — the long climbs, the cold plateaus, the last stretch before the ferry. Lit all night, 350 kW when it matters.</p>
+  </div>
+</section>
+
 <section id="sites" class="light">
   <div class="wrap">
     <span class="mono eyebrow rv">Sites · live-style availability</span>
     <h2 class="rv">thirteen stops<br>between the cities.</h2>
+    <div class="pstrip">
+      <figure class="rv"><img src="assets/ph-winter.webp" alt="A car charging at a snowy Arcfjord post at night, snowfall lit mint-green, driver warm inside the cabin" width="1200" height="896" loading="lazy"><figcaption>Hemsedal pass · 02:14 · stall 3 of 4 free</figcaption></figure>
+      <figure class="rv" style="transition-delay:.12s"><img src="assets/ph-post.webp" alt="An Arcfjord charge post and SUV under a green aurora above a fjord" width="1376" height="768" loading="lazy"><figcaption>Ryfylke viewpoint · under the lights</figcaption></figure>
+    </div>
     <div class="sgrid">
       <svg id="map" viewBox="0 0 400 440" role="img" aria-label="Schematic map of Arcfjord routes from Oslo to Bergen, Trondheim and Kristiansand"></svg>
       <ul class="sl" id="sl"></ul>
@@ -311,6 +340,15 @@ footer a{color:var(--ice)}
       <div class="plate rv"><small>Arc 350</small><div class="big">6.90</div><small>NOK per kWh</small><ul><li>Up to 350 kW</li><li>10–80% in about 19 min</li><li>Covered stalls in the north</li></ul></div>
       <div class="plate hl rv"><small>Arc Pass</small><div class="big">99</div><small>NOK per month</small><button class="cta pass" data-t="Arc Pass opens at launch. This is a concept build, so nothing was signed up." style="margin-top:16px;background:var(--ink);color:var(--ice)">Get Arc Pass</button><ul><li>NOK 1.00 off every kWh</li><li>Pays for itself above 99 kWh a month</li><li>Cancel anytime</li></ul></div>
     </div>
+  </div>
+</section>
+
+<section class="chap rv" aria-label="Inside the Arc Lounge in Oslo">
+  <img src="assets/ph-lounge.webp" alt="Warm wooden EV lounge at night: espresso bar, a glowing wall map of Norway with green charger dots, rain on the window, two people talking over coffee" width="1376" height="768" loading="lazy">
+  <div class="cwrap">
+    <span class="mono">Arc Lounge · Grünerløkka</span>
+    <h2>charging takes 19 minutes. make them good ones.</h2>
+    <p>Proper coffee, a live wall of every stall in the network, and someone who'll tell you your car's real winter range to the kilometre.</p>
   </div>
 </section>
 
