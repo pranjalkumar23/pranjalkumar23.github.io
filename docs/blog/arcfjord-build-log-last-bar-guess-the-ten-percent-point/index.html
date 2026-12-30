@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Log: An EV Charging Site That Asks You Where the Battery Hits 10% (Design Score 7, 35 Issues Found) — Pranjal AI Studio Blog</title>
+<meta name="description" content="How the Arcfjord EV charging concept was built around a guess-the-10% route tool: the brief, the scroll-driven 3D charge post, the scoring and the review numbers.">
+<link rel="canonical" href="https://www.pranjal.ai/blog/arcfjord-build-log-last-bar-guess-the-ten-percent-point/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Build Log: An EV Charging Site That Asks You Where the Battery Hits 10% (Design Score 7, 35 Issues Found)">
+<meta property="og:description" content="How the Arcfjord EV charging concept was built around a guess-the-10% route tool: the brief, the scroll-driven 3D charge post, the scoring and the review numbers.">
+<meta property="og:url" content="https://www.pranjal.ai/blog/arcfjord-build-log-last-bar-guess-the-ten-percent-point/">
+<meta property="og:image" content="https://www.pranjal.ai/blog/img/arcfjord-build-log-last-bar-guess-the-ten-percent-point.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050507">
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Build Log: An EV Charging Site That Asks You Where the Battery Hits 10% (Design Score 7, 35 Issues Found)", "description": "How the Arcfjord EV charging concept was built around a guess-the-10% route tool: the brief, the scroll-driven 3D charge post, the scoring and the review numbers.", "image": "https://www.pranjal.ai/blog/img/arcfjord-build-log-last-bar-guess-the-ten-percent-point.webp", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "author": {"@type": "Person", "name": "Pranjal Kumar", "url": "https://www.pranjal.ai/"}, "publisher": {"@type": "Organization", "name": "Pranjal AI Studio", "logo": {"@type": "ImageObject", "url": "https://www.pranjal.ai/brand/logo-256.png"}}, "mainEntityOfPage": "https://www.pranjal.ai/blog/arcfjord-build-log-last-bar-guess-the-ten-percent-point/"}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Pranjal AI Studio home"><img class="logo-mark" src="/brand/logo-256.png" width="34" height="34" alt="">Pranjal<span>&nbsp;AI&nbsp;</span>Studio</a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="/#work">Work</a><a href="/#motion">3D</a><a href="/#apps">AI apps</a><a class="on" href="/blog/">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn sm w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="art wrap">
+    <div class="crumbs"><a href="/blog/">Blog</a><span>/</span><span>Build Logs</span></div>
+    <div class="tags"><span>Build Log</span><span>EV Charging</span><span>Case Study</span></div>
+    <h1>Build Log: An EV Charging Site That Asks You Where the Battery Hits 10% (Design Score 7, 35 Issues Found)</h1>
+    <div class="byline">
+      <span>Pranjal Kumar</span><span class="dot"></span>
+      <time datetime="2026-12-30">30 December 2026</time><span class="dot"></span>
+      <span>6 min read</span>
+    </div>
+    <figure class="hero-im">
+      <img src="/blog/img/arcfjord-build-log-last-bar-guess-the-ten-percent-point.webp" width="1280" height="800" alt="A dark sports concept car with glowing blue wheels parked on a city street at dusk">
+      <figcaption>Photo via Pixabay — free licence, no attribution required</figcaption>
+    </figure>
+
+    <div class="body">
+<p>EV charging sites usually open with a map and a button that says "find a charger". Everyone who visits already knows chargers exist. The thing a driver in Norway actually worries about is range on a cold winter route, so Arcfjord, a fictional charging network in Oslo, opens by asking you to guess it. This is the build log, with the review numbers as the pipeline reported them.</p>
+<p>The page is live at <a href="https://www.pranjal.ai/arcfjord/">pranjal.ai/arcfjord</a>. The network, tariffs and stations are invented and labelled illustrative. The tool works.</p>
+
+<h2>The brief: dark, one electric colour, no stock photos</h2>
+<p>The research looked at how well-known charging brands present themselves. They read dark and neutral with a single electric accent. That is correct for the category and also the easiest way to look identical to every competitor, so the concept kept the dark base and changed two things. The hero is a blue-hour fjord scene instead of a car park, and the sections alternate between ink-navy and ice-white so the page breathes. The accent is aurora mint. Headings are lowercase Familjen Grotesk, with JetBrains Mono for numbers.</p>
+<p>One honest constraint shaped this build: the stock photo sources were throttled for several consecutive pipeline runs, so a photography-led niche could not be assembled. The decision was to switch to a niche that could be carried by a procedural 3D scene and SVG instead. That is why the first version has no photographs at all. A later retrofit added four generated brand images and two full-bleed photo chapters, while the 3D scene stayed as the signature.</p>
+
+<h2>The tool: Last Bar</h2>
+<p>Last Bar is a prediction game on a route profile. The visitor chooses one of three routes, Oslo to Bergen, Oslo to Trondheim or Oslo to Kristiansand, and sees the elevation profile drawn as a line.</p>
+<ul>
+<li><strong>The input.</strong> Drag a pin along the route to where you think the battery will reach 10%.</li>
+<li><strong>The reveal.</strong> A car drives the route. The page computes the real 10% point from the elevation and a simple consumption model, and shows the gap between your guess and the answer in kilometres.</li>
+<li><strong>The what-if.</strong> A temperature scrubber changes the consumption, so you can watch the 10% point slide earlier as it gets colder. It is the single most persuasive control on the page, because it shows winter range loss without a lecture.</li>
+<li><strong>The plan.</strong> The result lists suggested charging stops and prints a Trip Ticket, a receipt-style card with the route, your guess, the real point and the stops.</li>
+<li><strong>The challenge.</strong> A link carries the guess in the URL fragment so you can dare a friend to beat it, and the browser stores your accuracy and streak locally.</li>
+</ul>
+<p>The model is deliberately a toy: distance, climb and a temperature factor. It does not know your car, tyres or speed, and the page says so. Its purpose is to make a visitor feel the trade-off, not to replace a real trip planner. The mechanic is predict-then-check, the same shape as the Pack Weight scale in the <a href="/blog/kettle-col-build-log-hut-scale-pack-weight/">Kettle Col trekking build</a>: commit a guess, then see how wrong you were.</p>
+
+<h2>The hero: a cable that unspools as you scroll</h2>
+<p>The logo is a plug whose two pins are fjord cliffs. The hero is a pinned three.js scene of a charge post. As you scroll, the cable unspools, the plug seats into the car, a 48-segment ring around the post fills, and kWh and kroner counters roll up. Nothing is a video; the scene is procedural, which kept the page light and let it run on a mid-range phone.</p>
+<p>The tool sits directly after that hero and is also a nav item, so a visitor who skips the scene still reaches it in one tap. Below it come a ticker, a schematic network map with a station list, tariff plates and an Oslo clock.</p>
+
+<h2>What the review found</h2>
+<p>The studio's rule is a median design score of at least 7 out of 10 from an automated review panel before a page ships. Arcfjord reached 7. The review and technical passes together found 35 issues and 28 were fixed, exactly 80%, which leaves seven open.</p>
+<p>The reviewers are automated, so the score means the page is coherent and mostly free of obvious faults, not that it would increase charger usage. No real network is behind it, so conversion is unmeasured. For an actual operator, the numbers worth tracking would be the share of visitors who place a pin and the share who then open the stops list or the tariff section.</p>
+
+<h2>What a real charging or mobility business can take from this</h2>
+<ul>
+<li><strong>Answer the fear, not the category.</strong> Visitors know what a charger is. They do not know whether the trip will work.</li>
+<li><strong>Let people be wrong first.</strong> A guess followed by a reveal is remembered far better than a paragraph of range statistics.</li>
+<li><strong>Show the cold.</strong> One temperature control did more than any copy about winter performance.</li>
+<li><strong>Admit the model.</strong> Saying what the toy ignores makes the rest of the page more believable.</li>
+<li><strong>Do not depend on photos you cannot get.</strong> A procedural scene is a legitimate answer when imagery is the bottleneck.</li>
+</ul>
+<p>If your business is a different kind of local service, our <a href="/blog/pet-grooming-salon-website-what-dog-owners-check-before-booking/">pet grooming website guide</a> shows the same habit of answering the buyer's real doubt first. And if you want a page with a working tool above the fold, the contact link below is the way to start.</p>
+    </div>
+
+    <div class="pfoot">
+      <div class="cta">
+        <div>
+          <h3>Want a page with a working tool at the top?</h3>
+          <p>Pranjal AI Studio designs and ships websites, web apps and AI features. Free first call, one written quote.</p>
+        </div>
+        <a class="btn w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      </div>
+      <div class="nextprev">
+        <a href="/blog/customer-discovery-calls-script-scoring-sheet-early-stage-startup/">← Previous: Customer Discovery Calls: A Question Script and Scoring Sheet That Keeps You Honest</a>
+        <a href="/blog/">Back to all posts →</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap fbot">
+    <span>© 2026 Pranjal AI Studio · Bengaluru, India</span>
+    <span><a href="/blog/">Blog</a> · <a href="/#work">Work</a> · <a href="/#contact">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>8),{passive:true});nav.classList.toggle('solid',scrollY>8);
+const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+</script>
+</body>
+</html>

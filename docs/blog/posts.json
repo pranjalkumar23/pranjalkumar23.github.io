@@ -1,785 +1,819 @@
 {
-  "posts": [
-    {
-      "slug": "pet-grooming-salon-website-what-dog-owners-check-before-booking",
-      "title": "Pet Grooming Salon Website: What Dog Owners Check Before They Book",
-      "date": "2026-12-30",
-      "tags": [
-        "Websites",
-        "Pet Grooming",
-        "Guide"
-      ],
-      "category": "Guides · Websites",
-      "cat": "guides",
-      "minutes": 8,
-      "image": "img/pet-grooming-salon-website-what-dog-owners-check-before-booking.webp",
-      "image_source": "pixabay.com/photos/10618131",
-      "image_alt": "A flat lay of dog grooming tools: collar, leash, brush, shampoo bottle, nail clippers, towel and bowl",
-      "excerpt": "What a dog grooming salon site needs: price table by size and coat, safety and temperament, groomer profiles, easy booking, local search."
-    },
-    {
-      "slug": "cancellation-flow-saas-save-customers-without-dark-patterns",
-      "title": "A Cancellation Flow That Saves Customers Without Dark Patterns",
-      "date": "2026-12-30",
-      "tags": [
-        "SaaS",
-        "Churn",
-        "How-to"
-      ],
-      "category": "SaaS",
-      "cat": "saas",
-      "minutes": 6,
-      "image": "img/cancellation-flow-saas-save-customers-without-dark-patterns.webp",
-      "image_source": "pixabay.com/photos/681835",
-      "image_alt": "A weathered teal double door set in an arched stone doorway",
-      "excerpt": "Make cancelling easy and still save revenue: a reason question, matched offers, pause, a clear end date, and a win-back loop."
-    },
-    {
-      "slug": "roomtone-build-log-tap-eight-beats-tuning-fork",
-      "title": "Build Log: A Music School Site That Starts With Eight Taps (Design Score 7, 38 Issues Found)",
-      "date": "2026-12-30",
-      "tags": [
-        "Build Log",
-        "Music School",
-        "Case Study"
-      ],
-      "category": "Build Logs",
-      "cat": "builds",
-      "minutes": 6,
-      "image": "img/roomtone-build-log-tap-eight-beats-tuning-fork.webp",
-      "image_source": "pixabay.com/photos/1869560",
-      "image_alt": "A condenser microphone in a shock mount with a pop filter, in a dark recording studio",
-      "excerpt": "A music school page whose hero is the tool: tap eight beats, get a tempo, steadiness and a room. What was built and what the review found."
-    },
-    {
-      "slug": "db-migrations-expand-contract-no-downtime-small-teams",
-      "title": "Database Migrations Without Downtime: The Expand-Contract Routine for Small Teams",
-      "date": "2026-12-30",
-      "tags": [
-        "Software",
-        "Databases",
-        "How-to"
-      ],
-      "category": "Software &middot; Engineering",
-      "cat": "software",
-      "minutes": 6,
-      "image": "img/db-migrations-expand-contract-no-downtime-small-teams.webp",
-      "image_source": "pixabay.com/photos/4688477",
-      "image_alt": "A dark server corridor lit in blue, with panels of orange status lights and warning signs along the wall",
-      "excerpt": "Rename a column or split a table without an outage: the expand-contract pattern as six steps a small team can follow on any deploy."
-    },
-    {
-      "slug": "salon-spa-website-what-clients-check-before-they-book",
-      "title": "Salon and Spa Website: What Clients Check Before They Book a Treatment",
-      "date": "2026-12-30",
-      "tags": [
-        "Websites",
-        "Salon & Spa",
-        "Guide"
-      ],
-      "category": "Guides · Websites",
-      "cat": "guides",
-      "minutes": 8,
-      "image": "img/salon-spa-website-what-clients-check-before-they-book.webp",
-      "image_source": "pixabay.com/photos/3715862",
-      "image_alt": "Rolled white towels with a red rose, a candle in a stone holder and stacked dark stones on a bamboo mat",
-      "excerpt": "Price menu, stylist profiles, hygiene, booking and local search: what a salon or spa site needs so clients book instead of scrolling past."
-    },
-    {
-      "slug": "rag-or-long-context-decision-table-llm-feature",
-      "title": "RAG or Long Context? A Five-Question Decision Table for Your Next LLM Feature",
-      "date": "2026-12-30",
-      "tags": [
-        "AI",
-        "RAG",
-        "How-to"
-      ],
-      "category": "AI · Engineering",
-      "cat": "ai",
-      "minutes": 6,
-      "image": "img/rag-or-long-context-decision-table-llm-feature.webp",
-      "image_source": "pixabay.com/photos/4814456",
-      "image_alt": "Close-up of glowing fibre-optic strands with amber points of light against a dark background",
-      "excerpt": "Five questions on size, freshness, permissions, cost and audit that decide between RAG and stuffing the whole corpus into the prompt."
-    },
-    {
-      "slug": "kettle-col-build-log-hut-scale-pack-weight",
-      "title": "Build Log: A Trekking Site Built Around a Pack-Weight Scale (Design Score 7, 45 Issues Found)",
-      "date": "2026-12-29",
-      "tags": [
-        "Build Log",
-        "Web Design",
-        "Case Study"
-      ],
-      "category": "Build Logs",
-      "cat": "builds",
-      "minutes": 5,
-      "image": "img/kettle-col-build-log-hut-scale-pack-weight.webp",
-      "image_source": "pixabay.com/photos/594162",
-      "image_alt": "A wooden mountain hut terrace at dusk, a lit lantern and mugs on a long table beneath dark wooden walls",
-      "excerpt": "A concept Tour du Mont Blanc site puts a pack-weight scale first and links it to an elevation profile. Two review rounds: 6, then 7."
-    },
-    {
-      "slug": "paid-pilot-first-b2b-customer-one-page-brief-startup",
-      "title": "The Paid Pilot: How to Turn a First B2B Customer's \"Let's Try It\" Into a Contract",
-      "date": "2026-12-29",
-      "tags": [
-        "Startups",
-        "B2B sales",
-        "Pilots"
-      ],
-      "category": "Startups · B2B Sales",
-      "cat": "startups",
-      "minutes": 7,
-      "image": "img/paid-pilot-first-b2b-customer-one-page-brief-startup.webp",
-      "image_source": "pixabay.com/photos/819279",
-      "image_alt": "Two hands clasped in a handshake, shown in soft black and white against a plain grey background",
-      "excerpt": "Price it, scope it, set metrics and a decision date: a one-page pilot brief that turns a first B2B 'let's try it' into a contract."
-    },
-    {
-      "slug": "martial-arts-school-website-what-parents-and-beginners-look-for",
-      "title": "Martial Arts School Website: What Parents and Beginners Look For Before the First Class",
-      "date": "2026-12-29",
-      "tags": [
-        "Martial arts",
-        "Websites",
-        "Local business"
-      ],
-      "category": "Guides · Websites",
-      "cat": "guides",
-      "minutes": 8,
-      "image": "img/martial-arts-school-website-what-parents-and-beginners-look-for.webp",
-      "image_source": "pixabay.com/photos/4900790",
-      "image_alt": "A woman in a white karate uniform with a green belt throws a high side kick in front of a warm yellow backdrop",
-      "excerpt": "Beginners and parents want a safe first class. How a dojo site should show prices, safety, timetable and booking."
-    },
-    {
-      "slug": "failed-payments-saas-dunning-recovery-involuntary-churn",
-      "title": "Failed Payments Are Quiet Churn: A Dunning Setup a Small SaaS Can Build in a Day",
-      "date": "2026-12-29",
-      "tags": [
-        "SaaS",
-        "Billing",
-        "How-to"
-      ],
-      "category": "SaaS · Billing",
-      "cat": "saas",
-      "minutes": 6,
-      "image": "img/failed-payments-saas-dunning-recovery-involuntary-churn.webp",
-      "image_source": "pixabay.com/photos/2717014",
-      "image_alt": "A laptop on a dark sofa showing an analytics dashboard with cohort retention blocks, a world map and a donut chart",
-      "excerpt": "Declined renewals are churn nobody chose. Retry timing, a four-email sequence, a grace period and the numbers to watch."
-    },
-    {
-      "slug": "haze-optical-build-log-eye-chart-blur-the-page",
-      "title": "Build Log: An Optician Site That Blurs Itself Until You Read the Eye Chart (Design Score 7, 30 Issues Found)",
-      "date": "2026-12-29",
-      "tags": [
-        "Build Log",
-        "Web Design",
-        "Case Study"
-      ],
-      "category": "Build Logs",
-      "cat": "builds",
-      "minutes": 6,
-      "image": "img/haze-optical-build-log-eye-chart-blur-the-page.webp",
-      "image_source": "pixabay.com/photos/3588527",
-      "image_alt": "A woman lowering black cat-eye glasses with one hand against a dark background, looking over the frames",
-      "excerpt": "A fictional Seoul optician, an eight-line eye chart and a page that blurs to your reading. The design, the tool and the review numbers."
-    },
-    {
-      "slug": "review-ai-written-pull-requests-checklist",
-      "title": "How to Review an AI-Written Pull Request: An Eight-Point Checklist",
-      "date": "2026-12-29",
-      "tags": [
-        "Software",
-        "Code Review",
-        "How-to"
-      ],
-      "category": "Software · Engineering",
-      "cat": "software",
-      "minutes": 6,
-      "image": "img/review-ai-written-pull-requests-checklist.webp",
-      "image_source": "pixabay.com/photos/1235959",
-      "image_alt": "Rows of rack servers with green status lights and a hand reaching for a drive handle",
-      "excerpt": "Eight checks for pull requests written by coding agents: size, tests, boundaries, invented calls and risk tiers."
-    },
-    {
-      "slug": "physiotherapy-clinic-website-what-injured-patients-look-for",
-      "title": "Physiotherapy Clinic Website: What Injured Patients Look For Before They Book",
-      "date": "2026-12-29",
-      "tags": [
-        "Guides",
-        "Physiotherapy",
-        "Websites"
-      ],
-      "category": "Guides · Websites",
-      "cat": "guides",
-      "minutes": 8,
-      "image": "img/physiotherapy-clinic-website-what-injured-patients-look-for.webp",
-      "image_source": "pixabay.com/photos/2133272",
-      "image_alt": "A physiotherapist's hands gently holding and moving a patient's hand on white linen",
-      "excerpt": "What injured patients need from a physio clinic site: fees, first visit, recovery plan, real slots and honest claims."
-    },
-    {
-      "slug": "tool-schema-design-llm-agents-fewer-wrong-tool-calls",
-      "title": "Tool Schema Design for LLM Agents: Seven Fixes That Cut Wrong Tool Calls",
-      "date": "2026-12-29",
-      "tags": [
-        "AI",
-        "Agents",
-        "How-to"
-      ],
-      "category": "AI · Agents",
-      "cat": "ai",
-      "minutes": 6,
-      "image": "img/tool-schema-design-llm-agents-fewer-wrong-tool-calls.webp",
-      "image_source": "pixabay.com/photos/1845426",
-      "image_alt": "A cluttered workbench of mismatched knives, wrenches, hammers and screwdrivers in black and white",
-      "excerpt": "Most agent failures are tool-definition failures. Seven fixes to names, descriptions, parameters and errors."
-    },
-    {
-      "slug": "kerfline-build-log-room-plan-walkway-tool",
-      "title": "Build Log: A Furniture Store Site That Tells You If the Sofa Fits (Design Score 7, 40 Issues Found)",
-      "date": "2026-12-28",
-      "tags": [
-        "Build Log",
-        "Web Design",
-        "Case Study"
-      ],
-      "category": "Build Logs · Web Design",
-      "cat": "builds",
-      "minutes": 6,
-      "image": "img/kerfline-build-log-room-plan-walkway-tool.webp",
-      "image_source": "pixabay.com/photos/10504832",
-      "image_alt": "A grey three-seat sofa, marble coffee table and armchairs in a living room at dusk with a city skyline beyond the glass",
-      "excerpt": "A to-scale room planner that turns walkways under 60 cm red, plus the review numbers behind a concept furniture site."
-    },
-    {
-      "slug": "monthly-investor-update-template-early-stage-founders",
-      "title": "The Monthly Investor Update: A One-Page Template Early-Stage Founders Keep Up",
-      "date": "2026-12-28",
-      "tags": [
-        "Startups",
-        "Fundraising",
-        "Investors"
-      ],
-      "category": "Startups · Fundraising",
-      "cat": "startups",
-      "minutes": 7,
-      "image": "img/monthly-investor-update-template-early-stage-founders.webp",
-      "image_source": "pixabay.com/photos/594091",
-      "image_alt": "Three founders around a rustic wooden table with notebooks, laptops and iced drinks, reviewing work in warm daylight",
-      "excerpt": "Five numbers, wins, misses, commitments and asks: a one-page monthly investor update you can finish in under an hour."
-    },
-    {
-      "slug": "barbershop-website-what-clients-check-before-they-walk-in",
-      "title": "Barbershop Website: What Clients Check Before They Walk In",
-      "date": "2026-12-28",
-      "tags": [
-        "Barbershop",
-        "Websites",
-        "Local business"
-      ],
-      "category": "Guides · Websites",
-      "cat": "guides",
-      "minutes": 7,
-      "image": "img/barbershop-website-what-clients-check-before-they-walk-in.webp",
-      "image_source": "pixabay.com/photos/1453064",
-      "image_alt": "A vintage leather barber chair with chrome arms in a warm, amber-lit barbershop with bottles and mirrors behind it",
-      "excerpt": "What clients check before they walk in: hours, prices with times, walk-in vs booking, real cuts and rebooking."
-    },
-    {
-      "slug": "annual-vs-monthly-billing-discount-small-saas",
-      "title": "Annual vs Monthly Billing for a Small SaaS: How to Set the Discount",
-      "date": "2026-12-27",
-      "tags": [
-        "SaaS",
-        "Pricing",
-        "Billing"
-      ],
-      "category": "SaaS · Pricing",
-      "cat": "saas",
-      "minutes": 7,
-      "image": "img/annual-vs-monthly-billing-discount-small-saas.webp",
-      "image_source": "pixabay.com/photos/606761",
-      "image_alt": "An iMac on a dark wooden desk showing a calendar and scheduling app, with a tablet and keyboard beside it",
-      "excerpt": "A churn-based formula for the biggest annual discount you can afford, with a worked table and India billing wrinkles."
-    },
-    {
-      "slug": "wedding-planner-website-what-couples-and-families-look-for",
-      "title": "Wedding Planner Website: What Couples and Their Families Look For Before They Call",
-      "date": "2026-12-27",
-      "tags": [
-        "Guides",
-        "Weddings",
-        "Websites"
-      ],
-      "category": "Guides · Websites",
-      "cat": "guides",
-      "minutes": 7,
-      "image": "img/wedding-planner-website-what-couples-and-families-look-for.webp",
-      "image_source": "pixabay.com/photos/1854075",
-      "image_alt": "A wedding reception table set with pink hydrangea centrepiece, white lanterns and glassware beside a seaside canopy",
-      "excerpt": "What couples and parents check on a wedding planner site: real case pages, price ranges, process and a fast enquiry."
-    },
-    {
-      "slug": "git-worktrees-parallel-coding-agents",
-      "title": "Git Worktrees for Parallel Coding Agents: A Setup That Stops Them Overwriting Each Other",
-      "date": "2026-12-27",
-      "tags": [
-        "Software",
-        "Git",
-        "AI Agents"
-      ],
-      "category": "Software · How-to",
-      "minutes": 5,
-      "image": "img/git-worktrees-parallel-coding-agents.webp",
-      "image_source": "pixabay.com/photos/4795762",
-      "image_alt": "A laptop on a desk showing lines of code in a dark editor, with a monitor and a lamp behind it",
-      "excerpt": "Run several coding agents at once: a worktree per task, separate ports and databases, a calm merge routine and cleanup.",
-      "cat": "software"
-    },
-    {
-      "slug": "yoga-pilates-studio-website-first-timer-booking",
-      "title": "Yoga and Pilates Studio Website: What Gets a Nervous First-Timer to Book",
-      "date": "2026-12-26",
-      "tags": [
-        "Guides",
-        "Yoga & Pilates",
-        "Websites"
-      ],
-      "category": "Guides · Websites",
-      "minutes": 7,
-      "image": "img/yoga-pilates-studio-website-first-timer-booking.webp",
-      "image_source": "pixabay.com/photos/3338691",
-      "image_alt": "Silhouette of a person seated in a yoga pose with hands raised above the head against an orange and purple sunset",
-      "excerpt": "What a yoga or pilates studio site needs: level guidance, honest pricing, an intro offer and a booking flow a nervous first-timer finishes.",
-      "cat": "guides"
-    },
-    {
-      "slug": "golden-set-eval-llm-feature-one-afternoon",
-      "title": "How to Build a Golden-Set Eval for an LLM Feature in One Afternoon",
-      "date": "2026-12-26",
-      "tags": [
-        "LLM Evals",
-        "How-to",
-        "Python"
-      ],
-      "category": "AI · How-to",
-      "minutes": 6,
-      "image": "img/golden-set-eval-llm-feature-one-afternoon.webp",
-      "image_source": "pixabay.com/photos/4688477",
-      "image_alt": "A dark, blue-lit server corridor with rows of equipment panels and warning signs",
-      "excerpt": "A four-hour recipe for a golden-set eval: 40 real cases, code-first checks and a tiny Python harness.",
-      "cat": "ai"
-    },
-    {
-      "slug": "earmark-bakehouse-build-log-knife-score-hero",
-      "title": "Build Log: A Bakery Site Where the Visitor Scores the Loaf (Design Score 7, 47 Issues Found)",
-      "date": "2026-12-25",
-      "tags": [
-        "Build Log",
-        "Web Design",
-        "Case Study"
-      ],
-      "category": "Build Logs · Web Design",
-      "minutes": 7,
-      "image": "img/earmark-bakehouse-build-log-knife-score-hero.webp",
-      "image_source": "pixabay.com/photos/7868229",
-      "image_alt": "Two rustic sourdough loaves with scored crusts on a dark scratched slate surface",
-      "excerpt": "A concept bakery site opened with a user-drawn knife score. What shipped, what reviewers flagged, and the honest numbers.",
-      "cat": "builds"
-    },
-    {
-      "slug": "presell-before-you-build-one-week-smoke-test-ai-product",
-      "title": "Pre-Sell Before You Build: A One-Week Smoke Test for Your AI Product Idea",
-      "date": "2026-12-25",
-      "tags": [
-        "Startups",
-        "Validation",
-        "AI"
-      ],
-      "category": "Startups · Validation",
-      "minutes": 7,
-      "image": "img/presell-before-you-build-one-week-smoke-test-ai-product.webp",
-      "image_source": "pixabay.com/photos/4165307",
-      "image_alt": "A man presenting a sales-funnel flow chart on a whiteboard to a colleague at a laptop in a dark blue room",
-      "excerpt": "A day-by-day one-week test to see if anyone will pay for your AI product idea before you build it.",
-      "cat": "startups"
-    },
-    {
-      "slug": "vet-clinic-website-what-pet-owners-check",
-      "title": "Vet Clinic Website: What Worried Pet Owners Check Before They Call",
-      "date": "2026-12-25",
-      "tags": [
-        "Guides",
-        "Veterinary",
-        "Websites"
-      ],
-      "category": "Guides · Websites",
-      "minutes": 9,
-      "image": "img/vet-clinic-website-what-pet-owners-check.webp",
-      "image_source": "pixabay.com/photos/5003621",
-      "image_alt": "A cream-coloured puppy with floppy ears looking at the camera inside a veterinary clinic with blue shelving behind it",
-      "excerpt": "What worried pet owners check first on a vet site: urgent info, honest prices, trust signals and booking.",
-      "cat": "guides"
-    },
-    {
-      "slug": "free-trial-freemium-reverse-trial-ai-saas",
-      "title": "Free Trial, Freemium or Reverse Trial? How to Pick When Every Free User Costs You Money",
-      "date": "2026-12-25",
-      "tags": [
-        "SaaS",
-        "Pricing",
-        "How-to"
-      ],
-      "category": "SaaS · Pricing",
-      "minutes": 6,
-      "image": "img/free-trial-freemium-reverse-trial-ai-saas.webp",
-      "image_source": "pixabay.com/photos/428549",
-      "image_alt": "Weathered padlock hanging open on a teal painted wooden door",
-      "excerpt": "Every free AI user costs real money. A cost-per-activation test to pick trial, freemium or reverse trial."
-    },
-    {
-      "slug": "woolgather-build-log-cycle-counter",
-      "title": "Build Log: A Sleep App Site Built Around One Moon-Shaped Dial (and a Design Score of 6)",
-      "date": "2026-12-24",
-      "tags": [
-        "Build Log",
-        "Web Design",
-        "Case Study"
-      ],
-      "category": "Build Logs",
-      "minutes": 5,
-      "image": "img/woolgather-build-log-cycle-counter.webp",
-      "image_source": "pixabay.com/photos/3437467",
-      "excerpt": "A draggable moon dial that turns 90-minute sleep cycles into a bedtime, and the honest story of why it shipped at a 6.",
-      "cat": "builds",
-      "image_alt": "A flock of sheep grazing in a golden field with pink mist and bare trees behind them"
-    },
-    {
-      "slug": "meter-ai-usage-saas-credits-events",
-      "title": "How to Meter AI Usage in Your SaaS: Events, Credits and an Invoice People Can Read",
-      "date": "2026-12-24",
-      "tags": [
-        "SaaS",
-        "Billing",
-        "How-to"
-      ],
-      "category": "SaaS · Billing",
-      "minutes": 7,
-      "image": "img/meter-ai-usage-saas-credits-events.webp",
-      "image_source": "pixabay.com/photos/4688477",
-      "excerpt": "One event per AI call, a credit ledger and a usage page: the plumbing for charging fairly for AI features.",
-      "cat": "saas",
-      "image_alt": "Dim sci-fi style corridor of equipment panels with blue indicator lights and warning symbols"
-    },
-    {
-      "slug": "deskwright-build-log-seat-math",
-      "title": "Build Log: An Office Fit-Out Site That Answers \"How Big, How Much, When?\"",
-      "date": "2026-12-24",
-      "tags": [
-        "Build Log",
-        "Web Design",
-        "Case Study"
-      ],
-      "category": "Build Logs",
-      "minutes": 6,
-      "image": "img/deskwright-build-log-seat-math.webp",
-      "image_source": "pixabay.com/photos/2181919",
-      "excerpt": "A point-cloud hero plus a headcount calculator, built for a fictional fit-out firm, and what the first review round got wrong.",
-      "cat": "builds",
-      "image_alt": "A bright empty office with polished concrete floor, long wooden tables and black chairs under white ceiling ducts"
-    },
-    {
-      "slug": "cut-llm-bill-five-levers",
-      "title": "Cut Your LLM Bill Without Cutting Quality: Five Levers, In Order",
-      "date": "2026-12-23",
-      "tags": [
-        "AI",
-        "Costs",
-        "How-to"
-      ],
-      "category": "AI · Costs",
-      "minutes": 7,
-      "image": "img/cut-llm-bill-five-levers.webp",
-      "image_source": "pixabay.com/photos/8118382",
-      "excerpt": "Five levers for cutting an LLM bill, in the order to pull them, and the eval check that keeps quality from slipping.",
-      "cat": "ai",
-      "image_alt": "Close-up of server rack drive bays with green status lights glowing in blue light"
-    },
-    {
-      "slug": "sitwell-build-log-score-six-dog-school",
-      "title": "Build Log: The Dog-School Site That Scored a 6 on Its First Review",
-      "date": "2026-12-23",
-      "tags": [
-        "Build Log",
-        "Web Design",
-        "Case Study"
-      ],
-      "category": "Build Logs · Case Study",
-      "cat": "builds",
-      "minutes": 5,
-      "image": "img/sitwell-build-log-score-six-dog-school.webp",
-      "image_source": "https://pixabay.com/photos/5623231/",
-      "image_alt": "A golden dog standing on hind legs giving a high-five to a smiling woman in a straw hat on a cobbled street",
-      "excerpt": "A fictional Melbourne dog school failed its first design review. What reviewers flagged, what we changed, and the honest final score."
-    },
-    {
-      "slug": "fixed-price-quote-small-studio-agents",
-      "title": "Fixed Price Beats Hourly Now: How a Small Studio Should Quote With Agents",
-      "date": "2026-12-23",
-      "tags": [
-        "Startups",
-        "Pricing",
-        "Agencies"
-      ],
-      "category": "Startups · Pricing",
-      "cat": "startups",
-      "minutes": 6,
-      "image": "img/fixed-price-quote-small-studio-agents.webp",
-      "image_source": "https://pixabay.com/photos/865091/",
-      "image_alt": "A dark desk with a leather notebook, a silver pen, a phone and the corner of a laptop",
-      "excerpt": "Hourly billing punishes speed. How a small studio can write fixed-price quotes that survive scope creep."
-    },
-    {
-      "slug": "dental-clinic-website-what-patients-look-for",
-      "title": "Dental Clinic Website: What Patients Actually Look For",
-      "date": "2026-12-23",
-      "tags": [
-        "Guides",
-        "Dental",
-        "Websites"
-      ],
-      "category": "Guides · Websites",
-      "cat": "guides",
-      "minutes": 8,
-      "image": "img/dental-clinic-website-what-patients-look-for.webp",
-      "image_source": "https://pixabay.com/photos/4373290/",
-      "image_alt": "A dentist seen from below wearing a mask and a headlamp that glows against a grey ceiling",
-      "excerpt": "What patients check first on a dental site in India: prices, trust, booking and local search, with a live example."
-    },
-    {
-      "slug": "the-next-billion-will-talk",
-      "title": "The Next Billion Will Talk to AI, Not Type to It",
-      "date": "2026-12-22",
-      "tags": [
-        "AI",
-        "Voice",
-        "India"
-      ],
-      "category": "AI · Voice",
-      "minutes": 6,
-      "image": "img/the-next-billion-will-talk.webp",
-      "image_source": "pixabay.com/photos/7495739",
-      "excerpt": "The next billion AI users will speak, not type, and rarely in English. That changes what we build.",
-      "cat": "ai",
-      "image_alt": "A studio microphone and headphones glowing in purple light in a dark recording room"
-    },
-    {
-      "slug": "cloned-in-a-weekend-what-you-defend",
-      "title": "Cloned in a Weekend: What a Startup Actually Defends Now",
-      "date": "2026-12-22",
-      "tags": [
-        "Startups",
-        "Strategy",
-        "AI"
-      ],
-      "category": "Startups · Strategy",
-      "minutes": 6,
-      "image": "img/cloned-in-a-weekend-what-you-defend.webp",
-      "image_source": "pixabay.com/photos/4226797",
-      "excerpt": "A weekend can clone your product now. Defend distribution, context, trust and learning speed instead.",
-      "cat": "startups",
-      "image_alt": "A stone castle on a misty hill under a full moon at night"
-    },
-    {
-      "slug": "system-of-record-survives",
-      "title": "Own the Record, Not the Screen: What Survives When Agents Use Your SaaS",
-      "date": "2026-12-22",
-      "tags": [
-        "SaaS",
-        "Agents",
-        "Strategy"
-      ],
-      "category": "SaaS · Product",
-      "minutes": 6,
-      "image": "img/system-of-record-survives.webp",
-      "image_source": "pixabay.com/photos/1629308",
-      "excerpt": "When agents are the front door, SaaS value retreats to records, permissions and history. Build for that.",
-      "cat": "saas",
-      "image_alt": "A grand multi-storey library with ornate iron balconies lined with bookshelves under warm lamps"
-    },
-    {
-      "slug": "legible-codebases-for-agents",
-      "title": "Make the Codebase Legible: The Cleverest Code Is Now a Liability",
-      "date": "2026-12-22",
-      "tags": [
-        "Software",
-        "Agents",
-        "Engineering"
-      ],
-      "category": "Software · Agents",
-      "minutes": 6,
-      "image": "img/legible-codebases-for-agents.webp",
-      "image_source": "pixabay.com/photos/4688477",
-      "excerpt": "Agents read your repo before they edit it. Clever code is now a liability; legibility is the virtue.",
-      "cat": "software",
-      "image_alt": "A dim futuristic corridor lined with labelled equipment panels, warning signs and glowing indicator lights"
-    },
-    {
-      "slug": "agents-need-receipts",
-      "title": "Agents Need Receipts: The Audit Trail Is the Product",
-      "date": "2026-12-21",
-      "tags": [
-        "AI",
-        "Agents",
-        "Governance"
-      ],
-      "category": "AI · ASI",
-      "minutes": 6,
-      "image": "img/agents-need-receipts.webp",
-      "image_source": "pixabay.com/photos/1659717",
-      "excerpt": "When agents act for you, logs aren't enough. Every consequential action needs a receipt a stranger can audit.",
-      "cat": "ai",
-      "image_alt": "A row of old leather-bound ledger books on a wooden shelf"
-    },
-    {
-      "slug": "evals-are-the-moat",
-      "title": "Your Model Isn't the Moat. Your Evals Are.",
-      "date": "2026-12-21",
-      "tags": [
-        "AI",
-        "Evals",
-        "Strategy"
-      ],
-      "category": "AI · ASI",
-      "minutes": 6,
-      "image": "img/evals-moat.webp",
-      "image_source": "pixabay.com/photos/2066069",
-      "excerpt": "Models are rentable by everyone. The durable advantage is knowing, precisely, what good looks like for your work.",
-      "cat": "ai",
-      "image_alt": "An antique brass balance scale on a dark wooden table"
-    },
-    {
-      "slug": "boring-infrastructure-wins",
-      "title": "Be Boring Below, Bold Above: Infrastructure in the Agent Era",
-      "date": "2026-12-21",
-      "tags": [
-        "Software",
-        "AI agents",
-        "Infrastructure"
-      ],
-      "category": "Software",
-      "minutes": 5,
-      "image": "img/boring-infra.webp",
-      "image_source": "pixabay.com/photos/2160321",
-      "excerpt": "The more code agents write, the more your foundations should be dull, standard and well understood.",
-      "cat": "software",
-      "image_alt": "A long, dark server hall lit by a few ceiling lights"
-    },
-    {
-      "slug": "dashboards-to-actions",
-      "title": "The Dashboard Is a Waiting Room: SaaS That Acts, Not Reports",
-      "date": "2026-12-21",
-      "tags": [
-        "SaaS",
-        "AI agents",
-        "Product"
-      ],
-      "category": "SaaS",
-      "minutes": 5,
-      "image": "img/dashboards-actions.webp",
-      "image_source": "pixabay.com/photos/1841158",
-      "excerpt": "Charts admit that software knew something and couldn't act. Agent-native products close that gap.",
-      "cat": "saas",
-      "image_alt": "A tablet showing analytics charts beside printed reports on a wooden desk"
-    },
-    {
-      "slug": "first-ten-hires-without-juniors",
-      "title": "Your First Ten Hires When the Junior Work Is Automated",
-      "date": "2026-12-21",
-      "tags": [
-        "Startups",
-        "Hiring",
-        "AI agents"
-      ],
-      "category": "Startups",
-      "minutes": 5,
-      "image": "img/first-ten-hires.webp",
-      "image_source": "pixabay.com/photos/594090",
-      "excerpt": "Fewer hands, more judgment, and a deliberate investment in apprentices. How early teams should form now.",
-      "cat": "startups",
-      "image_alt": "A small team working around a table with notebooks and laptops"
-    },
-    {
-      "slug": "asi-is-a-gradient",
-      "title": "ASI Isn't an Event. It's a Gradient.",
-      "date": "2026-12-20",
-      "tags": [
-        "AI",
-        "ASI",
-        "Singularity"
-      ],
-      "category": "AI · ASI",
-      "minutes": 6,
-      "image": "img/asi-gradient.webp",
-      "image_source": "pixabay.com/photos/8229552",
-      "excerpt": "Superintelligence won't arrive with a press release. It arrives one delegated decision at a time.",
-      "cat": "ai",
-      "image_alt": "A human face rendered as woven threads of light"
-    },
-    {
-      "slug": "when-agents-write-the-code",
-      "title": "When Agents Write the Code, What's Left for the Team?",
-      "date": "2026-12-20",
-      "tags": [
-        "Software",
-        "AI agents",
-        "Engineering"
-      ],
-      "category": "Software",
-      "minutes": 6,
-      "image": "img/agentic-teams.webp",
-      "image_source": "pixabay.com/photos/933392",
-      "excerpt": "Software teams aren't disappearing — they're inverting. Review becomes the craft.",
-      "cat": "software",
-      "image_alt": "A dark code editor with amber syntax highlighting"
-    },
-    {
-      "slug": "saas-pricing-after-seats",
-      "title": "The Seat Is Dying: How AI Agents Break SaaS Pricing",
-      "date": "2026-12-20",
-      "tags": [
-        "SaaS",
-        "Pricing",
-        "AI agents"
-      ],
-      "category": "SaaS",
-      "minutes": 5,
-      "image": "img/saas-pricing.webp",
-      "image_source": "pixabay.com/photos/8598424",
-      "excerpt": "Per-seat pricing assumed the user is a human. Agents void that bet.",
-      "cat": "saas",
-      "image_alt": "A glowing cloud suspended inside a glass case"
-    },
-    {
-      "slug": "the-one-person-startup",
-      "title": "The One-Person Startup Is Finally Real (With One Catch)",
-      "date": "2026-12-20",
-      "tags": [
-        "Startups",
-        "Solo founders",
-        "AI"
-      ],
-      "category": "Startups",
-      "minutes": 5,
-      "image": "img/one-person-startup.webp",
-      "image_source": "pixabay.com/photos/593353",
-      "excerpt": "Agents removed the need for hands, not the need for error correction on the founder.",
-      "cat": "startups",
-      "image_alt": "A founder working alone on a laptop before a whiteboard"
-    }
-  ]
+ "posts": [
+  {
+   "slug": "arcfjord-build-log-last-bar-guess-the-ten-percent-point",
+   "title": "Build Log: An EV Charging Site That Asks You Where the Battery Hits 10% (Design Score 7, 35 Issues Found)",
+   "date": "2026-12-30",
+   "tags": [
+    "Build Log",
+    "EV Charging",
+    "Case Study"
+   ],
+   "category": "Build Logs",
+   "cat": "builds",
+   "minutes": 6,
+   "image": "img/arcfjord-build-log-last-bar-guess-the-ten-percent-point.webp",
+   "image_source": "pixabay.com/photos/5741871",
+   "image_alt": "A dark sports concept car with glowing blue wheels parked on a city street at dusk",
+   "excerpt": "How an EV charging concept was built around a guess-the-10%-point route tool: scroll-driven 3D charge post, scoring, review numbers."
+  },
+  {
+   "slug": "customer-discovery-calls-script-scoring-sheet-early-stage-startup",
+   "title": "Customer Discovery Calls: A Question Script and Scoring Sheet That Keeps You Honest",
+   "date": "2026-12-30",
+   "tags": [
+    "Startups",
+    "Customer Discovery",
+    "How-to"
+   ],
+   "category": "Startups",
+   "cat": "startups",
+   "minutes": 7,
+   "image": "img/customer-discovery-calls-script-scoring-sheet-early-stage-startup.webp",
+   "image_source": "pixabay.com/photos/7390847",
+   "image_alt": "A hand writing in an open notebook beside a laptop and phone on a wooden desk",
+   "excerpt": "A 30-minute discovery call script built on past behaviour, plus a five-line scoring sheet to compare calls."
+  },
+  {
+   "slug": "pet-grooming-salon-website-what-dog-owners-check-before-booking",
+   "title": "Pet Grooming Salon Website: What Dog Owners Check Before They Book",
+   "date": "2026-12-30",
+   "tags": [
+    "Websites",
+    "Pet Grooming",
+    "Guide"
+   ],
+   "category": "Guides · Websites",
+   "cat": "guides",
+   "minutes": 8,
+   "image": "img/pet-grooming-salon-website-what-dog-owners-check-before-booking.webp",
+   "image_source": "pixabay.com/photos/10618131",
+   "image_alt": "A flat lay of dog grooming tools: collar, leash, brush, shampoo bottle, nail clippers, towel and bowl",
+   "excerpt": "What a dog grooming salon site needs: price table by size and coat, safety and temperament, groomer profiles, easy booking, local search."
+  },
+  {
+   "slug": "cancellation-flow-saas-save-customers-without-dark-patterns",
+   "title": "A Cancellation Flow That Saves Customers Without Dark Patterns",
+   "date": "2026-12-30",
+   "tags": [
+    "SaaS",
+    "Churn",
+    "How-to"
+   ],
+   "category": "SaaS",
+   "cat": "saas",
+   "minutes": 6,
+   "image": "img/cancellation-flow-saas-save-customers-without-dark-patterns.webp",
+   "image_source": "pixabay.com/photos/681835",
+   "image_alt": "A weathered teal double door set in an arched stone doorway",
+   "excerpt": "Make cancelling easy and still save revenue: a reason question, matched offers, pause, a clear end date, and a win-back loop."
+  },
+  {
+   "slug": "roomtone-build-log-tap-eight-beats-tuning-fork",
+   "title": "Build Log: A Music School Site That Starts With Eight Taps (Design Score 7, 38 Issues Found)",
+   "date": "2026-12-30",
+   "tags": [
+    "Build Log",
+    "Music School",
+    "Case Study"
+   ],
+   "category": "Build Logs",
+   "cat": "builds",
+   "minutes": 6,
+   "image": "img/roomtone-build-log-tap-eight-beats-tuning-fork.webp",
+   "image_source": "pixabay.com/photos/1869560",
+   "image_alt": "A condenser microphone in a shock mount with a pop filter, in a dark recording studio",
+   "excerpt": "A music school page whose hero is the tool: tap eight beats, get a tempo, steadiness and a room. What was built and what the review found."
+  },
+  {
+   "slug": "db-migrations-expand-contract-no-downtime-small-teams",
+   "title": "Database Migrations Without Downtime: The Expand-Contract Routine for Small Teams",
+   "date": "2026-12-30",
+   "tags": [
+    "Software",
+    "Databases",
+    "How-to"
+   ],
+   "category": "Software &middot; Engineering",
+   "cat": "software",
+   "minutes": 6,
+   "image": "img/db-migrations-expand-contract-no-downtime-small-teams.webp",
+   "image_source": "pixabay.com/photos/4688477",
+   "image_alt": "A dark server corridor lit in blue, with panels of orange status lights and warning signs along the wall",
+   "excerpt": "Rename a column or split a table without an outage: the expand-contract pattern as six steps a small team can follow on any deploy."
+  },
+  {
+   "slug": "salon-spa-website-what-clients-check-before-they-book",
+   "title": "Salon and Spa Website: What Clients Check Before They Book a Treatment",
+   "date": "2026-12-30",
+   "tags": [
+    "Websites",
+    "Salon & Spa",
+    "Guide"
+   ],
+   "category": "Guides · Websites",
+   "cat": "guides",
+   "minutes": 8,
+   "image": "img/salon-spa-website-what-clients-check-before-they-book.webp",
+   "image_source": "pixabay.com/photos/3715862",
+   "image_alt": "Rolled white towels with a red rose, a candle in a stone holder and stacked dark stones on a bamboo mat",
+   "excerpt": "Price menu, stylist profiles, hygiene, booking and local search: what a salon or spa site needs so clients book instead of scrolling past."
+  },
+  {
+   "slug": "rag-or-long-context-decision-table-llm-feature",
+   "title": "RAG or Long Context? A Five-Question Decision Table for Your Next LLM Feature",
+   "date": "2026-12-30",
+   "tags": [
+    "AI",
+    "RAG",
+    "How-to"
+   ],
+   "category": "AI · Engineering",
+   "cat": "ai",
+   "minutes": 6,
+   "image": "img/rag-or-long-context-decision-table-llm-feature.webp",
+   "image_source": "pixabay.com/photos/4814456",
+   "image_alt": "Close-up of glowing fibre-optic strands with amber points of light against a dark background",
+   "excerpt": "Five questions on size, freshness, permissions, cost and audit that decide between RAG and stuffing the whole corpus into the prompt."
+  },
+  {
+   "slug": "kettle-col-build-log-hut-scale-pack-weight",
+   "title": "Build Log: A Trekking Site Built Around a Pack-Weight Scale (Design Score 7, 45 Issues Found)",
+   "date": "2026-12-29",
+   "tags": [
+    "Build Log",
+    "Web Design",
+    "Case Study"
+   ],
+   "category": "Build Logs",
+   "cat": "builds",
+   "minutes": 5,
+   "image": "img/kettle-col-build-log-hut-scale-pack-weight.webp",
+   "image_source": "pixabay.com/photos/594162",
+   "image_alt": "A wooden mountain hut terrace at dusk, a lit lantern and mugs on a long table beneath dark wooden walls",
+   "excerpt": "A concept Tour du Mont Blanc site puts a pack-weight scale first and links it to an elevation profile. Two review rounds: 6, then 7."
+  },
+  {
+   "slug": "paid-pilot-first-b2b-customer-one-page-brief-startup",
+   "title": "The Paid Pilot: How to Turn a First B2B Customer's \"Let's Try It\" Into a Contract",
+   "date": "2026-12-29",
+   "tags": [
+    "Startups",
+    "B2B sales",
+    "Pilots"
+   ],
+   "category": "Startups · B2B Sales",
+   "cat": "startups",
+   "minutes": 7,
+   "image": "img/paid-pilot-first-b2b-customer-one-page-brief-startup.webp",
+   "image_source": "pixabay.com/photos/819279",
+   "image_alt": "Two hands clasped in a handshake, shown in soft black and white against a plain grey background",
+   "excerpt": "Price it, scope it, set metrics and a decision date: a one-page pilot brief that turns a first B2B 'let's try it' into a contract."
+  },
+  {
+   "slug": "martial-arts-school-website-what-parents-and-beginners-look-for",
+   "title": "Martial Arts School Website: What Parents and Beginners Look For Before the First Class",
+   "date": "2026-12-29",
+   "tags": [
+    "Martial arts",
+    "Websites",
+    "Local business"
+   ],
+   "category": "Guides · Websites",
+   "cat": "guides",
+   "minutes": 8,
+   "image": "img/martial-arts-school-website-what-parents-and-beginners-look-for.webp",
+   "image_source": "pixabay.com/photos/4900790",
+   "image_alt": "A woman in a white karate uniform with a green belt throws a high side kick in front of a warm yellow backdrop",
+   "excerpt": "Beginners and parents want a safe first class. How a dojo site should show prices, safety, timetable and booking."
+  },
+  {
+   "slug": "failed-payments-saas-dunning-recovery-involuntary-churn",
+   "title": "Failed Payments Are Quiet Churn: A Dunning Setup a Small SaaS Can Build in a Day",
+   "date": "2026-12-29",
+   "tags": [
+    "SaaS",
+    "Billing",
+    "How-to"
+   ],
+   "category": "SaaS · Billing",
+   "cat": "saas",
+   "minutes": 6,
+   "image": "img/failed-payments-saas-dunning-recovery-involuntary-churn.webp",
+   "image_source": "pixabay.com/photos/2717014",
+   "image_alt": "A laptop on a dark sofa showing an analytics dashboard with cohort retention blocks, a world map and a donut chart",
+   "excerpt": "Declined renewals are churn nobody chose. Retry timing, a four-email sequence, a grace period and the numbers to watch."
+  },
+  {
+   "slug": "haze-optical-build-log-eye-chart-blur-the-page",
+   "title": "Build Log: An Optician Site That Blurs Itself Until You Read the Eye Chart (Design Score 7, 30 Issues Found)",
+   "date": "2026-12-29",
+   "tags": [
+    "Build Log",
+    "Web Design",
+    "Case Study"
+   ],
+   "category": "Build Logs",
+   "cat": "builds",
+   "minutes": 6,
+   "image": "img/haze-optical-build-log-eye-chart-blur-the-page.webp",
+   "image_source": "pixabay.com/photos/3588527",
+   "image_alt": "A woman lowering black cat-eye glasses with one hand against a dark background, looking over the frames",
+   "excerpt": "A fictional Seoul optician, an eight-line eye chart and a page that blurs to your reading. The design, the tool and the review numbers."
+  },
+  {
+   "slug": "review-ai-written-pull-requests-checklist",
+   "title": "How to Review an AI-Written Pull Request: An Eight-Point Checklist",
+   "date": "2026-12-29",
+   "tags": [
+    "Software",
+    "Code Review",
+    "How-to"
+   ],
+   "category": "Software · Engineering",
+   "cat": "software",
+   "minutes": 6,
+   "image": "img/review-ai-written-pull-requests-checklist.webp",
+   "image_source": "pixabay.com/photos/1235959",
+   "image_alt": "Rows of rack servers with green status lights and a hand reaching for a drive handle",
+   "excerpt": "Eight checks for pull requests written by coding agents: size, tests, boundaries, invented calls and risk tiers."
+  },
+  {
+   "slug": "physiotherapy-clinic-website-what-injured-patients-look-for",
+   "title": "Physiotherapy Clinic Website: What Injured Patients Look For Before They Book",
+   "date": "2026-12-29",
+   "tags": [
+    "Guides",
+    "Physiotherapy",
+    "Websites"
+   ],
+   "category": "Guides · Websites",
+   "cat": "guides",
+   "minutes": 8,
+   "image": "img/physiotherapy-clinic-website-what-injured-patients-look-for.webp",
+   "image_source": "pixabay.com/photos/2133272",
+   "image_alt": "A physiotherapist's hands gently holding and moving a patient's hand on white linen",
+   "excerpt": "What injured patients need from a physio clinic site: fees, first visit, recovery plan, real slots and honest claims."
+  },
+  {
+   "slug": "tool-schema-design-llm-agents-fewer-wrong-tool-calls",
+   "title": "Tool Schema Design for LLM Agents: Seven Fixes That Cut Wrong Tool Calls",
+   "date": "2026-12-29",
+   "tags": [
+    "AI",
+    "Agents",
+    "How-to"
+   ],
+   "category": "AI · Agents",
+   "cat": "ai",
+   "minutes": 6,
+   "image": "img/tool-schema-design-llm-agents-fewer-wrong-tool-calls.webp",
+   "image_source": "pixabay.com/photos/1845426",
+   "image_alt": "A cluttered workbench of mismatched knives, wrenches, hammers and screwdrivers in black and white",
+   "excerpt": "Most agent failures are tool-definition failures. Seven fixes to names, descriptions, parameters and errors."
+  },
+  {
+   "slug": "kerfline-build-log-room-plan-walkway-tool",
+   "title": "Build Log: A Furniture Store Site That Tells You If the Sofa Fits (Design Score 7, 40 Issues Found)",
+   "date": "2026-12-28",
+   "tags": [
+    "Build Log",
+    "Web Design",
+    "Case Study"
+   ],
+   "category": "Build Logs · Web Design",
+   "cat": "builds",
+   "minutes": 6,
+   "image": "img/kerfline-build-log-room-plan-walkway-tool.webp",
+   "image_source": "pixabay.com/photos/10504832",
+   "image_alt": "A grey three-seat sofa, marble coffee table and armchairs in a living room at dusk with a city skyline beyond the glass",
+   "excerpt": "A to-scale room planner that turns walkways under 60 cm red, plus the review numbers behind a concept furniture site."
+  },
+  {
+   "slug": "monthly-investor-update-template-early-stage-founders",
+   "title": "The Monthly Investor Update: A One-Page Template Early-Stage Founders Keep Up",
+   "date": "2026-12-28",
+   "tags": [
+    "Startups",
+    "Fundraising",
+    "Investors"
+   ],
+   "category": "Startups · Fundraising",
+   "cat": "startups",
+   "minutes": 7,
+   "image": "img/monthly-investor-update-template-early-stage-founders.webp",
+   "image_source": "pixabay.com/photos/594091",
+   "image_alt": "Three founders around a rustic wooden table with notebooks, laptops and iced drinks, reviewing work in warm daylight",
+   "excerpt": "Five numbers, wins, misses, commitments and asks: a one-page monthly investor update you can finish in under an hour."
+  },
+  {
+   "slug": "barbershop-website-what-clients-check-before-they-walk-in",
+   "title": "Barbershop Website: What Clients Check Before They Walk In",
+   "date": "2026-12-28",
+   "tags": [
+    "Barbershop",
+    "Websites",
+    "Local business"
+   ],
+   "category": "Guides · Websites",
+   "cat": "guides",
+   "minutes": 7,
+   "image": "img/barbershop-website-what-clients-check-before-they-walk-in.webp",
+   "image_source": "pixabay.com/photos/1453064",
+   "image_alt": "A vintage leather barber chair with chrome arms in a warm, amber-lit barbershop with bottles and mirrors behind it",
+   "excerpt": "What clients check before they walk in: hours, prices with times, walk-in vs booking, real cuts and rebooking."
+  },
+  {
+   "slug": "annual-vs-monthly-billing-discount-small-saas",
+   "title": "Annual vs Monthly Billing for a Small SaaS: How to Set the Discount",
+   "date": "2026-12-27",
+   "tags": [
+    "SaaS",
+    "Pricing",
+    "Billing"
+   ],
+   "category": "SaaS · Pricing",
+   "cat": "saas",
+   "minutes": 7,
+   "image": "img/annual-vs-monthly-billing-discount-small-saas.webp",
+   "image_source": "pixabay.com/photos/606761",
+   "image_alt": "An iMac on a dark wooden desk showing a calendar and scheduling app, with a tablet and keyboard beside it",
+   "excerpt": "A churn-based formula for the biggest annual discount you can afford, with a worked table and India billing wrinkles."
+  },
+  {
+   "slug": "wedding-planner-website-what-couples-and-families-look-for",
+   "title": "Wedding Planner Website: What Couples and Their Families Look For Before They Call",
+   "date": "2026-12-27",
+   "tags": [
+    "Guides",
+    "Weddings",
+    "Websites"
+   ],
+   "category": "Guides · Websites",
+   "cat": "guides",
+   "minutes": 7,
+   "image": "img/wedding-planner-website-what-couples-and-families-look-for.webp",
+   "image_source": "pixabay.com/photos/1854075",
+   "image_alt": "A wedding reception table set with pink hydrangea centrepiece, white lanterns and glassware beside a seaside canopy",
+   "excerpt": "What couples and parents check on a wedding planner site: real case pages, price ranges, process and a fast enquiry."
+  },
+  {
+   "slug": "git-worktrees-parallel-coding-agents",
+   "title": "Git Worktrees for Parallel Coding Agents: A Setup That Stops Them Overwriting Each Other",
+   "date": "2026-12-27",
+   "tags": [
+    "Software",
+    "Git",
+    "AI Agents"
+   ],
+   "category": "Software · How-to",
+   "minutes": 5,
+   "image": "img/git-worktrees-parallel-coding-agents.webp",
+   "image_source": "pixabay.com/photos/4795762",
+   "image_alt": "A laptop on a desk showing lines of code in a dark editor, with a monitor and a lamp behind it",
+   "excerpt": "Run several coding agents at once: a worktree per task, separate ports and databases, a calm merge routine and cleanup.",
+   "cat": "software"
+  },
+  {
+   "slug": "yoga-pilates-studio-website-first-timer-booking",
+   "title": "Yoga and Pilates Studio Website: What Gets a Nervous First-Timer to Book",
+   "date": "2026-12-26",
+   "tags": [
+    "Guides",
+    "Yoga & Pilates",
+    "Websites"
+   ],
+   "category": "Guides · Websites",
+   "minutes": 7,
+   "image": "img/yoga-pilates-studio-website-first-timer-booking.webp",
+   "image_source": "pixabay.com/photos/3338691",
+   "image_alt": "Silhouette of a person seated in a yoga pose with hands raised above the head against an orange and purple sunset",
+   "excerpt": "What a yoga or pilates studio site needs: level guidance, honest pricing, an intro offer and a booking flow a nervous first-timer finishes.",
+   "cat": "guides"
+  },
+  {
+   "slug": "golden-set-eval-llm-feature-one-afternoon",
+   "title": "How to Build a Golden-Set Eval for an LLM Feature in One Afternoon",
+   "date": "2026-12-26",
+   "tags": [
+    "LLM Evals",
+    "How-to",
+    "Python"
+   ],
+   "category": "AI · How-to",
+   "minutes": 6,
+   "image": "img/golden-set-eval-llm-feature-one-afternoon.webp",
+   "image_source": "pixabay.com/photos/4688477",
+   "image_alt": "A dark, blue-lit server corridor with rows of equipment panels and warning signs",
+   "excerpt": "A four-hour recipe for a golden-set eval: 40 real cases, code-first checks and a tiny Python harness.",
+   "cat": "ai"
+  },
+  {
+   "slug": "earmark-bakehouse-build-log-knife-score-hero",
+   "title": "Build Log: A Bakery Site Where the Visitor Scores the Loaf (Design Score 7, 47 Issues Found)",
+   "date": "2026-12-25",
+   "tags": [
+    "Build Log",
+    "Web Design",
+    "Case Study"
+   ],
+   "category": "Build Logs · Web Design",
+   "minutes": 7,
+   "image": "img/earmark-bakehouse-build-log-knife-score-hero.webp",
+   "image_source": "pixabay.com/photos/7868229",
+   "image_alt": "Two rustic sourdough loaves with scored crusts on a dark scratched slate surface",
+   "excerpt": "A concept bakery site opened with a user-drawn knife score. What shipped, what reviewers flagged, and the honest numbers.",
+   "cat": "builds"
+  },
+  {
+   "slug": "presell-before-you-build-one-week-smoke-test-ai-product",
+   "title": "Pre-Sell Before You Build: A One-Week Smoke Test for Your AI Product Idea",
+   "date": "2026-12-25",
+   "tags": [
+    "Startups",
+    "Validation",
+    "AI"
+   ],
+   "category": "Startups · Validation",
+   "minutes": 7,
+   "image": "img/presell-before-you-build-one-week-smoke-test-ai-product.webp",
+   "image_source": "pixabay.com/photos/4165307",
+   "image_alt": "A man presenting a sales-funnel flow chart on a whiteboard to a colleague at a laptop in a dark blue room",
+   "excerpt": "A day-by-day one-week test to see if anyone will pay for your AI product idea before you build it.",
+   "cat": "startups"
+  },
+  {
+   "slug": "vet-clinic-website-what-pet-owners-check",
+   "title": "Vet Clinic Website: What Worried Pet Owners Check Before They Call",
+   "date": "2026-12-25",
+   "tags": [
+    "Guides",
+    "Veterinary",
+    "Websites"
+   ],
+   "category": "Guides · Websites",
+   "minutes": 9,
+   "image": "img/vet-clinic-website-what-pet-owners-check.webp",
+   "image_source": "pixabay.com/photos/5003621",
+   "image_alt": "A cream-coloured puppy with floppy ears looking at the camera inside a veterinary clinic with blue shelving behind it",
+   "excerpt": "What worried pet owners check first on a vet site: urgent info, honest prices, trust signals and booking.",
+   "cat": "guides"
+  },
+  {
+   "slug": "free-trial-freemium-reverse-trial-ai-saas",
+   "title": "Free Trial, Freemium or Reverse Trial? How to Pick When Every Free User Costs You Money",
+   "date": "2026-12-25",
+   "tags": [
+    "SaaS",
+    "Pricing",
+    "How-to"
+   ],
+   "category": "SaaS · Pricing",
+   "minutes": 6,
+   "image": "img/free-trial-freemium-reverse-trial-ai-saas.webp",
+   "image_source": "pixabay.com/photos/428549",
+   "image_alt": "Weathered padlock hanging open on a teal painted wooden door",
+   "excerpt": "Every free AI user costs real money. A cost-per-activation test to pick trial, freemium or reverse trial."
+  },
+  {
+   "slug": "woolgather-build-log-cycle-counter",
+   "title": "Build Log: A Sleep App Site Built Around One Moon-Shaped Dial (and a Design Score of 6)",
+   "date": "2026-12-24",
+   "tags": [
+    "Build Log",
+    "Web Design",
+    "Case Study"
+   ],
+   "category": "Build Logs",
+   "minutes": 5,
+   "image": "img/woolgather-build-log-cycle-counter.webp",
+   "image_source": "pixabay.com/photos/3437467",
+   "excerpt": "A draggable moon dial that turns 90-minute sleep cycles into a bedtime, and the honest story of why it shipped at a 6.",
+   "cat": "builds",
+   "image_alt": "A flock of sheep grazing in a golden field with pink mist and bare trees behind them"
+  },
+  {
+   "slug": "meter-ai-usage-saas-credits-events",
+   "title": "How to Meter AI Usage in Your SaaS: Events, Credits and an Invoice People Can Read",
+   "date": "2026-12-24",
+   "tags": [
+    "SaaS",
+    "Billing",
+    "How-to"
+   ],
+   "category": "SaaS · Billing",
+   "minutes": 7,
+   "image": "img/meter-ai-usage-saas-credits-events.webp",
+   "image_source": "pixabay.com/photos/4688477",
+   "excerpt": "One event per AI call, a credit ledger and a usage page: the plumbing for charging fairly for AI features.",
+   "cat": "saas",
+   "image_alt": "Dim sci-fi style corridor of equipment panels with blue indicator lights and warning symbols"
+  },
+  {
+   "slug": "deskwright-build-log-seat-math",
+   "title": "Build Log: An Office Fit-Out Site That Answers \"How Big, How Much, When?\"",
+   "date": "2026-12-24",
+   "tags": [
+    "Build Log",
+    "Web Design",
+    "Case Study"
+   ],
+   "category": "Build Logs",
+   "minutes": 6,
+   "image": "img/deskwright-build-log-seat-math.webp",
+   "image_source": "pixabay.com/photos/2181919",
+   "excerpt": "A point-cloud hero plus a headcount calculator, built for a fictional fit-out firm, and what the first review round got wrong.",
+   "cat": "builds",
+   "image_alt": "A bright empty office with polished concrete floor, long wooden tables and black chairs under white ceiling ducts"
+  },
+  {
+   "slug": "cut-llm-bill-five-levers",
+   "title": "Cut Your LLM Bill Without Cutting Quality: Five Levers, In Order",
+   "date": "2026-12-23",
+   "tags": [
+    "AI",
+    "Costs",
+    "How-to"
+   ],
+   "category": "AI · Costs",
+   "minutes": 7,
+   "image": "img/cut-llm-bill-five-levers.webp",
+   "image_source": "pixabay.com/photos/8118382",
+   "excerpt": "Five levers for cutting an LLM bill, in the order to pull them, and the eval check that keeps quality from slipping.",
+   "cat": "ai",
+   "image_alt": "Close-up of server rack drive bays with green status lights glowing in blue light"
+  },
+  {
+   "slug": "sitwell-build-log-score-six-dog-school",
+   "title": "Build Log: The Dog-School Site That Scored a 6 on Its First Review",
+   "date": "2026-12-23",
+   "tags": [
+    "Build Log",
+    "Web Design",
+    "Case Study"
+   ],
+   "category": "Build Logs · Case Study",
+   "cat": "builds",
+   "minutes": 5,
+   "image": "img/sitwell-build-log-score-six-dog-school.webp",
+   "image_source": "https://pixabay.com/photos/5623231/",
+   "image_alt": "A golden dog standing on hind legs giving a high-five to a smiling woman in a straw hat on a cobbled street",
+   "excerpt": "A fictional Melbourne dog school failed its first design review. What reviewers flagged, what we changed, and the honest final score."
+  },
+  {
+   "slug": "fixed-price-quote-small-studio-agents",
+   "title": "Fixed Price Beats Hourly Now: How a Small Studio Should Quote With Agents",
+   "date": "2026-12-23",
+   "tags": [
+    "Startups",
+    "Pricing",
+    "Agencies"
+   ],
+   "category": "Startups · Pricing",
+   "cat": "startups",
+   "minutes": 6,
+   "image": "img/fixed-price-quote-small-studio-agents.webp",
+   "image_source": "https://pixabay.com/photos/865091/",
+   "image_alt": "A dark desk with a leather notebook, a silver pen, a phone and the corner of a laptop",
+   "excerpt": "Hourly billing punishes speed. How a small studio can write fixed-price quotes that survive scope creep."
+  },
+  {
+   "slug": "dental-clinic-website-what-patients-look-for",
+   "title": "Dental Clinic Website: What Patients Actually Look For",
+   "date": "2026-12-23",
+   "tags": [
+    "Guides",
+    "Dental",
+    "Websites"
+   ],
+   "category": "Guides · Websites",
+   "cat": "guides",
+   "minutes": 8,
+   "image": "img/dental-clinic-website-what-patients-look-for.webp",
+   "image_source": "https://pixabay.com/photos/4373290/",
+   "image_alt": "A dentist seen from below wearing a mask and a headlamp that glows against a grey ceiling",
+   "excerpt": "What patients check first on a dental site in India: prices, trust, booking and local search, with a live example."
+  },
+  {
+   "slug": "the-next-billion-will-talk",
+   "title": "The Next Billion Will Talk to AI, Not Type to It",
+   "date": "2026-12-22",
+   "tags": [
+    "AI",
+    "Voice",
+    "India"
+   ],
+   "category": "AI · Voice",
+   "minutes": 6,
+   "image": "img/the-next-billion-will-talk.webp",
+   "image_source": "pixabay.com/photos/7495739",
+   "excerpt": "The next billion AI users will speak, not type, and rarely in English. That changes what we build.",
+   "cat": "ai",
+   "image_alt": "A studio microphone and headphones glowing in purple light in a dark recording room"
+  },
+  {
+   "slug": "cloned-in-a-weekend-what-you-defend",
+   "title": "Cloned in a Weekend: What a Startup Actually Defends Now",
+   "date": "2026-12-22",
+   "tags": [
+    "Startups",
+    "Strategy",
+    "AI"
+   ],
+   "category": "Startups · Strategy",
+   "minutes": 6,
+   "image": "img/cloned-in-a-weekend-what-you-defend.webp",
+   "image_source": "pixabay.com/photos/4226797",
+   "excerpt": "A weekend can clone your product now. Defend distribution, context, trust and learning speed instead.",
+   "cat": "startups",
+   "image_alt": "A stone castle on a misty hill under a full moon at night"
+  },
+  {
+   "slug": "system-of-record-survives",
+   "title": "Own the Record, Not the Screen: What Survives When Agents Use Your SaaS",
+   "date": "2026-12-22",
+   "tags": [
+    "SaaS",
+    "Agents",
+    "Strategy"
+   ],
+   "category": "SaaS · Product",
+   "minutes": 6,
+   "image": "img/system-of-record-survives.webp",
+   "image_source": "pixabay.com/photos/1629308",
+   "excerpt": "When agents are the front door, SaaS value retreats to records, permissions and history. Build for that.",
+   "cat": "saas",
+   "image_alt": "A grand multi-storey library with ornate iron balconies lined with bookshelves under warm lamps"
+  },
+  {
+   "slug": "legible-codebases-for-agents",
+   "title": "Make the Codebase Legible: The Cleverest Code Is Now a Liability",
+   "date": "2026-12-22",
+   "tags": [
+    "Software",
+    "Agents",
+    "Engineering"
+   ],
+   "category": "Software · Agents",
+   "minutes": 6,
+   "image": "img/legible-codebases-for-agents.webp",
+   "image_source": "pixabay.com/photos/4688477",
+   "excerpt": "Agents read your repo before they edit it. Clever code is now a liability; legibility is the virtue.",
+   "cat": "software",
+   "image_alt": "A dim futuristic corridor lined with labelled equipment panels, warning signs and glowing indicator lights"
+  },
+  {
+   "slug": "agents-need-receipts",
+   "title": "Agents Need Receipts: The Audit Trail Is the Product",
+   "date": "2026-12-21",
+   "tags": [
+    "AI",
+    "Agents",
+    "Governance"
+   ],
+   "category": "AI · ASI",
+   "minutes": 6,
+   "image": "img/agents-need-receipts.webp",
+   "image_source": "pixabay.com/photos/1659717",
+   "excerpt": "When agents act for you, logs aren't enough. Every consequential action needs a receipt a stranger can audit.",
+   "cat": "ai",
+   "image_alt": "A row of old leather-bound ledger books on a wooden shelf"
+  },
+  {
+   "slug": "evals-are-the-moat",
+   "title": "Your Model Isn't the Moat. Your Evals Are.",
+   "date": "2026-12-21",
+   "tags": [
+    "AI",
+    "Evals",
+    "Strategy"
+   ],
+   "category": "AI · ASI",
+   "minutes": 6,
+   "image": "img/evals-moat.webp",
+   "image_source": "pixabay.com/photos/2066069",
+   "excerpt": "Models are rentable by everyone. The durable advantage is knowing, precisely, what good looks like for your work.",
+   "cat": "ai",
+   "image_alt": "An antique brass balance scale on a dark wooden table"
+  },
+  {
+   "slug": "boring-infrastructure-wins",
+   "title": "Be Boring Below, Bold Above: Infrastructure in the Agent Era",
+   "date": "2026-12-21",
+   "tags": [
+    "Software",
+    "AI agents",
+    "Infrastructure"
+   ],
+   "category": "Software",
+   "minutes": 5,
+   "image": "img/boring-infra.webp",
+   "image_source": "pixabay.com/photos/2160321",
+   "excerpt": "The more code agents write, the more your foundations should be dull, standard and well understood.",
+   "cat": "software",
+   "image_alt": "A long, dark server hall lit by a few ceiling lights"
+  },
+  {
+   "slug": "dashboards-to-actions",
+   "title": "The Dashboard Is a Waiting Room: SaaS That Acts, Not Reports",
+   "date": "2026-12-21",
+   "tags": [
+    "SaaS",
+    "AI agents",
+    "Product"
+   ],
+   "category": "SaaS",
+   "minutes": 5,
+   "image": "img/dashboards-actions.webp",
+   "image_source": "pixabay.com/photos/1841158",
+   "excerpt": "Charts admit that software knew something and couldn't act. Agent-native products close that gap.",
+   "cat": "saas",
+   "image_alt": "A tablet showing analytics charts beside printed reports on a wooden desk"
+  },
+  {
+   "slug": "first-ten-hires-without-juniors",
+   "title": "Your First Ten Hires When the Junior Work Is Automated",
+   "date": "2026-12-21",
+   "tags": [
+    "Startups",
+    "Hiring",
+    "AI agents"
+   ],
+   "category": "Startups",
+   "minutes": 5,
+   "image": "img/first-ten-hires.webp",
+   "image_source": "pixabay.com/photos/594090",
+   "excerpt": "Fewer hands, more judgment, and a deliberate investment in apprentices. How early teams should form now.",
+   "cat": "startups",
+   "image_alt": "A small team working around a table with notebooks and laptops"
+  },
+  {
+   "slug": "asi-is-a-gradient",
+   "title": "ASI Isn't an Event. It's a Gradient.",
+   "date": "2026-12-20",
+   "tags": [
+    "AI",
+    "ASI",
+    "Singularity"
+   ],
+   "category": "AI · ASI",
+   "minutes": 6,
+   "image": "img/asi-gradient.webp",
+   "image_source": "pixabay.com/photos/8229552",
+   "excerpt": "Superintelligence won't arrive with a press release. It arrives one delegated decision at a time.",
+   "cat": "ai",
+   "image_alt": "A human face rendered as woven threads of light"
+  },
+  {
+   "slug": "when-agents-write-the-code",
+   "title": "When Agents Write the Code, What's Left for the Team?",
+   "date": "2026-12-20",
+   "tags": [
+    "Software",
+    "AI agents",
+    "Engineering"
+   ],
+   "category": "Software",
+   "minutes": 6,
+   "image": "img/agentic-teams.webp",
+   "image_source": "pixabay.com/photos/933392",
+   "excerpt": "Software teams aren't disappearing — they're inverting. Review becomes the craft.",
+   "cat": "software",
+   "image_alt": "A dark code editor with amber syntax highlighting"
+  },
+  {
+   "slug": "saas-pricing-after-seats",
+   "title": "The Seat Is Dying: How AI Agents Break SaaS Pricing",
+   "date": "2026-12-20",
+   "tags": [
+    "SaaS",
+    "Pricing",
+    "AI agents"
+   ],
+   "category": "SaaS",
+   "minutes": 5,
+   "image": "img/saas-pricing.webp",
+   "image_source": "pixabay.com/photos/8598424",
+   "excerpt": "Per-seat pricing assumed the user is a human. Agents void that bet.",
+   "cat": "saas",
+   "image_alt": "A glowing cloud suspended inside a glass case"
+  },
+  {
+   "slug": "the-one-person-startup",
+   "title": "The One-Person Startup Is Finally Real (With One Catch)",
+   "date": "2026-12-20",
+   "tags": [
+    "Startups",
+    "Solo founders",
+    "AI"
+   ],
+   "category": "Startups",
+   "minutes": 5,
+   "image": "img/one-person-startup.webp",
+   "image_source": "pixabay.com/photos/593353",
+   "excerpt": "Agents removed the need for hands, not the need for error correction on the founder.",
+   "cat": "startups",
+   "image_alt": "A founder working alone on a laptop before a whiteboard"
+  }
+ ]
 }
