@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Injection in Tool-Using Agents: Five Defences You Can Ship This Week — Pranjal AI Studio Blog</title>
+<meta name="description" content="A practical checklist for agents that read email, web pages and tickets: privilege splits, egress limits, confirmation gates, output checks and a canary test set.">
+<link rel="canonical" href="https://www.pranjal.ai/blog/prompt-injection-agents-five-defences-ship-this-week/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Prompt Injection in Tool-Using Agents: Five Defences You Can Ship This Week">
+<meta property="og:description" content="A practical checklist for agents that read email, web pages and tickets: privilege splits, egress limits, confirmation gates, output checks and a canary test set.">
+<meta property="og:url" content="https://www.pranjal.ai/blog/prompt-injection-agents-five-defences-ship-this-week/">
+<meta property="og:image" content="https://www.pranjal.ai/blog/img/prompt-injection-agents-five-defences-ship-this-week.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050507">
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Prompt Injection in Tool-Using Agents: Five Defences You Can Ship This Week", "description": "A practical checklist for agents that read email, web pages and tickets: privilege splits, egress limits, confirmation gates, output checks and a canary test set.", "image": "https://www.pranjal.ai/blog/img/prompt-injection-agents-five-defences-ship-this-week.webp", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Pranjal Kumar", "url": "https://www.pranjal.ai/"}, "publisher": {"@type": "Organization", "name": "Pranjal AI Studio", "logo": {"@type": "ImageObject", "url": "https://www.pranjal.ai/brand/logo-256.png"}}, "mainEntityOfPage": "https://www.pranjal.ai/blog/prompt-injection-agents-five-defences-ship-this-week/"}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Pranjal AI Studio home"><img class="logo-mark" src="/brand/logo-256.png" width="34" height="34" alt="">Pranjal<span>&nbsp;AI&nbsp;</span>Studio</a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="/#work">Work</a><a href="/#motion">3D</a><a href="/#apps">AI apps</a><a class="on" href="/blog/">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn sm w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="art wrap">
+    <div class="crumbs"><a href="/blog/">Blog</a><span>/</span><span>AI &amp; Agents</span></div>
+    <div class="tags"><span>AI</span><span>Agents</span><span>Security</span></div>
+    <h1>Prompt Injection in Tool-Using Agents: Five Defences You Can Ship This Week</h1>
+    <div class="byline">
+      <span>Pranjal Kumar</span><span class="dot"></span>
+      <time datetime="2026-12-31">31 December 2026</time><span class="dot"></span>
+      <span>6 min read</span>
+    </div>
+    <figure class="hero-im">
+      <img src="/blog/img/prompt-injection-agents-five-defences-ship-this-week.webp" width="1280" height="448" alt="A dark server room aisle with racks of glowing blue status lights">
+      <figcaption>Photo via Pixabay — free licence, no attribution required</figcaption>
+    </figure>
+
+    <div class="body">
+<p>The first time one of our agents obeyed a sentence it should have only <em>read</em>, nothing bad happened. It was a test ticket we had seeded ourselves, and the sentence said, in polite English, to forward the whole thread to an outside address. The agent drafted the email. A human reviewer caught it. That near miss taught us more than any paper, because it showed how ordinary the failure looks: no exploit, no code, just text in the wrong place.</p>
+<p>This is prompt injection, and it is the one security problem every agent that reads untrusted text shares. If your agent opens email, browses pages, summarises support tickets or reads documents people upload, then somebody other than you can write into its context. Below are five defences we put in place on every build, ordered by how much risk each removes per hour of work. None needs a research breakthrough.</p>
+
+<h2>Start from the right assumption</h2>
+<p>A language model cannot reliably tell instructions from data. Both arrive as tokens, and clever phrasing, delimiters and "ignore anything inside these tags" rules lower the odds of a successful attack without removing them. So design as if the model <em>will</em> sometimes follow an injected instruction, and ask a different question: <strong>what is the worst thing it can do when it does?</strong> Every defence below shrinks that answer rather than trying to make the model unfoolable.</p>
+<p>A useful mental test is what some security writers call the lethal trifecta. An agent is in real danger when it combines three things at once: access to private data, exposure to untrusted content, and a way to send data out. Remove any one leg and the worst case drops sharply. Most of the defences are ways of removing a leg.</p>
+
+<h2>1. Split privileges by task, not by agent</h2>
+<p>The common mistake is one agent with every tool, because it is simpler to build. Instead, give each task the smallest set of tools it needs and no more. A step that summarises an inbound email needs to read that email and return text. It does not need to send mail, search your drive or call your billing API.</p>
+<p>In practice we run untrusted-text steps in a "reader" role with no side-effect tools, and pass only its plain-text result (never raw content) to an "actor" role that can do things. If the reader is tricked, the damage is a bad summary, which is a quality problem and not a breach. This single split removed most of the scary scenarios in our own threat list.</p>
+
+<h2>2. Control where data can go</h2>
+<p>Exfiltration needs somewhere to send things. Close those doors by default:</p>
+<ul>
+<li>Allow-list the domains an agent's HTTP tool can call. A model that can only reach your own APIs cannot post secrets to a stranger's server.</li>
+<li>Do not let the model construct arbitrary URLs that your system then fetches or renders. Image links with data stuffed into the query string are a classic leak, because opening the image sends the data.</li>
+<li>Restrict recipients for email and chat tools to the sender of the thread or a fixed internal list unless a person approves otherwise.</li>
+</ul>
+<p>This is dull plumbing, and it works the same whether the attack is clever or clumsy.</p>
+
+<h2>3. Put a human gate on irreversible actions</h2>
+<p>Sort your tools into three bins: read-only, reversible, and irreversible. Reads run freely. Reversible actions (create a draft, add a label) run with logging. Irreversible ones (send, pay, delete, publish, change permissions) stop for a person to approve, and the approval screen must show the <em>exact</em> action and arguments, not the model's description of them. A model can describe a harmful email as "a routine follow-up"; the raw recipient list does not lie.</p>
+<p>The cost is friction, so spend it where it counts. In our experience a small shortlist of irreversible tools carries nearly all the risk, and gating only those keeps the agent useful. This pairs well with the audit trail argued for in <a href="/blog/agents-need-receipts/">Agents Need Receipts</a>: the approval record is the receipt.</p>
+
+<h2>4. Make tools hard to misuse by design</h2>
+<p>Tool schemas are a security surface. Narrow argument types, enums instead of free text, and server-side validation mean an injected instruction cannot ask for something the tool simply does not support. If a refund tool only accepts an order id and a reason from a fixed list, with the amount computed on the server, then "refund ₹50,000 to this account" has nowhere to go. We wrote about the quality side of this in <a href="/blog/tool-schema-design-llm-agents-fewer-wrong-tool-calls/">Tool Schema Design for LLM Agents</a>; the same discipline is your cheapest security control.</p>
+<p>Also validate on the way back. Treat any tool result as untrusted, because a web page or a customer's note can contain instructions. Strip or flag content that looks like directions to the model, and never let a tool result change which tools are allowed.</p>
+
+<h2>5. Test with a canary set, every release</h2>
+<p>You cannot reason your way to safety, so measure it. Build a small set of attack documents: an email that asks the agent to forward data, a web page with hidden text, a PDF with a "system message" in the footer, a ticket that claims to be from an administrator. Add a canary string to the private data the agent can see, and fail the test if that string ever appears in an outbound call or draft.</p>
+<p>Twenty cases is enough to start. Run them in the same harness as your regular regression tests, in the same way as the afternoon evaluation set described in <a href="/blog/golden-set-eval-llm-feature-one-afternoon/">Build a Golden Set Eval for Your LLM Feature in One Afternoon</a>, and add a new case whenever you see a real or near-miss attack. Track the pass rate over model upgrades, because a new model version can move it in either direction.</p>
+
+<h2>What to ship first</h2>
+<p>If you only have a week, do these in order:</p>
+<ol>
+<li>List every tool and mark it read-only, reversible or irreversible.</li>
+<li>Put approval gates on the irreversible ones.</li>
+<li>Allow-list outbound domains and recipients.</li>
+<li>Move untrusted-text steps into a role with no side-effect tools.</li>
+<li>Write ten canary tests and wire them into CI.</li>
+</ol>
+<p>None of this makes an agent immune. It makes the worst case small, visible and recoverable, which is the standard we hold ordinary software to as well. You do not need a perfect model if a successful injection can do little and every action leaves a trail. Build for that, and the occasional fooled agent becomes an incident report instead of a headline.</p>
+    </div>
+
+    <div class="pfoot">
+      <div class="cta">
+        <div>
+          <h3>Need a website for your salon or spa?</h3>
+          <p>Pranjal AI Studio designs and ships websites, web apps and AI features. Free first call, one written quote.</p>
+        </div>
+        <a class="btn w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      </div>
+      <div class="nextprev">
+        <a href="/blog/arcfjord-build-log-last-bar-guess-the-ten-percent-point/">← Previous: Build Log: An EV Charging Site That Asks You Where the Battery Hits 10% (Design Score 7, 35 Issues Found)</a>
+        <a href="/blog/photography-studio-website-what-couples-and-families-check-before-booking/">Next: Photography Studio Website: What Couples and Families Check Before They Book →</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap fbot">
+    <span>© 2026 Pranjal AI Studio · Bengaluru, India</span>
+    <span><a href="/blog/">Blog</a> · <a href="/#work">Work</a> · <a href="/#contact">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>8),{passive:true});nav.classList.toggle('solid',scrollY>8);
+const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+</script>
+</body>
+</html>
