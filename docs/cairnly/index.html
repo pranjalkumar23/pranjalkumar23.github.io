@@ -28,7 +28,6 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <style>
 :root{--cobalt:#2336f0;--cobalt-d:#1a28b8;--fog:#e8edf1;--ink:#10131a;--lime:#d4f24a;--paper:#fff;--f-d:'Familjen Grotesk',system-ui,sans-serif;--f-u:'Instrument Sans',system-ui,sans-serif;--f-m:'Geist Mono',ui-monospace,monospace;--out:cubic-bezier(.16,1,.3,1);--smooth:cubic-bezier(.65,0,.35,1);--pop:cubic-bezier(.34,1.56,.64,1);--hdr:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -64,10 +63,8 @@ a{color:inherit}
 #stage{position:relative;height:540vh;background:var(--ink)}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#fff;transition:color .35s}
 .pin[data-th=light]{color:var(--ink)}
-.fl{position:absolute;inset:0;clip-path:circle(0 at 50% 62%);will-change:clip-path}
-#f0{background:var(--cobalt)}#f1{background:var(--fog)}#f2{background:var(--ink)}#f3{background:var(--cobalt)}
-#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:pointer}
-.fallback{position:absolute;right:12%;bottom:12%;width:min(34vw,360px);display:none}
+#fv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1);will-change:transform;background:var(--ink)}
+.vscrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,13,20,.6) 0%,rgba(10,13,20,.26) 44%,rgba(10,13,20,0) 70%),linear-gradient(0deg,rgba(10,13,20,.52) 0%,rgba(10,13,20,0) 36%)}
 .copy{position:absolute;left:clamp(20px,5vw,80px);top:clamp(84px,13vh,150px);width:min(600px,86vw);pointer-events:none}
 .chap{position:absolute;left:0;top:0;width:100%;visibility:hidden}
 .chap.on{visibility:visible;pointer-events:auto}
@@ -98,7 +95,6 @@ h1{font-size:clamp(52px,min(8vw,15vh),132px)}
 .rail{position:absolute;right:clamp(14px,2.4vw,34px);top:96px;bottom:48px;width:2px;background:currentColor;opacity:.9}
 .rail::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.25}
 .rail i{position:absolute;left:50%;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(212,242,74,.3)}
-.hint{pointer-events:auto!important;color:inherit;position:absolute;right:clamp(40px,5vw,84px);bottom:clamp(100px,calc(4vh + min(9vw,16vh) + 12px),210px);font:500 12px var(--f-m);letter-spacing:.1em;text-transform:uppercase;opacity:.85;display:flex;gap:8px;align-items:center}
 .scrollcue{position:absolute;left:50%;bottom:22px;font:500 12px var(--f-m);letter-spacing:.12em;text-transform:uppercase;opacity:.65;transform:translateX(-50%)}
 /* sections */
 section{position:relative}
@@ -276,9 +272,8 @@ footer{background:var(--ink);color:#fff;padding:clamp(60px,8vw,110px) clamp(20px
 <main id="top">
 <div id="stage">
  <div class="pin" id="pin" data-th="dark">
-  <div class="fl" id="f0"></div><div class="fl" id="f1"></div><div class="fl" id="f2"></div><div class="fl" id="f3"></div>
-  <canvas id="cv" role="img" aria-label="A 3D cairn of stones that grows as you scroll. Tap it to add a stone."></canvas>
-  <svg class="fallback" id="fb" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="30" rx="15" ry="6.2" fill="#e8edf1"/><ellipse cx="20" cy="20.6" rx="10.8" ry="5.2" fill="#c8cfdc"/><ellipse cx="20" cy="12.2" rx="6.6" ry="4.2" fill="#d4f24a"/></svg>
+  <video id="fv" muted playsinline preload="auto" poster="assets/film-poster.jpg" aria-label="A film of a stone cairn beside a mountain stream: a hand places the day's stone, sun breaks through the clouds, and a waterfall appears behind the settled stack."></video>
+  <div class="vscrim" aria-hidden="true"></div>
   <div class="copy" id="copy">
    <div class="chap on" id="c0">
     <p class="eyebrow l"><span style="--i:0">Habit &amp; health tracker · Made in Toronto</span></p>
@@ -287,13 +282,12 @@ footer{background:var(--ink);color:#fff;padding:clamp(60px,8vw,110px) clamp(20px
     <div class="ctas l"><span style="--i:4"><a class="btn lime" href="#plans">Get Cairnly — free</a> <a class="btn ghost" href="#odds">Try Stick Odds ↓</a></span></div>
     <div class="stats l"><span style="--i:5;display:flex;gap:28px"><span><b>66</b>median days to automatic*</span><span><b>2 min</b>minimum habit</span><span><b>0</b>streaks reset</span></span></div>
    </div>
-   <div class="chap" id="c1"><p class="eyebrow l"><span style="--i:0"><i class="dn"></i> · you skipped Tuesday</span></p><h2><span class="l"><span style="--i:1">A wobble.</span></span><span class="l"><span style="--i:2">Fine.</span></span></h2><p class="sub l"><span style="--i:3">A pebble filled the gap. Other apps would have reset you to zero. Cairnly just says: carry on.</span></p></div>
-   <div class="chap" id="c2"><p class="eyebrow l"><span style="--i:0"><i class="dn"></i> · halfway</span></p><h2><span class="l"><span style="--i:1">Leaning,</span></span><span class="l"><span style="--i:2">still standing.</span></span></h2><p class="sub l"><span style="--i:3">Nobody claps halfway through. That's the point — it's becoming yours.</span></p></div>
+   <div class="chap" id="c1"><p class="eyebrow l"><span style="--i:0"><i class="dn"></i> · today's stone</span></p><h2><span class="l"><span style="--i:1">Two minutes.</span></span><span class="l"><span style="--i:2">One stone.</span></span></h2><p class="sub l"><span style="--i:3">Do the habit, place the stone. That's the whole ritual — small enough that you never talk yourself out of it.</span></p></div>
+   <div class="chap" id="c2"><p class="eyebrow l"><span style="--i:0"><i class="dn"></i> · you skipped Tuesday</span></p><h2><span class="l"><span style="--i:1">A wobble.</span></span><span class="l"><span style="--i:2">Fine.</span></span></h2><p class="sub l"><span style="--i:3">A pebble fills the gap. Other apps would have reset you to zero. Cairnly just says: carry on.</span></p></div>
    <div class="chap" id="c3"><p class="eyebrow l"><span style="--i:0"><i class="dn"></i> · automatic-ish</span></p><h2><span class="l"><span style="--i:1">Quietly</span></span><span class="l"><span style="--i:2">heavier.</span></span></h2><p class="sub l"><span style="--i:3">You stopped negotiating with yourself a while back. Did you notice?</span></p></div>
    <div class="chap" id="c4"><p class="eyebrow l"><span style="--i:0"><i class="dn"></i> · the median habit sticks</span></p><h2><span class="l"><span style="--i:1">It holds</span></span><span class="l"><span style="--i:2">itself.</span></span></h2><div class="ctas l"><span style="--i:3"><a class="btn lime" href="#odds">When will mine stick? ↓</a></span></div></div>
   </div>
   <div class="counter" aria-hidden="true"><small>Day</small><div class="odo" id="odoDay" aria-hidden="true"></div></div>
-  <button class="hint" id="hint" type="button">Tap the cairn to add a stone</button>
   <div class="rail" aria-hidden="true"><i id="railDot"></i></div>
  </div>
 </div>
@@ -415,106 +409,33 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 /* ---------- clocks ---------- */
 function clocks(){const f=z=>new Date().toLocaleTimeString('en-CA',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:z});$('#clT').textContent=f('America/Toronto');$('#clA').textContent=f('Pacific/Auckland')}clocks();setInterval(clocks,20000);
 /* ---------- stage ---------- */
-const stage=$('#stage'),pin=$('#pin'),fl=[$('#f0'),$('#f1'),$('#f2'),$('#f3')];
+const stage=$('#stage'),pin=$('#pin'),fv=$('#fv');
 const chaps=$$('.chap'),railDot=$('#railDot');
-let sRaw=0,sS=0,bonus=0,bonusT=0,visible=true,tStart=performance.now(),bootDone=false;
+let sRaw=0,sS=0,visible=true;
 const stageP=()=>{const r=stage.getBoundingClientRect();return clamp(-r.top/(stage.offsetHeight-innerHeight),0,1)};
-const WIN=[[.10,.14],[.32,.36],[.62,.66]];
-function setFloods(s,tn){ // f0 time-based boot flood
- const r0=RM?160:sm(tn)*160;fl[0].style.clipPath=`circle(${r0}vmax at 50% 78%)`;
- WIN.forEach((w,i)=>{const t=sm((s-w[0])/(w[1]-w[0]));fl[i+1].style.clipPath=`circle(${t*160}vmax at 50% 62%)`})}
-let curD=9;function chapter(s){const a=$('.chap.on .dn');if(a)a.textContent='Day '+Math.floor(curD);const k=s<.08?0:s<.14?-1:s<.32?1:s<.36?-1:s<.60?2:s<.64?-1:s<.86?3:s<.88?-1:4;chaps.forEach((c,i)=>c.classList.toggle('on',i===k));
- const th=(s>=.12&&s<.34)?'light':'dark';if(pin.dataset.th!==th)pin.dataset.th=th}
+let curD=1;function chapter(s){const a=$('.chap.on .dn');if(a)a.textContent='Day '+Math.floor(curD);const k=s<.10?0:s<.15?-1:s<.34?1:s<.39?-1:s<.58?2:s<.63?-1:s<.80?3:s<.84?-1:4;chaps.forEach((c,i)=>c.classList.toggle('on',i===k))}
 /* header colour by section under it */
 function hdrTheme(){if(nav.classList.contains('open'))return;const y=40;let th='dark';const r=stage.getBoundingClientRect();if(r.top<=y&&r.bottom>y)th=pin.dataset.th;else{for(const s of $$('section[data-th]')){const b=s.getBoundingClientRect();if(b.top<=y&&b.bottom>y){th=s.dataset.th;break}}}
  document.documentElement.style.setProperty('--hdr',th==='light'?'#10131a':'#fff');document.documentElement.style.setProperty('--hbg',th==='light'?'#e8edf1':'#10131a');hdr.classList.toggle('solid',!(r.top<=y&&r.bottom>y))}
-/* ---------- three.js cairn ---------- */
-let api=null;
-async function initThree(){
- const cv=$('#cv');let THREE,mergeVertices;
- try{THREE=await import('three');({mergeVertices}=await import('three/addons/utils/BufferGeometryUtils.js'))}catch(e){return null}
- let renderer;try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){return null}
- const mob=isM();renderer.setPixelRatio(Math.min(devicePixelRatio||1,mob?1.25:2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
- cv.addEventListener('webglcontextlost',e=>{e.preventDefault();$('#fb').style.display='block';cv.style.display='none'});const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,300);
- scene.add(new THREE.HemisphereLight(0xa9bcff,0x4a3a30,1.05));
- const key=new THREE.DirectionalLight(0xfff0dc,2.6);key.castShadow=true;key.shadow.mapSize.set(mob?1024:2048,mob?1024:2048);const sc=key.shadow.camera;sc.left=-14;sc.right=14;sc.top=14;sc.bottom=-14;sc.near=1;sc.far=120;key.shadow.bias=-.0006;key.shadow.radius=4;scene.add(key,key.target);
- const fill=new THREE.DirectionalLight(0x7f94ff,.7);fill.position.set(-14,6,-8);scene.add(fill);const rim=new THREE.DirectionalLight(0xffe2b8,1.3);rim.position.set(10,8,-14);scene.add(rim);
- const glow=new THREE.PointLight(0xd4f24a,0,9,1.6);scene.add(glow);
- const ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.ShadowMaterial({opacity:.38}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
- // noise
- const hash=(x,y,z)=>{const h=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return h-Math.floor(h)};
- const vn=(x,y,z)=>{const ix=Math.floor(x),iy=Math.floor(y),iz=Math.floor(z),fx=x-ix,fy=y-iy,fz=z-iz,u=sm(fx),v=sm(fy),w=sm(fz);
-  const c=(a,b,d)=>hash(ix+a,iy+b,iz+d);return lerp(lerp(lerp(c(0,0,0),c(1,0,0),u),lerp(c(0,1,0),c(1,1,0),u),v),lerp(lerp(c(0,0,1),c(1,0,1),u),lerp(c(0,1,1),c(1,1,1),u),v),w)};
- let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
- const PAL=[0x8a9096,0xa9a295,0xc4b8a2,0x74777d,0xa98a77,0x939ca6].map(h=>new THREE.Color(h));
- const lich=new THREE.Color(0xb7c48a);
- const detail=mob?3:4,VARS=7,geos=[],ys=[];
- for(let v=0;v<VARS;v++){
-  let g=new THREE.IcosahedronGeometry(1,detail);g.deleteAttribute('normal');g.deleteAttribute('uv');g=mergeVertices(g,1e-4);
-  const pos=g.attributes.position,col=new Float32Array(pos.count*3),so=v*17.3+3.1,y0=.3+rnd()*.14,sx=.9+rnd()*.3,sz=.9+rnd()*.3;ys.push(y0);
-  const planes=[];for(let k=0;k<4;k++){const n=new THREE.Vector3(rnd()-.5,(rnd()-.5)*.5,rnd()-.5).normalize();planes.push([n,.62+rnd()*.2])}
-  const base=PAL[v%PAL.length],p=new THREE.Vector3(),q=new THREE.Vector3(),c=new THREE.Color();
-  for(let i=0;i<pos.count;i++){p.fromBufferAttribute(pos,i);q.copy(p);
-   const nz=vn(p.x*1.6+so,p.y*1.6,p.z*1.6)*.34+vn(p.x*3.7+so,p.y*3.7,p.z*3.7)*.12+vn(p.x*9+so,p.y*9,p.z*9)*.035;
-   p.multiplyScalar(.82+nz);p.x*=sx;p.z*=sz;
-   for(const[n,d]of planes){const dd=p.dot(n)-d;if(dd>0)p.addScaledVector(n,-dd*.92)}
-   p.y*=y0;pos.setXYZ(i,p.x,p.y,p.z);
-   const sp=vn(q.x*14+so,q.y*14,q.z*14),st=Math.sin(q.y*9+nz*14+so)*.05,li=vn(q.x*5+so*2,q.y*5,q.z*5);
-   c.copy(base).multiplyScalar(.78+sp*.38+st);if(li>.74)c.lerp(lich,(li-.74)*2.2);col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
-  g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeVertexNormals();geos.push(g)}
- const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.93,metalness:0,flatShading:false});
- const gapMat=new THREE.MeshStandardMaterial({vertexColors:true,color:0xe6f0a8,roughness:.9});
- const MAXN=96,GAPS=new Set([16,33,51]),S=[];let top=0;seed=11;
- for(let i=0;i<MAXN;i++){const gap=GAPS.has(i),v=(i*3+(gap?1:0))%VARS,r=(i===0?1.7:1.5)*Math.pow(.987,i)*(gap?.5:1)*(.92+.16*rnd()),ht=ys[v]*r*.95;
-  const m=new THREE.Mesh(geos[v],gap?gapMat:mat);m.castShadow=true;m.receiveShadow=true;m.scale.setScalar(r);
-  const x=(rnd()-.5)*.3*r,z=(rnd()-.5)*.3*r,y=top+ht;top+=ht*1.78;
-  m.rotation.set((rnd()-.5)*.1,rnd()*6.28,(rnd()-.5)*.1);m.visible=false;scene.add(m);S.push({m,x,y,z,top,r,gap})}
- const spring=u=>{ // landing bounce after contact, closed form
-  if(u<0)return 0;return Math.exp(-7*u)*Math.cos(18*u)};
- function topAt(d){const i=clamp(Math.floor(d),0,MAXN-1),f=sm((d-i)*1.6-.45),a=i===0?0:S[i-1].top,b=S[Math.min(i,MAXN-1)].top;return lerp(a,b,f)}
- function size(){const w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
-  const m=w<900;cam.setViewOffset(w,h,m?0:-w*.2,m?-h*.3:0,w,h);cam.userData.m=m}
- size();addEventListener('resize',size);
- let yawT=0,yaw=0;addEventListener('pointermove',e=>{yawT=(e.clientX/innerWidth-.5)*.5},{passive:true});
- function render(D,s,t){
-  const d=clamp(D,0,MAXN-.01);if(cam.userData.m){cam.setViewOffset(cv.clientWidth,cv.clientHeight,0,-cv.clientHeight*lerp(.3,.46,sm(s*6)),cv.clientWidth,cv.clientHeight)}
-  for(let i=0;i<MAXN;i++){const o=S[i],u=d-i;if(u<=0){o.m.visible=false;continue}o.m.visible=true;
-   let yy=o.y,sc=1;const fallT=.5;
-   if(u<fallT){const k=u/fallT;yy=o.y+14*(1-k*k)}else{yy=o.y+.12*o.r*spring((u-fallT)*1.4)*Math.min(1,o.r)}
-   o.m.position.set(o.x,yy,o.z);
-   const wob=(i===Math.floor(d)&&u>.5)?Math.sin(u*14)*Math.exp(-4*(u-.5))*.05:0;o.m.rotation.z=wob;}
-  const tp=topAt(d),viewH=clamp(tp*.9+8,13,16),dist=viewH*(cam.userData.m?2.3:1.85),ty=tp-viewH*.38;
-  yaw=lerp(yaw,yawT,.06);const ang=.45+s*1.9+yaw;
-  cam.position.set(Math.sin(ang)*dist,ty+viewH*.2,Math.cos(ang)*dist);cam.lookAt(0,ty,0);
-  key.position.set(Math.sin(ang-.9)*30+6,tp+26,Math.cos(ang-.9)*30);key.target.position.set(0,tp-8,0);key.target.updateMatrixWorld();
-  const fi=clamp(Math.floor(d)-1,0,MAXN-1);const ts=S[fi];glow.position.set(ts.x,ts.y+2.2,ts.z+1.2);glow.intensity=sm((s-.86)/.1)*26;
-  renderer.render(scene,cam)}
- return{render,size,renderer,S}}
 /* ---------- main loop ---------- */
-const hint=$('#hint');let hintGone=false;
-function frame(now){
+/* film scrub: video is never played — currentTime follows scroll */
+let dur=0,lastT=-1;
+fv.addEventListener('loadedmetadata',()=>{dur=fv.duration});
+fv.src=(isM()||(navigator.connection&&navigator.connection.saveData))?'assets/film-720.mp4':'assets/film.mp4';
+fv.load();
+const unlock=()=>{const pr=fv.play();if(pr)pr.then(()=>{fv.pause()}).catch(()=>{});removeEventListener('touchstart',unlock)};
+addEventListener('touchstart',unlock,{passive:true});
+function frame(){
  requestAnimationFrame(frame);
  if(!visible)return;
- const t=(now-tStart)/1000;sRaw=stageP();sS=RM?sRaw:lerp(sS,sRaw,.14);if(Math.abs(sS-sRaw)<.0004)sS=sRaw;
- const intro=RM?9:clamp((t-1.0)*3.2,0,9),tn=RM?1:clamp((t-1.1)/.5,0,1);
- if(bonusT>0){bonus+=(bonusT-bonus)*.08;if(Math.abs(bonusT-bonus)<.01)bonus=bonusT}
- const D=Math.min(90,intro+57*sS+bonus);
- curD=D;setFloods(sS,tn);chapter(sS);setDay(Math.min(99,Math.max(1,D)));
+ sRaw=stageP();sS=RM?sRaw:lerp(sS,sRaw,.14);if(Math.abs(sS-sRaw)<.0004)sS=sRaw;
+ if(dur&&fv.readyState>1){const vt=clamp(sS,0,1)*(dur-.06);if(Math.abs(vt-lastT)>1/60){try{fv.currentTime=vt}catch(e){}lastT=vt}}
+ fv.style.transform=`scale(${(1.1-.08*sm(sS)).toFixed(4)})`;
+ curD=1+65*sS;chapter(sS);setDay(Math.min(99,Math.max(1,curD)));
  railDot.style.top=(sS*100)+'%';
- if(api)api.render(D,sS,t);
  hdrTheme();
- if(!hintGone&&sS>.02){hintGone=true;hint.style.opacity=0}
 }
-function loadStatic(){}
-(async()=>{
- const reduce=RM;
- api=await initThree();
- if(!api){$('#fb').style.display='block';$('#cv').style.display='none';$('#hint').style.display='none'}
- if(api&&RM){tStart-=9000}
- requestAnimationFrame(frame);
- if(api){const add=()=>{if(sS>.98)return;bonusT=Math.min(24,bonusT+1)};$('#cv').addEventListener('click',add);$('#hint').addEventListener('click',add)}
-})();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)myRender(false)});
+requestAnimationFrame(frame);
 new IntersectionObserver(es=>{visible=es[0].isIntersecting},{rootMargin:'200px'}).observe(stage);
 addEventListener('scroll',hdrTheme,{passive:true});hdrTheme();
 /* ---------- Stick Odds ---------- */
