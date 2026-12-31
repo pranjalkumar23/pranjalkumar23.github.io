@@ -1,6 +1,40 @@
 {
   "posts": [
     {
+      "slug": "feature-flags-small-team-ai-agents-ship-safely",
+      "title": "Feature Flags for a Small Team: How to Ship Agent-Written Code Without Betting the Product",
+      "date": "2026-12-31",
+      "tags": [
+        "Software",
+        "Feature Flags",
+        "How-to"
+      ],
+      "category": "Software · Engineering",
+      "cat": "software",
+      "minutes": 8,
+      "image": "img/feature-flags-small-team-ai-agents-ship-safely.webp",
+      "image_source": "pixabay.com/photos/1212294",
+      "image_alt": "An open orange electrical cabinet with fuses, red plugs and a black cable",
+      "excerpt": "A one-day feature flag setup for small teams: one read function, typed names, owners and expiries, staged rollouts, weekly cleanup."
+    },
+    {
+      "slug": "cember-build-log-ring-forge-price-weight-ready-date",
+      "title": "Build Log: A Jewellery Site Where You Forge the Ring Before You Ask the Price (Design Score 7, 41 Issues Found)",
+      "date": "2026-12-31",
+      "tags": [
+        "Build Log",
+        "Jewellery",
+        "Case Study"
+      ],
+      "category": "Build Logs",
+      "cat": "builds",
+      "minutes": 6,
+      "image": "img/cember-build-log-ring-forge-price-weight-ready-date.webp",
+      "image_source": "pixabay.com/photos/4603232",
+      "image_alt": "A jeweller polishing a small gemstone set in gold with a spinning white buffing wheel",
+      "excerpt": "How a jewellery concept was built around a live 3D Ring Forge: refracting gem hero, shape pad, price maths and review numbers."
+    },
+    {
       "slug": "photography-studio-website-what-couples-and-families-check-before-booking",
       "title": "Photography Studio Website: What Couples and Families Check Before They Book",
       "date": "2026-12-31",

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature Flags for a Small Team: How to Ship Agent-Written Code Without Betting the Product — Pranjal AI Studio Blog</title>
+<meta name="description" content="A one-day feature flag setup for small teams: one read function, typed names with owners and expiries, staged rollouts, tests on both sides and a weekly cleanup.">
+<link rel="canonical" href="https://www.pranjal.ai/blog/feature-flags-small-team-ai-agents-ship-safely/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Feature Flags for a Small Team: How to Ship Agent-Written Code Without Betting the Product">
+<meta property="og:description" content="A one-day feature flag setup for small teams: one read function, typed names with owners and expiries, staged rollouts, tests on both sides and a weekly cleanup.">
+<meta property="og:url" content="https://www.pranjal.ai/blog/feature-flags-small-team-ai-agents-ship-safely/">
+<meta property="og:image" content="https://www.pranjal.ai/blog/img/feature-flags-small-team-ai-agents-ship-safely.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050507">
+<link rel="icon" type="image/png" href="/brand/favicon.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Feature Flags for a Small Team: How to Ship Agent-Written Code Without Betting the Product","description":"A one-day feature flag setup for small teams: one read function, typed names with owners and expiries, staged rollouts, tests on both sides and a weekly cleanup.","image":"https://www.pranjal.ai/blog/img/feature-flags-small-team-ai-agents-ship-safely.webp","datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Person","name":"Pranjal Kumar","url":"https://www.pranjal.ai/"},"publisher":{"@type":"Organization","name":"Pranjal AI Studio","logo":{"@type":"ImageObject","url":"https://www.pranjal.ai/brand/logo-256.png"}},"mainEntityOfPage":"https://www.pranjal.ai/blog/feature-flags-small-team-ai-agents-ship-safely/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a feature flag?", "acceptedAnswer": {"@type": "Answer", "text": "A feature flag is a named switch in your code that controls whether a behaviour is active, so you can deploy code without releasing it and turn it on or off without another deploy."}}, {"@type": "Question", "name": "Do small teams need a feature flag service?", "acceptedAnswer": {"@type": "Answer", "text": "Not at first. A single table with name, enabled, rollout percentage and an allow-list, read through one function, is enough. Move to a hosted service when non-engineers need to toggle flags or you need richer targeting."}}, {"@type": "Question", "name": "How long should a feature flag live?", "acceptedAnswer": {"@type": "Answer", "text": "Release flags should be removed within a few weeks of reaching 100%. Only kill switches and plan or entitlement gates are meant to be permanent, and they should be named so."}}, {"@type": "Question", "name": "Are feature flags useful with AI coding agents?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Agent-written changes are often large and unfamiliar, so merging behind a flag and releasing in stages lowers the cost of a mistake, and rollback becomes a setting instead of a redeploy."}}]}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQP9GMPNK0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DQP9GMPNK0');</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Pranjal AI Studio home"><img class="logo-mark" src="/brand/logo-256.png" width="34" height="34" alt="">Pranjal<span>&nbsp;AI&nbsp;</span>Studio</a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="/#work">Work</a><a href="/#motion">3D</a><a href="/#apps">AI apps</a><a class="on" href="/blog/">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn sm w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="art wrap">
+    <div class="crumbs"><a href="/blog/">Blog</a><span>/</span><span>Software &middot; Engineering</span></div>
+    <div class="tags"><span>Software</span><span>Feature Flags</span><span>How-to</span></div>
+    <h1>Feature Flags for a Small Team: How to Ship Agent-Written Code Without Betting the Product</h1>
+    <div class="byline">
+      <span>Pranjal Kumar</span><span class="dot"></span>
+      <time datetime="2026-12-31">31 December 2026</time><span class="dot"></span>
+      <span>8 min read</span>
+    </div>
+    <figure class="hero-im">
+      <img src="/blog/img/feature-flags-small-team-ai-agents-ship-safely.webp" width="1280" height="985" alt="An open orange electrical cabinet with fuses, red plugs and a black cable">
+      <figcaption>Photo via Pixabay — free licence, no attribution required</figcaption>
+    </figure>
+
+    <div class="body">
+<p>When a coding agent can produce a working feature in an afternoon, the bottleneck moves. It is no longer writing the change; it is deciding when the change is safe to show to users. Teams that merge fast and deploy fast, with nothing in between, find out about their mistakes from customers. A feature flag is the cheapest thing you can put in between, and a small team can have a sound setup running in a day.</p>
+<p>This is a practical guide to feature flags for a team of two to fifteen people, written from running agent-assisted builds for clients at our studio. It skips the vendor comparison and covers the part that decides whether flags help or quietly rot your codebase: how you name them, scope them, test them and delete them.</p>
+
+<h2>Why flags matter more when agents write the code</h2>
+<p>A flag separates two events that used to be one: deploying code and releasing behaviour. Code ships to production switched off. Behaviour is released later, to a few people first, by changing a value instead of redeploying. That separation matters for agent-written changes for three reasons.</p>
+<ul>
+<li><strong>The diffs are larger and less familiar.</strong> You are reviewing code you did not write, so your confidence is lower than usual. A flag lets you merge on Tuesday and expose it on Thursday after watching it with real traffic.</li>
+<li><strong>Rollback becomes a setting.</strong> Reverting a deploy at 11 p.m. means a pipeline run, a possible migration problem and a nervous wait. Turning a flag off takes seconds and touches nothing else.</li>
+<li><strong>Parallel work stops colliding.</strong> If you run several agents on separate branches, long-lived branches are a merge nightmare. Short branches behind flags merge daily. This pairs well with the <a href="/blog/git-worktrees-parallel-coding-agents/">worktree setup for parallel agents</a> we wrote about earlier.</li>
+</ul>
+
+<h2>Start with the smallest flag system that works</h2>
+<p>You do not need a vendor on day one. A flag is a named boolean that your code can ask about. The minimum viable version is a single table or JSON document with four columns: name, enabled, rollout percentage and an optional list of user or account IDs that always get the feature.</p>
+<ul>
+<li><strong>Storage.</strong> One database table, or a config file loaded at startup if you are comfortable redeploying to change it. The table is better because it can change without a deploy, which is the point.</li>
+<li><strong>One read function.</strong> Every check goes through a single function, something like <code>flag("new_checkout", user)</code>. Never let code read the table directly. A single entry point is what lets you add logging, caching and a vendor later without touching a hundred call sites.</li>
+<li><strong>Caching.</strong> Cache the flag values in memory for 30 to 60 seconds. You want changes to propagate quickly, but you do not want a database read on every request.</li>
+<li><strong>A safe default.</strong> If the flag store is unreachable, the function returns the old behaviour. Decide this once, in one place, and write it down. The failure mode of a flag system should be "nothing new happens", never "everything new turns on".</li>
+</ul>
+<p>When you outgrow this, usually because non-engineers want to toggle things or you need audience targeting, move to a hosted tool or an open-source service. By then your single read function means the migration is a one-file change.</p>
+
+<h2>Name flags like you will have to delete them</h2>
+<p>Flags are debt with a due date. Most of the pain comes from flags that were meant to last a week and are still in the code two years later, with nobody sure what happens if they are removed. Naming and metadata prevent this.</p>
+<ul>
+<li><strong>Type prefix.</strong> Use <code>release_</code> for a flag that hides unfinished work, <code>ops_</code> for a kill switch you keep permanently, <code>exp_</code> for an experiment and <code>perm_</code> for a plan or entitlement gate. The prefix tells the next reader whether deletion is expected.</li>
+<li><strong>An owner and an expiry.</strong> Every release flag gets a person's name and a removal date in the same record. A flag with no owner is one nobody dares to delete.</li>
+<li><strong>A description in plain words.</strong> "Shows the new three-step checkout to selected accounts. Remove after 100% for two weeks." One sentence is enough.</li>
+</ul>
+<p>Give the agent these rules in its instructions. When it adds a flag, it should add the record, the owner field and an expiry date, and it should open a follow-up task to remove the flag. Agents are good at this kind of mechanical discipline if you ask for it, and bad at remembering it if you do not.</p>
+
+<h2>Roll out in four steps, not one switch</h2>
+<p>The value of a flag is in the staging. A reasonable default for a small product looks like this.</p>
+<ol>
+<li><strong>Team only.</strong> The flag is on for your own accounts. You use it for a day or two and find the embarrassing bugs.</li>
+<li><strong>A handful of friendly customers.</strong> Pick five accounts that you can message directly. Tell them what changed and how to reach you. Their feedback is worth more than any dashboard.</li>
+<li><strong>A percentage.</strong> Go to 5%, then 25%, then 50%. Make the bucketing stable by hashing the user or account ID with the flag name, so a person does not see the feature appear and vanish between requests.</li>
+<li><strong>Everyone, then cleanup.</strong> At 100%, leave the flag in place for a defined soak period, often one or two weeks, then remove the flag and the old code path in a single small change.</li>
+</ol>
+<p>Between steps, look at a short list of numbers: error rate for the flagged group against the unflagged one, latency on the affected endpoints, and one product metric tied to the feature. If you cannot say before the rollout what would make you turn it back off, write that down first. A flag with no abort criteria is just a delayed deploy.</p>
+
+<h2>Test both sides of every flag</h2>
+<p>The classic flag bug is not in the new path. It is in the combination of the new path with something else, or in the old path that nobody has exercised since the flag was created. Two habits keep this under control.</p>
+<ul>
+<li><strong>Run the test suite with the flag on and off.</strong> For a handful of flags this is a simple matrix in CI. If the suite is slow, run the full suite for the default state and a targeted subset for the other.</li>
+<li><strong>Limit how many flags interact.</strong> Three independent flags give eight combinations; ten give over a thousand. Keep flags that touch the same screen or the same data model to a minimum, and never nest one flag's logic inside another's branch. If two flags must both be on for a feature to work, they are one flag.</li>
+</ul>
+<p>Agents tend to write the new branch carefully and leave the old branch untouched, which is correct. What they often skip is a test that proves the old behaviour still holds with the flag off. Ask for it explicitly, and when you <a href="/blog/review-ai-written-pull-requests-checklist/">review an agent-written pull request</a>, check that the flag-off path has a test, not just the flag-on one.</p>
+
+<h2>Keep flags out of the places they hurt</h2>
+<ul>
+<li><strong>Database changes.</strong> A flag cannot undo a destructive migration. Use additive changes behind the flag and follow the <a href="/blog/db-migrations-expand-contract-no-downtime-small-teams/">expand-contract routine</a> so the old and new code can both run against the same schema.</li>
+<li><strong>Security and billing.</strong> Do not gate a permission check or a payment rule behind a flag that can be flipped from a dashboard without a log. Anything that touches money or access needs an audit entry for every change: who, when, old value, new value.</li>
+<li><strong>Client-side flags.</strong> A flag evaluated in the browser is visible to the user. That is fine for a layout experiment and wrong for anything you consider secret or paid.</li>
+<li><strong>Long-lived forks.</strong> If a flag has been at 100% for a month and the old branch is still in the code, you are carrying two products. Remove it.</li>
+</ul>
+
+<h2>A weekly ten-minute cleanup</h2>
+<p>The habit that keeps the system healthy is small and boring. Once a week, list every flag past its expiry date. For each one, decide: remove, extend with a reason, or convert to a permanent <code>ops_</code> or <code>perm_</code> flag. Have the agent prepare the removal pull request, since deleting a flag and its dead branch is exactly the kind of mechanical edit it does well, and then review it like any other change. A team that does this keeps its flag count flat. A team that does not will have a hundred flags and a fear of touching any of them.</p>
+<p>In short: one read function, a safe default, typed names with owners and expiries, staged rollouts with abort criteria, tests on both sides and a weekly sweep. That is a setup you can build in a day and keep for years.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is a feature flag?</h3>
+<p>A feature flag is a named switch in your code that controls whether a behaviour is active, so you can deploy code without releasing it and turn it on or off without another deploy.</p>
+<h3>Do small teams need a feature flag service?</h3>
+<p>Not at first. A single table with name, enabled, rollout percentage and an allow-list, read through one function, is enough. Move to a hosted service when non-engineers need to toggle flags or you need richer targeting.</p>
+<h3>How long should a feature flag live?</h3>
+<p>Release flags should be removed within a few weeks of reaching 100%. Only kill switches and plan or entitlement gates are meant to be permanent, and they should be named so.</p>
+<h3>Are feature flags useful with AI coding agents?</h3>
+<p>Yes. Agent-written changes are often large and unfamiliar, so merging behind a flag and releasing in stages lowers the cost of a mistake, and rollback becomes a setting instead of a redeploy.</p>
+    </div>
+
+    <div class="pfoot">
+      <div class="cta">
+        <div>
+          <h3>Shipping with coding agents?</h3>
+          <p>Pranjal AI Studio designs and ships websites, web apps and AI features. Free first call, one written quote.</p>
+        </div>
+        <a class="btn w" href="/#contact"><span>Start a project</span><span class="tip">→</span></a>
+      </div>
+      <div class="nextprev">
+        <a href="/blog/photography-studio-website-what-couples-and-families-check-before-booking/">← Previous: Photography Studio Website: What Couples and Families Check Before They Book</a>
+        <a href="/blog/cember-build-log-ring-forge-price-weight-ready-date/">Next: Build Log: A Jewellery Site Where You Forge the Ring Before You Ask the Price (Design Score 7, 41 Issues Found) →</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap fbot">
+    <span>© 2026 Pranjal AI Studio · Bengaluru, India</span>
+    <span><a href="/blog/">Blog</a> · <a href="/#work">Work</a> · <a href="/#contact">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>8),{passive:true});nav.classList.toggle('solid',scrollY>8);
+const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+</script>
+</body>
+</html>
