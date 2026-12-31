@@ -1,6 +1,40 @@
 {
   "posts": [
     {
+      "slug": "restaurant-website-what-diners-check-before-booking-a-table",
+      "title": "Restaurant Website: What Diners Check Before They Book a Table",
+      "date": "2027-01-01",
+      "tags": [
+        "Guides",
+        "Restaurants",
+        "Websites"
+      ],
+      "category": "Guides · Websites",
+      "cat": "guides",
+      "minutes": 9,
+      "image": "img/restaurant-website-what-diners-check-before-booking-a-table.webp",
+      "image_source": "pixabay.com/photos/518032",
+      "image_alt": "A seared salmon fillet with lemon and a fresh tomato and leaf salad on a white plate",
+      "excerpt": "The first screen, menus and prices, booking flow, photos and local search for restaurant sites, with two live concept examples."
+    },
+    {
+      "slug": "activation-metric-small-saas-find-it-in-one-afternoon",
+      "title": "How to Find Your SaaS Activation Metric in One Afternoon (With a SQL Query)",
+      "date": "2027-01-01",
+      "tags": [
+        "SaaS",
+        "Activation",
+        "How-to"
+      ],
+      "category": "SaaS · Growth",
+      "cat": "saas",
+      "minutes": 7,
+      "image": "img/activation-metric-small-saas-find-it-in-one-afternoon.webp",
+      "image_source": "pixabay.com/photos/10146097",
+      "image_alt": "A laptop with a blank screen on a wooden desk beside a lamp, a coffee cup and a notebook, with rain on the window behind",
+      "excerpt": "Five steps to find the first-week action that predicts retention: candidate list, SQL comparison, bias checks and one-sentence definition."
+    },
+    {
       "slug": "feature-flags-small-team-ai-agents-ship-safely",
       "title": "Feature Flags for a Small Team: How to Ship Agent-Written Code Without Betting the Product",
       "date": "2026-12-31",
