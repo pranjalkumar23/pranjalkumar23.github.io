@@ -1,6 +1,23 @@
 {
   "posts": [
     {
+      "slug": "13-week-cash-flow-forecast-early-stage-startup-spreadsheet",
+      "title": "The 13-Week Cash Flow Forecast: A One-Sheet Model Early-Stage Founders Can Actually Keep Up",
+      "date": "2027-01-01",
+      "tags": [
+        "Startups",
+        "Cash Flow",
+        "Founders"
+      ],
+      "category": "Startups · Finance",
+      "cat": "startups",
+      "minutes": 7,
+      "image": "img/13-week-cash-flow-forecast-early-stage-startup-spreadsheet.webp",
+      "image_source": "pixabay.com/photos/2789112",
+      "image_alt": "A steel caliper squeezing a stack of coins on printed financial statements next to a black calculator",
+      "excerpt": "Build a weekly cash forecast in one sheet: rows, a Monday routine, India timing traps and the lowest-week number."
+    },
+    {
       "slug": "restaurant-website-what-diners-check-before-booking-a-table",
       "title": "Restaurant Website: What Diners Check Before They Book a Table",
       "date": "2027-01-01",
