@@ -17,6 +17,7 @@ Key facts: 15+ years of engineering experience; products built here have served 
 
 - [Pricing](https://www.pranjal.ai/pricing/): honest Indian market ranges (DIY, freelancer, studio, agency) and how the one-fixed-quote model works
 - [Website cost estimator](https://www.pranjal.ai/tools/website-cost-estimator/): free instant price range in rupees, no sign-up
+- [WhatsApp link generator](https://www.pranjal.ai/tools/whatsapp-link-generator/): free wa.me click-to-chat link and website button builder, no sign-up
 - [Website designer in Bengaluru](https://www.pranjal.ai/website-designer-bengaluru/): the studio's local service page
 
 ## Guides
@@ -28,6 +29,7 @@ Practical, India-focused guides for business owners choosing or commissioning a 
 - [Do I need a website if I already have an Instagram page?](https://www.pranjal.ai/guides/website-vs-instagram-page/): what Instagram does well, what it cannot do, and when a simple site with WhatsApp enquiries pays off
 - [How boutique hotels in India get more direct bookings](https://www.pranjal.ai/guides/direct-bookings-boutique-hotel/): what OTA commission costs in rupees, and the Google profile, website and WhatsApp steps that move bookings direct
 - [What makes a gym website actually sign up members](https://www.pranjal.ai/guides/gym-website-that-signs-members/): the five things a gym website needs, with a worked trial-to-member example in rupees
+- [WhatsApp as your booking system: when it beats a contact form](https://www.pranjal.ai/guides/whatsapp-booking-vs-forms/): when a WhatsApp button beats a contact form for bookings, when it does not, and how to set it up cleanly
 
 ## Showcase (fictional concept builds — live demos, not client work)
 
